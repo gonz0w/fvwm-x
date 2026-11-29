@@ -21,13 +21,18 @@ from live_x_harness import HarnessRuntime, start_display_server, wait_for_predic
 from script_transport_live import packet, WORD
 from selection_live import Event
 
+UNICODE_TEXT = ('a\u0301\U0001f469\u200d\U0001f4bb'
+                '\U0001f1fa\U0001f1f8z')
+
 
 def run(args):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     args.module = args.module.resolve()
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     evidence = {'module_sha256': hashlib.sha256(args.module.read_bytes()).hexdigest(),
-                'profile': 'absent-service' if args.absent else 'libatspi',
+                'profile': 'queued-timeout' if args.queued_timeout else
+                           'unicode-scale' if args.unicode_scale else
+                           'absent-service' if args.absent else 'libatspi',
                 'font': args.font, 'status': 'failed', 'checks': []}
     previous_environment = dict(os.environ)
     with HarnessRuntime(prefix='fvwm-form-atspi-') as runtime:
@@ -91,6 +96,7 @@ def run(args):
             'XQueryTree': ([P, W, C.POINTER(W), C.POINTER(W),
                            C.POINTER(C.POINTER(W)), C.POINTER(C.c_uint)], C.c_int),
             'XFetchName': ([P, W, C.POINTER(P)], C.c_int),
+            'XInternAtom': ([P, C.c_char_p, C.c_int], W),
             'XFree': ([P], C.c_int),
             'XGetWindowAttributes': ([P, W, C.POINTER(WindowAttributes)], C.c_int),
             'XTranslateCoordinates': ([P, W, W, C.c_int, C.c_int,
@@ -158,6 +164,22 @@ def run(args):
                 'Choice enabled yes off "Enabled"', 'Line left',
                 'Button continue "Apply" F12', 'Command Nop a11y-activated',
                 'Button quit "Quit" F11', 'Command Nop a11y-quit']
+            if args.unicode_scale:
+                config = ['Position 20 20', 'UIScale monitor',
+                    'Fore ' + args.foreground, 'Back ' + args.background,
+                    'ItemFore ' + args.foreground, 'ItemBack ' + args.background,
+                    'Font ' + args.font, 'ButtonFont ' + args.font,
+                    'InputFont ' + args.font, 'Line left', 'Text "Query"',
+                    'InputHex query 16 x' + UNICODE_TEXT.encode().hex(),
+                    'Line left', 'List picks 32 3', 'ListViewport 24 1',
+                    'ListVersioned', 'ListItem off "scale fixture" file',
+                    'Line left', 'Button continue "Apply" F12',
+                    'Command Nop a11y-activated']
+            if args.queued_timeout:
+                # Leave time for actual registry export, then use the existing
+                # live lease renewal to arm one tick after the server grab.
+                config.extend(['Line left',
+                    'Timeout 300 "Nop a11y-timer-fired" "Remaining %%"'])
             for line in config:
                 os.write(producer, packet(1 << 18, (0, 0, 0), '*FormAtspi' + line))
             os.write(producer, packet(1 << 19))
@@ -236,10 +258,313 @@ def run(args):
                 assert any(c.get_role() == Atspi.Role.LABEL and c.get_name() == 'Query'
                            for c in controls)
                 field = next(c for c in controls if c.get_role() == Atspi.Role.TEXT)
+                if args.unicode_scale:
+                    assert len(UNICODE_TEXT) == 8
+                    assert len(UNICODE_TEXT.encode()) == 23
+                    assert field.get_name() == 'Query'
+                    field_path = field.path
+                    field_bus = field.app.bus_name
+                    scale_evidence = {'text_hex': UNICODE_TEXT.encode().hex(),
+                        'code_points': [f'U+{ord(c):04X}' for c in UNICODE_TEXT],
+                        'index_units': 'Unicode code points',
+                        'scope': 'module-protocol scale adoption on Xvfb; '
+                            'no core-producer, physical-scale or glyph claim',
+                        'field_path': field_path, 'samples': [], 'status_queries': []}
+                    evidence['unicode_scale'] = scale_evidence
+                    serial = 0
+
+                    def fresh_field():
+                        current = [dialog.get_child_at_index(i)
+                                   for i in range(dialog.get_child_count())]
+                        value = next(c for c in current
+                                     if c.get_role() == Atspi.Role.TEXT)
+                        assert value.path == field_path
+                        assert value.app.bus_name == field_bus
+                        return value
+
+                    def input_rectangle():
+                        rect = Atspi.Component.get_extents(field,
+                                                          Atspi.CoordType.SCREEN)
+                        return [rect.x, rect.y, rect.width, rect.height]
+
+                    def native_rectangle(window):
+                        child_attributes = WindowAttributes()
+                        assert x.XGetWindowAttributes(connection, window,
+                                                       C.byref(child_attributes))
+                        px, py, child = C.c_int(), C.c_int(), W()
+                        assert x.XTranslateCoordinates(connection, window, root,
+                            0, 0, C.byref(px), C.byref(py), C.byref(child))
+                        return [px.value, py.value, child_attributes.width,
+                                child_attributes.height]
+
+                    original_rect = input_rectangle()
+                    matches = [w for w in children(shown)
+                               if native_rectangle(w) == original_rect]
+                    assert len(matches) == 1, (matches, original_rect)
+                    input_window = matches[0]
+                    scale_evidence['input_window'] = input_window
+                    assert Atspi.Component.grab_focus(field)
+
+                    def focused():
+                        pump()
+                        return field.get_state_set().contains(Atspi.StateType.FOCUSED)
+
+                    wait_for_predicate('Unicode input focus', focused,
+                                       time.monotonic() + 3, process=process)
+
+                    def unicode_sample(label, preserved_caret):
+                        fresh_field()
+                        text = Atspi.Text.get_text(field, 0, -1)
+                        assert text == UNICODE_TEXT
+                        assert Atspi.Text.get_character_count(field) == 8
+                        assert Atspi.Text.get_caret_offset(field) == preserved_caret
+                        sample = {'label': label, 'text_hex': text.encode().hex(),
+                            'character_count': 8, 'field_path': field.path,
+                            'scalar_slices': [], 'caret_offsets': []}
+                        scale_evidence['samples'].append(sample)
+                        for index, scalar in enumerate(UNICODE_TEXT):
+                            value = Atspi.Text.get_text(field, index, index + 1)
+                            sample['scalar_slices'].append(value.encode().hex())
+                            assert value == scalar, (index, value, scalar)
+                        for offset in range(9):
+                            assert Atspi.Text.set_caret_offset(field, offset)
+
+                            def caret_matches():
+                                pump()
+                                return Atspi.Text.get_caret_offset(field) == offset
+
+                            wait_for_predicate(f'Unicode caret {offset}',
+                                caret_matches, time.monotonic() + 3,
+                                process=process)
+                            sample['caret_offsets'].append(offset)
+                        for offset in (-1, 9):
+                            assert not Atspi.Text.set_caret_offset(field, offset)
+                        assert Atspi.Text.get_caret_offset(field) == 8
+                        assert focused()
+                        return sample
+
+                    monitor_name = 'FormAtspiScale'
+                    monitor_atom = x.XInternAtom(connection, monitor_name.encode(), 0)
+                    assert monitor_atom
+
+                    def scale_status():
+                        nonlocal serial
+                        serial += 1
+                        token = f'a11yscale{serial}'
+                        prefix = 'Echo FVWM_FORM_UI_SCALE ' + token + ' '
+                        os.write(producer, packet(1 << 18, (0, 0, 0),
+                            '*FormAtspiUIScaleStatus ' + token))
+                        receive(lambda: any(c.startswith(prefix) for c in commands),
+                                timeout=3)
+                        raw = next(c for c in commands if c.startswith(prefix))
+                        parts = raw.removeprefix('Echo ').split()
+                        assert len(parts) == 15, raw
+                        value = {'raw': raw, 'enabled': int(parts[2]),
+                            'state': parts[3], 'quarters': int(parts[4]),
+                            'desired_quarters': int(parts[5]), 'epoch': parts[6],
+                            'desired_epoch': parts[7], 'atom': int(parts[8]),
+                            'desired_atom': int(parts[9]), 'generation': int(parts[10])}
+                        scale_evidence['status_queries'].append(value)
+                        assert value['state'] not in ('unsupported', 'refused'), value
+                        return value
+
+                    for epoch, quarters in ((1, 4), (2, 8), (3, 4)):
+                        epoch_text = f'{epoch:016x}'
+                        rows = [f'MonitorUI 1 BEGIN {epoch_text} 1 0',
+                            f'MonitorUI 1 ROW {epoch_text} 0 {monitor_atom} '
+                            f'{quarters} 1 0 0 1000 700 {monitor_name.encode().hex()}',
+                            f'MonitorUI 1 END {epoch_text} 1']
+                        for row in rows:
+                            os.write(producer, packet(1 << 18, (0, 0, 0), row))
+                        os.write(producer, packet(1 << 19))
+
+                        def adopted():
+                            value = scale_status()
+                            return value if (value['enabled'] == 1 and
+                                value['state'] == 'ready' and
+                                value['quarters'] == value['desired_quarters'] == quarters and
+                                value['epoch'] == value['desired_epoch'] == epoch_text and
+                                value['atom'] == value['desired_atom'] == monitor_atom) else None
+
+                        adopted_status = wait_for_predicate('adopted module scale',
+                            adopted, time.monotonic() + 5, process=process)
+                        assert input_window in children(shown)
+
+                        def coherent_rectangle():
+                            pump()
+                            actual = native_rectangle(input_window)
+                            return actual if input_rectangle() == actual else None
+
+                        actual = wait_for_predicate('scaled AT-SPI pixel rectangle',
+                            coherent_rectangle, time.monotonic() + 3,
+                            process=process)
+                        sample = unicode_sample(f'epoch-{epoch}', 0 if epoch == 1 else 8)
+                        sample.update({'adopted_status': adopted_status,
+                                       'actual_input_rectangle': actual})
+                        if args.capture:
+                            destination = args.artifacts_dir.resolve() / f'scale-{epoch}-{quarters}'
+                            capture = subprocess.run([str(args.capture.resolve()),
+                                str(destination)], env=environment,
+                                capture_output=True, text=True, timeout=10)
+                            assert capture.returncode == 0, capture.stderr
+                            sample['capture'] = capture.stdout.strip()
+                    samples = scale_evidence['samples']
+                    first_size = samples[0]['actual_input_rectangle'][2:]
+                    second_size = samples[1]['actual_input_rectangle'][2:]
+                    assert all(after > before for before, after in
+                               zip(first_size, second_size)), samples
+                    assert samples[2]['actual_input_rectangle'][2:] == first_size
+                    os.write(producer, packet(1 << 18, (0, 0, 0), '*FormAtspiUnMap'))
+                    wait_for_predicate('hidden Unicode Form', lambda:
+                        x.XGetWindowAttributes(connection, shown, C.byref(attributes))
+                        and attributes.map_state == 0, time.monotonic() + 3,
+                        process=process)
+                    assert not Atspi.Component.grab_focus(field)
+                    assert not Atspi.Text.set_caret_offset(field, 2)
+                    assert Atspi.Text.get_text(field, 0, -1) == UNICODE_TEXT
+                    os.write(producer, packet(1 << 18, (0, 0, 0), '*FormAtspiMap'))
+                    wait_for_predicate('remapped Unicode focus', lambda:
+                        Atspi.Component.grab_focus(field), time.monotonic() + 3,
+                        process=process)
+                    wait_for_predicate('remapped Unicode focused state', focused,
+                                       time.monotonic() + 3, process=process)
+                    unicode_sample('remapped', 0)
+                    assert input_window in children(shown)
+                    evidence['checks'].extend(['eight Unicode code-point offsets',
+                        'all scalar slices and caret offsets including interior cluster positions',
+                        'invalid caret refusal', 'adopted module 100/200/100 scale epochs',
+                        'stable accessible path and native input window',
+                        'scaled actual-pixel bounds and unchanged text/focus',
+                        'hidden focus/caret refusal and remap recovery'])
+                    evidence['status'] = 'passed'
+                    return
                 choice = next(c for c in controls if c.get_role() == Atspi.Role.CHECK_BOX)
                 button = next(c for c in controls if c.get_role() == Atspi.Role.PUSH_BUTTON)
                 assert field.get_name() == 'Query'
                 assert choice.get_name() == 'Enabled' and button.get_name() == 'Apply'
+                if args.queued_timeout:
+                    assert Atspi.Action.get_n_actions(button) == 1
+                    assert Atspi.Action.do_action(button, 0)
+                    receive(lambda: 'Nop a11y-activated' in commands)
+                    initial_actions = commands.count('Nop a11y-activated')
+                    assert initial_actions == 1
+                    assert 'Nop a11y-timer-fired' not in commands, \
+                        'timeout expired before export/action readiness'
+                    a11y_address = session.call_sync('org.a11y.Bus',
+                        '/org/a11y/bus', 'org.a11y.Bus', 'GetAddress', None, None,
+                        Gio.DBusCallFlags.NO_AUTO_START, 1000, None).unpack()[0]
+                    caller = Gio.DBusConnection.new_for_address_sync(a11y_address,
+                        Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
+                        Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None)
+                    replies = []
+                    grabbed = False
+                    timer_evidence = {'initial_ticks': 300, 'renewed_ticks': 1,
+                        'ordering': 'two async calls queued after timer command '
+                            'and before UnmapNotify',
+                        'initial_action_commands': initial_actions}
+                    evidence['queued_timeout'] = timer_evidence
+
+                    def mapped_state():
+                        assert x.XGetWindowAttributes(connection, shown,
+                                                       C.byref(attributes))
+                        return attributes.map_state
+
+                    def drain_commands():
+                        # Action command writes precede their D-Bus replies.
+                        # Read the ready pipe without waiting for an action
+                        # which must not execute on the corrected candidate.
+                        for _ in range(4):
+                            try:
+                                data = os.read(consumer, 65536)
+                            except BlockingIOError:
+                                break
+                            assert data, 'Form transport closed'
+                            buffer.extend(data)
+                            while len(buffer) >= 2 * WORD:
+                                _, length = struct.unpack('@LL', buffer[:2 * WORD])
+                                assert length < 20000
+                                size = 3 * WORD + length
+                                if len(buffer) < size:
+                                    break
+                                commands.append(bytes(
+                                    buffer[2 * WORD:2 * WORD + length]).decode())
+                                del buffer[:size]
+
+                    def completed(connection, result, ordinal):
+                        reply = {'ordinal': ordinal,
+                                 'monotonic': time.monotonic()}
+                        try:
+                            reply['accepted'] = connection.call_finish(
+                                result).unpack()[0]
+                        except GLib.Error as error:
+                            reply['error'] = str(error)
+                        replies.append(reply)
+
+                    try:
+                        x.XGrabServer(connection)
+                        grabbed = True
+                        x.XSync(connection, 0)
+                        timer_evidence['grab_monotonic'] = time.monotonic()
+                        timer_evidence['map_state_before_timer'] = mapped_state()
+                        assert timer_evidence['map_state_before_timer'] == 2
+                        os.write(producer, packet(1 << 18, (0, 0, 0),
+                            '*FormAtspiRenewTimeout 1'))
+                        receive(lambda: 'Nop a11y-timer-fired' in commands,
+                                timeout=3)
+                        timer_evidence['timer_command_monotonic'] = time.monotonic()
+                        timer_evidence['map_state_after_timer'] = mapped_state()
+                        assert timer_evidence['map_state_after_timer'] == 2
+                        # This is a post-timeout queued pair. The server grab
+                        # prevents Form's unmap request and UnmapNotify from
+                        # progressing; all refusal must precede that event.
+                        timer_evidence['queued_monotonic'] = time.monotonic()
+                        for ordinal in range(2):
+                            caller.call(button.app.bus_name, button.path,
+                                'org.a11y.atspi.Action', 'DoAction',
+                                GLib.Variant('(i)', (0,)), None,
+                                Gio.DBusCallFlags.NO_AUTO_START, 2000, None,
+                                completed, ordinal)
+                        caller.flush_sync(None)
+
+                        def timeout_replies():
+                            pump()
+                            return len(replies) == 2
+
+                        wait_for_predicate('two queued post-timeout replies',
+                            timeout_replies, time.monotonic() + 3,
+                            process=process)
+                        drain_commands()
+                        timer_evidence.update({'replies': replies,
+                            'timer_command_count': commands.count(
+                                'Nop a11y-timer-fired'),
+                            'action_command_count': commands.count(
+                                'Nop a11y-activated'),
+                            'map_state_after_replies': mapped_state(),
+                            'commands': list(commands)})
+                        assert timer_evidence['map_state_after_replies'] == 2
+                        assert sorted((r['ordinal'], r.get('accepted'))
+                            for r in replies) == [(0, False), (1, False)], replies
+                        assert timer_evidence['timer_command_count'] == 1
+                        assert timer_evidence['action_command_count'] == initial_actions
+                    finally:
+                        timer_evidence['replies'] = replies
+                        if grabbed:
+                            timer_evidence['ungrab_monotonic'] = time.monotonic()
+                            x.XUngrabServer(connection)
+                            x.XSync(connection, 0)
+                        caller.close_sync(None)
+                    wait_for_predicate('timeout unmap after release', lambda:
+                        mapped_state() == 0, time.monotonic() + 3,
+                        process=process)
+                    drain_commands()
+                    assert commands.count('Nop a11y-timer-fired') == 1
+                    assert commands.count('Nop a11y-activated') == initial_actions
+                    evidence['checks'].extend(['actual libatspi action readiness',
+                        'timeout command exactly once under server grab',
+                        'two queued post-timeout actions refused before UnmapNotify',
+                        'no extra action command', 'unmap after server release'])
+                    evidence['status'] = 'passed'
+                    return
                 # GI returns Accessible proxies for interface lookups. Its
                 # deprecated no-argument get_text shadows Text.get_text; call
                 # the interface explicitly to select the actual wire method.
@@ -407,4 +732,14 @@ if __name__ == '__main__':
     parser.add_argument('--whole-frame-destroy', action='store_true',
         help='diagnose inherited whole-frame destruction; not a passing acceptance profile')
     parser.add_argument('--absent', action='store_true')
-    run(parser.parse_args())
+    parser.add_argument('--queued-timeout', action='store_true',
+        help='queue actions after timeout withdrawal while UnmapNotify is blocked')
+    parser.add_argument('--unicode-scale', action='store_true',
+        help='check Unicode code-point interfaces and protocol-driven module scaling')
+    options = parser.parse_args()
+    if options.queued_timeout and (options.absent or options.whole_frame_destroy):
+        parser.error('--queued-timeout requires the normal live assistive profile')
+    if options.unicode_scale and (options.absent or options.whole_frame_destroy or
+                                 options.queued_timeout):
+        parser.error('--unicode-scale is a separate live assistive profile')
+    run(options)

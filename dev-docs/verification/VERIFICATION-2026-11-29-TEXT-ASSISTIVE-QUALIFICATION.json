@@ -1,0 +1,2614 @@
+{
+  "schema": 1,
+  "owners": [
+    54,
+    57
+  ],
+  "base": "6439a2692849adc6ce74f7f4ae446e6de31aa8ec",
+  "disposition": "scoped qualification ready; full owners open; no dependency adoption",
+  "artifact_root": "builddir/codex-2026-11-29/r1-ime-isolation/qualification/guest",
+  "profiles": {
+    "linux-arm64": "passed scoped native VM observations",
+    "linux-amd64": "not run for this new checkpoint; prior evidence retains its original scope",
+    "freebsd-arm64": "not run for this new checkpoint; prior evidence retains its original scope",
+    "freebsd-amd64": "not run for this new checkpoint; prior evidence retains its original scope",
+    "openbsd-arm64": "not run for this new checkpoint; prior evidence retains its original scope",
+    "openbsd-amd64": "not run for this new checkpoint; prior evidence retains its original scope"
+  },
+  "evidence": {
+    "timeout-baseline": {
+      "module_sha256": "c17e9b57c5f000035b0912d36dd35123dd692d2b68a2a4b661fb9c22acbabf5b",
+      "profile": "queued-timeout",
+      "font": "xft:DejaVu Sans:size=12",
+      "status": "failed",
+      "checks": [],
+      "queued_timeout": {
+        "initial_ticks": 300,
+        "renewed_ticks": 1,
+        "ordering": "two async calls queued after timer command and before UnmapNotify",
+        "initial_action_commands": 1,
+        "grab_monotonic": 152119.046828244,
+        "map_state_before_timer": 2,
+        "timer_command_monotonic": 152119.153186994,
+        "map_state_after_timer": 2,
+        "queued_monotonic": 152119.153269286,
+        "replies": [
+          {
+            "ordinal": 0,
+            "monotonic": 152119.154029952,
+            "accepted": true
+          },
+          {
+            "ordinal": 1,
+            "monotonic": 152119.154067536,
+            "accepted": true
+          }
+        ],
+        "timer_command_count": 1,
+        "action_command_count": 3,
+        "map_state_after_replies": 2,
+        "commands": [
+          "Send_ConfigInfo *FvwmFormDefault",
+          "read FormAtspi Quiet",
+          "Send_ConfigInfo *FormAtspi",
+          "SET_MASK 139329536",
+          "SET_MASK 2147483664",
+          "NOP FINISHED STARTUP",
+          "Nop a11y-activated",
+          "Nop a11y-timer-fired",
+          "NOP UNLOCK",
+          "Nop a11y-activated",
+          "Nop a11y-activated"
+        ],
+        "ungrab_monotonic": 152119.154165911
+      }
+    },
+    "timeout-current": {
+      "module_sha256": "f31efd1ad8d72bbb8b9b75041560543dcb23d742f18bbe5de56a2646c694ac2c",
+      "profile": "queued-timeout",
+      "font": "xft:DejaVu Sans:size=12",
+      "status": "passed",
+      "checks": [
+        "actual libatspi action readiness",
+        "timeout command exactly once under server grab",
+        "two queued post-timeout actions refused before UnmapNotify",
+        "no extra action command",
+        "unmap after server release"
+      ],
+      "queued_timeout": {
+        "initial_ticks": 300,
+        "renewed_ticks": 1,
+        "ordering": "two async calls queued after timer command and before UnmapNotify",
+        "initial_action_commands": 1,
+        "grab_monotonic": 152119.432527161,
+        "map_state_before_timer": 2,
+        "timer_command_monotonic": 152119.533614369,
+        "map_state_after_timer": 2,
+        "queued_monotonic": 152119.533693119,
+        "replies": [
+          {
+            "ordinal": 0,
+            "monotonic": 152119.534469536,
+            "accepted": false
+          },
+          {
+            "ordinal": 1,
+            "monotonic": 152119.534505578,
+            "accepted": false
+          }
+        ],
+        "timer_command_count": 1,
+        "action_command_count": 1,
+        "map_state_after_replies": 2,
+        "commands": [
+          "Send_ConfigInfo *FvwmFormDefault",
+          "read FormAtspi Quiet",
+          "Send_ConfigInfo *FormAtspi",
+          "SET_MASK 139329536",
+          "SET_MASK 2147483664",
+          "NOP FINISHED STARTUP",
+          "Nop a11y-activated",
+          "Nop a11y-timer-fired",
+          "NOP UNLOCK"
+        ],
+        "ungrab_monotonic": 152119.534683078
+      }
+    },
+    "unicode-scale-corrected": {
+      "module_sha256": "f31efd1ad8d72bbb8b9b75041560543dcb23d742f18bbe5de56a2646c694ac2c",
+      "profile": "unicode-scale",
+      "font": "xft:DejaVu Sans:size=12",
+      "status": "passed",
+      "checks": [
+        "eight Unicode code-point offsets",
+        "all scalar slices and caret offsets including interior cluster positions",
+        "invalid caret refusal",
+        "adopted module 100/200/100 scale epochs",
+        "stable accessible path and native input window",
+        "scaled actual-pixel bounds and unchanged text/focus",
+        "hidden focus/caret refusal and remap recovery"
+      ],
+      "unicode_scale": {
+        "text_hex": "61cc81f09f91a9e2808df09f92bbf09f87baf09f87b87a",
+        "code_points": [
+          "U+0061",
+          "U+0301",
+          "U+1F469",
+          "U+200D",
+          "U+1F4BB",
+          "U+1F1FA",
+          "U+1F1F8",
+          "U+007A"
+        ],
+        "index_units": "Unicode code points",
+        "scope": "module-protocol scale adoption on Xvfb; no core-producer, physical-scale or glyph claim",
+        "field_path": "/org/a11y/atspi/accessible/n3",
+        "samples": [
+          {
+            "label": "epoch-1",
+            "text_hex": "61cc81f09f91a9e2808df09f92bbf09f87baf09f87b87a",
+            "character_count": 8,
+            "field_path": "/org/a11y/atspi/accessible/n3",
+            "scalar_slices": [
+              "61",
+              "cc81",
+              "f09f91a9",
+              "e2808d",
+              "f09f92bb",
+              "f09f87ba",
+              "f09f87b8",
+              "7a"
+            ],
+            "caret_offsets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "adopted_status": {
+              "raw": "Echo FVWM_FORM_UI_SCALE a11yscale1 1 ready 4 4 0000000000000001 0000000000000001 235 235 1 282 124 282 124",
+              "enabled": 1,
+              "state": "ready",
+              "quarters": 4,
+              "desired_quarters": 4,
+              "epoch": "0000000000000001",
+              "desired_epoch": "0000000000000001",
+              "atom": 235,
+              "desired_atom": 235,
+              "generation": 1
+            },
+            "actual_input_rectangle": [
+              97,
+              30,
+              172,
+              35
+            ],
+            "capture": "Screenshot saved: /tmp/ime-qualification/unicode-scale-corrected/scale-1-4/FVWM-X-20261129-230629-Oyq5Fw.png"
+          },
+          {
+            "label": "epoch-2",
+            "text_hex": "61cc81f09f91a9e2808df09f92bbf09f87baf09f87b87a",
+            "character_count": 8,
+            "field_path": "/org/a11y/atspi/accessible/n3",
+            "scalar_slices": [
+              "61",
+              "cc81",
+              "f09f91a9",
+              "e2808d",
+              "f09f92bb",
+              "f09f87ba",
+              "f09f87b8",
+              "7a"
+            ],
+            "caret_offsets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "adopted_status": {
+              "raw": "Echo FVWM_FORM_UI_SCALE a11yscale2 1 ready 8 8 0000000000000002 0000000000000002 235 235 1 564 248 564 248",
+              "enabled": 1,
+              "state": "ready",
+              "quarters": 8,
+              "desired_quarters": 8,
+              "epoch": "0000000000000002",
+              "desired_epoch": "0000000000000002",
+              "atom": 235,
+              "desired_atom": 235,
+              "generation": 1
+            },
+            "actual_input_rectangle": [
+              176,
+              40,
+              344,
+              70
+            ],
+            "capture": "Screenshot saved: /tmp/ime-qualification/unicode-scale-corrected/scale-2-8/FVWM-X-20261129-230629-e1DQhT.png"
+          },
+          {
+            "label": "epoch-3",
+            "text_hex": "61cc81f09f91a9e2808df09f92bbf09f87baf09f87b87a",
+            "character_count": 8,
+            "field_path": "/org/a11y/atspi/accessible/n3",
+            "scalar_slices": [
+              "61",
+              "cc81",
+              "f09f91a9",
+              "e2808d",
+              "f09f92bb",
+              "f09f87ba",
+              "f09f87b8",
+              "7a"
+            ],
+            "caret_offsets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "adopted_status": {
+              "raw": "Echo FVWM_FORM_UI_SCALE a11yscale3 1 ready 4 4 0000000000000003 0000000000000003 235 235 1 282 124 282 124",
+              "enabled": 1,
+              "state": "ready",
+              "quarters": 4,
+              "desired_quarters": 4,
+              "epoch": "0000000000000003",
+              "desired_epoch": "0000000000000003",
+              "atom": 235,
+              "desired_atom": 235,
+              "generation": 1
+            },
+            "actual_input_rectangle": [
+              97,
+              30,
+              172,
+              35
+            ],
+            "capture": "Screenshot saved: /tmp/ime-qualification/unicode-scale-corrected/scale-3-4/FVWM-X-20261129-230629-AvH4v0.png"
+          },
+          {
+            "label": "remapped",
+            "text_hex": "61cc81f09f91a9e2808df09f92bbf09f87baf09f87b87a",
+            "character_count": 8,
+            "field_path": "/org/a11y/atspi/accessible/n3",
+            "scalar_slices": [
+              "61",
+              "cc81",
+              "f09f91a9",
+              "e2808d",
+              "f09f92bb",
+              "f09f87ba",
+              "f09f87b8",
+              "7a"
+            ],
+            "caret_offsets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "status_queries": [
+          {
+            "raw": "Echo FVWM_FORM_UI_SCALE a11yscale1 1 ready 4 4 0000000000000001 0000000000000001 235 235 1 282 124 282 124",
+            "enabled": 1,
+            "state": "ready",
+            "quarters": 4,
+            "desired_quarters": 4,
+            "epoch": "0000000000000001",
+            "desired_epoch": "0000000000000001",
+            "atom": 235,
+            "desired_atom": 235,
+            "generation": 1
+          },
+          {
+            "raw": "Echo FVWM_FORM_UI_SCALE a11yscale2 1 ready 8 8 0000000000000002 0000000000000002 235 235 1 564 248 564 248",
+            "enabled": 1,
+            "state": "ready",
+            "quarters": 8,
+            "desired_quarters": 8,
+            "epoch": "0000000000000002",
+            "desired_epoch": "0000000000000002",
+            "atom": 235,
+            "desired_atom": 235,
+            "generation": 1
+          },
+          {
+            "raw": "Echo FVWM_FORM_UI_SCALE a11yscale3 1 ready 4 4 0000000000000003 0000000000000003 235 235 1 282 124 282 124",
+            "enabled": 1,
+            "state": "ready",
+            "quarters": 4,
+            "desired_quarters": 4,
+            "epoch": "0000000000000003",
+            "desired_epoch": "0000000000000003",
+            "atom": 235,
+            "desired_atom": 235,
+            "generation": 1
+          }
+        ],
+        "input_window": 6291465
+      }
+    },
+    "form-workload": {
+      "status": "passed characterization",
+      "module_sha256": "f31efd1ad8d72bbb8b9b75041560543dcb23d742f18bbe5de56a2646c694ac2c",
+      "workload_sha256": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e",
+      "observations": [
+        {
+          "id": "ascii",
+          "original_hex": "4656574d2065646974",
+          "actual_hex": "4656574d20656469",
+          "scalar_expected_hex": "4656574d20656469",
+          "grapheme_expected_hex": "4656574d20656469",
+          "matches_grapheme_deletion": true
+        },
+        {
+          "id": "combining",
+          "original_hex": "65cc812041cc8a",
+          "actual_hex": "65cc812041",
+          "scalar_expected_hex": "65cc812041",
+          "grapheme_expected_hex": "65cc8120",
+          "matches_grapheme_deletion": false
+        },
+        {
+          "id": "emoji-zwj",
+          "original_hex": "f09f91a9e2808df09f92bb",
+          "actual_hex": "f09f91a9e2808d",
+          "scalar_expected_hex": "f09f91a9e2808d",
+          "grapheme_expected_hex": "",
+          "matches_grapheme_deletion": false
+        },
+        {
+          "id": "emoji-family",
+          "original_hex": "f09f91a8e2808df09f91a9e2808df09f91a7e2808df09f91a6",
+          "actual_hex": "f09f91a8e2808df09f91a9e2808df09f91a7e2808d",
+          "scalar_expected_hex": "f09f91a8e2808df09f91a9e2808df09f91a7e2808d",
+          "grapheme_expected_hex": "",
+          "matches_grapheme_deletion": false
+        },
+        {
+          "id": "emoji-flag",
+          "original_hex": "f09f87baf09f87b8",
+          "actual_hex": "f09f87ba",
+          "scalar_expected_hex": "f09f87ba",
+          "grapheme_expected_hex": "",
+          "matches_grapheme_deletion": false
+        },
+        {
+          "id": "emoji-modifier",
+          "original_hex": "f09f918df09f8fbd",
+          "actual_hex": "f09f918d",
+          "scalar_expected_hex": "f09f918d",
+          "grapheme_expected_hex": "",
+          "matches_grapheme_deletion": false
+        },
+        {
+          "id": "arabic",
+          "original_hex": "d8b3d984d8a7d985",
+          "actual_hex": "d8b3d984d8a7",
+          "scalar_expected_hex": "d8b3d984d8a7",
+          "grapheme_expected_hex": "d8b3d984d8a7",
+          "matches_grapheme_deletion": true
+        },
+        {
+          "id": "indic-vowel",
+          "original_hex": "e0a495e0a4bf",
+          "actual_hex": "e0a495",
+          "scalar_expected_hex": "e0a495",
+          "grapheme_expected_hex": "",
+          "matches_grapheme_deletion": false
+        },
+        {
+          "id": "hangul-jamo",
+          "original_hex": "e18480e185a1e186a8",
+          "actual_hex": "e18480e185a1",
+          "scalar_expected_hex": "e18480e185a1",
+          "grapheme_expected_hex": "",
+          "matches_grapheme_deletion": false
+        },
+        {
+          "id": "bidi",
+          "original_hex": "61626320d790d791d79220313233",
+          "actual_hex": "61626320d790d791d792203132",
+          "scalar_expected_hex": "61626320d790d791d792203132",
+          "grapheme_expected_hex": "61626320d790d791d792203132",
+          "matches_grapheme_deletion": true
+        },
+        {
+          "id": "edit-before",
+          "original_hex": "61cc8162",
+          "actual_hex": "61cc81",
+          "scalar_expected_hex": "61cc81",
+          "grapheme_expected_hex": "61cc81",
+          "matches_grapheme_deletion": true
+        },
+        {
+          "id": "edit-insert",
+          "original_hex": "61cc81f09f91a9e2808df09f92bb62",
+          "actual_hex": "61cc81f09f91a9e2808df09f92bb",
+          "scalar_expected_hex": "61cc81f09f91a9e2808df09f92bb",
+          "grapheme_expected_hex": "61cc81f09f91a9e2808df09f92bb",
+          "matches_grapheme_deletion": true
+        },
+        {
+          "id": "edit-delete",
+          "original_hex": "61cc81",
+          "actual_hex": "61",
+          "scalar_expected_hex": "61",
+          "grapheme_expected_hex": "",
+          "matches_grapheme_deletion": false
+        },
+        {
+          "id": "casefold",
+          "original_hex": "53747261c39f65",
+          "actual_hex": "53747261c39f",
+          "scalar_expected_hex": "53747261c39f",
+          "grapheme_expected_hex": "53747261c39f",
+          "matches_grapheme_deletion": true
+        },
+        {
+          "id": "fullwidth",
+          "original_hex": "efbca1efbca2efbca3",
+          "actual_hex": "efbca1efbca2",
+          "scalar_expected_hex": "efbca1efbca2",
+          "grapheme_expected_hex": "efbca1efbca2",
+          "matches_grapheme_deletion": true
+        },
+        {
+          "id": "long-combining",
+          "original_hex": "61cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc8120",
+          "actual_hex": "61cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc81",
+          "scalar_expected_hex": "61cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc81",
+          "grapheme_expected_hex": "61cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc812061cc81",
+          "matches_grapheme_deletion": true
+        }
+      ],
+      "scope": "production scalar deletion characterization; not grapheme acceptance",
+      "inputhex_refusals": [
+        "crlf",
+        "malformed"
+      ],
+      "module_exit": 0
+    },
+    "flocale": {
+      "status": "passed",
+      "probe_sha256": "83a9bbd1f6b8ba86f1c946881a2b416cb90f54fea59be17d7a3166f330aacfbf",
+      "workload_sha256": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e",
+      "requested_font": "xft:DejaVu Sans:size=12",
+      "locale": "C.UTF-8",
+      "execution_profile": "unspecified",
+      "source_sha256": {
+        "tests/text_eval/flocale_x.c": "10395b51ae0addb308c547c48fde4f37aae9349468604d96c9c82909659ee37c",
+        "tests/live_x/text_flocale_live.py": "ab0d1e9023ceb3efd4e9e0d09e9575c916a99d306e434297eaf6f37ac14c3fe3"
+      },
+      "limits": {
+        "source_bytes": 65536,
+        "decoded_bytes": 65536,
+        "cases": 64,
+        "atlas_width": 1024,
+        "atlas_height": 2048
+      },
+      "scope": "exact Flocale width/draw and scalar-delete prefix model; not actual editor, grapheme support or equivalent layout timing",
+      "jobs": [
+        {
+          "scale": 100,
+          "command": [
+            "/tmp/docking-source/builddir-bsd/docking-product/tests/text-flocale-x",
+            "--workload",
+            "/tmp/docking-source/tests/text_eval/workload.tsv",
+            "--font",
+            "xft:DejaVu Sans:size=12",
+            "--scale",
+            "100",
+            "--out",
+            "/tmp/ime-qualification/flocale/flocale-100.ppm"
+          ],
+          "returncode": 0,
+          "summary": {
+            "type": "summary",
+            "font_name_hex": "7866743a44656a6156752053616e733a73697a653d3132",
+            "font_name_truncated": false,
+            "scale_quarters": 4,
+            "backend": "xft",
+            "scale": 100,
+            "height": 20,
+            "ascent": 16,
+            "descent": 5,
+            "cases": 18,
+            "x_errors": 0,
+            "atlas_width": 1024,
+            "atlas_height": 936,
+            "scope": "production Flocale width/draw; scalar deletion model, not an editor, grapheme engine or equivalent layout benchmark; timers cover original+scalar-delete width/draw pairs"
+          },
+          "cases": [
+            {
+              "type": "case",
+              "id": "ascii",
+              "bytes": 9,
+              "scalars": 9,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 92,
+              "scalar_delete_width_px": 85,
+              "scalar_delete_byte": 8,
+              "width_wall_ns": 182208,
+              "draw_sync_wall_ns": 477708,
+              "ink_pixels": 1457,
+              "pixel_hash": "1d4221177c78eec3",
+              "row_y": 0,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "combining",
+              "bytes": 7,
+              "scalars": 5,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 27,
+              "scalar_delete_width_px": 27,
+              "scalar_delete_byte": 5,
+              "width_wall_ns": 39625,
+              "draw_sync_wall_ns": 237500,
+              "ink_pixels": 427,
+              "pixel_hash": "85ea98f48ec17725",
+              "row_y": 52,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "emoji-zwj",
+              "bytes": 11,
+              "scalars": 3,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 7,
+              "width_wall_ns": 294458,
+              "draw_sync_wall_ns": 219916,
+              "ink_pixels": 294,
+              "pixel_hash": "3ce9773b5a4494e4",
+              "row_y": 104,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "emoji-family",
+              "bytes": 25,
+              "scalars": 7,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 40,
+              "scalar_delete_width_px": 30,
+              "scalar_delete_byte": 21,
+              "width_wall_ns": 399125,
+              "draw_sync_wall_ns": 295750,
+              "ink_pixels": 686,
+              "pixel_hash": "a7f1f2536a8fb354",
+              "row_y": 156,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "emoji-flag",
+              "bytes": 8,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 4,
+              "width_wall_ns": 271334,
+              "draw_sync_wall_ns": 237251,
+              "ink_pixels": 294,
+              "pixel_hash": "3ce9773b5a4494e4",
+              "row_y": 208,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "emoji-modifier",
+              "bytes": 8,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 4,
+              "width_wall_ns": 213125,
+              "draw_sync_wall_ns": 255125,
+              "ink_pixels": 294,
+              "pixel_hash": "3ce9773b5a4494e4",
+              "row_y": 260,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "arabic",
+              "bytes": 8,
+              "scalars": 4,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 35,
+              "scalar_delete_width_px": 24,
+              "scalar_delete_byte": 6,
+              "width_wall_ns": 74292,
+              "draw_sync_wall_ns": 260375,
+              "ink_pixels": 391,
+              "pixel_hash": "88daa8ede98189f3",
+              "row_y": 312,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "indic-vowel",
+              "bytes": 6,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 3,
+              "width_wall_ns": 289708,
+              "draw_sync_wall_ns": 163500,
+              "ink_pixels": 294,
+              "pixel_hash": "3ce9773b5a4494e4",
+              "row_y": 364,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "hangul-jamo",
+              "bytes": 9,
+              "scalars": 3,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 30,
+              "scalar_delete_width_px": 20,
+              "scalar_delete_byte": 6,
+              "width_wall_ns": 345208,
+              "draw_sync_wall_ns": 207875,
+              "ink_pixels": 490,
+              "pixel_hash": "bac6ff99bf9227ec",
+              "row_y": 416,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "bidi",
+              "bytes": 14,
+              "scalars": 11,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 101,
+              "scalar_delete_width_px": 90,
+              "scalar_delete_byte": 13,
+              "width_wall_ns": 126417,
+              "draw_sync_wall_ns": 264666,
+              "ink_pixels": 1239,
+              "pixel_hash": "1f711d277c76ebca",
+              "row_y": 468,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "edit-before",
+              "bytes": 4,
+              "scalars": 3,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 21,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 3,
+              "width_wall_ns": 3167,
+              "draw_sync_wall_ns": 165166,
+              "ink_pixels": 300,
+              "pixel_hash": "2ddd91d1170b69a2",
+              "row_y": 520,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "edit-insert",
+              "bytes": 15,
+              "scalars": 6,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 41,
+              "scalar_delete_width_px": 30,
+              "scalar_delete_byte": 14,
+              "width_wall_ns": 32916,
+              "draw_sync_wall_ns": 261625,
+              "ink_pixels": 692,
+              "pixel_hash": "23ac58af4865bdc2",
+              "row_y": 572,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "edit-delete",
+              "bytes": 3,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 10,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 1,
+              "width_wall_ns": 2375,
+              "draw_sync_wall_ns": 140916,
+              "ink_pixels": 179,
+              "pixel_hash": "0dc4c45a75be7ef9",
+              "row_y": 624,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "crlf",
+              "bytes": 2,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 1,
+              "width_wall_ns": 279125,
+              "draw_sync_wall_ns": 257958,
+              "ink_pixels": 294,
+              "pixel_hash": "3ce9773b5a4494e4",
+              "row_y": 676,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "casefold",
+              "bytes": 7,
+              "scalars": 6,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 56,
+              "scalar_delete_width_px": 46,
+              "scalar_delete_byte": 6,
+              "width_wall_ns": 48166,
+              "draw_sync_wall_ns": 271417,
+              "ink_pixels": 907,
+              "pixel_hash": "7636a2901acafc68",
+              "row_y": 728,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "fullwidth",
+              "bytes": 9,
+              "scalars": 3,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 30,
+              "scalar_delete_width_px": 20,
+              "scalar_delete_byte": 6,
+              "width_wall_ns": 357667,
+              "draw_sync_wall_ns": 171042,
+              "ink_pixels": 490,
+              "pixel_hash": "bac6ff99bf9227ec",
+              "row_y": 780,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "long-combining",
+              "bytes": 256,
+              "scalars": 192,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 960,
+              "scalar_delete_width_px": 955,
+              "scalar_delete_byte": 255,
+              "width_wall_ns": 50250,
+              "draw_sync_wall_ns": 287584,
+              "ink_pixels": 12416,
+              "pixel_hash": "41a323430a21cca5",
+              "row_y": 832,
+              "row_height": 52,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "malformed",
+              "bytes": 4,
+              "scalars": 4,
+              "valid_utf8": false,
+              "drawn": false,
+              "width_px": null,
+              "graphemes": null,
+              "missing_glyphs": null,
+              "reason": "invalid UTF-8 not submitted to drawing"
+            }
+          ],
+          "atlas": "flocale-100.ppm",
+          "atlas_sha256": "39e485b047f3727a665d3db0c572c2121429995328d1fd52ab6ecebdedd7771b"
+        },
+        {
+          "scale": 200,
+          "command": [
+            "/tmp/docking-source/builddir-bsd/docking-product/tests/text-flocale-x",
+            "--workload",
+            "/tmp/docking-source/tests/text_eval/workload.tsv",
+            "--font",
+            "xft:DejaVu Sans:size=12",
+            "--scale",
+            "200",
+            "--out",
+            "/tmp/ime-qualification/flocale/flocale-200.ppm"
+          ],
+          "returncode": 0,
+          "summary": {
+            "type": "summary",
+            "font_name_hex": "7866743a44656a6156752053616e733a73697a653d3132",
+            "font_name_truncated": false,
+            "scale_quarters": 8,
+            "backend": "xft",
+            "scale": 200,
+            "height": 40,
+            "ascent": 32,
+            "descent": 9,
+            "cases": 18,
+            "x_errors": 0,
+            "atlas_width": 1024,
+            "atlas_height": 1656,
+            "scope": "production Flocale width/draw; scalar deletion model, not an editor, grapheme engine or equivalent layout benchmark; timers cover original+scalar-delete width/draw pairs"
+          },
+          "cases": [
+            {
+              "type": "case",
+              "id": "ascii",
+              "bytes": 9,
+              "scalars": 9,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 182,
+              "scalar_delete_width_px": 169,
+              "scalar_delete_byte": 8,
+              "width_wall_ns": 177083,
+              "draw_sync_wall_ns": 372041,
+              "ink_pixels": 4277,
+              "pixel_hash": "823b18ef5822c2d4",
+              "row_y": 0,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "combining",
+              "bytes": 7,
+              "scalars": 5,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 55,
+              "scalar_delete_width_px": 55,
+              "scalar_delete_byte": 5,
+              "width_wall_ns": 30500,
+              "draw_sync_wall_ns": 236500,
+              "ink_pixels": 1176,
+              "pixel_hash": "a584a9bc0177ebe1",
+              "row_y": 92,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "emoji-zwj",
+              "bytes": 11,
+              "scalars": 3,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 7,
+              "width_wall_ns": 332459,
+              "draw_sync_wall_ns": 226958,
+              "ink_pixels": 294,
+              "pixel_hash": "329087af8a9cd4e4",
+              "row_y": 184,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "emoji-family",
+              "bytes": 25,
+              "scalars": 7,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 40,
+              "scalar_delete_width_px": 30,
+              "scalar_delete_byte": 21,
+              "width_wall_ns": 412791,
+              "draw_sync_wall_ns": 263708,
+              "ink_pixels": 686,
+              "pixel_hash": "caa73a64a39bf354",
+              "row_y": 276,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "emoji-flag",
+              "bytes": 8,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 4,
+              "width_wall_ns": 194584,
+              "draw_sync_wall_ns": 256875,
+              "ink_pixels": 294,
+              "pixel_hash": "329087af8a9cd4e4",
+              "row_y": 368,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "emoji-modifier",
+              "bytes": 8,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 4,
+              "width_wall_ns": 283333,
+              "draw_sync_wall_ns": 282833,
+              "ink_pixels": 294,
+              "pixel_hash": "329087af8a9cd4e4",
+              "row_y": 460,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "arabic",
+              "bytes": 8,
+              "scalars": 4,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 69,
+              "scalar_delete_width_px": 48,
+              "scalar_delete_byte": 6,
+              "width_wall_ns": 93625,
+              "draw_sync_wall_ns": 210917,
+              "ink_pixels": 1240,
+              "pixel_hash": "478fba8d67d66684",
+              "row_y": 552,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "indic-vowel",
+              "bytes": 6,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 3,
+              "width_wall_ns": 254375,
+              "draw_sync_wall_ns": 189792,
+              "ink_pixels": 294,
+              "pixel_hash": "329087af8a9cd4e4",
+              "row_y": 644,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "hangul-jamo",
+              "bytes": 9,
+              "scalars": 3,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 30,
+              "scalar_delete_width_px": 20,
+              "scalar_delete_byte": 6,
+              "width_wall_ns": 312708,
+              "draw_sync_wall_ns": 213667,
+              "ink_pixels": 490,
+              "pixel_hash": "4b37fa4c566927ec",
+              "row_y": 736,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "bidi",
+              "bytes": 14,
+              "scalars": 11,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 207,
+              "scalar_delete_width_px": 185,
+              "scalar_delete_byte": 13,
+              "width_wall_ns": 183208,
+              "draw_sync_wall_ns": 315458,
+              "ink_pixels": 3565,
+              "pixel_hash": "441e572c21e30f5d",
+              "row_y": 828,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "edit-before",
+              "bytes": 4,
+              "scalars": 3,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 43,
+              "scalar_delete_width_px": 21,
+              "scalar_delete_byte": 3,
+              "width_wall_ns": 3334,
+              "draw_sync_wall_ns": 189458,
+              "ink_pixels": 828,
+              "pixel_hash": "228b18ed6a87d4b3",
+              "row_y": 920,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "edit-insert",
+              "bytes": 15,
+              "scalars": 6,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 63,
+              "scalar_delete_width_px": 41,
+              "scalar_delete_byte": 14,
+              "width_wall_ns": 30500,
+              "draw_sync_wall_ns": 225708,
+              "ink_pixels": 1220,
+              "pixel_hash": "f1a9b515088a3efb",
+              "row_y": 1012,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "edit-delete",
+              "bytes": 3,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 21,
+              "scalar_delete_width_px": 21,
+              "scalar_delete_byte": 1,
+              "width_wall_ns": 2542,
+              "draw_sync_wall_ns": 192041,
+              "ink_pixels": 510,
+              "pixel_hash": "eb2806f95bac3509",
+              "row_y": 1104,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "crlf",
+              "bytes": 2,
+              "scalars": 2,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 20,
+              "scalar_delete_width_px": 10,
+              "scalar_delete_byte": 1,
+              "width_wall_ns": 265417,
+              "draw_sync_wall_ns": 287625,
+              "ink_pixels": 294,
+              "pixel_hash": "329087af8a9cd4e4",
+              "row_y": 1196,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "casefold",
+              "bytes": 7,
+              "scalars": 6,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 112,
+              "scalar_delete_width_px": 91,
+              "scalar_delete_byte": 6,
+              "width_wall_ns": 51250,
+              "draw_sync_wall_ns": 212167,
+              "ink_pixels": 2480,
+              "pixel_hash": "bf7f07cc6eae9d2b",
+              "row_y": 1288,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "fullwidth",
+              "bytes": 9,
+              "scalars": 3,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 30,
+              "scalar_delete_width_px": 20,
+              "scalar_delete_byte": 6,
+              "width_wall_ns": 305167,
+              "draw_sync_wall_ns": 203625,
+              "ink_pixels": 490,
+              "pixel_hash": "4b37fa4c566927ec",
+              "row_y": 1380,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "long-combining",
+              "bytes": 256,
+              "scalars": 192,
+              "valid_utf8": true,
+              "drawn": true,
+              "width_px": 2048,
+              "scalar_delete_width_px": 2037,
+              "scalar_delete_byte": 255,
+              "width_wall_ns": 46541,
+              "draw_sync_wall_ns": 318208,
+              "ink_pixels": 17344,
+              "pixel_hash": "2b45de1c880ddda5",
+              "row_y": 1472,
+              "row_height": 92,
+              "graphemes": null,
+              "glyphs": null,
+              "missing_glyphs": null,
+              "fallbacks": null,
+              "hit_testing": null
+            },
+            {
+              "type": "case",
+              "id": "malformed",
+              "bytes": 4,
+              "scalars": 4,
+              "valid_utf8": false,
+              "drawn": false,
+              "width_px": null,
+              "graphemes": null,
+              "missing_glyphs": null,
+              "reason": "invalid UTF-8 not submitted to drawing"
+            }
+          ],
+          "atlas": "flocale-200.ppm",
+          "atlas_sha256": "f5e19780e937bd6a28ebafee11f5cbc2ccc54d7c5d19866e07b73fea056989c6"
+        }
+      ]
+    }
+  },
+  "files": {
+    "binaries/baseline-FvwmForm": {
+      "bytes": 2032592,
+      "sha256": "c17e9b57c5f000035b0912d36dd35123dd692d2b68a2a4b661fb9c22acbabf5b"
+    },
+    "binaries/final-FvwmForm": {
+      "bytes": 2032632,
+      "sha256": "f31efd1ad8d72bbb8b9b75041560543dcb23d742f18bbe5de56a2646c694ac2c"
+    },
+    "binaries/text-flocale-x": {
+      "bytes": 1067080,
+      "sha256": "83a9bbd1f6b8ba86f1c946881a2b416cb90f54fea59be17d7a3166f330aacfbf"
+    },
+    "binaries/text-measure": {
+      "bytes": 71208,
+      "sha256": "dd6bc676ca81b248cad315c25352475004c146d5c3d778a81aa886ba9663967c"
+    },
+    "bridge-build.log": {
+      "bytes": 7932,
+      "sha256": "45915e4359920e66b27d1eeab6eef35158a86cd6333a67c6eac78f45f4398d33"
+    },
+    "bridge-final-build.log": {
+      "bytes": 7932,
+      "sha256": "45915e4359920e66b27d1eeab6eef35158a86cd6333a67c6eac78f45f4398d33"
+    },
+    "checkpoint-results.json": {
+      "bytes": 63,
+      "sha256": "3c67734954b23b14db6f2fb1fe713b0923b861ab250e5c8b80a5f5647c381a0e"
+    },
+    "dependency-costs/costs.json": {
+      "bytes": 1481972,
+      "sha256": "101149bcdd93e4147ae088b1eab9fd7b2b756e6bd90608db30758b72d730bf24"
+    },
+    "dependency-costs/installed-packages.tsv": {
+      "bytes": 91915,
+      "sha256": "12aea661c7f47630b18681d0b8e99c07142aa82145ed6755d924700088342694"
+    },
+    "dependency-costs/licenses/binutils-aarch64-linux-gnu.copyright": {
+      "bytes": 1795,
+      "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+    },
+    "dependency-costs/licenses/binutils-common_arm64.copyright": {
+      "bytes": 1795,
+      "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+    },
+    "dependency-costs/licenses/binutils.copyright": {
+      "bytes": 1795,
+      "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+    },
+    "dependency-costs/licenses/cpp-13-aarch64-linux-gnu.copyright": {
+      "bytes": 69100,
+      "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+    },
+    "dependency-costs/licenses/cpp-13.copyright": {
+      "bytes": 69100,
+      "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+    },
+    "dependency-costs/licenses/cpp-aarch64-linux-gnu.copyright": {
+      "bytes": 2196,
+      "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+    },
+    "dependency-costs/licenses/cpp.copyright": {
+      "bytes": 2196,
+      "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+    },
+    "dependency-costs/licenses/debconf.copyright": {
+      "bytes": 2764,
+      "sha256": "57163c71bd8a5289660892827dd0dfaa7fef47f89deedc9dc6711ced7d0a28d7"
+    },
+    "dependency-costs/licenses/dpkg.copyright": {
+      "bytes": 5661,
+      "sha256": "6511e06b27f2297fde6ee8fb2e59807b7712dda61837ca00a0980da1e5df07ac"
+    },
+    "dependency-costs/licenses/fontconfig-config.copyright": {
+      "bytes": 1301,
+      "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+    },
+    "dependency-costs/licenses/fontconfig.copyright": {
+      "bytes": 1301,
+      "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+    },
+    "dependency-costs/licenses/fonts-dejavu-core.copyright": {
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    "dependency-costs/licenses/fonts-dejavu-mono.copyright": {
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    "dependency-costs/licenses/gcc-13-aarch64-linux-gnu.copyright": {
+      "bytes": 69100,
+      "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+    },
+    "dependency-costs/licenses/gcc-13-base_arm64.copyright": {
+      "bytes": 69100,
+      "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+    },
+    "dependency-costs/licenses/gcc-13.copyright": {
+      "bytes": 69100,
+      "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+    },
+    "dependency-costs/licenses/gcc-14-base_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/gcc-aarch64-linux-gnu.copyright": {
+      "bytes": 2196,
+      "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+    },
+    "dependency-costs/licenses/gcc.copyright": {
+      "bytes": 2196,
+      "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+    },
+    "dependency-costs/licenses/gir1.2-harfbuzz-0.0_arm64.copyright": {
+      "bytes": 31737,
+      "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+    },
+    "dependency-costs/licenses/gir1.2-pango-1.0_arm64.copyright": {
+      "bytes": 20042,
+      "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+    },
+    "dependency-costs/licenses/icu-devtools.copyright": {
+      "bytes": 2214,
+      "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+    },
+    "dependency-costs/licenses/libacl1_arm64.copyright": {
+      "bytes": 2048,
+      "sha256": "9a2dfb4a5abc7e84be2cc41f1089be665519c9409549296f6c19de57ab1d37c2"
+    },
+    "dependency-costs/licenses/libasan8_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libatomic1_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libbinutils_arm64.copyright": {
+      "bytes": 1795,
+      "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+    },
+    "dependency-costs/licenses/libblkid-dev_arm64.copyright": {
+      "bytes": 23160,
+      "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+    },
+    "dependency-costs/licenses/libblkid1_arm64.copyright": {
+      "bytes": 23160,
+      "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+    },
+    "dependency-costs/licenses/libbrotli-dev_arm64.copyright": {
+      "bytes": 1354,
+      "sha256": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1"
+    },
+    "dependency-costs/licenses/libbrotli1_arm64.copyright": {
+      "bytes": 1354,
+      "sha256": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1"
+    },
+    "dependency-costs/licenses/libbsd0_arm64.copyright": {
+      "bytes": 22396,
+      "sha256": "978426553ab7b9cfb4503d98e578a77b8c3142c099100aa9791fd21be5a95f97"
+    },
+    "dependency-costs/licenses/libbz2-1.0_arm64.copyright": {
+      "bytes": 2228,
+      "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+    },
+    "dependency-costs/licenses/libbz2-dev_arm64.copyright": {
+      "bytes": 2228,
+      "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+    },
+    "dependency-costs/licenses/libc-dev-bin.copyright": {
+      "bytes": 26462,
+      "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+    },
+    "dependency-costs/licenses/libc6-dev_arm64.copyright": {
+      "bytes": 26462,
+      "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+    },
+    "dependency-costs/licenses/libc6_arm64.copyright": {
+      "bytes": 26462,
+      "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+    },
+    "dependency-costs/licenses/libcairo-gobject2_arm64.copyright": {
+      "bytes": 28461,
+      "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+    },
+    "dependency-costs/licenses/libcairo-script-interpreter2_arm64.copyright": {
+      "bytes": 28461,
+      "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+    },
+    "dependency-costs/licenses/libcairo2-dev_arm64.copyright": {
+      "bytes": 28461,
+      "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+    },
+    "dependency-costs/licenses/libcairo2_arm64.copyright": {
+      "bytes": 28461,
+      "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+    },
+    "dependency-costs/licenses/libcap2_arm64.copyright": {
+      "bytes": 4631,
+      "sha256": "e60a5642e12e340060e4e519a65b2eb0330be2917854841c644e36268f607d54"
+    },
+    "dependency-costs/licenses/libcc1-0_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libcrypt-dev_arm64.copyright": {
+      "bytes": 6010,
+      "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+    },
+    "dependency-costs/licenses/libcrypt1_arm64.copyright": {
+      "bytes": 6010,
+      "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+    },
+    "dependency-costs/licenses/libctf-nobfd0_arm64.copyright": {
+      "bytes": 1795,
+      "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+    },
+    "dependency-costs/licenses/libctf0_arm64.copyright": {
+      "bytes": 1795,
+      "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+    },
+    "dependency-costs/licenses/libdatrie-dev_arm64.copyright": {
+      "bytes": 2129,
+      "sha256": "7c994f175cb0da0bbe158f729ca43bc6193bb99d3c8bc82b41c46d93904b584d"
+    },
+    "dependency-costs/licenses/libdatrie1_arm64.copyright": {
+      "bytes": 2129,
+      "sha256": "7c994f175cb0da0bbe158f729ca43bc6193bb99d3c8bc82b41c46d93904b584d"
+    },
+    "dependency-costs/licenses/libdb5.3t64_arm64.copyright": {
+      "bytes": 17177,
+      "sha256": "8b53da37d73289d9df7317b3a2dbe16491f1fa9fec8b77b86d69704b40ce2c26"
+    },
+    "dependency-costs/licenses/libdbus-1-3_arm64.copyright": {
+      "bytes": 21100,
+      "sha256": "20d4fee565b0a0910670b8202c15f040ed5dd488a685a3008eb04b65d987f89c"
+    },
+    "dependency-costs/licenses/libelf1t64_arm64.copyright": {
+      "bytes": 8725,
+      "sha256": "657e078ed1e718b57ca839cdc38bb93196a0009488bea43cd0f429e7531530fa"
+    },
+    "dependency-costs/licenses/libevent-2.1-7t64_arm64.copyright": {
+      "bytes": 13148,
+      "sha256": "d32d223a2f96bb222faa1f6d2b4573b512465b2b234f56e040a4d7daab060d69"
+    },
+    "dependency-costs/licenses/libexpat1-dev_arm64.copyright": {
+      "bytes": 1756,
+      "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+    },
+    "dependency-costs/licenses/libexpat1_arm64.copyright": {
+      "bytes": 1756,
+      "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+    },
+    "dependency-costs/licenses/libffi-dev_arm64.copyright": {
+      "bytes": 10165,
+      "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+    },
+    "dependency-costs/licenses/libffi8_arm64.copyright": {
+      "bytes": 10165,
+      "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+    },
+    "dependency-costs/licenses/libfontconfig-dev_arm64.copyright": {
+      "bytes": 1301,
+      "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+    },
+    "dependency-costs/licenses/libfontconfig1-dev_arm64.copyright": {
+      "bytes": 1301,
+      "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+    },
+    "dependency-costs/licenses/libfontconfig1_arm64.copyright": {
+      "bytes": 1301,
+      "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+    },
+    "dependency-costs/licenses/libfreetype-dev_arm64.copyright": {
+      "bytes": 31209,
+      "sha256": "ce6d766883ea111e7f47acc09e9d49be8827daa6a03f2c2707243a425d41f0e9"
+    },
+    "dependency-costs/licenses/libfreetype6_arm64.copyright": {
+      "bytes": 31209,
+      "sha256": "ce6d766883ea111e7f47acc09e9d49be8827daa6a03f2c2707243a425d41f0e9"
+    },
+    "dependency-costs/licenses/libfribidi-dev_arm64.copyright": {
+      "bytes": 1450,
+      "sha256": "39000badbcd15a4a144cfa2d2f0d906d4d9183f42350e8193ac775baded86b7c"
+    },
+    "dependency-costs/licenses/libfribidi0_arm64.copyright": {
+      "bytes": 1450,
+      "sha256": "39000badbcd15a4a144cfa2d2f0d906d4d9183f42350e8193ac775baded86b7c"
+    },
+    "dependency-costs/licenses/libgcc-13-dev_arm64.copyright": {
+      "bytes": 69100,
+      "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+    },
+    "dependency-costs/licenses/libgcc-s1_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libgcrypt20_arm64.copyright": {
+      "bytes": 24896,
+      "sha256": "40162167dff80843a4b24aa8d0a4ffc50be5338d004ebe38f86ae3397ba9de3e"
+    },
+    "dependency-costs/licenses/libgirepository-2.0-0_arm64.copyright": {
+      "bytes": 54957,
+      "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+    },
+    "dependency-costs/licenses/libglib2.0-0t64_arm64.copyright": {
+      "bytes": 54957,
+      "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+    },
+    "dependency-costs/licenses/libglib2.0-bin.copyright": {
+      "bytes": 54957,
+      "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+    },
+    "dependency-costs/licenses/libglib2.0-data.copyright": {
+      "bytes": 54957,
+      "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+    },
+    "dependency-costs/licenses/libglib2.0-dev-bin.copyright": {
+      "bytes": 54957,
+      "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+    },
+    "dependency-costs/licenses/libglib2.0-dev_arm64.copyright": {
+      "bytes": 54957,
+      "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+    },
+    "dependency-costs/licenses/libgmp10_arm64.copyright": {
+      "bytes": 4153,
+      "sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+    },
+    "dependency-costs/licenses/libgomp1_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libgpg-error0_arm64.copyright": {
+      "bytes": 4903,
+      "sha256": "0250e9e7cbf6c68c2bd05b6db1ea684988f91cd95da69f2936064cf302729fe5"
+    },
+    "dependency-costs/licenses/libgprofng0_arm64.copyright": {
+      "bytes": 1795,
+      "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+    },
+    "dependency-costs/licenses/libgraphite2-3_arm64.copyright": {
+      "bytes": 9348,
+      "sha256": "a33017ba0308c41bdbde4751bff349ab7b26af45fadbb1e3e7ac67c372985572"
+    },
+    "dependency-costs/licenses/libgraphite2-dev_arm64.copyright": {
+      "bytes": 9348,
+      "sha256": "a33017ba0308c41bdbde4751bff349ab7b26af45fadbb1e3e7ac67c372985572"
+    },
+    "dependency-costs/licenses/libharfbuzz-cairo0_arm64.copyright": {
+      "bytes": 31737,
+      "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+    },
+    "dependency-costs/licenses/libharfbuzz-dev_arm64.copyright": {
+      "bytes": 31737,
+      "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+    },
+    "dependency-costs/licenses/libharfbuzz-gobject0_arm64.copyright": {
+      "bytes": 31737,
+      "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+    },
+    "dependency-costs/licenses/libharfbuzz-icu0_arm64.copyright": {
+      "bytes": 31737,
+      "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+    },
+    "dependency-costs/licenses/libharfbuzz-subset0_arm64.copyright": {
+      "bytes": 31737,
+      "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+    },
+    "dependency-costs/licenses/libharfbuzz0b_arm64.copyright": {
+      "bytes": 31737,
+      "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+    },
+    "dependency-costs/licenses/libhwasan0_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libice-dev_arm64.copyright": {
+      "bytes": 1256,
+      "sha256": "fc16500a74acc2d0a7bb2fa1005956a52551abdce2afe0642a9a8dc2b6af53c6"
+    },
+    "dependency-costs/licenses/libice6_arm64.copyright": {
+      "bytes": 1256,
+      "sha256": "fc16500a74acc2d0a7bb2fa1005956a52551abdce2afe0642a9a8dc2b6af53c6"
+    },
+    "dependency-costs/licenses/libicu-dev_arm64.copyright": {
+      "bytes": 2214,
+      "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+    },
+    "dependency-costs/licenses/libicu74_arm64.copyright": {
+      "bytes": 2214,
+      "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+    },
+    "dependency-costs/licenses/libisl23_arm64.copyright": {
+      "bytes": 7035,
+      "sha256": "fb1ea085945df53c756939eecf5d9bf4072316538bc3b314a5408350b679a637"
+    },
+    "dependency-costs/licenses/libitm1_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libjansson4_arm64.copyright": {
+      "bytes": 1805,
+      "sha256": "29347e2528ab31d20e8582b09aa89cd878d306c59a273541141c9aede1903cb8"
+    },
+    "dependency-costs/licenses/liblsan0_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/liblz4-1_arm64.copyright": {
+      "bytes": 3275,
+      "sha256": "d3be0f43fe14da244f97c451bbae789c0acf868612598a69f5f22a289abeca40"
+    },
+    "dependency-costs/licenses/liblzma5_arm64.copyright": {
+      "bytes": 15465,
+      "sha256": "a2dc8fac0f496e1c58aff67018cf0c6b88336316afa5642f9335b71642e28aa8"
+    },
+    "dependency-costs/licenses/liblzo2-2_arm64.copyright": {
+      "bytes": 1280,
+      "sha256": "3c412f0f1b0e1aa51d1f7efed5c02f30811bd5d26ddccfcc6760669cd4bc8c93"
+    },
+    "dependency-costs/licenses/libmd0_arm64.copyright": {
+      "bytes": 8018,
+      "sha256": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6"
+    },
+    "dependency-costs/licenses/libmount-dev_arm64.copyright": {
+      "bytes": 23160,
+      "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+    },
+    "dependency-costs/licenses/libmount1_arm64.copyright": {
+      "bytes": 23160,
+      "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+    },
+    "dependency-costs/licenses/libmpc3_arm64.copyright": {
+      "bytes": 743,
+      "sha256": "80763e4cca3963670637b98abff467ee09b83d1737d683ad5ccfb1e919bea94b"
+    },
+    "dependency-costs/licenses/libmpfr6_arm64.copyright": {
+      "bytes": 953,
+      "sha256": "c434a44e656a89e72b5cee13bba6719011e0899bfc626ab9c08205010ab2dbbe"
+    },
+    "dependency-costs/licenses/libncursesw6_arm64.copyright": {
+      "bytes": 4670,
+      "sha256": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65"
+    },
+    "dependency-costs/licenses/libpango-1.0-0_arm64.copyright": {
+      "bytes": 20042,
+      "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+    },
+    "dependency-costs/licenses/libpango1.0-dev_arm64.copyright": {
+      "bytes": 20042,
+      "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+    },
+    "dependency-costs/licenses/libpangocairo-1.0-0_arm64.copyright": {
+      "bytes": 20042,
+      "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+    },
+    "dependency-costs/licenses/libpangoft2-1.0-0_arm64.copyright": {
+      "bytes": 20042,
+      "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+    },
+    "dependency-costs/licenses/libpangoxft-1.0-0_arm64.copyright": {
+      "bytes": 20042,
+      "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+    },
+    "dependency-costs/licenses/libpcre2-16-0_arm64.copyright": {
+      "bytes": 6626,
+      "sha256": "030511beb4d9d620ad09914c369c36ec0528dcf301d1923cc643c948ee7c6a38"
+    },
+    "dependency-costs/licenses/libpcre2-32-0_arm64.copyright": {
+      "bytes": 6626,
+      "sha256": "030511beb4d9d620ad09914c369c36ec0528dcf301d1923cc643c948ee7c6a38"
+    },
+    "dependency-costs/licenses/libpcre2-8-0_arm64.copyright": {
+      "bytes": 6626,
+      "sha256": "030511beb4d9d620ad09914c369c36ec0528dcf301d1923cc643c948ee7c6a38"
+    },
+    "dependency-costs/licenses/libpcre2-dev_arm64.copyright": {
+      "bytes": 6626,
+      "sha256": "030511beb4d9d620ad09914c369c36ec0528dcf301d1923cc643c948ee7c6a38"
+    },
+    "dependency-costs/licenses/libpcre2-posix3_arm64.copyright": {
+      "bytes": 6626,
+      "sha256": "030511beb4d9d620ad09914c369c36ec0528dcf301d1923cc643c948ee7c6a38"
+    },
+    "dependency-costs/licenses/libpixman-1-0_arm64.copyright": {
+      "bytes": 2247,
+      "sha256": "1b3fb5690861e15ca4fd6640fd4def4b2576617942eec04b6fcb7d8bc6c4c9da"
+    },
+    "dependency-costs/licenses/libpixman-1-dev_arm64.copyright": {
+      "bytes": 2247,
+      "sha256": "1b3fb5690861e15ca4fd6640fd4def4b2576617942eec04b6fcb7d8bc6c4c9da"
+    },
+    "dependency-costs/licenses/libpkgconf3_arm64.copyright": {
+      "bytes": 7501,
+      "sha256": "676c75e54ff7e3b9892940fbf1b31763cb6f2a6527a5607a3640ac59a2441fba"
+    },
+    "dependency-costs/licenses/libpng-dev_arm64.copyright": {
+      "bytes": 13051,
+      "sha256": "4620d402b97601a910946acccbbe2e15bdffac11615bf9046520990d3b00f2b9"
+    },
+    "dependency-costs/licenses/libpng16-16t64_arm64.copyright": {
+      "bytes": 13051,
+      "sha256": "4620d402b97601a910946acccbbe2e15bdffac11615bf9046520990d3b00f2b9"
+    },
+    "dependency-costs/licenses/libpthread-stubs0-dev_arm64.copyright": {
+      "bytes": 1849,
+      "sha256": "e45b85577d0f6883300ccfb004ab79e1a4f2cf3777b64eb989525115af400b5a"
+    },
+    "dependency-costs/licenses/libpython3-stdlib_arm64.copyright": {
+      "bytes": 16122,
+      "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d"
+    },
+    "dependency-costs/licenses/libpython3.12-minimal_arm64.copyright": {
+      "bytes": 49855,
+      "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "dependency-costs/licenses/libpython3.12-stdlib_arm64.copyright": {
+      "bytes": 49855,
+      "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "dependency-costs/licenses/libreadline8t64_arm64.copyright": {
+      "bytes": 4314,
+      "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866"
+    },
+    "dependency-costs/licenses/libselinux1-dev_arm64.copyright": {
+      "bytes": 1957,
+      "sha256": "864f1bb189f609075d580b8c4aada16d85a44546884f1687989e1cacc8c56751"
+    },
+    "dependency-costs/licenses/libselinux1_arm64.copyright": {
+      "bytes": 1957,
+      "sha256": "864f1bb189f609075d580b8c4aada16d85a44546884f1687989e1cacc8c56751"
+    },
+    "dependency-costs/licenses/libsepol-dev_arm64.copyright": {
+      "bytes": 3750,
+      "sha256": "78d2a34606a0302057ec499a3b3c07bcbc43ca334064ce4c80891a0f69c8f6c6"
+    },
+    "dependency-costs/licenses/libsepol2_arm64.copyright": {
+      "bytes": 3750,
+      "sha256": "78d2a34606a0302057ec499a3b3c07bcbc43ca334064ce4c80891a0f69c8f6c6"
+    },
+    "dependency-costs/licenses/libsframe1_arm64.copyright": {
+      "bytes": 1795,
+      "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+    },
+    "dependency-costs/licenses/libsm-dev_arm64.copyright": {
+      "bytes": 1224,
+      "sha256": "333d829128c80619625f7e43a0ff0e79f36812b2b7ba12696eec9b4b42ce729b"
+    },
+    "dependency-costs/licenses/libsm6_arm64.copyright": {
+      "bytes": 1224,
+      "sha256": "333d829128c80619625f7e43a0ff0e79f36812b2b7ba12696eec9b4b42ce729b"
+    },
+    "dependency-costs/licenses/libsqlite3-0_arm64.copyright": {
+      "bytes": 1833,
+      "sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873"
+    },
+    "dependency-costs/licenses/libssl3t64_arm64.copyright": {
+      "bytes": 2543,
+      "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    "dependency-costs/licenses/libstdc++6_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libsystemd0_arm64.copyright": {
+      "bytes": 12776,
+      "sha256": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3"
+    },
+    "dependency-costs/licenses/libthai-data.copyright": {
+      "bytes": 2458,
+      "sha256": "62d2835587b92a6abdbe62fe4524a7b6a59ac478df2c591eb98c3fbce6c3fa08"
+    },
+    "dependency-costs/licenses/libthai-dev_arm64.copyright": {
+      "bytes": 2458,
+      "sha256": "62d2835587b92a6abdbe62fe4524a7b6a59ac478df2c591eb98c3fbce6c3fa08"
+    },
+    "dependency-costs/licenses/libthai0_arm64.copyright": {
+      "bytes": 2458,
+      "sha256": "62d2835587b92a6abdbe62fe4524a7b6a59ac478df2c591eb98c3fbce6c3fa08"
+    },
+    "dependency-costs/licenses/libtinfo6_arm64.copyright": {
+      "bytes": 4670,
+      "sha256": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65"
+    },
+    "dependency-costs/licenses/libtsan2_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libubsan1_arm64.copyright": {
+      "bytes": 69004,
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "dependency-costs/licenses/libutf8proc-dev_arm64.copyright": {
+      "bytes": 3838,
+      "sha256": "af24901f438e9a8631904e293aa115f76e6c577c7bc5368a281becf68586428a"
+    },
+    "dependency-costs/licenses/libutf8proc3_arm64.copyright": {
+      "bytes": 3838,
+      "sha256": "af24901f438e9a8631904e293aa115f76e6c577c7bc5368a281becf68586428a"
+    },
+    "dependency-costs/licenses/libuuid1_arm64.copyright": {
+      "bytes": 23160,
+      "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+    },
+    "dependency-costs/licenses/libx11-6_arm64.copyright": {
+      "bytes": 47102,
+      "sha256": "0b380a7fd5b2228f26e9585e56f14812efd3350f3df307507d2bc055dfd8de3e"
+    },
+    "dependency-costs/licenses/libx11-data.copyright": {
+      "bytes": 47102,
+      "sha256": "0b380a7fd5b2228f26e9585e56f14812efd3350f3df307507d2bc055dfd8de3e"
+    },
+    "dependency-costs/licenses/libx11-dev_arm64.copyright": {
+      "bytes": 47102,
+      "sha256": "0b380a7fd5b2228f26e9585e56f14812efd3350f3df307507d2bc055dfd8de3e"
+    },
+    "dependency-costs/licenses/libxau-dev_arm64.copyright": {
+      "bytes": 1224,
+      "sha256": "118dd263a7b91c8f21c489f949bf13281dff9e766deea92b829dac4dce66601a"
+    },
+    "dependency-costs/licenses/libxau6_arm64.copyright": {
+      "bytes": 1224,
+      "sha256": "118dd263a7b91c8f21c489f949bf13281dff9e766deea92b829dac4dce66601a"
+    },
+    "dependency-costs/licenses/libxcb-render0-dev_arm64.copyright": {
+      "bytes": 1781,
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    "dependency-costs/licenses/libxcb-render0_arm64.copyright": {
+      "bytes": 1781,
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    "dependency-costs/licenses/libxcb-shm0-dev_arm64.copyright": {
+      "bytes": 1781,
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    "dependency-costs/licenses/libxcb-shm0_arm64.copyright": {
+      "bytes": 1781,
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    "dependency-costs/licenses/libxcb1-dev_arm64.copyright": {
+      "bytes": 1781,
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    "dependency-costs/licenses/libxcb1_arm64.copyright": {
+      "bytes": 1781,
+      "sha256": "4f7cb9db6bf6542f5417e3d674c780d3a5fd12291a54d63054fb576ee0cfae80"
+    },
+    "dependency-costs/licenses/libxcursor1_arm64.copyright": {
+      "bytes": 2774,
+      "sha256": "817abc0ccc9e2591057be256b0f6d80edb134221ced29dd545a9eafaf40b423c"
+    },
+    "dependency-costs/licenses/libxdmcp-dev_arm64.copyright": {
+      "bytes": 1265,
+      "sha256": "1bcbb50f8603fe8b86d330bfa460b772ea04fbd3c70e4499f0768b5340b9fd6e"
+    },
+    "dependency-costs/licenses/libxdmcp6_arm64.copyright": {
+      "bytes": 1265,
+      "sha256": "1bcbb50f8603fe8b86d330bfa460b772ea04fbd3c70e4499f0768b5340b9fd6e"
+    },
+    "dependency-costs/licenses/libxext-dev_arm64.copyright": {
+      "bytes": 10421,
+      "sha256": "bc57e445ca1d9fe082c8d54189dd411ff26caa8552c9c63d44ea06a982f32124"
+    },
+    "dependency-costs/licenses/libxext6_arm64.copyright": {
+      "bytes": 10421,
+      "sha256": "bc57e445ca1d9fe082c8d54189dd411ff26caa8552c9c63d44ea06a982f32124"
+    },
+    "dependency-costs/licenses/libxfixes3_arm64.copyright": {
+      "bytes": 2320,
+      "sha256": "051ffe073ab38244c504bb379903b4ecda6081fb3d97d0d3dce44bc11712eef2"
+    },
+    "dependency-costs/licenses/libxft-dev_arm64.copyright": {
+      "bytes": 1438,
+      "sha256": "5960983c962c864d7d73eae6bb9b3b06c1940a23fc6d22ce10ef0f0cde8fd48d"
+    },
+    "dependency-costs/licenses/libxft2_arm64.copyright": {
+      "bytes": 1438,
+      "sha256": "5960983c962c864d7d73eae6bb9b3b06c1940a23fc6d22ce10ef0f0cde8fd48d"
+    },
+    "dependency-costs/licenses/libxpm4_arm64.copyright": {
+      "bytes": 3879,
+      "sha256": "60ff44bf6ae8fdc03aa67f4ebbc6e4bba30ac96938e55bc84b1777387a58992c"
+    },
+    "dependency-costs/licenses/libxrandr2_arm64.copyright": {
+      "bytes": 3733,
+      "sha256": "6d8e6239cfe9dd25bbeef06dcf0610d802ebbdc8968db87cf5adf00ff98927d4"
+    },
+    "dependency-costs/licenses/libxrender-dev_arm64.copyright": {
+      "bytes": 2252,
+      "sha256": "ed2a78123a5076b4f11da38cb1ffb85b5cb9fdc26b5746c517b1d7e7a9029704"
+    },
+    "dependency-costs/licenses/libxrender1_arm64.copyright": {
+      "bytes": 2252,
+      "sha256": "ed2a78123a5076b4f11da38cb1ffb85b5cb9fdc26b5746c517b1d7e7a9029704"
+    },
+    "dependency-costs/licenses/libzstd1_arm64.copyright": {
+      "bytes": 5389,
+      "sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49"
+    },
+    "dependency-costs/licenses/linux-libc-dev_arm64.copyright": {
+      "bytes": 1292,
+      "sha256": "4ab34baa23c94237ffef144c80348b982d2d8e814c46b3a6a3538a706ef26114"
+    },
+    "dependency-costs/licenses/media-types.copyright": {
+      "bytes": 268,
+      "sha256": "5ded7c53199b6a1d089b0b7e231d77e5c84081c7156b372b3f11ad9c1c2c5cc7"
+    },
+    "dependency-costs/licenses/netbase.copyright": {
+      "bytes": 1234,
+      "sha256": "795b66147ea5ad692991caa7008ece551fb0fa88b9c53656223bd1518dc58ab2"
+    },
+    "dependency-costs/licenses/pango1.0-tools.copyright": {
+      "bytes": 20042,
+      "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+    },
+    "dependency-costs/licenses/pkgconf-bin.copyright": {
+      "bytes": 7501,
+      "sha256": "676c75e54ff7e3b9892940fbf1b31763cb6f2a6527a5607a3640ac59a2441fba"
+    },
+    "dependency-costs/licenses/pkgconf_arm64.copyright": {
+      "bytes": 7501,
+      "sha256": "676c75e54ff7e3b9892940fbf1b31763cb6f2a6527a5607a3640ac59a2441fba"
+    },
+    "dependency-costs/licenses/python3-minimal.copyright": {
+      "bytes": 16122,
+      "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d"
+    },
+    "dependency-costs/licenses/python3-packaging.copyright": {
+      "bytes": 2444,
+      "sha256": "51fe4bbadf841c4e4d02ad97ba375bcde0ae11a51da62ae16fdcbe723d3cdad2"
+    },
+    "dependency-costs/licenses/python3.12-minimal.copyright": {
+      "bytes": 49855,
+      "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "dependency-costs/licenses/python3.12.copyright": {
+      "bytes": 49855,
+      "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "dependency-costs/licenses/python3.copyright": {
+      "bytes": 16122,
+      "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d"
+    },
+    "dependency-costs/licenses/readline-common.copyright": {
+      "bytes": 4314,
+      "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866"
+    },
+    "dependency-costs/licenses/rpcsvc-proto.copyright": {
+      "bytes": 9336,
+      "sha256": "e4ad18547554bdcb4e5290c2bf562d4c891748524b38740509c14a2a3f7f5418"
+    },
+    "dependency-costs/licenses/tar.copyright": {
+      "bytes": 6560,
+      "sha256": "a0a44d41b2a045eb5946a8952487151cfa6ff0cd080bbf4b2eec220751d23024"
+    },
+    "dependency-costs/licenses/xorg-sgml-doctools.copyright": {
+      "bytes": 2271,
+      "sha256": "f8f02d5cfd7d4ed0eb6c46deacb3a64c1fa5bc60e06db10ecbf202e6fe1d5a89"
+    },
+    "dependency-costs.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "flocale/evidence.json": {
+      "bytes": 25112,
+      "sha256": "92834ec4b3d0d7509c0540d3ffd6107e3f4b34639722cfd1cf9ef3f804221edc"
+    },
+    "flocale/flocale-100.log": {
+      "bytes": 6884,
+      "sha256": "f265bf5ad4c7b2cf29955e2234fb649da64fd280fdc3bababc3c839078b9c5d4"
+    },
+    "flocale/flocale-100.ppm": {
+      "bytes": 2875408,
+      "sha256": "39e485b047f3727a665d3db0c572c2121429995328d1fd52ab6ecebdedd7771b"
+    },
+    "flocale/flocale-200.log": {
+      "bytes": 6901,
+      "sha256": "0011588a41b970bb860b607e3065f0693b9475e896d902f008973d97bdbfa525"
+    },
+    "flocale/flocale-200.ppm": {
+      "bytes": 5087249,
+      "sha256": "f5e19780e937bd6a28ebafee11f5cbc2ccc54d7c5d19866e07b73fea056989c6"
+    },
+    "flocale/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "flocale.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "form-workload/evidence.json": {
+      "bytes": 6434,
+      "sha256": "560afdabeae3c83e809eb6885994da44d40c4a2bccd0c0145d2954f01fbe01d3"
+    },
+    "form-workload/form.log": {
+      "bytes": 108,
+      "sha256": "8bf1449c9e5daefef77bbafae88bc9a9c7cbaf97d63a51a135c894fa9696d57a"
+    },
+    "form-workload/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "form-workload.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory.json": {
+      "bytes": 48460,
+      "sha256": "4326a1c639d47254994b9164afd4338c2d1565136acb8a451d6858664bbe8618"
+    },
+    "process-costs/0-harfbuzz.jsonl": {
+      "bytes": 9729,
+      "sha256": "789733bc2db53dfe3cb57ebc497e534237955776e5426f04133cc4d7212bef19"
+    },
+    "process-costs/0-harfbuzz.metrics.json": {
+      "bytes": 505,
+      "sha256": "7c3054aa7120b11ae71c3d11e82a64590cb0c0e0e57b6577b9f3e0009a9d8265"
+    },
+    "process-costs/0-libgrapheme.jsonl": {
+      "bytes": 8059,
+      "sha256": "0c93e9fe4f02a5970518f3d286af792e687588ed144e5d4d9d897710f9fc3d6b"
+    },
+    "process-costs/0-libgrapheme.metrics.json": {
+      "bytes": 505,
+      "sha256": "7f9e1a7e59ae08d48fb3427982d758355ab9e73e99170945efabf2a67053ee09"
+    },
+    "process-costs/0-pangocairo.jsonl": {
+      "bytes": 10673,
+      "sha256": "840df8ebbed9439266cda37a042de14ffa7454f409988908139db0831a38c44a"
+    },
+    "process-costs/0-pangocairo.metrics.json": {
+      "bytes": 507,
+      "sha256": "a45d19dcc67203d105bf901245cd9e11d360317a6017c2d8db21107b3751668f"
+    },
+    "process-costs/0-pangoxft.jsonl": {
+      "bytes": 10428,
+      "sha256": "3f9dfcd2b4fafbc47afe3246931a8a783fdf3a900a23fc5cfe2577b4754dcf7e"
+    },
+    "process-costs/0-pangoxft.metrics.json": {
+      "bytes": 507,
+      "sha256": "90db903494b305d71c81e4df1ecb12974e611fe82d9c55dfb80fe4af8a6a80d1"
+    },
+    "process-costs/0-scalar.jsonl": {
+      "bytes": 8102,
+      "sha256": "f8c87881f9ad322a673e64bf75fdb2f08636253ec27e09c1444ec828419c6184"
+    },
+    "process-costs/0-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "490073d975ab023ec436fbd0b037fb684cd1abaddcfb95ce1cd0185488d3f3a1"
+    },
+    "process-costs/0-utf8proc.jsonl": {
+      "bytes": 8026,
+      "sha256": "c7cf2804ba8efbb0d0f94c9d0cc339cdf8e266ccec1d3e1a9e352501d9e5ced4"
+    },
+    "process-costs/0-utf8proc.metrics.json": {
+      "bytes": 505,
+      "sha256": "3ea2e1d449d179114b8ccfc79522be69bd564a326822e38e312d0d989acd2157"
+    },
+    "process-costs/0-xft-scalar.jsonl": {
+      "bytes": 10041,
+      "sha256": "2e2b1cfa4ac837811b382623b1ab1621e8cd884aec24373e6f4e5e82bde7f920"
+    },
+    "process-costs/0-xft-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "eecb07fff539897ebb9c736e0feefdf32f9d9ec14966ac6f2e7d8648a5612f38"
+    },
+    "process-costs/0-xtext.jsonl": {
+      "bytes": 6409,
+      "sha256": "8b09b0d8c4d4657e673a13a217970200e78951fc9872e129b292fc3e5508e2ab"
+    },
+    "process-costs/0-xtext.metrics.json": {
+      "bytes": 506,
+      "sha256": "a781326d88fcf8fcc438c716da83d624c1fc30161df3f0f623b68b3e5947471f"
+    },
+    "process-costs/1-harfbuzz.jsonl": {
+      "bytes": 9729,
+      "sha256": "b1d55d73c0f53a015213d8c7f0948db7587070b16669717c7b5c88772f46cf59"
+    },
+    "process-costs/1-harfbuzz.metrics.json": {
+      "bytes": 505,
+      "sha256": "b596e4aea3adcc7c8336b9fb10eef31daba81a9fa09a58616184ec73fe92a753"
+    },
+    "process-costs/1-libgrapheme.jsonl": {
+      "bytes": 8059,
+      "sha256": "57d7b6a3994afd14e8905b5d2b4aa9d6c4fe32ccab4de1b253ed2a70111e4822"
+    },
+    "process-costs/1-libgrapheme.metrics.json": {
+      "bytes": 505,
+      "sha256": "e57677e26f2b55e3cc8e62cb66e00c8d02afd9f4a8214df428374e97ccee6f9b"
+    },
+    "process-costs/1-pangocairo.jsonl": {
+      "bytes": 10673,
+      "sha256": "f6c5ac4e50d255134a746b8832f1b173bb310eaf7766193142f0b7cc6c03f380"
+    },
+    "process-costs/1-pangocairo.metrics.json": {
+      "bytes": 507,
+      "sha256": "03b84403639142ce304c408c75e62cacd1c4f34a69dc9bd838702498529b4287"
+    },
+    "process-costs/1-pangoxft.jsonl": {
+      "bytes": 10428,
+      "sha256": "a9d736ece1937cd2574ab96cece55d90e0db2ee73bb3ba6c06cc1c3a2353e386"
+    },
+    "process-costs/1-pangoxft.metrics.json": {
+      "bytes": 507,
+      "sha256": "44e6aaa1eb2d1780fbe47b5449d56de739c8d95fbc81345b22651b3ad054c928"
+    },
+    "process-costs/1-scalar.jsonl": {
+      "bytes": 8102,
+      "sha256": "11a02f305e6d063c4f31cd9d65ca2f35ef2a4329d0be1b6d082afd1185195f82"
+    },
+    "process-costs/1-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "fa4fa8bb444d287dd23fe46a8e88fcb4d631f26b14118acde475b55f12771f1c"
+    },
+    "process-costs/1-utf8proc.jsonl": {
+      "bytes": 8026,
+      "sha256": "ee75320aac3f0834a7d066c845374e8c6053031c984cdb4c3decb4ae9fe7406a"
+    },
+    "process-costs/1-utf8proc.metrics.json": {
+      "bytes": 505,
+      "sha256": "e8cb5373a461fd733b2b3c93a611fe86dc346e7a6d3cf3925f0ecdfe6754998e"
+    },
+    "process-costs/1-xft-scalar.jsonl": {
+      "bytes": 10041,
+      "sha256": "80c6086a4468f5a577ecbce392a13b700047626728d78e100b37540c1d7564fd"
+    },
+    "process-costs/1-xft-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "8201341bfbd9082a5b11b59850b00fa71fa1edbe1fb79e564951ab5a074464a8"
+    },
+    "process-costs/1-xtext.jsonl": {
+      "bytes": 6421,
+      "sha256": "b387ad5c95845f406296a6b89f2a7d7f5274177a3a59a2dd457d896cd5d96001"
+    },
+    "process-costs/1-xtext.metrics.json": {
+      "bytes": 505,
+      "sha256": "97392b65ce5e0b3a840f7c1c80b4ce58f4fefe8216d22d68baa7e93c27ba527a"
+    },
+    "process-costs/2-harfbuzz.jsonl": {
+      "bytes": 9729,
+      "sha256": "a0e62b5fbcb8db54297d716411dec92fe6ee511e56aa329f1c8e49e4e62cd122"
+    },
+    "process-costs/2-harfbuzz.metrics.json": {
+      "bytes": 505,
+      "sha256": "84da51e449af4248cba3211b89844d251bf483f71701b76bc4a7d4c924bc55e5"
+    },
+    "process-costs/2-libgrapheme.jsonl": {
+      "bytes": 8059,
+      "sha256": "0cdd031482d085550626df2e59d8c96149245db32c5f91a3000ce8a515a9ff63"
+    },
+    "process-costs/2-libgrapheme.metrics.json": {
+      "bytes": 505,
+      "sha256": "918b42bcbacc2cef6699b7f8451de1a5f737ef898b62bff248d3e1547a2f0923"
+    },
+    "process-costs/2-pangocairo.jsonl": {
+      "bytes": 10673,
+      "sha256": "99b7223b9a201d72378f4a658bf8e55bbf831738da8c3f1516d2caa07eef30e4"
+    },
+    "process-costs/2-pangocairo.metrics.json": {
+      "bytes": 507,
+      "sha256": "81e3ad1885fcc9905a90fa7775bfd516aa2f97c9d0f092337b800a7fdb3d9432"
+    },
+    "process-costs/2-pangoxft.jsonl": {
+      "bytes": 10428,
+      "sha256": "55952221bc0f2222ee7780c0e9139d520c0207052f30df53443f69bc621d84bf"
+    },
+    "process-costs/2-pangoxft.metrics.json": {
+      "bytes": 507,
+      "sha256": "ee91ac2da175d67745cf51a7e63836d6fb64b3ca05b832858f2f4f23b0c6b9c1"
+    },
+    "process-costs/2-scalar.jsonl": {
+      "bytes": 8102,
+      "sha256": "88a85750d0f1d8e7b8c9efc810e03de17bf0dcc207b8e9dd84b872cd4404fed3"
+    },
+    "process-costs/2-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "e222137eda498ce8b27f8b2068a279d5467ce28ee7dd1707eef997e21904ecf4"
+    },
+    "process-costs/2-utf8proc.jsonl": {
+      "bytes": 8026,
+      "sha256": "09017b44edd6a65d25950e402013cd55f817f20ad09bada663ff205263d7b329"
+    },
+    "process-costs/2-utf8proc.metrics.json": {
+      "bytes": 505,
+      "sha256": "cada992a12eebfa96965fa1058ccf2e5a977d0264e73fdae2dfd330c3693ed1b"
+    },
+    "process-costs/2-xft-scalar.jsonl": {
+      "bytes": 10041,
+      "sha256": "1d1c1f83b6a5197760dd6faf42c4468fda018928709f3cc88700eab0c820a028"
+    },
+    "process-costs/2-xft-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "b99ea4c09376c2985ac4b4f070a1e8c967ee72b084cf90efad23447d4f4f1074"
+    },
+    "process-costs/2-xtext.jsonl": {
+      "bytes": 6421,
+      "sha256": "cdee985801b1e4461a3d33d1596a01504359543f94b442a7bd1a175724448c24"
+    },
+    "process-costs/2-xtext.metrics.json": {
+      "bytes": 505,
+      "sha256": "d42d482fb6af42e7141e11275d5755e72fc985695b87d06ae9a0812e8daebd2c"
+    },
+    "process-costs/3-harfbuzz.jsonl": {
+      "bytes": 9729,
+      "sha256": "92f7890d18af4fbccea9873b17fab4f867e42d81719f971f57a6da960b396aae"
+    },
+    "process-costs/3-harfbuzz.metrics.json": {
+      "bytes": 505,
+      "sha256": "80fe36f07ba80e578b5e8dc1d34c825eebd2b016b5232b74a6ecf997710490ce"
+    },
+    "process-costs/3-libgrapheme.jsonl": {
+      "bytes": 8059,
+      "sha256": "4e2231991628fd2a3ef82d83ba935bc6960d6e59c125c0ef78ebb8bd0311dc73"
+    },
+    "process-costs/3-libgrapheme.metrics.json": {
+      "bytes": 505,
+      "sha256": "665e20666057939858ec1d5ef491ce05b54433bf866d33b32b5897d6e9981977"
+    },
+    "process-costs/3-pangocairo.jsonl": {
+      "bytes": 10673,
+      "sha256": "167eaea2127215e63ed9391f799510ee41012accd1079dc679cc958e2675faa3"
+    },
+    "process-costs/3-pangocairo.metrics.json": {
+      "bytes": 507,
+      "sha256": "83c9ca43cd0a7b9367260a2f51203612fda215983fcb8e33b9f97d2aa4dd126f"
+    },
+    "process-costs/3-pangoxft.jsonl": {
+      "bytes": 10428,
+      "sha256": "d316fe459f78fde6061ae9512fc3d45a45bd09b01dab4407ee2d58a84aa75801"
+    },
+    "process-costs/3-pangoxft.metrics.json": {
+      "bytes": 507,
+      "sha256": "1521d88f40869d0f852cee26b0600b9c782f3a7a629d8e1f9e21fa76740dc91d"
+    },
+    "process-costs/3-scalar.jsonl": {
+      "bytes": 8102,
+      "sha256": "11e661783de7e210962f3cb3e1af01d30c1d0ac8160c9c875350af49831d2a72"
+    },
+    "process-costs/3-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "2df68dddba57894b013be355a98117850e46177872b02aff9f41d1307e6ecbf8"
+    },
+    "process-costs/3-utf8proc.jsonl": {
+      "bytes": 8026,
+      "sha256": "f50b65d96cf75795846e8fb1109342ed6ac483d5ae73b8cf451497327abf1567"
+    },
+    "process-costs/3-utf8proc.metrics.json": {
+      "bytes": 505,
+      "sha256": "dc548e4c9041c98a75a55f64a51371844aa1049a496c1020850db9b3c6c0060d"
+    },
+    "process-costs/3-xft-scalar.jsonl": {
+      "bytes": 10041,
+      "sha256": "de0259eb018d20e41d2602fd88311d1dfdaa323fe90f39adc28185763c536b57"
+    },
+    "process-costs/3-xft-scalar.metrics.json": {
+      "bytes": 506,
+      "sha256": "86e080c969b793dd1652d534ce96208c1b2c86ab879a4bdde17d5f1e60fff4a4"
+    },
+    "process-costs/3-xtext.jsonl": {
+      "bytes": 6409,
+      "sha256": "f7c89d136f2f427925091466f25701db738713e935e46103b90aaf6c53ff12e1"
+    },
+    "process-costs/3-xtext.metrics.json": {
+      "bytes": 505,
+      "sha256": "a4b62e044ad4f1940c25fd733583a818905f52743f86a40fd24aef97de195e0d"
+    },
+    "process-costs/4-harfbuzz.jsonl": {
+      "bytes": 9729,
+      "sha256": "44dd1f97ed249e436b92eb8048e51019250d92c5ab0b2c2ceda82aa575fb17a5"
+    },
+    "process-costs/4-harfbuzz.metrics.json": {
+      "bytes": 505,
+      "sha256": "763e4ea978929acb3dbbe35a6d9c1587cd48ad92ef11415f43afaac1a442ee93"
+    },
+    "process-costs/4-libgrapheme.jsonl": {
+      "bytes": 8059,
+      "sha256": "833358714bdef2e13d4488175899314ea478bb0c88359efbba71523c6a6e820e"
+    },
+    "process-costs/4-libgrapheme.metrics.json": {
+      "bytes": 505,
+      "sha256": "fe7e3a5e6fb75af1a983ca85b0ca26f1e33c48f2fd29680acef8b20fa442674d"
+    },
+    "process-costs/4-pangocairo.jsonl": {
+      "bytes": 10673,
+      "sha256": "98b88a7ee2336ce49d4afbe8b64c643937a90658ac3d3c62e7dad8a8d1e3dd6e"
+    },
+    "process-costs/4-pangocairo.metrics.json": {
+      "bytes": 507,
+      "sha256": "ad7aa8d66ab13e6b7764dfc2428f25e4530428754085d57cb990cd0138b397a8"
+    },
+    "process-costs/4-pangoxft.jsonl": {
+      "bytes": 10428,
+      "sha256": "fe027136e89b243111306112dd456e467a53afd018a2a29a871090a8d736e7b0"
+    },
+    "process-costs/4-pangoxft.metrics.json": {
+      "bytes": 507,
+      "sha256": "d45e50f3ff0fa9ac1f049c3e0393c454f9c2ea522ed09bc0b74108ed5208ea06"
+    },
+    "process-costs/4-scalar.jsonl": {
+      "bytes": 8102,
+      "sha256": "3e5dc698b80025a772559ea2df5e5215c58a61e6d7ae3766a8aa5884b9126abe"
+    },
+    "process-costs/4-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "385fbb00bd901338206d0c51b054dee373c4bae04d4a4655ef5be263a84921d0"
+    },
+    "process-costs/4-utf8proc.jsonl": {
+      "bytes": 8026,
+      "sha256": "5f698e0d55398d9019610caa44949165d5cfd055fbc9fbf73b0f8d927f9fd77b"
+    },
+    "process-costs/4-utf8proc.metrics.json": {
+      "bytes": 505,
+      "sha256": "5305b57e00601c6dc757e9942cdff5c0f4fbaaf13dde732029d0f601c5c7429c"
+    },
+    "process-costs/4-xft-scalar.jsonl": {
+      "bytes": 10041,
+      "sha256": "5dfa8b8103f792c79b75d6a4a2320deee95cba7f4214740e5c85736c83c19c2a"
+    },
+    "process-costs/4-xft-scalar.metrics.json": {
+      "bytes": 505,
+      "sha256": "bfe1e48216c29d89655255b27e2262bbd7c55f725af5107987a258a3bcd666f4"
+    },
+    "process-costs/4-xtext.jsonl": {
+      "bytes": 6422,
+      "sha256": "3411dec2950649af869990b980b185aa42ebbf8f2642e239f17cb68ecffd7292"
+    },
+    "process-costs/4-xtext.metrics.json": {
+      "bytes": 507,
+      "sha256": "795cb4d4256820265818d504eb4c7d1d0a79eb2ead8234abee3d9e52dfa736ca"
+    },
+    "process-costs/evidence.json": {
+      "bytes": 102694,
+      "sha256": "42b71732155c8d013a563f7bce9c71cee1e0d96de04237effe922595c277d1b0"
+    },
+    "process-costs/large-parent-direct.jsonl": {
+      "bytes": 8101,
+      "sha256": "5247774472bc1dc3793619b5d930bdb0a2fae15bda0fe14a2174349455e3e6e3"
+    },
+    "process-costs/large-parent-isolated.jsonl": {
+      "bytes": 8100,
+      "sha256": "97e9c797f9e98ae6c2988c6d520c7ccb0296fca7fb8eaeb6d36047ba8dbc2051"
+    },
+    "process-costs/large-parent-isolated.metrics.json": {
+      "bytes": 505,
+      "sha256": "d05a92dd1176981f4728cbd77030a2816e4c1d803fdcb91678c431c46d301444"
+    },
+    "process-costs/true-control.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "process-costs/true-control.metrics.json": {
+      "bytes": 503,
+      "sha256": "3a7c49d85b2c39377ed5b6bd3daf8da8fc372ecb843a7d9ea438a9e994c6e86c"
+    },
+    "process-costs.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout-baseline/atspi-launcher.log": {
+      "bytes": 311,
+      "sha256": "b310168668fbaecd71aba9bccdf1d333d019e5b543bb373a32d5a9997c2d27b0"
+    },
+    "timeout-baseline/evidence.json": {
+      "bytes": 1306,
+      "sha256": "54f435f06ac5a35d35ea8660689ea818c61be8fe89b4a9c2696f15cf2a024f49"
+    },
+    "timeout-baseline/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout-baseline.log": {
+      "bytes": 616,
+      "sha256": "f70666947a0fc34b1132c7c35e7a9852058b65a3f762fb025f50d88707151631"
+    },
+    "timeout-current/atspi-launcher.log": {
+      "bytes": 311,
+      "sha256": "d3e835108f2606791afd37f8c2eaf9bde9ec49932d0071647330a8d35afe16c3"
+    },
+    "timeout-current/evidence.json": {
+      "bytes": 1479,
+      "sha256": "c2105f1e161fed0d82582053b52c5fcce2a3038086928a37fb51fd0cef3db0f0"
+    },
+    "timeout-current/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout-current.log": {
+      "bytes": 150,
+      "sha256": "3b64cfae50e27892d9487970a88560d12d0ccf4a43311f7bee253947d4f94b2b"
+    },
+    "unicode-scale/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "0856eb4fa7d36c405f10076f79eb5bbe2b43b2b885037a22aef74ba21b73d067"
+    },
+    "unicode-scale/evidence.json": {
+      "bytes": 38439,
+      "sha256": "9ed9094a93e40211936c03ed5ffb76e3c868c427f1ee67d193f9bd14b99b1947"
+    },
+    "unicode-scale/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unicode-scale-corrected/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "893809b77660daf2349c7c283fbbf90cc54f1f087a7288b9222642395a37f6c2"
+    },
+    "unicode-scale-corrected/evidence.json": {
+      "bytes": 6510,
+      "sha256": "0c69514c934f26f1e3ce388796e21c23e9530dbaa8290efebfdbe96f91f3af5d"
+    },
+    "unicode-scale-corrected/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unicode-scale-corrected/scale-1-4/FVWM-X-20261129-230629-Oyq5Fw.png": {
+      "bytes": 8190,
+      "sha256": "6130d249818c4048ab14cd40faf332533709ac96b869cb3f6912836cabe039b4"
+    },
+    "unicode-scale-corrected/scale-2-8/FVWM-X-20261129-230629-e1DQhT.png": {
+      "bytes": 14948,
+      "sha256": "dd48e16513ea0fdb99ad4ffe472aa6a94e019ba13b68a2e0e532a8c83c5768d0"
+    },
+    "unicode-scale-corrected/scale-3-4/FVWM-X-20261129-230629-AvH4v0.png": {
+      "bytes": 8401,
+      "sha256": "fce41645f16ea50f1bd36ffbd6cca122e2b2187c157bb0290ea3afc1492b3722"
+    },
+    "unicode-scale-corrected.log": {
+      "bytes": 151,
+      "sha256": "338726701824e49f94a89c48129ee6a5b17b05adc4144a354f66f01e6b5db61c"
+    },
+    "unicode-scale.log": {
+      "bytes": 742,
+      "sha256": "7c3f31c53f16f5e26ca977778569763d1e3010bcef696433fca4323a7b8b8bd7"
+    }
+  },
+  "retention": {
+    "status": "guest capture verified against inventory",
+    "files": 308,
+    "qualification_bytes": 19414842,
+    "cap_bytes": 31457280,
+    "owned_lab_state": "exited; running=false; preserved"
+  },
+  "final_source_sha256": {
+    "tests/live_x/form_atspi_live.py": "b2a97742cf693ed3df46b97d693cac620e3a8cf09e9a899a0dfe083175583687",
+    "tests/live_x/form_text_workload_live.py": "f444d2cf49f5378c64ab56fb39a6cb41f6c8382b00aac053c23e99a66ec4bd4f",
+    "tests/live_x/text_flocale_live.py": "071e6a58df91e2c3ef5afcbc0ac1a0283090d16fbfbf1268d3a968d3936f7660",
+    "tests/text_eval/flocale_x.c": "10395b51ae0addb308c547c48fde4f37aae9349468604d96c9c82909659ee37c",
+    "tests/text_eval/measure.c": "d8d0ff555779fef8b22f358396475dad2ca595b0d0c2bc63466e5f531dac90e7",
+    "tests/text_eval/sample.py": "6dad8324090659e9c694b51dc8c3b9b8ac642103c47855f9089034c71c531507",
+    "tests/text_eval/costs.py": "583447c7286fadb84553137aae968651babd6b07b252324769f0b1a4142efca9"
+  }
+}

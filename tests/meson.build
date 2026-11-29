@@ -5124,3 +5124,13 @@ workspace_docking_policy_test = executable(
     c_args: ['-UNDEBUG'],
 )
 test('workspace-docking-policy', workspace_docking_policy_test)
+
+# Exact production text baseline for TEXT-01; evaluation only, not installed.
+if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+    text_flocale_probe = executable(
+        'text-flocale-x', 'text_eval/flocale_x.c',
+        include_directories: includedirs,
+        dependencies: all_found_deps,
+        link_with: libfvwm3,
+    )
+endif

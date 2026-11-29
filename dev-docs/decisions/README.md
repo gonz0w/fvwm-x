@@ -251,3 +251,5 @@ separate; the former public-helper output decision is still deferred.
 - [Fixed session providers and power requests](SESSION-POWER-PROVIDERS-2026-10-29.md): shared policy, confirmation identity and unconfirmed locker/suspend boundaries.
 
 - [Script selection owner and requestor checkpoint](SCRIPT-SELECTION-2026-10-31.md) — finite staged #22 scope and shared qualification.
+
+- [Current text index and matching policy](TEXT-INDEX-POLICY-2026-11-29.md): byte/scalar/assistive boundaries and outstanding grapheme/run adoption.

@@ -1362,3 +1362,8 @@ and after final unlock/Stop processing, followed by owned configuration strings.
 Event's [action storage](../modules/FvwmEvent/FvwmEvent.c) stays live through
 shutdown dispatch and then retires. These local helpers introduce no shared
 teardown authority. [Actual-module ownership evidence](verification/VERIFICATION-2026-10-26-M5-MODULE-LIFECYCLE.md).
+
+Text qualification uses an [exact Flocale probe](../tests/text_eval/flocale_x.c),
+[actual Form workload](../tests/live_x/form_text_workload_live.py) and the
+[current index policy](decisions/TEXT-INDEX-POLICY-2026-11-29.md). These evaluate
+the existing engine; shared grapheme/shaping adoption remains under #54.

@@ -1,0 +1,2561 @@
+{
+  "owners": [
+    54,
+    57
+  ],
+  "base": "00be449b4be0e8516395370e5428cf5509913c64",
+  "status": "IME correction passed focused checkpoint; full issue contracts open",
+  "runs": {
+    "focused": {
+      "status": "passed diagnostic",
+      "locale": "C.UTF-8",
+      "input_method": "@im=fcitx",
+      "provider": "fcitx5/Hangul",
+      "style": "root (UseOnTheSpot=False)",
+      "input": "XTest press/release",
+      "target": "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+      "mode": "form",
+      "instrumented": true,
+      "keys": [
+        {
+          "keysym": 97,
+          "keycode": 38,
+          "monotonic": 150769.508831586
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150769.912387044
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150770.068923544
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150770.255695961
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150770.411716086
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 150770.932355003
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150771.338513087
+        }
+      ],
+      "observations": [
+        {
+          "lookup_barrier": {
+            "seq": 36,
+            "event": "lookup_exit",
+            "monotonic_ns": 150769510724461,
+            "clock_ok": true,
+            "concurrent_skips": 0,
+            "bytes": 1,
+            "status": 4,
+            "hex": "61",
+            "hex_truncated": false,
+            "key": 97,
+            "keycode": 38,
+            "state": 0,
+            "send_event": 0,
+            "serial": 15270121,
+            "time": 150769508
+          }
+        },
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        },
+        {
+          "lookup_barrier": {
+            "seq": 126,
+            "event": "lookup_exit",
+            "monotonic_ns": 150770933158961,
+            "clock_ok": true,
+            "concurrent_skips": 0,
+            "bytes": 1,
+            "status": 4,
+            "hex": "7a",
+            "hex_truncated": false,
+            "key": 122,
+            "keycode": 52,
+            "state": 0,
+            "send_event": 0,
+            "serial": 25624967,
+            "time": 150770931
+          }
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "hide discards pending Hangul"
+        }
+      ],
+      "qualification": "instrumented withdrawal diagnostic",
+      "key_cadence_seconds": 0.15,
+      "observer_settle_seconds": 0.25,
+      "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+      "preedit_paint": "not verified",
+      "scenario": "withdraw-only",
+      "pending_settle_seconds": 0.25,
+      "target_sha256": "20993253503f5ec11240e7ab7f5c083969a3f4a38031f39e55f14cfdf62f96c6",
+      "shim_sha256": "d46acdd12ec2b7913aec3a4f42c0a2a24100339a88d3c145bc3b07f50d77993c",
+      "xtrace_sha256": "b19338d06e5ff224c81821f52a6d7b8ca57758c7aeff1a39c2705417bdf709a6",
+      "driver_sha256": "4da5853d4d202e51feb468ab7a1a60257a19d06662d453874740abe1a8422896",
+      "trace_source_sha256": "4748f9b0d7071643d27be07f1f53d46966baacf619e079ca59092a184c2c576c",
+      "reference_source_sha256": "5e9806f24bc6873d32b9cca7762be851cc3a3ddca8424b8faeaed051e02da049",
+      "provider_version": "5.1.7",
+      "provider_binary_sha256": "54831c9b60dd8f3933e0dc0907a0f2f99c6c8b7dd98da0fbfcc0d88f58a32a49",
+      "display": ":0",
+      "proxy_wrapper": {
+        "path": "/usr/bin/xtrace",
+        "real_display": ":0",
+        "fake_display": ":120",
+        "argv": [
+          "/usr/bin/xtrace",
+          "-n",
+          "-s",
+          "-d",
+          ":0",
+          "-D",
+          ":120",
+          "-o",
+          "/tmp/ime-protocol/focused/xtrace.log",
+          "--",
+          "/usr/bin/env",
+          "LD_PRELOAD=/tmp/ime-tools/xim_protocol_trace.so",
+          "FVWM_XIM_TRACE_FILE=/tmp/ime-protocol/focused/xim-trace.jsonl",
+          "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+          "10",
+          "7",
+          "/dev/null",
+          "0",
+          "0",
+          "FormImeIsolation"
+        ],
+        "wire_log_limit_bytes": 16777216,
+        "display_allocation": "first absent socket/lock; xtrace bind owns reservation, races fail"
+      },
+      "current_case": "hide discards pending Hangul",
+      "phases": [
+        {
+          "phase": "ASCII control",
+          "monotonic": 150769.504720252,
+          "last_trace_seq": 21,
+          "wire_bytes": 243634
+        },
+        {
+          "phase": "hide discards pending Hangul",
+          "monotonic": 150770.221724878,
+          "last_trace_seq": 68,
+          "wire_bytes": 317561
+        }
+      ],
+      "provider_active": {
+        "status": "2",
+        "engine": "hangul"
+      },
+      "withdrawal_phases": [
+        {
+          "phase": "before UnMap request",
+          "monotonic": 150770.817789086,
+          "last_trace_seq": 84
+        },
+        {
+          "phase": "before Map request",
+          "monotonic": 150770.874237336,
+          "last_trace_seq": 94
+        },
+        {
+          "phase": "after remap",
+          "monotonic": 150770.926649878,
+          "last_trace_seq": 110
+        }
+      ],
+      "process_status_before_cleanup": {
+        "Xvfb": null,
+        "ime-bus": null,
+        "fcitx": null,
+        "form": null
+      },
+      "process_status_after_cleanup": {
+        "Xvfb": 0,
+        "ime-bus": 0,
+        "fcitx": 0,
+        "form": -15
+      },
+      "module_exit": {
+        "returncode": -15,
+        "forced_kill": false,
+        "observed_process": "xtrace",
+        "clean": null,
+        "target_exit": "not directly observed under proxy"
+      },
+      "wire_log": {
+        "present": true,
+        "bytes": 343525,
+        "limit_bytes": 16777216
+      }
+    },
+    "full": {
+      "status": "failed",
+      "locale": "C.UTF-8",
+      "input_method": "@im=fcitx",
+      "provider": "fcitx5/Hangul",
+      "style": "root (UseOnTheSpot=False)",
+      "input": "XTest press/release",
+      "target": "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+      "mode": "form",
+      "instrumented": true,
+      "keys": [
+        {
+          "keysym": 97,
+          "keycode": 38,
+          "monotonic": 150771.707294003
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150772.115186087
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150772.266957712
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150772.460411712
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150772.616021796
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 150772.768329546
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150773.176989546
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150773.331853004
+        },
+        {
+          "keysym": 65289,
+          "keycode": 23,
+          "monotonic": 150773.488078546
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150773.651673671
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150773.807682088
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 150773.958894296
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150774.372121255
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150774.530995422
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150774.854831338
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150775.011140047
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 150775.16820288
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150775.572320505
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150775.728877672
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150775.893151422
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150776.047787672
+        },
+        {
+          "keysym": 65288,
+          "keycode": 22,
+          "monotonic": 150776.199789964
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 150776.352584922
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150776.759493173
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150776.918153381
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150777.082532923
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150777.235199173
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150777.388873465
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 150777.546991506
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150777.953678006
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150778.108947382
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150778.273742173
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150778.428151382
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 150778.85229009
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150779.260948465
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150779.420053924
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150779.590717924
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150779.747947632
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 150780.008312174
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150780.416494466
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150780.578144091
+        },
+        {
+          "keysym": 97,
+          "keycode": 38,
+          "monotonic": 150780.736415258
+        },
+        {
+          "keysym": 98,
+          "keycode": 56,
+          "monotonic": 150780.891329716
+        },
+        {
+          "keysym": 99,
+          "keycode": 54,
+          "monotonic": 150781.04782455
+        },
+        {
+          "keysym": 100,
+          "keycode": 40,
+          "monotonic": 150781.206409675
+        },
+        {
+          "keysym": 101,
+          "keycode": 26,
+          "monotonic": 150781.361605466
+        },
+        {
+          "keysym": 102,
+          "keycode": 41,
+          "monotonic": 150781.516567883
+        },
+        {
+          "keysym": 103,
+          "keycode": 42,
+          "monotonic": 150781.673344092
+        },
+        {
+          "keysym": 104,
+          "keycode": 43,
+          "monotonic": 150781.82886855
+        },
+        {
+          "keysym": 105,
+          "keycode": 31,
+          "monotonic": 150781.9872328
+        },
+        {
+          "keysym": 106,
+          "keycode": 44,
+          "monotonic": 150782.143436467
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150782.302262009
+        },
+        {
+          "keysym": 108,
+          "keycode": 46,
+          "monotonic": 150782.457765134
+        },
+        {
+          "keysym": 109,
+          "keycode": 58,
+          "monotonic": 150782.613833425
+        },
+        {
+          "keysym": 110,
+          "keycode": 57,
+          "monotonic": 150782.771279342
+        },
+        {
+          "keysym": 111,
+          "keycode": 32,
+          "monotonic": 150782.927161926
+        },
+        {
+          "keysym": 112,
+          "keycode": 33,
+          "monotonic": 150783.086580717
+        },
+        {
+          "keysym": 113,
+          "keycode": 24,
+          "monotonic": 150783.242008342
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150783.397187176
+        },
+        {
+          "keysym": 115,
+          "keycode": 39,
+          "monotonic": 150783.554814342
+        },
+        {
+          "keysym": 116,
+          "keycode": 28,
+          "monotonic": 150783.714582843
+        },
+        {
+          "keysym": 117,
+          "keycode": 30,
+          "monotonic": 150783.872632634
+        },
+        {
+          "keysym": 118,
+          "keycode": 55,
+          "monotonic": 150784.028023384
+        },
+        {
+          "keysym": 119,
+          "keycode": 25,
+          "monotonic": 150784.183872843
+        },
+        {
+          "keysym": 120,
+          "keycode": 53,
+          "monotonic": 150784.34355226
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150784.512378468
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150784.66943551
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 150784.825121093
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150785.237530135
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 150785.403257427
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 150785.571078093
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 150785.728201802
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 150786.149473594
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 150786.556600594
+        }
+      ],
+      "observations": [
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        },
+        {
+          "expected": [
+            "가",
+            ""
+          ],
+          "actual": [
+            "가",
+            ""
+          ],
+          "actual_hex": [
+            "eab080",
+            ""
+          ],
+          "case": "Hangul Return commit"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after Tab owner transition"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after pointer owner transition"
+        },
+        {
+          "expected": [
+            "ㄱ",
+            ""
+          ],
+          "actual": [
+            "ㄱ",
+            ""
+          ],
+          "actual_hex": [
+            "e384b1",
+            ""
+          ],
+          "case": "Backspace edits pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "restart discards pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "focus loss discards pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "hide discards pending Hangul"
+        },
+        {
+          "expected": [
+            "abcdefghijklmnopqrstuvwx가",
+            ""
+          ],
+          "actual": [
+            "abcdefghijklmnopqrstuvwx가",
+            ""
+          ],
+          "actual_hex": [
+            "6162636465666768696a6b6c6d6e6f707172737475767778eab080",
+            ""
+          ],
+          "case": "long prefix and Hangul commit"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "provider loss discards pending Hangul"
+        }
+      ],
+      "qualification": "instrumented full-sequence diagnostic",
+      "key_cadence_seconds": 0.15,
+      "observer_settle_seconds": 0.25,
+      "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+      "preedit_paint": "not verified",
+      "target_sha256": "20993253503f5ec11240e7ab7f5c083969a3f4a38031f39e55f14cfdf62f96c6",
+      "shim_sha256": "d46acdd12ec2b7913aec3a4f42c0a2a24100339a88d3c145bc3b07f50d77993c",
+      "xtrace_sha256": "b19338d06e5ff224c81821f52a6d7b8ca57758c7aeff1a39c2705417bdf709a6",
+      "driver_sha256": "4da5853d4d202e51feb468ab7a1a60257a19d06662d453874740abe1a8422896",
+      "trace_source_sha256": "4748f9b0d7071643d27be07f1f53d46966baacf619e079ca59092a184c2c576c",
+      "reference_source_sha256": "5e9806f24bc6873d32b9cca7762be851cc3a3ddca8424b8faeaed051e02da049",
+      "provider_version": "5.1.7",
+      "provider_binary_sha256": "54831c9b60dd8f3933e0dc0907a0f2f99c6c8b7dd98da0fbfcc0d88f58a32a49",
+      "display": ":0",
+      "proxy_wrapper": {
+        "path": "/usr/bin/xtrace",
+        "real_display": ":0",
+        "fake_display": ":121",
+        "argv": [
+          "/usr/bin/xtrace",
+          "-n",
+          "-s",
+          "-d",
+          ":0",
+          "-D",
+          ":121",
+          "-o",
+          "/tmp/ime-protocol/full/xtrace.log",
+          "--",
+          "/usr/bin/env",
+          "LD_PRELOAD=/tmp/ime-tools/xim_protocol_trace.so",
+          "FVWM_XIM_TRACE_FILE=/tmp/ime-protocol/full/xim-trace.jsonl",
+          "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+          "10",
+          "7",
+          "/dev/null",
+          "0",
+          "0",
+          "FormImeIsolation"
+        ],
+        "wire_log_limit_bytes": 16777216,
+        "display_allocation": "first absent socket/lock; xtrace bind owns reservation, races fail"
+      },
+      "current_case": "provider loss discards pending Hangul",
+      "phases": [
+        {
+          "phase": "ASCII control",
+          "monotonic": 150771.703767253,
+          "last_trace_seq": 21,
+          "wire_bytes": 244334
+        },
+        {
+          "phase": "Hangul Return commit",
+          "monotonic": 150772.423626629,
+          "last_trace_seq": 68,
+          "wire_bytes": 317558
+        },
+        {
+          "phase": "Hangul after Tab owner transition",
+          "monotonic": 150773.331319463,
+          "last_trace_seq": 118,
+          "wire_bytes": 364311
+        },
+        {
+          "phase": "Hangul after pointer owner transition",
+          "monotonic": 150774.530148047,
+          "last_trace_seq": 196,
+          "wire_bytes": 396804
+        },
+        {
+          "phase": "Backspace edits pending Hangul",
+          "monotonic": 150775.727728797,
+          "last_trace_seq": 264,
+          "wire_bytes": 425324
+        },
+        {
+          "phase": "restart discards pending Hangul",
+          "monotonic": 150776.916872048,
+          "last_trace_seq": 336,
+          "wire_bytes": 453880
+        },
+        {
+          "phase": "focus loss discards pending Hangul",
+          "monotonic": 150778.107320173,
+          "last_trace_seq": 414,
+          "wire_bytes": 486813
+        },
+        {
+          "phase": "hide discards pending Hangul",
+          "monotonic": 150779.417958299,
+          "last_trace_seq": 484,
+          "wire_bytes": 512783
+        },
+        {
+          "phase": "long prefix and Hangul commit",
+          "monotonic": 150780.575491299,
+          "last_trace_seq": 586,
+          "wire_bytes": 547924
+        },
+        {
+          "phase": "provider loss discards pending Hangul",
+          "monotonic": 150785.398723968,
+          "last_trace_seq": 986,
+          "wire_bytes": 700038
+        }
+      ],
+      "provider_active": {
+        "status": "2",
+        "engine": "hangul"
+      },
+      "input_controls": [
+        {
+          "name": "first",
+          "window": 6291469,
+          "x": 10,
+          "y": 10,
+          "width": 90,
+          "height": 28,
+          "map_state": 2
+        },
+        {
+          "name": "second",
+          "window": 6291470,
+          "x": 10,
+          "y": 43,
+          "width": 90,
+          "height": 28,
+          "map_state": 2
+        }
+      ],
+      "pointer_events": [
+        {
+          "control": {
+            "name": "second",
+            "window": 6291470,
+            "x": 10,
+            "y": 43,
+            "width": 90,
+            "height": 28,
+            "map_state": 2
+          },
+          "root_x": 55,
+          "root_y": 57,
+          "monotonic": 150774.689459005
+        }
+      ],
+      "provider_teardown_returncode": 0,
+      "process_status_before_cleanup": {
+        "Xvfb": null,
+        "ime-bus": null,
+        "fcitx": 0,
+        "form": null
+      },
+      "process_status_after_cleanup": {
+        "Xvfb": 0,
+        "ime-bus": 0,
+        "fcitx": 0,
+        "form": -15
+      },
+      "module_exit": {
+        "returncode": -15,
+        "forced_kill": false,
+        "observed_process": "xtrace",
+        "clean": null,
+        "target_exit": "not directly observed under proxy"
+      },
+      "error": "xtrace wrapper did not exit cleanly",
+      "wire_log": {
+        "present": true,
+        "bytes": 717016,
+        "limit_bytes": 16777216
+      }
+    },
+    "passive-full": {
+      "status": "failed",
+      "locale": "C.UTF-8",
+      "input_method": "@im=fcitx",
+      "provider": "fcitx5/Hangul",
+      "style": "root (UseOnTheSpot=False)",
+      "input": "XTest press/release",
+      "target": "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+      "mode": "form",
+      "instrumented": true,
+      "target_preload": false,
+      "keys": [
+        {
+          "keysym": 97,
+          "keycode": 38,
+          "monotonic": 151103.325546238
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151103.733182363
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151103.884665364
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151104.068431114
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151104.224305697
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151104.38037578
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151104.782110197
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151104.936042406
+        },
+        {
+          "keysym": 65289,
+          "keycode": 23,
+          "monotonic": 151105.090836697
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151105.254473447
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151105.405514864
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151105.559198948
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151105.965460864
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151106.117521198
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151106.43626749
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151106.589819531
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151106.74054699
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151107.144284073
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151107.296112657
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151107.459018782
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151107.611387199
+        },
+        {
+          "keysym": 65288,
+          "keycode": 22,
+          "monotonic": 151107.764920699
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151107.91633974
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151108.323325157
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151108.476276241
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151108.641489907
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151108.796059658
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151108.948193991
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 151109.104230074
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151109.506567783
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151109.65759845
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151109.825585783
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151109.978531533
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 151110.394161825
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151110.796090075
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151110.947553284
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151111.111942575
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151111.264180117
+        }
+      ],
+      "observations": [
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        },
+        {
+          "expected": [
+            "가",
+            ""
+          ],
+          "actual": [
+            "가",
+            ""
+          ],
+          "actual_hex": [
+            "eab080",
+            ""
+          ],
+          "case": "Hangul Return commit"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after Tab owner transition"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after pointer owner transition"
+        },
+        {
+          "expected": [
+            "ㄱ",
+            ""
+          ],
+          "actual": [
+            "ㄱ",
+            ""
+          ],
+          "actual_hex": [
+            "e384b1",
+            ""
+          ],
+          "case": "Backspace edits pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "restart discards pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "focus loss discards pending Hangul"
+        }
+      ],
+      "qualification": "passive full-sequence diagnostic",
+      "key_cadence_seconds": 0.15,
+      "observer_settle_seconds": 0.25,
+      "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+      "preedit_paint": "not verified",
+      "target_sha256": "20993253503f5ec11240e7ab7f5c083969a3f4a38031f39e55f14cfdf62f96c6",
+      "record_helper_sha256": "e94d4b4c466ace7240af0c56699a8520bb170314a38cd6f456b5451abef1c108",
+      "driver_sha256": "ec1557aae94afc1acbf7c4b8ad3b4a4c1155e882cfab2ad84dd58186e922b33f",
+      "trace_source_sha256": "4748f9b0d7071643d27be07f1f53d46966baacf619e079ca59092a184c2c576c",
+      "reference_source_sha256": "5e9806f24bc6873d32b9cca7762be851cc3a3ddca8424b8faeaed051e02da049",
+      "provider_version": "5.1.7",
+      "provider_binary_sha256": "54831c9b60dd8f3933e0dc0907a0f2f99c6c8b7dd98da0fbfcc0d88f58a32a49",
+      "display": ":0",
+      "record_ready": {
+        "event": "ready",
+        "monotonic_ns": 151103255664280,
+        "version": [
+          1,
+          13
+        ],
+        "clients": "all",
+        "core_requests": [
+          18,
+          25
+        ],
+        "core_replies": [
+          20,
+          20
+        ],
+        "delivered_events": [
+          2,
+          35
+        ]
+      },
+      "current_case": "hide discards pending Hangul",
+      "phases": [
+        {
+          "phase": "ASCII control",
+          "monotonic": 151103.322055405,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 35874
+        },
+        {
+          "phase": "Hangul Return commit",
+          "monotonic": 151104.040393739,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 64904
+        },
+        {
+          "phase": "Hangul after Tab owner transition",
+          "monotonic": 151104.935956989,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 99940
+        },
+        {
+          "phase": "Hangul after pointer owner transition",
+          "monotonic": 151106.11747549,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 155259
+        },
+        {
+          "phase": "Backspace edits pending Hangul",
+          "monotonic": 151107.296065282,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 202133
+        },
+        {
+          "phase": "restart discards pending Hangul",
+          "monotonic": 151108.476224157,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 253048
+        },
+        {
+          "phase": "focus loss discards pending Hangul",
+          "monotonic": 151109.6575447,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 307110
+        },
+        {
+          "phase": "hide discards pending Hangul",
+          "monotonic": 151110.947492909,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 354764
+        }
+      ],
+      "provider_active": {
+        "status": "2",
+        "engine": "hangul"
+      },
+      "input_controls": [
+        {
+          "name": "first",
+          "window": 10485773,
+          "x": 10,
+          "y": 10,
+          "width": 90,
+          "height": 28,
+          "map_state": 2
+        },
+        {
+          "name": "second",
+          "window": 10485774,
+          "x": 10,
+          "y": 43,
+          "width": 90,
+          "height": 28,
+          "map_state": 2
+        }
+      ],
+      "pointer_events": [
+        {
+          "control": {
+            "name": "second",
+            "window": 10485774,
+            "x": 10,
+            "y": 43,
+            "width": 90,
+            "height": 28,
+            "map_state": 2
+          },
+          "root_x": 55,
+          "root_y": 57,
+          "monotonic": 151106.273890615
+        }
+      ],
+      "failure_monotonic": 151114.472226994,
+      "error": "HarnessError: deadline expired while waiting for remapped target",
+      "stall_processes": {
+        "Xvfb": {
+          "pid": 268,
+          "returncode": null,
+          "status": "Name:\tXvfb\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t268\nNgid:\t0\nPid:\t268\nPPid:\t266\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nNStgid:\t268\nNSpid:\t268\nNSpgid:\t268\nNSsid:\t268\nKthread:\t0\nVmPeak:\t  247352 kB\nVmSize:\t  199820 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   62772 kB\nVmRSS:\t   62772 kB\nRssAnon:\t   14328 kB\nRssFile:\t   48444 kB\nRssShmem:\t       0 kB\nVmData:\t    8304 kB\nVmStk:\t     132 kB\nVmExe:\t    2068 kB\nVmLib:\t  178260 kB\nVmPTE:\t     300 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/31727\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t00000000418064ef\nCapInh:\t0000000000000000\nCapPrm:\t00000000a80425fb\nCapEff:\t00000000a80425fb\nCapBnd:\t00000000a80425fb\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3ffff\nCpus_allowed_list:\t0-17\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1036\nnonvoluntary_ctxt_switches:\t0\n",
+          "wchan": "do_epoll_wait",
+          "stack": "unavailable: [Errno 13] Permission denied"
+        },
+        "ime-bus": {
+          "pid": 271,
+          "returncode": null,
+          "status": "Name:\tdbus-daemon\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t271\nNgid:\t0\nPid:\t271\nPPid:\t266\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nNStgid:\t271\nNSpid:\t271\nNSpgid:\t271\nNSsid:\t271\nKthread:\t0\nVmPeak:\t    9452 kB\nVmSize:\t    9360 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    4248 kB\nVmRSS:\t    4248 kB\nRssAnon:\t     420 kB\nRssFile:\t    3828 kB\nRssShmem:\t       0 kB\nVmData:\t     384 kB\nVmStk:\t     132 kB\nVmExe:\t     208 kB\nVmLib:\t    7024 kB\nVmPTE:\t      56 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/31727\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000004001\nCapInh:\t0000000000000000\nCapPrm:\t00000000a80425fb\nCapEff:\t00000000a80425fb\nCapBnd:\t00000000a80425fb\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3ffff\nCpus_allowed_list:\t0-17\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t315\nnonvoluntary_ctxt_switches:\t0\n",
+          "wchan": "do_epoll_wait",
+          "stack": "unavailable: [Errno 13] Permission denied"
+        },
+        "fcitx": {
+          "pid": 272,
+          "returncode": null,
+          "status": "Name:\tfcitx5\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t272\nNgid:\t0\nPid:\t272\nPPid:\t266\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nNStgid:\t272\nNSpid:\t272\nNSpgid:\t272\nNSsid:\t272\nKthread:\t0\nVmPeak:\t  249380 kB\nVmSize:\t  194656 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   22088 kB\nVmRSS:\t   22088 kB\nRssAnon:\t    4968 kB\nRssFile:\t   17120 kB\nRssShmem:\t       0 kB\nVmData:\t   28916 kB\nVmStk:\t     288 kB\nVmExe:\t     296 kB\nVmLib:\t   25132 kB\nVmPTE:\t     140 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/31727\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000008403800\nSigCgt:\t0000000107b1c6ff\nCapInh:\t0000000000000000\nCapPrm:\t00000000a80425fb\nCapEff:\t00000000a80425fb\nCapBnd:\t00000000a80425fb\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3ffff\nCpus_allowed_list:\t0-17\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t847\nnonvoluntary_ctxt_switches:\t0\n",
+          "wchan": "do_epoll_wait",
+          "stack": "unavailable: [Errno 13] Permission denied"
+        },
+        "xrecord": {
+          "pid": 283,
+          "returncode": null,
+          "status": "Name:\txim_record\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t283\nNgid:\t0\nPid:\t283\nPPid:\t266\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nNStgid:\t283\nNSpid:\t283\nNSpgid:\t283\nNSsid:\t283\nKthread:\t0\nVmPeak:\t    4888 kB\nVmSize:\t    4888 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    2460 kB\nVmRSS:\t    2460 kB\nRssAnon:\t     292 kB\nRssFile:\t    2168 kB\nRssShmem:\t       0 kB\nVmData:\t     272 kB\nVmStk:\t     132 kB\nVmExe:\t      12 kB\nVmLib:\t    3508 kB\nVmPTE:\t      44 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/31727\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000004002\nCapInh:\t0000000000000000\nCapPrm:\t00000000a80425fb\nCapEff:\t00000000a80425fb\nCapBnd:\t00000000a80425fb\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3ffff\nCpus_allowed_list:\t0-17\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t665\nnonvoluntary_ctxt_switches:\t0\n",
+          "wchan": "do_sys_poll",
+          "stack": "unavailable: [Errno 13] Permission denied"
+        },
+        "form": {
+          "pid": 284,
+          "returncode": null,
+          "status": "Name:\tFvwmForm\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t284\nNgid:\t0\nPid:\t284\nPPid:\t266\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nNStgid:\t284\nNSpid:\t284\nNSpgid:\t284\nNSsid:\t284\nKthread:\t0\nVmPeak:\t  153964 kB\nVmSize:\t   88528 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    6320 kB\nVmRSS:\t    6320 kB\nRssAnon:\t     896 kB\nRssFile:\t    5424 kB\nRssShmem:\t       0 kB\nVmData:\t    9080 kB\nVmStk:\t     132 kB\nVmExe:\t     476 kB\nVmLib:\t    9796 kB\nVmPTE:\t      72 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/31727\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000100005002\nCapInh:\t0000000000000000\nCapPrm:\t00000000a80425fb\nCapEff:\t00000000a80425fb\nCapBnd:\t00000000a80425fb\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3ffff\nCpus_allowed_list:\t0-17\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t394\nnonvoluntary_ctxt_switches:\t0\n",
+          "wchan": "do_sys_poll",
+          "stack": "unavailable: [Errno 13] Permission denied"
+        }
+      },
+      "process_status_before_cleanup": {
+        "Xvfb": null,
+        "ime-bus": null,
+        "fcitx": null,
+        "xrecord": null,
+        "form": null
+      },
+      "process_status_after_cleanup": {
+        "Xvfb": 0,
+        "ime-bus": 0,
+        "fcitx": 0,
+        "xrecord": 0,
+        "form": -9
+      },
+      "module_exit": {
+        "returncode": -9,
+        "forced_kill": true,
+        "observed_process": "Form",
+        "clean": false,
+        "target_exit": "directly observed",
+        "intentional_proxy_sigterm": false
+      },
+      "record_log": {
+        "present": true,
+        "bytes": 380915,
+        "limit_bytes": 16777216,
+        "observer_returncode": 0,
+        "complete_end_of_data": true
+      }
+    },
+    "fixed-clean": {
+      "status": "passed acceptance",
+      "locale": "C.UTF-8",
+      "input_method": "@im=fcitx",
+      "provider": "fcitx5/Hangul",
+      "style": "root (UseOnTheSpot=False)",
+      "input": "XTest press/release",
+      "target": "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+      "mode": "form",
+      "instrumented": false,
+      "target_preload": false,
+      "keys": [
+        {
+          "keysym": 97,
+          "keycode": 38,
+          "monotonic": 151269.269388023
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151269.67316094
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151269.824246315
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151270.007861315
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151270.15922494
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151270.310743773
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151270.715188607
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151270.866555399
+        },
+        {
+          "keysym": 65289,
+          "keycode": 23,
+          "monotonic": 151271.02161744
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151271.186756065
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151271.340244149
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151271.492203732
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151271.900337316
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151272.054619607
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151272.375506899
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151272.526924066
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151272.679096191
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151273.086659025
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151273.24209565
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151273.405206108
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151273.559229942
+        },
+        {
+          "keysym": 65288,
+          "keycode": 22,
+          "monotonic": 151273.714239483
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151273.8668784
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151274.273742608
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151274.428412192
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151274.591557567
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151274.742290483
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151274.896739609
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 151275.055387942
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151275.4587029
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151275.614266109
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151275.779727901
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151275.931659526
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 151276.347757901
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151276.754174068
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151276.906833859
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151277.070683193
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151277.22147286
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 151277.482728026
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151277.890861527
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151278.042360777
+        },
+        {
+          "keysym": 97,
+          "keycode": 38,
+          "monotonic": 151278.198103735
+        },
+        {
+          "keysym": 98,
+          "keycode": 56,
+          "monotonic": 151278.351810985
+        },
+        {
+          "keysym": 99,
+          "keycode": 54,
+          "monotonic": 151278.507196194
+        },
+        {
+          "keysym": 100,
+          "keycode": 40,
+          "monotonic": 151278.658510194
+        },
+        {
+          "keysym": 101,
+          "keycode": 26,
+          "monotonic": 151278.80973936
+        },
+        {
+          "keysym": 102,
+          "keycode": 41,
+          "monotonic": 151278.96114011
+        },
+        {
+          "keysym": 103,
+          "keycode": 42,
+          "monotonic": 151279.113417944
+        },
+        {
+          "keysym": 104,
+          "keycode": 43,
+          "monotonic": 151279.267142861
+        },
+        {
+          "keysym": 105,
+          "keycode": 31,
+          "monotonic": 151279.418541569
+        },
+        {
+          "keysym": 106,
+          "keycode": 44,
+          "monotonic": 151279.569442027
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151279.723959153
+        },
+        {
+          "keysym": 108,
+          "keycode": 46,
+          "monotonic": 151279.878862361
+        },
+        {
+          "keysym": 109,
+          "keycode": 58,
+          "monotonic": 151280.035135653
+        },
+        {
+          "keysym": 110,
+          "keycode": 57,
+          "monotonic": 151280.190823278
+        },
+        {
+          "keysym": 111,
+          "keycode": 32,
+          "monotonic": 151280.346343653
+        },
+        {
+          "keysym": 112,
+          "keycode": 33,
+          "monotonic": 151280.497702986
+        },
+        {
+          "keysym": 113,
+          "keycode": 24,
+          "monotonic": 151280.649862153
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151280.806123695
+        },
+        {
+          "keysym": 115,
+          "keycode": 39,
+          "monotonic": 151280.957294111
+        },
+        {
+          "keysym": 116,
+          "keycode": 28,
+          "monotonic": 151281.111442195
+        },
+        {
+          "keysym": 117,
+          "keycode": 30,
+          "monotonic": 151281.266375945
+        },
+        {
+          "keysym": 118,
+          "keycode": 55,
+          "monotonic": 151281.417523195
+        },
+        {
+          "keysym": 119,
+          "keycode": 25,
+          "monotonic": 151281.570498528
+        },
+        {
+          "keysym": 120,
+          "keycode": 53,
+          "monotonic": 151281.721195487
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151281.884467195
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151282.037791237
+        },
+        {
+          "keysym": 65293,
+          "keycode": 36,
+          "monotonic": 151282.191298154
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151282.600059321
+        },
+        {
+          "keysym": 65480,
+          "keycode": 95,
+          "monotonic": 151282.752472529
+        },
+        {
+          "keysym": 114,
+          "keycode": 27,
+          "monotonic": 151282.913284946
+        },
+        {
+          "keysym": 107,
+          "keycode": 45,
+          "monotonic": 151283.066901821
+        },
+        {
+          "keysym": 122,
+          "keycode": 52,
+          "monotonic": 151283.491440571
+        },
+        {
+          "keysym": 65481,
+          "keycode": 96,
+          "monotonic": 151283.897327696
+        }
+      ],
+      "observations": [
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        },
+        {
+          "expected": [
+            "가",
+            ""
+          ],
+          "actual": [
+            "가",
+            ""
+          ],
+          "actual_hex": [
+            "eab080",
+            ""
+          ],
+          "case": "Hangul Return commit"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after Tab owner transition"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after pointer owner transition"
+        },
+        {
+          "expected": [
+            "ㄱ",
+            ""
+          ],
+          "actual": [
+            "ㄱ",
+            ""
+          ],
+          "actual_hex": [
+            "e384b1",
+            ""
+          ],
+          "case": "Backspace edits pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "restart discards pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "focus loss discards pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "hide discards pending Hangul"
+        },
+        {
+          "expected": [
+            "abcdefghijklmnopqrstuvwx가",
+            ""
+          ],
+          "actual": [
+            "abcdefghijklmnopqrstuvwx가",
+            ""
+          ],
+          "actual_hex": [
+            "6162636465666768696a6b6c6d6e6f707172737475767778eab080",
+            ""
+          ],
+          "case": "long prefix and Hangul commit"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "provider loss discards pending Hangul"
+        }
+      ],
+      "qualification": "uninstrumented committed values",
+      "key_cadence_seconds": 0.15,
+      "observer_settle_seconds": 0.25,
+      "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+      "preedit_paint": "not verified",
+      "target_sha256": "c17e9b57c5f000035b0912d36dd35123dd692d2b68a2a4b661fb9c22acbabf5b",
+      "driver_sha256": "ec1557aae94afc1acbf7c4b8ad3b4a4c1155e882cfab2ad84dd58186e922b33f",
+      "trace_source_sha256": "4748f9b0d7071643d27be07f1f53d46966baacf619e079ca59092a184c2c576c",
+      "reference_source_sha256": "5e9806f24bc6873d32b9cca7762be851cc3a3ddca8424b8faeaed051e02da049",
+      "provider_version": "5.1.7",
+      "provider_binary_sha256": "54831c9b60dd8f3933e0dc0907a0f2f99c6c8b7dd98da0fbfcc0d88f58a32a49",
+      "display": ":0",
+      "current_case": "provider loss discards pending Hangul",
+      "phases": [
+        {
+          "phase": "ASCII control",
+          "monotonic": 151269.265590064,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "Hangul Return commit",
+          "monotonic": 151269.975983731,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "Hangul after Tab owner transition",
+          "monotonic": 151270.866480982,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "Hangul after pointer owner transition",
+          "monotonic": 151272.054551816,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "Backspace edits pending Hangul",
+          "monotonic": 151273.242026483,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "restart discards pending Hangul",
+          "monotonic": 151274.42834665,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "focus loss discards pending Hangul",
+          "monotonic": 151275.614195401,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "hide discards pending Hangul",
+          "monotonic": 151276.906756568,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "long prefix and Hangul commit",
+          "monotonic": 151278.042281443,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        },
+        {
+          "phase": "provider loss discards pending Hangul",
+          "monotonic": 151282.752403696,
+          "last_trace_seq": 0,
+          "wire_bytes": 0,
+          "record_bytes": 0
+        }
+      ],
+      "provider_active": {
+        "status": "2",
+        "engine": "hangul"
+      },
+      "input_controls": [
+        {
+          "name": "first",
+          "window": 6291469,
+          "x": 10,
+          "y": 10,
+          "width": 90,
+          "height": 28,
+          "map_state": 2
+        },
+        {
+          "name": "second",
+          "window": 6291470,
+          "x": 10,
+          "y": 43,
+          "width": 90,
+          "height": 28,
+          "map_state": 2
+        }
+      ],
+      "pointer_events": [
+        {
+          "control": {
+            "name": "second",
+            "window": 6291470,
+            "x": 10,
+            "y": 43,
+            "width": 90,
+            "height": 28,
+            "map_state": 2
+          },
+          "root_x": 55,
+          "root_y": 57,
+          "monotonic": 151272.213821941
+        }
+      ],
+      "provider_teardown_returncode": 0,
+      "process_status_before_cleanup": {
+        "Xvfb": null,
+        "ime-bus": null,
+        "fcitx": 0,
+        "form": null
+      },
+      "process_status_after_cleanup": {
+        "Xvfb": 0,
+        "ime-bus": 0,
+        "fcitx": 0,
+        "form": 0
+      },
+      "module_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "observed_process": "Form",
+        "clean": true,
+        "target_exit": "directly observed",
+        "intentional_proxy_sigterm": false
+      }
+    }
+  },
+  "regressions": {
+    "compose": 0,
+    "editable": 0,
+    "atspi": 0
+  },
+  "final_binary_sha256": "f31efd1ad8d72bbb8b9b75041560543dcb23d742f18bbe5de56a2646c694ac2c",
+  "executed_binary_sha256": "c17e9b57c5f000035b0912d36dd35123dd692d2b68a2a4b661fb9c22acbabf5b",
+  "final_delta": "Only TimerHandler gains synchronous form_accessibility_ui_hide before withdrawal; no-timer acceptance reused for unchanged executed paths. Direct queued-timeout-client coverage pending.",
+  "inventory": [
+    {
+      "path": "FvwmForm.1",
+      "bytes": 66918,
+      "sha256": "794549cadeca2011d1b54d7b35abbbbecf26e035ad17381922ca418013ac9dd4"
+    },
+    {
+      "path": "accepted-before-timer-delta-FvwmForm",
+      "bytes": 2032592,
+      "sha256": "c17e9b57c5f000035b0912d36dd35123dd692d2b68a2a4b661fb9c22acbabf5b"
+    },
+    {
+      "path": "atspi/atspi-launcher.log",
+      "bytes": 314,
+      "sha256": "68e7513555b8f3253a5a3a606a71a65ea87927f15ed674b8bca986e061408601"
+    },
+    {
+      "path": "atspi/evidence.json",
+      "bytes": 4931,
+      "sha256": "461ce4e54e7386f7deee4d3dc0253afc2be124f52be7c7a14807b39de1f83e97"
+    },
+    {
+      "path": "atspi/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "atspi-run.log",
+      "bytes": 151,
+      "sha256": "c09b40c4a801cda06be566765eade5decd8f6c0566fb94ae2ef0bd0fe62fc4c4"
+    },
+    {
+      "path": "compose/evidence.json",
+      "bytes": 1798,
+      "sha256": "a9356a0f6a4604f9c59c5dafd297a715a7a1ce3f1f33e026c98aa30d3906d61e"
+    },
+    {
+      "path": "compose/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "compose-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "editable/editable/after-real-expose.ppm",
+      "bytes": 13874,
+      "sha256": "07bd0b69be75ed498385e77b61cdfa143bca23d92460ba5cbe3f1a35d2a7c681"
+    },
+    {
+      "path": "editable/editable/editable-evidence.json",
+      "bytes": 63737,
+      "sha256": "c7e6aa62d91cf785161dcd2bd3c3173e9272dcf0f2cda370785968963c025d81"
+    },
+    {
+      "path": "editable/editable/evidence.json",
+      "bytes": 805,
+      "sha256": "e30e403fde9af4a7d6f3ed2c50fbcc322dc30b8030247286872f2a4969ee29c6"
+    },
+    {
+      "path": "editable/editable/form-config.txt",
+      "bytes": 1045,
+      "sha256": "cbbdb580241afe0cdbba3073ae00848761ecdd2b70d6ace1c869f11fc8fb7d1c"
+    },
+    {
+      "path": "editable/editable/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "editable/editable/home-restored.ppm",
+      "bytes": 13874,
+      "sha256": "07bd0b69be75ed498385e77b61cdfa143bca23d92460ba5cbe3f1a35d2a7c681"
+    },
+    {
+      "path": "editable/editable/long-end.ppm",
+      "bytes": 13874,
+      "sha256": "6541ad1a8c3cc9fad3f5e094075b4af01de38d40f0a83be16a4fd5a666b6c580"
+    },
+    {
+      "path": "editable/editable/long-home.ppm",
+      "bytes": 13874,
+      "sha256": "07bd0b69be75ed498385e77b61cdfa143bca23d92460ba5cbe3f1a35d2a7c681"
+    },
+    {
+      "path": "editable/editable/neighbor-after.ppm",
+      "bytes": 13874,
+      "sha256": "9aab2924574ad44f31271b5a51fcdc72ee2c4098e337d140121151ab448bf2d6"
+    },
+    {
+      "path": "editable/editable/neighbor-before.ppm",
+      "bytes": 13874,
+      "sha256": "9aab2924574ad44f31271b5a51fcdc72ee2c4098e337d140121151ab448bf2d6"
+    },
+    {
+      "path": "editable/editable/paste-final-destination-after-expose.ppm",
+      "bytes": 13874,
+      "sha256": "19db1ed1b18be71942f90a748d42d0c77ff0f0e4149fcbf34ceeeae6a5c0878d"
+    },
+    {
+      "path": "editable/editable/paste-final-destination-before-expose.ppm",
+      "bytes": 13874,
+      "sha256": "19db1ed1b18be71942f90a748d42d0c77ff0f0e4149fcbf34ceeeae6a5c0878d"
+    },
+    {
+      "path": "editable/editable/paste-original-source-after-expose.ppm",
+      "bytes": 13874,
+      "sha256": "f56703d48e103a8db8c74dcca67f431cc6eb680a50789b522812bbc4b230f1a3"
+    },
+    {
+      "path": "editable/editable/paste-original-source-before-expose.ppm",
+      "bytes": 13874,
+      "sha256": "f56703d48e103a8db8c74dcca67f431cc6eb680a50789b522812bbc4b230f1a3"
+    },
+    {
+      "path": "editable/editable/pointer-first-boundary.ppm",
+      "bytes": 13874,
+      "sha256": "8faaec92193e9028152be3a0e5b146b0cd75491d370195e74540be10d15bcd1c"
+    },
+    {
+      "path": "editable/editable/pointer-multibyte-boundary.ppm",
+      "bytes": 13874,
+      "sha256": "aaffd6ebc5b31cf5d2ef24eb47ccbb4e8ce43c6e767679f9dd5c334c51635a4e"
+    },
+    {
+      "path": "editable/editable/pointer-scrolled-boundary.ppm",
+      "bytes": 13874,
+      "sha256": "aa60cccad9dafcb55c55c4996eeccddf0bd6bb3718692b8d1d0bd401c87e5172"
+    },
+    {
+      "path": "editable/editable/pointer-start-boundary.ppm",
+      "bytes": 13874,
+      "sha256": "bf7a40f9c0729132bb8475d694fbe6ef679867b79fd15255409b15cf5ea1792b"
+    },
+    {
+      "path": "editable/editable/reference-home.ppm",
+      "bytes": 13874,
+      "sha256": "07bd0b69be75ed498385e77b61cdfa143bca23d92460ba5cbe3f1a35d2a7c681"
+    },
+    {
+      "path": "editable/editable/xserver.log",
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    {
+      "path": "editable/evidence.json",
+      "bytes": 865,
+      "sha256": "01c976a085c5003239a8919f2acad70bf97fbca9dce80662a9d392c77366d524"
+    },
+    {
+      "path": "editable-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-build.log",
+      "bytes": 1189,
+      "sha256": "fde557c435797b0a0278c714646aa77b065cd0252987a7d01ae514307a0470fa"
+    },
+    {
+      "path": "final-sha256.txt",
+      "bytes": 2411,
+      "sha256": "a91cdf6f16784a5aa921259b905f35c324f41b977b14d008587a8a1f305f881f"
+    },
+    {
+      "path": "fix-build.log",
+      "bytes": 1899,
+      "sha256": "3d83b68801163c60707783101de894ab2402cafb636d2bbc9dd9ac0249c5e25c"
+    },
+    {
+      "path": "fix-policy.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fixed-clean/evidence.json",
+      "bytes": 13230,
+      "sha256": "6ee1ad6f4bf5db5ed199888b6c795323486ab50b546e4b3fd908246a7f0794d6"
+    },
+    {
+      "path": "fixed-clean/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "fixed-clean/fcitx.log",
+      "bytes": 35980,
+      "sha256": "029807fb1ac7ff0d7d4e08ca1134fde90c99584aed2f9c060d7a7d94fdfd6be3"
+    },
+    {
+      "path": "fixed-clean/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fixed-clean/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "90ce2f5b978f969b8fe5686015ce1db85d657b826bdcb3fc22b4dd46ec3c9abc"
+    },
+    {
+      "path": "fixed-clean/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "fixed-clean/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "fixed-clean-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused/evidence.json",
+      "bytes": 5365,
+      "sha256": "97d406255d46355870c88e26a14d84596549d357df48f8bbfc91914b09437694"
+    },
+    {
+      "path": "focused/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "focused/fcitx.log",
+      "bytes": 5678,
+      "sha256": "0ba3596f74f260836d288448cc95a8ebb445efe4ab2926e4859a8682fb31f03d"
+    },
+    {
+      "path": "focused/form.log",
+      "bytes": 100,
+      "sha256": "1fce29d98f4b7d5bcebb83c6aa9dd4360fb53007140c2c1f0bc8e3acd6e8c36e"
+    },
+    {
+      "path": "focused/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "2de4a2560b7f5662c52d03f6e9390b72e2357ed626f7cc0992c81a2de861bc95"
+    },
+    {
+      "path": "focused/xim-trace.jsonl",
+      "bytes": 50695,
+      "sha256": "e028d51dabdc6ab328d8a1cb59052e618bc259d4e21a4a3aaf7cc60efad4b49d"
+    },
+    {
+      "path": "focused/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "focused/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "focused/xtrace.log",
+      "bytes": 343525,
+      "sha256": "3cda2330c881b264f6f491727c96e86c5abbe88960c1335f96ca521756d1fd4a"
+    },
+    {
+      "path": "focused-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/evidence.json",
+      "bytes": 14065,
+      "sha256": "99ab1197d723e685314bcf59da3cb051c079cc76bbdaf6396b4c56453cb1409d"
+    },
+    {
+      "path": "full/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "full/fcitx.log",
+      "bytes": 35980,
+      "sha256": "e5782fd1e3407e8328e08db4b01a38b5b7b3ffe07eaf14de97b8c0e8bdfaa5cb"
+    },
+    {
+      "path": "full/form.log",
+      "bytes": 35,
+      "sha256": "5b7b917544a0bbd27a43f950174a0cfdcc8ef58805765478fb8ce44db10f161f"
+    },
+    {
+      "path": "full/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "683c56f9a16fa2b3fd671718ae91abf3e122a5c0f22d97c354d6ba096d440c7d"
+    },
+    {
+      "path": "full/xim-trace.jsonl",
+      "bytes": 372235,
+      "sha256": "4129ae0a395da4d5f33a920bb8b7719e9e30da197033f57098596e756c4523a3"
+    },
+    {
+      "path": "full/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "full/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "full/xtrace.log",
+      "bytes": 717016,
+      "sha256": "55adfcdc5ac02970eafa75c899c75f59cbc87e02b0dbe4e3fb39b14d90f4b23f"
+    },
+    {
+      "path": "full-run.log",
+      "bytes": 323,
+      "sha256": "386f88a4c7d5d8de9d647840e4c683ec46d924936301208c57d33140cb442908"
+    },
+    {
+      "path": "man.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "package/download.log",
+      "bytes": 313,
+      "sha256": "21472d3fa993c6832d70977a1395396ffd2fb010f1b5f4979c36438c93ec92cc"
+    },
+    {
+      "path": "package/install.log",
+      "bytes": 232,
+      "sha256": "2e3e6ca1a211f84529b77196fdd3a3cff90dd8dba79d7a170fbe8fe257962a5e"
+    },
+    {
+      "path": "package/xtrace_1.4.0-1_arm64.deb",
+      "bytes": 86604,
+      "sha256": "b8c3c212a0390c7495d7a9f87ca81097661e2e4193c7aa3ace436ea2c4c61a4b"
+    },
+    {
+      "path": "passive-full/evidence.json",
+      "bytes": 16622,
+      "sha256": "75adeed62789830483d867322b53f12e76bb8482947966f0a6896dd85ba36b43"
+    },
+    {
+      "path": "passive-full/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "passive-full/fcitx.log",
+      "bytes": 20262,
+      "sha256": "3ef9b42877e0f9f4d10c7a16386e18c5b313167a3903c5935c520cc44421d673"
+    },
+    {
+      "path": "passive-full/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "passive-full/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "43fb5958b5b19ffe2e9ea0b73aa673d41fdcf44074e3c47e4a2b5b31db233b9c"
+    },
+    {
+      "path": "passive-full/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "passive-full/xrecord-helper.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "passive-full/xrecord.jsonl",
+      "bytes": 380915,
+      "sha256": "6ce5ee6142cc7fa15b55c521d029d57745421f45c91740dd63d7fdc0edc8c833"
+    },
+    {
+      "path": "passive-full/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "passive-full-run.log",
+      "bytes": 524,
+      "sha256": "f760d2fdc24c807d2d624d6b37120b8a88b07b220c6a0eec2f27340b05bd8c0f"
+    },
+    {
+      "path": "regressions.json",
+      "bytes": 50,
+      "sha256": "984b1791e7d1156027f441e819e3ba5cb558ad8e92522b6fd7ceea85d06d6404"
+    }
+  ],
+  "source_sha256": {
+    "modules/FvwmForm/form_scale_policy.c": "96f0ed6ba7a4e94b717d5185a9ae5c0b42aaf725924fb8eda1dfac4979142b72",
+    "modules/FvwmForm/form_graphics_eval.c": "3b5d9009734aaa758cd624dd104125585f99e62cf84a8e38196edef38422aff3",
+    "modules/FvwmForm/ReadXServer.c": "37e4f6f93fe1800a03210437c89a38ccc2a3c77cfab859e09c3d6188521ef85f",
+    "modules/FvwmForm/list_widget.c": "153c92cdeaefe4789583006675a2b64baa040f5eff872a24089860803a776958",
+    "modules/FvwmForm/FvwmForm.c": "d2ae5cc150d45c56d5754a221b9de679df468f1999e0e0aadf462093cc952c25",
+    "modules/FvwmForm/file_transfer_form.c": "2e03a335ae08fba22c24cb6335da666326e70e9114cddaf174db0c43126980ce",
+    "modules/FvwmForm/form_list.c": "3daa5cf57012afc8eedf93a455304756a912e99d917ea992bf7e5e7a2d0bab2d",
+    "modules/FvwmForm/form_accessibility_ui.c": "e2d976b1c31acabf55c4134495ae712020048f691428e2cb10bf65991280cba4",
+    "modules/FvwmForm/form_input.c": "a8f0f66dcfa33ca20c09ab42ef4264c0805762be9a3d17c64f9ff150100fdf7f",
+    "modules/FvwmForm/form_scale.c": "b6a210b8d5b7b22fc381b769d0adf898975c3a1e70c407c19e3ea4e1d7108da6",
+    "modules/FvwmForm/form_accessibility.c": "ee94f21035c957fa8ffce117236cab1aee3c99a0a8e66d0447150a2039dbcd81",
+    "modules/FvwmForm/ParseCommand.c": "65a97344b00b0875c9bfba2dfebc947475b8addfa65b668aa00f68e958690d8a",
+    "modules/FvwmForm/form_input.h": "e2def2503c7c5b78809aa70ea5a06a2886cbaec914e3f9483620f3ed258d4716",
+    "modules/FvwmForm/form_scale.h": "b89c041fedf8c975753e07069b60cf4c2448a10d83cde45554d532f4124d7620",
+    "modules/FvwmForm/form_accessibility_ui.h": "93164861b604a8b5b26dc2185ff33ef00ae5adc2ecf4f9455ee8114bdef07f70",
+    "modules/FvwmForm/form_list.h": "b9bc9f83d8e73cc500bed6423d79c1f7fb85346b8c27c0cdfca804c0a1431d67",
+    "modules/FvwmForm/form_accessibility.h": "05069c138519056dce9c96cab753c5200e6c2c53e05ac4c64e17847b00e6bced",
+    "modules/FvwmForm/form_graphics_eval.h": "50472a398ff56496965b016a2b432d4318d395d6f891a1102ed27c0f50e587c8",
+    "modules/FvwmForm/form_workarea.h": "67971c7d98458659a77a470360177fbf2f2ec47fa66ee3a8403dc070c2a4d7c1",
+    "modules/FvwmForm/FvwmForm.h": "abe79b2aeb94fa5ae6c2aaf0359115a83ae34954df50f24a38d729444778027e",
+    "modules/FvwmForm/file_transfer_form.h": "db8bda9a3c360fd228b5d522f9968b183945886539a5caa2a90bfe3e4d7c9a3f",
+    "tests/live_x/form_ime_isolation_live.py": "ec1557aae94afc1acbf7c4b8ad3b4a4c1155e882cfab2ad84dd58186e922b33f",
+    "tests/live_x/xim_trace.c": "4748f9b0d7071643d27be07f1f53d46966baacf619e079ca59092a184c2c576c",
+    "tests/live_x/xim_record.c": "d7c5ac38e2466dc9d057dde5b5216ec0a17328b3977926dfb7947d7171e7ebd3",
+    "tests/test_form_input.c": "c9ea12ffdaef56617efc515edb9e82179d0f056417e987bab4c339becf3e2ae4"
+  }
+}

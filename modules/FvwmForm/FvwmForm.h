@@ -293,6 +293,8 @@ void ReadXServer(void);                  /* ReadXServer.c */
 /* One frame-owned input context, with a filter mask merged at creation. */
 long form_input_method_initialize(void);
 void form_input_method_reset(void);
+void form_input_method_withdraw(void);
+void form_input_method_rebind(void);
 /* Retiring frames must not be redrawn or regain a modal pointer grab. */
 void form_button_cancel(Bool retiring);
 /* Returned encoded field is owned by the caller. */

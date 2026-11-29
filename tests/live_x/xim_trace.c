@@ -9,6 +9,7 @@
 #include <dlfcn.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <inttypes.h>
 #include <stdarg.h>
 #include <stdatomic.h>
 #include <stdbool.h>
@@ -16,6 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
 
 #define XIM_TRACE_BYTES (1024U * 1024U)
@@ -56,6 +58,9 @@ static void xim_trace_emit(const char *event, const char *format, ...)
 	va_list args;
 	int count, saved_errno = errno;
 	ssize_t written;
+	struct timespec now;
+	uint64_t monotonic = 0;
+	bool clock_ok;
 
 	/* Never wait for another tracing thread. The product confines Xlib to
 	 * its UI thread; report any unexpected concurrent/reentrant omissions. */
@@ -68,6 +73,10 @@ static void xim_trace_emit(const char *event, const char *format, ...)
 	}
 	if (xim_trace_stopped)
 		goto done;
+	clock_ok = clock_gettime(CLOCK_MONOTONIC, &now) == 0;
+	if (clock_ok)
+		monotonic = (uint64_t)now.tv_sec * UINT64_C(1000000000) +
+			(uint64_t)now.tv_nsec;
 	if (xim_trace_fd == -2)
 		xim_trace_open();
 	if (xim_trace_fd < 0)
@@ -78,8 +87,10 @@ static void xim_trace_emit(const char *event, const char *format, ...)
 	if (count < 0 || (size_t)count >= sizeof(fields))
 		goto truncate;
 	count = snprintf(line, sizeof(line),
-		"{\"seq\":%u,\"event\":\"%s\",\"concurrent_skips\":%u%s}\n",
+		"{\"seq\":%u,\"event\":\"%s\",\"monotonic_ns\":%" PRIu64 ","
+		"\"clock_ok\":%s,\"concurrent_skips\":%u%s}\n",
 		xim_trace_records + 1, event,
+		monotonic, clock_ok ? "true" : "false",
 		atomic_load_explicit(&xim_trace_concurrent_skips,
 			memory_order_relaxed), fields);
 	if (count < 0 || (size_t)count >= sizeof(line) ||
@@ -99,8 +110,9 @@ static void xim_trace_emit(const char *event, const char *format, ...)
 truncate:
 	count = snprintf(line, sizeof(line),
 		"{\"seq\":%u,\"event\":\"truncated\","
-		"\"record_limit\":%u,\"byte_limit\":%u}\n",
-		xim_trace_records + 1, XIM_TRACE_RECORDS, XIM_TRACE_BYTES);
+		"\"record_limit\":%u,\"byte_limit\":%u,"
+		"\"monotonic_ns\":%" PRIu64 "}\n",
+		xim_trace_records + 1, XIM_TRACE_RECORDS, XIM_TRACE_BYTES, monotonic);
 	if (count > 0 && (size_t)count <=
 	    XIM_TRACE_BYTES - xim_trace_bytes)
 		(void)write(xim_trace_fd, line, (size_t)count);
@@ -143,21 +155,45 @@ static void xim_trace_hex(const char *text, size_t bytes,
 }
 
 static void xim_trace_event(const char *name, const XEvent *event,
-	Window window, int result)
+	Window window, int result, Bool propagate, long mask)
 {
 	bool key = event != NULL &&
 		(event->type == KeyPress || event->type == KeyRelease);
+	bool message = event != NULL && event->type == ClientMessage;
+	bool focus = event != NULL &&
+		(event->type == FocusIn || event->type == FocusOut);
+	char payload[2 * XIM_TRACE_HEX + 1];
+	unsigned long data32[5] = {0};
+
+	/* data.b captures twenty host-layout bytes. For format 32, Xlib expands
+	 * each wire CARD32 into a host long; also retain all five logical words
+	 * so a 64-bit host does not hide the last two fields behind padding. */
+	xim_trace_hex(message ? event->xclient.data.b : NULL,
+		message ? 20 : 0, payload);
+	if (message && event->xclient.format == 32)
+		for (int i = 0; i < 5; i++)
+			data32[i] = (unsigned long)event->xclient.data.l[i] &
+				0xffffffffUL;
 
 	xim_trace_emit(name, ",\"type\":%d,\"window\":%lu,"
 		"\"filter_window\":%lu,\"keycode\":%u,\"state\":%u,"
-		"\"send_event\":%d,\"serial\":%lu,\"time\":%lu,\"result\":%d",
+		"\"send_event\":%d,\"serial\":%lu,\"time\":%lu,\"result\":%d,"
+		"\"argument_window\":%lu,\"propagate\":%d,\"event_mask\":%ld,"
+		"\"focus_mode\":%d,\"focus_detail\":%d,\"cm_format\":%d,"
+		"\"cm_message_type\":%lu,\"cm_raw_hex\":\"%s\","
+		"\"cm_data32\":[%lu,%lu,%lu,%lu,%lu]",
 		event != NULL ? event->type : -1,
 		event != NULL ? event->xany.window : 0UL, window,
 		key ? event->xkey.keycode : 0U,
 		key ? event->xkey.state : 0U,
 		event != NULL ? event->xany.send_event : 0,
 		event != NULL ? event->xany.serial : 0UL,
-		key ? event->xkey.time : 0UL, result);
+		key ? event->xkey.time : 0UL, result, window, propagate, mask,
+		focus ? event->xfocus.mode : -1,
+		focus ? event->xfocus.detail : -1,
+		message ? event->xclient.format : 0,
+		message ? event->xclient.message_type : 0UL, payload,
+		data32[0], data32[1], data32[2], data32[3], data32[4]);
 }
 
 Bool XFilterEvent(XEvent *event, Window window)
@@ -167,9 +203,41 @@ Bool XFilterEvent(XEvent *event, Window window)
 
 	if (next == NULL)
 		xim_trace_symbol("XFilterEvent", &next, sizeof(next));
-	xim_trace_event("filter_enter", event, window, -1);
+	xim_trace_event("filter_enter", event, window, -1, False, 0);
 	result = next(event, window);
-	xim_trace_event("filter_exit", event, window, result);
+	xim_trace_event("filter_exit", event, window, result, False, 0);
+	return result;
+}
+
+Status XSendEvent(Display *display, Window window, Bool propagate, long mask,
+	XEvent *event)
+{
+	static Status (*next)(Display *, Window, Bool, long, XEvent *);
+	Status result;
+
+	if (next == NULL)
+		xim_trace_symbol("XSendEvent", &next, sizeof(next));
+	xim_trace_event("send_enter", event, window, -1, propagate, mask);
+	result = next(display, window, propagate, mask, event);
+	xim_trace_event("send_exit", event, window, result, propagate, mask);
+	return result;
+}
+
+int XIfEvent(Display *display, XEvent *event,
+	Bool (*predicate)(Display *, XEvent *, XPointer), XPointer argument)
+{
+	static int (*next)(Display *, XEvent *,
+		Bool (*)(Display *, XEvent *, XPointer), XPointer);
+	int result;
+
+	if (next == NULL)
+		xim_trace_symbol("XIfEvent", &next, sizeof(next));
+	/* event is an output parameter: never read its uninitialized entry
+	 * storage, and pass the caller's predicate and argument unchanged. */
+	xim_trace_event("if_event_enter", NULL, None, -1, False, 0);
+	result = next(display, event, predicate, argument);
+	xim_trace_event("if_event_exit", result == 0 ? event : NULL,
+		None, result, False, 0);
 	return result;
 }
 
@@ -187,7 +255,8 @@ int Xutf8LookupString(XIC context, XKeyPressedEvent *event, char *buffer,
 	memset(&copy, 0, sizeof(copy));
 	if (event != NULL)
 		copy.xkey = *event;
-	xim_trace_event("lookup_enter", event != NULL ? &copy : NULL, 0, -1);
+	xim_trace_event("lookup_enter", event != NULL ? &copy : NULL,
+		0, -1, False, 0);
 	result = next(context, event, buffer, capacity, key, status);
 	observed = status != NULL ? *status : -1;
 	if ((observed == XLookupChars || observed == XLookupBoth) &&

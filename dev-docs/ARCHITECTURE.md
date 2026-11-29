@@ -574,6 +574,15 @@ only for the draw call and clears the pointer before freeing the buffer.
 [Focused evidence](verification/VERIFICATION-2026-10-08-FORM-READINESS.md).
 
 
+Form composed input: `modules/FvwmForm/ReadXServer.c` owns one bounded XIM
+context and its current field, viewability and focus intent. Keys/protocol are
+filtered before external-IME cancellation; explicit local Compose preserves
+first-key native cancellation. Field transitions rebind the owner immediately.
+Owned withdrawal cancels and releases XIC focus before unmap; hidden focus-path
+notifications cannot reactivate it. The native driver and passive RECORD probe
+under `tests/live_x/` retain protocol evidence without adding product packages.
+[Focused result](verification/VERIFICATION-2026-11-29-IME-PROTOCOL.md).
+
 Form input preparation: modules/FvwmForm/form_input.c owns declared body admission,
 empty-line trimming, caller-owned quoted/token copies and borrowed timeout argument
 views. FvwmForm validates before dispatch and creates a timeout item only after all

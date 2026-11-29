@@ -24,6 +24,7 @@ from script_transport_live import packet, WORD
 
 
 LIMIT = 1024 * 1024
+WIRE_LIMIT = 16 * LIMIT
 
 
 def json_records(path):
@@ -237,17 +238,26 @@ def run(args):
     out = args.artifacts_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
     if any((out / name).exists() for name in
-           ('evidence.json', 'xim-trace.jsonl', 'reference.jsonl', 'form.log')):
+           ('evidence.json', 'xim-trace.jsonl', 'reference.jsonl', 'form.log',
+            'xtrace.log', 'xrecord.jsonl')):
         raise RuntimeError('use a new fixture evidence directory')
     target = (args.module or args.reference).resolve()
     shim = args.shim.resolve() if args.shim else None
+    proxy = args.xtrace.resolve() if args.xtrace else None
+    recorder = args.record_helper.resolve() if args.record_helper else None
     evidence = {'status': 'failed', 'locale': args.locale,
         'input_method': '@im=fcitx', 'provider': 'fcitx5/Hangul',
         'style': 'root (UseOnTheSpot=False)', 'input': 'XTest press/release',
         'target': str(target), 'mode': 'form' if args.module else 'reference',
-        'keys': [], 'observations': []}
+        'instrumented': shim is not None or recorder is not None,
+        'target_preload': shim is not None, 'keys': [], 'observations': []}
     if args.acceptance or args.withdraw_only:
-        evidence.update({'qualification': ('uninstrumented committed values'
+        evidence.update({'qualification': ('instrumented withdrawal diagnostic'
+            if args.withdraw_only and shim else 'passive withdrawal diagnostic'
+            if args.withdraw_only and recorder else 'uninstrumented withdrawal values'
+            if args.withdraw_only else 'instrumented full-sequence diagnostic'
+            if args.acceptance and shim else 'passive full-sequence diagnostic'
+            if args.acceptance and recorder else 'uninstrumented committed values'
             if args.acceptance else 'instrumented withdrawal diagnostic'),
             'key_cadence_seconds': 0.15, 'observer_settle_seconds': 0.25,
             'timing_assumption': 'human cadence permits asynchronous IM delivery; '
@@ -256,11 +266,75 @@ def run(args):
     if args.withdraw_only:
         evidence['scenario'] = 'withdraw-only'
         evidence['pending_settle_seconds'] = 0.25
+    record_process = None
+    record_monitor_active = False
+    record_offset = 0
+    record_pending = bytearray()
+    record_complete = False
+
+    def record_check():
+        nonlocal record_offset, record_pending, record_complete
+        path = out / 'xrecord.jsonl'
+        if not recorder or not path.exists():
+            return
+        if path.stat().st_size > WIRE_LIMIT:
+            raise RuntimeError('XRecord output exceeded the 16 MiB cap')
+        with path.open('rb') as stream:
+            stream.seek(record_offset)
+            data = stream.read(WIRE_LIMIT + 1 - record_offset)
+        record_offset += len(data)
+        record_pending.extend(data)
+        lines = record_pending.split(b'\n')
+        record_pending = bytearray(lines.pop())
+        for line in lines:
+            if len(line) > 16384:
+                raise RuntimeError('XRecord JSON block exceeded its bound')
+            record = json.loads(line)
+            if record.get('event') == 'truncated':
+                raise RuntimeError('XRecord explicitly truncated: ' +
+                                   record.get('reason', 'unknown limit'))
+            if record.get('event') == 'incomplete':
+                raise RuntimeError('XRecord observer reported an incomplete tail')
+            if record.get('event') == 'complete' and record.get('end_of_data'):
+                record_complete = True
+        if len(record_pending) > 16384:
+            raise RuntimeError('XRecord partial JSON block exceeded its bound')
+        if record_monitor_active and record_process.poll() is not None:
+            raise RuntimeError(f'XRecord observer exited: {record_process.poll()}')
+
+    def trace_records():
+        record_check()
+        if proxy and (out / 'xtrace.log').exists():
+            if (out / 'xtrace.log').stat().st_size > WIRE_LIMIT:
+                raise RuntimeError('xtrace wire log exceeded the 16 MiB cap')
+        records = json_records(out / 'xim-trace.jsonl') if shim else []
+        if any(r.get('event') == 'truncated' for r in records):
+            raise RuntimeError('XIM protocol trace reached its explicit cap')
+        return records
+
+    def phase(name):
+        evidence['current_case'] = name
+        evidence.setdefault('phases', []).append({'phase': name,
+            'monotonic': time.monotonic(), 'last_trace_seq': max(
+                (r.get('seq', 0) for r in trace_records()), default=0),
+            'wire_bytes': (out / 'xtrace.log').stat().st_size
+                if (out / 'xtrace.log').exists() else 0,
+            'record_bytes': (out / 'xrecord.jsonl').stat().st_size
+                if (out / 'xrecord.jsonl').exists() else 0})
+
+    passed_status = ('passed diagnostic' if args.withdraw_only and shim
+        else 'passed passive withdrawal diagnostic' if args.withdraw_only and recorder
+        else 'passed acceptance' if args.withdraw_only and args.acceptance
+        else 'passed instrumented full diagnostic'
+        if args.acceptance and shim else 'passed passive full diagnostic'
+        if args.acceptance and recorder else 'passed acceptance'
+        if args.acceptance else 'passed diagnostic')
     reference = form = provider = connection = server = None
     descriptors, streams = [], []
     with HarnessRuntime(prefix='fvwm-ime-isolation-') as runtime:
         try:
-            for name, path in (('target', target), ('shim', shim),
+            for name, path in (('target', target), ('shim', shim), ('xtrace', proxy),
+                ('record_helper', recorder),
                 ('driver', Path(__file__)),
                 ('trace_source', Path(__file__).with_name('xim_trace.c')),
                 ('reference_source', Path(__file__).with_name('xim_reference.c'))):
@@ -285,6 +359,27 @@ def run(args):
             wait_for_predicate('XIM selection owner', lambda:
                 x.XGetSelectionOwner(connection, atom),
                 time.monotonic() + 3, process=provider)
+            if recorder:
+                record_process = runtime.start('xrecord', [str(recorder),
+                    '--display', display, '--output', str(out / 'xrecord.jsonl')],
+                    'xrecord-helper.log', environment=environment)
+
+                def record_ready():
+                    path = out / 'xrecord.jsonl'
+                    if not path.exists():
+                        return None
+                    with path.open('rb') as stream:
+                        line = stream.readline(16384)
+                    if not line.endswith(b'\n'):
+                        return None
+                    record = json.loads(line)
+                    if record.get('event') != 'ready':
+                        raise RuntimeError('XRecord did not start with ready JSON')
+                    return record
+
+                evidence['record_ready'] = wait_for_predicate('XRecord ready',
+                    record_ready, time.monotonic() + 3, process=record_process)
+                record_monitor_active = True
             child_environment = dict(environment)
             if shim:
                 child_environment.update(LD_PRELOAD=str(shim),
@@ -304,8 +399,29 @@ def run(args):
                 incoming, producer = os.pipe()
                 consumer, outgoing = os.pipe()
                 descriptors.extend((incoming, producer, consumer, outgoing))
-                form = runtime.start('form', [str(target), str(outgoing),
-                    str(incoming), '/dev/null', '0', '0', 'FormImeIsolation'],
+                target_argv = [str(target), str(outgoing), str(incoming),
+                    '/dev/null', '0', '0', 'FormImeIsolation']
+                if proxy:
+                    fake = next((f':{number}' for number in range(120, 200)
+                        if not os.path.lexists(f'/tmp/.X11-unix/X{number}') and
+                        not os.path.lexists(f'/tmp/.X{number}-lock')), None)
+                    if fake is None:
+                        raise RuntimeError('no free diagnostic proxy display')
+                    # The proxy must not compete with Form for the shim's
+                    # O_EXCL trace file. env applies preload only to Form,
+                    # preserving the fake DISPLAY installed by xtrace.
+                    target_argv = [str(proxy), '-n', '-s', '-d', display,
+                        '-D', fake, '-o', str(out / 'xtrace.log'), '--',
+                        '/usr/bin/env', 'LD_PRELOAD=' + str(shim),
+                        'FVWM_XIM_TRACE_FILE=' + str(out / 'xim-trace.jsonl')
+                        ] + target_argv
+                    child_environment = dict(environment)
+                    evidence['proxy_wrapper'] = {'path': str(proxy),
+                        'real_display': display, 'fake_display': fake,
+                        'argv': target_argv, 'wire_log_limit_bytes': WIRE_LIMIT,
+                        'display_allocation': 'first absent socket/lock; '
+                            'xtrace bind owns reservation, races fail'}
+                form = runtime.start('form', target_argv,
                     'form.log', environment=child_environment,
                     pass_fds=(incoming, outgoing))
                 for descriptor in (incoming, outgoing):
@@ -363,12 +479,11 @@ def run(args):
                 x.XSync(connection, 0)
                 if args.acceptance or args.withdraw_only:
                     time.sleep(0.15)
+                trace_records()
 
             def barrier(hex_value, after=0):
                 def found():
-                    records = json_records(out / 'xim-trace.jsonl')
-                    if any(r.get('event') == 'truncated' for r in records):
-                        raise RuntimeError('XIM trace truncated before barrier')
+                    records = trace_records()
                     return next((r for r in records
                         if r.get('seq', 0) > after and
                         r.get('event') == 'lookup_exit' and
@@ -406,6 +521,7 @@ def run(args):
                     for v in values], 'case': evidence.get('current_case')})
                 if values != expected:
                     raise RuntimeError(f'committed values {values} != {expected}')
+                trace_records()
 
             def deactivate():
                 remote(environment, ['-c'])
@@ -452,7 +568,7 @@ def run(args):
                     'root_y': root_y.value, 'monotonic': time.monotonic()})
                 time.sleep(0.15)
 
-            evidence['current_case'] = 'ASCII control'
+            phase('ASCII control')
             deactivate()
             key(ord('a'))
             if not args.acceptance:
@@ -468,7 +584,7 @@ def run(args):
                     time.monotonic() + 3)
                 snapshot([''])
             if args.withdraw_only:
-                evidence['current_case'] = 'hide discards pending Hangul'
+                phase('hide discards pending Hangul')
                 activate()
                 pending()
                 time.sleep(0.25)
@@ -477,7 +593,7 @@ def run(args):
                     evidence.setdefault('withdrawal_phases', []).append({
                         'phase': name, 'monotonic': time.monotonic(),
                         'last_trace_seq': max((r.get('seq', 0) for r in
-                            json_records(out / 'xim-trace.jsonl')), default=0)})
+                            trace_records()), default=0)})
 
                 withdrawal_phase('before UnMap request')
                 os.write(producer, packet(1 << 18, (0, 0, 0),
@@ -497,25 +613,24 @@ def run(args):
                 focus(shown)
                 deactivate()
                 last = max((r.get('seq', 0) for r in
-                    json_records(out / 'xim-trace.jsonl')), default=0)
+                    trace_records()), default=0)
                 key(ord('z'))
                 if shim:
                     barrier('7a', last)
                 snapshot(['z', ''])
-                evidence['status'] = ('passed acceptance' if args.acceptance
-                                      else 'passed diagnostic')
+                evidence['status'] = passed_status
                 return
-            evidence['current_case'] = 'Hangul Return commit'
+            phase('Hangul Return commit')
             activate()
             last = max((r.get('seq', 0) for r in
-                        json_records(out / 'xim-trace.jsonl')), default=0)
+                        trace_records()), default=0)
             pending()
             key(0xff0d)
             if not args.acceptance:
                 barrier('가'.encode().hex(), last)
             snapshot(['가', ''] if form else ['가'])
             if args.acceptance:
-                evidence['current_case'] = 'Hangul after Tab owner transition'
+                phase('Hangul after Tab owner transition')
                 restart()
                 deactivate()
                 key(0xff09)
@@ -524,7 +639,7 @@ def run(args):
                 key(0xff0d)
                 snapshot(['', '가'])
 
-                evidence['current_case'] = 'Hangul after pointer owner transition'
+                phase('Hangul after pointer owner transition')
                 restart()
                 deactivate()
                 controls = input_controls(x, connection, shown)
@@ -535,7 +650,7 @@ def run(args):
                 key(0xff0d)
                 snapshot(['', '가'])
 
-                evidence['current_case'] = 'Backspace edits pending Hangul'
+                phase('Backspace edits pending Hangul')
                 restart()
                 activate()
                 pending()
@@ -543,7 +658,7 @@ def run(args):
                 key(0xff0d)
                 snapshot(['ㄱ', ''])
 
-                evidence['current_case'] = 'restart discards pending Hangul'
+                phase('restart discards pending Hangul')
                 restart()
                 activate()
                 pending()
@@ -552,7 +667,7 @@ def run(args):
                 key(ord('z'))
                 snapshot(['z', ''])
 
-                evidence['current_case'] = 'focus loss discards pending Hangul'
+                phase('focus loss discards pending Hangul')
                 restart()
                 activate()
                 pending()
@@ -564,7 +679,7 @@ def run(args):
                 key(ord('z'))
                 snapshot(['z', ''])
 
-                evidence['current_case'] = 'hide discards pending Hangul'
+                phase('hide discards pending Hangul')
                 restart()
                 activate()
                 pending()
@@ -585,7 +700,7 @@ def run(args):
                 key(ord('z'))
                 snapshot(['z', ''])
 
-                evidence['current_case'] = 'long prefix and Hangul commit'
+                phase('long prefix and Hangul commit')
                 restart()
                 deactivate()
                 prefix = 'abcdefghijklmnopqrstuvwx'
@@ -596,7 +711,7 @@ def run(args):
                 key(0xff0d)
                 snapshot([prefix + '가', ''])
 
-                evidence['current_case'] = 'provider loss discards pending Hangul'
+                phase('provider loss discards pending Hangul')
                 restart()
                 activate()
                 pending()
@@ -607,9 +722,9 @@ def run(args):
                     raise RuntimeError('Form exited with the input provider')
                 key(ord('z'))
                 snapshot(['z', ''])
-            evidence['status'] = ('passed acceptance' if args.acceptance
-                                  else 'passed diagnostic')
+            evidence['status'] = passed_status
         except BaseException as error:
+            evidence['failure_monotonic'] = time.monotonic()
             evidence['error'] = f'{type(error).__name__}: {error}'
             evidence['stall_processes'] = {
                 p.name: process_state(p.process) for p in runtime.processes}
@@ -617,6 +732,7 @@ def run(args):
                 evidence['stall_processes']['reference'] = process_state(reference)
             raise
         finally:
+            record_monitor_active = False
             evidence['process_status_before_cleanup'] = {
                 p.name: p.poll() for p in runtime.processes}
             if reference:
@@ -651,11 +767,21 @@ def run(args):
             if form:
                 code = form.poll()
                 evidence['module_exit'] = {'returncode': code,
-                    'forced_kill': code == -signal.SIGKILL, 'clean': code == 0}
-                if args.acceptance and evidence['status'] == 'passed acceptance' \
-                        and code != 0:
+                    'forced_kill': code == -signal.SIGKILL,
+                    'observed_process': 'xtrace' if proxy else 'Form',
+                    'clean': None if proxy else code == 0,
+                    'target_exit': 'not directly observed under proxy'
+                        if proxy else 'directly observed'}
+                intentional_proxy_stop = (proxy is not None and
+                    evidence['process_status_before_cleanup'].get('form') is None
+                    and code == -signal.SIGTERM)
+                evidence['module_exit']['intentional_proxy_sigterm'] = \
+                    intentional_proxy_stop
+                if args.acceptance and evidence['status'] == passed_status \
+                        and code != 0 and not intentional_proxy_stop:
                     evidence['status'] = 'failed'
-                    evidence['error'] = 'Form did not exit cleanly after acceptance'
+                    evidence['error'] = ('xtrace wrapper did not exit cleanly'
+                        if proxy else 'Form did not exit cleanly after acceptance')
                     exit_failed = True
             if reference:
                 evidence['process_status_after_cleanup']['reference'] = reference.poll()
@@ -668,9 +794,39 @@ def run(args):
                 stream.close()
             for descriptor in descriptors:
                 os.close(descriptor)
+            trace_failed = False
+            if proxy:
+                wire = out / 'xtrace.log'
+                evidence['wire_log'] = {'present': wire.exists(),
+                    'bytes': wire.stat().st_size if wire.exists() else None,
+                    'limit_bytes': WIRE_LIMIT}
+            if recorder:
+                path = out / 'xrecord.jsonl'
+                evidence['record_log'] = {'present': path.exists(),
+                    'bytes': path.stat().st_size if path.exists() else None,
+                    'limit_bytes': WIRE_LIMIT,
+                    'observer_returncode': record_process.poll()
+                        if record_process else None}
+            try:
+                trace_records()
+                if recorder and evidence.get('record_ready') and \
+                        (record_process.poll() != 0 or not record_complete or
+                         record_pending):
+                    raise RuntimeError('XRecord observer did not exit with a '
+                                       'complete EndOfData capture')
+                if proxy and not (out / 'xtrace.log').exists() and \
+                        evidence['status'] == passed_status:
+                    raise RuntimeError('xtrace produced no wire log')
+            except RuntimeError as error:
+                trace_failed = True
+                if 'error' in evidence:
+                    evidence['prior_error'] = evidence['error']
+                evidence.update(status='failed', error=str(error))
+            if recorder:
+                evidence['record_log']['complete_end_of_data'] = record_complete
             (out / 'evidence.json').write_text(
                 json.dumps(evidence, indent=2, ensure_ascii=False) + '\n')
-            if exit_failed:
+            if exit_failed or trace_failed:
                 raise RuntimeError(evidence['error'])
 
 
@@ -679,15 +835,24 @@ if __name__ == '__main__':
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument('--module', type=Path)
     target.add_argument('--reference', type=Path)
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument('--shim', type=Path)
-    mode.add_argument('--acceptance', action='store_true',
-        help='uninstrumented Form values, using recorded human key cadence')
+    parser.add_argument('--shim', type=Path)
+    parser.add_argument('--xtrace', type=Path,
+        help='wrap Form in a wire observer; requires --module and --shim')
+    parser.add_argument('--record-helper', type=Path,
+        help='separate XRecord observer; accepts full --acceptance without shim')
+    parser.add_argument('--acceptance', action='store_true',
+        help='full Form sequence; adding --shim makes it diagnostic evidence')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--locale', default='C.UTF-8')
     parser.add_argument('--withdraw-only', action='store_true',
         help='after ASCII control, isolate pending Hangul hide/remap only')
     options = parser.parse_args()
+    if not options.acceptance and not options.shim:
+        parser.error('provide --shim for diagnosis or --acceptance for full checks')
     if (options.acceptance or options.withdraw_only) and options.reference:
         parser.error('--acceptance and --withdraw-only require --module')
+    if options.xtrace and (not options.module or not options.shim):
+        parser.error('--xtrace requires --module and --shim')
+    if options.record_helper and (not options.module or options.xtrace):
+        parser.error('--record-helper requires --module and excludes --xtrace')
     run(options)

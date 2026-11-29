@@ -58,6 +58,21 @@ Provider-specific status sentences, general settings dialogs and documentation
 translations have separate acceptance under the same issue owners.
 
 
+## R1 shipped UI localization coverage — #45
+
+PR394 merged as `e9f0be81d`. Lead owns `codex/r1-locale-surface-coverage`.
+Freeze a finite manifest from the shipped install targets and their UI
+consumers. Identify fixed source labels, data-only fields and catalog paths,
+and select representative native locale, font and input cases using the
+existing fixtures. The producer inventory and native ARM64 Linux/Xvfb
+Form UTF-8 paste and editing checks are recorded in the
+[shipped UI locale manifest](verification/VERIFICATION-2026-11-29-R1-SHIPPED-UI-LOCALE-MANIFEST.md).
+Reuse the menu and installed catalog evidence. Apply explicit dispositions
+to the remaining #45 rows and qualify real glyph/font fallback and
+mixed-direction layout with the owning #54 inputs. Keep language review of
+all eleven locales, translated manuals and config comments under #80.
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

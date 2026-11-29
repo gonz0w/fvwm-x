@@ -36,10 +36,19 @@ def run(args):
                            'unicode-scale' if args.unicode_scale else
                            'absent-service' if args.absent else 'libatspi',
                 'font': args.font, 'status': 'failed', 'checks': []}
+    row_profile = (args.row_boundaries or args.export_limit or
+                   args.export_over_limit or args.adapter_disabled)
+    if row_profile:
+        evidence['profile'] = ('row-boundaries' if args.row_boundaries else
+            'export-limit' if args.export_limit else
+            'adapter-disabled' if args.adapter_disabled else 'export-over-limit')
+    screen_width, screen_height = ((args.row_screen_width or 1600, 1000)
+                                   if args.row_boundaries else (1000, 700))
     previous_environment = dict(os.environ)
     with HarnessRuntime(prefix='fvwm-form-atspi-') as runtime:
         _, display = start_display_server(runtime, 'Xvfb',
-            ['Xvfb', '-screen', '0', '1000x700x24', '-noreset'],
+            ['Xvfb', '-screen', '0',
+             f'{screen_width}x{screen_height}x24', '-noreset'],
             'xserver.log', time.monotonic() + 10)
         bus_path = runtime.root / 'session-bus'
         address = 'unix:path=' + str(bus_path)
@@ -89,7 +98,7 @@ def run(args):
             listener = Atspi.EventListener.new(record_event, None)
             listener.register('object:state-changed')
             listener.register('object:text-caret-moved')
-            if args.list_selection:
+            if args.list_selection or args.row_boundaries or args.export_limit:
                 listener.register('object:selection-changed')
 
         x = C.CDLL(ctypes.util.find_library('X11'))
@@ -112,6 +121,7 @@ def run(args):
             'XGrabServer': ([P], C.c_int),
             'XUngrabServer': ([P], C.c_int),
             'XMapWindow': ([P, W], C.c_int),
+            'XResizeWindow': ([P, W, C.c_uint, C.c_uint], C.c_int),
             'XDestroyWindow': ([P, W], C.c_int),
             'XCloseDisplay': ([P], C.c_int),
         }
@@ -191,6 +201,37 @@ def run(args):
                     'ListItem off "Third" file', 'Line left',
                     'Button continue "Apply" F12',
                     'Command Nop a11y-activated']
+            if row_profile and not args.adapter_disabled:
+                row_count = (6 if args.row_boundaries else
+                             250 if args.export_limit else 251)
+                labels = [f'Entry {i + 1:03d} Café' for i in range(row_count)]
+                config = ['Position 20 20', 'Fore ' + args.foreground,
+                    'Back ' + args.background, 'ItemFore ' + args.foreground,
+                    'ItemBack ' + args.background, 'Font ' + args.font,
+                    'ButtonFont ' + args.font, 'InputFont ' + args.font,
+                    'Line left', 'Text "Query"', 'Input query 16 "seed"',
+                    'Line left', 'List picks 64 2']
+                if args.row_boundaries:
+                    config += ['ListViewport 12 2', 'UIScale monitor']
+                config += ['ListVersioned', 'ListWatch boundary-watch']
+                config += ['ListItem off "' + label + '" file'
+                           for label in labels]
+                config += ['Line left', 'Button continue "Apply" F12',
+                           'Command Nop a11y-activated']
+                evidence['row_config'] = {'rows': row_count,
+                    'non_row_objects': {'application': 1, 'dialog': 1,
+                        'label': 1, 'input': 1, 'list': 1, 'button': 1},
+                    'expected_objects': row_count + 6, 'labels': labels}
+            if args.adapter_disabled:
+                config = ['Position 20 20', 'Fore ' + args.foreground,
+                    'Back ' + args.background, 'ItemFore ' + args.foreground,
+                    'ItemBack ' + args.background, 'Font ' + args.font,
+                    'InputFont ' + args.font, 'Line left', 'Text "Query"',
+                    'Input query 16 "seed"', 'Line left',
+                    'Button continue "Apply" F12',
+                    'Command Nop a11y-activated']
+                evidence['disabled_config'] = {'controls': ['label', 'input',
+                    'button'], 'expected_objects_if_enabled': 5}
             if args.queued_timeout:
                 # Leave time for actual registry export, then use the existing
                 # live lease renewal to arm one tick after the server grab.
@@ -264,6 +305,43 @@ def run(args):
                             return app
                     return None
 
+                if args.export_over_limit or args.adapter_disabled:
+                    reason = ('adapter-disabled' if args.adapter_disabled
+                              else '257-object export refused')
+                    absence = []
+                    deadline = time.monotonic() + 3
+                    while time.monotonic() < deadline:
+                        pump()
+                        found = application()
+                        absence.append({'monotonic': time.monotonic(),
+                                        'application_present': found is not None})
+                        assert found is None, reason + ': unexpected export'
+                        assert process.poll() is None
+                        time.sleep(0.05)
+                    evidence['absence_observation'] = {
+                        'reason': reason, 'duration_seconds': 3,
+                        'interpretation': ('disabled-adapter qualification'
+                            if args.adapter_disabled else
+                            'expected source-guard capacity decline; absence '
+                            'requires same-ELF exact-cap positive control'),
+                        'expected_objects_if_enabled': (5 if args.adapter_disabled
+                            else evidence['row_config']['expected_objects']),
+                        'samples': absence}
+                    event = Event()
+                    event.key.type, event.key.display = 2, connection
+                    event.key.window, event.key.root = shown, root
+                    event.key.same_screen = 1
+                    event.key.keycode = x.XKeysymToKeycode(connection, 0xffc9)
+                    assert x.XSendEvent(connection, shown, 0, 1, C.byref(event))
+                    x.XSync(connection, 0)
+                    receive(lambda: 'Nop a11y-activated' in commands)
+                    assert commands.count('Nop a11y-activated') == 1
+                    evidence['commands'] = list(commands)
+                    evidence['checks'].extend(['enabled assistive service',
+                        reason + ': no Form application or partial export over 3s',
+                        'native keyboard command remains usable'])
+                    evidence['status'] = 'passed'
+                    return
                 app = wait_for_predicate('libatspi Form application', application,
                                          time.monotonic() + 8, process=process)
                 assert app.get_role() == Atspi.Role.APPLICATION
@@ -274,6 +352,214 @@ def run(args):
                 assert any(c.get_role() == Atspi.Role.LABEL and c.get_name() == 'Query'
                            for c in controls)
                 field = next(c for c in controls if c.get_role() == Atspi.Role.TEXT)
+                if args.export_limit:
+                    pending, visited, roles = [app], [], []
+                    while pending:
+                        node = pending.pop(0)
+                        identity = [node.app.bus_name, node.path]
+                        assert identity not in visited, identity
+                        visited.append(identity)
+                        roles.append(str(node.get_role()))
+                        assert len(visited) <= 256
+                        pending += [node.get_child_at_index(i)
+                                    for i in range(node.get_child_count())]
+                        assert all(n is not None for n in pending)
+                    assert len(visited) == evidence['row_config']['expected_objects']
+                    assert len(visited) == 256
+                    listing = next(c for c in controls
+                                   if c.get_role() == Atspi.Role.LIST)
+                    assert listing.get_child_count() == 250
+                    last = listing.get_child_at_index(249)
+                    assert last.get_name() == labels[249]
+                    assert last.get_role() == Atspi.Role.LIST_ITEM
+                    assert Atspi.Selection.select_child(listing, 249)
+                    assert Atspi.Selection.is_child_selected(listing, 249)
+                    assert Atspi.Selection.get_n_selected_children(listing) == 1
+                    assert Atspi.Selection.get_selected_child(listing, 0).path == last.path
+                    evidence['exact_limit'] = {'objects': visited, 'roles': roles,
+                        'last_row_name': last.get_name(), 'last_row_path': last.path}
+                    evidence['checks'].extend(['exact 256-object tree complete',
+                        'all 250 list children present including final UTF-8 label',
+                        'selection remains usable at exact cap'])
+                    evidence['status'] = 'passed'
+                    return
+                if args.row_boundaries:
+                    listing = next(c for c in controls
+                                   if c.get_role() == Atspi.Role.LIST)
+                    assert listing.get_child_count() == 6
+                    row_nodes = [listing.get_child_at_index(i) for i in range(6)]
+                    assert [r.get_name() for r in row_nodes] == labels
+                    assert all(r.get_role() == Atspi.Role.LIST_ITEM
+                               for r in row_nodes)
+                    ids = [r.path for r in row_nodes]
+                    result = {'list_path': listing.path, 'row_paths': ids,
+                              'bus_name': listing.app.bus_name, 'samples': [],
+                              'native_status': [], 'scale_status': []}
+                    evidence['row_boundaries'] = result
+                    serial = 0
+
+                    def update(line):
+                        os.write(producer, packet(1 << 18, (0, 0, 0),
+                                                 '*FormAtspi' + line))
+
+                    def rectangle(node):
+                        rect = Atspi.Component.get_extents(node,
+                                                          Atspi.CoordType.SCREEN)
+                        return [rect.x, rect.y, rect.width, rect.height]
+
+                    def native(label, focus, selected):
+                        nonlocal serial
+                        serial += 1
+                        token = f'rowbound{serial}'
+                        update('ListWatchStatus picks boundary-watch ' + token)
+                        prefix = 'Echo FVWM_FORM_LIST ' + token + ' '
+                        receive(lambda: any(c.startswith(prefix) for c in commands))
+                        raw = next(c for c in commands if c.startswith(prefix))
+                        parts = raw.removeprefix('Echo ').split()
+                        assert len(parts) == 6 and parts[2:5] == ['1', '0', '0']
+                        data = base64.urlsafe_b64decode(parts[5][1:] + '===')
+                        assert len(data) == 7 and int.from_bytes(data[:4], 'big') == 1
+                        value = {'label': label, 'raw': raw, 'hex': data.hex(),
+                            'focus': int.from_bytes(data[4:6], 'big'),
+                            'selected': [i for i in range(6) if data[6] & (1 << i)]}
+                        result['native_status'].append(value)
+                        assert data[6] & ~63 == 0
+                        assert value['focus'] == focus and value['selected'] == selected
+                        return value
+
+                    def sample(label, expected_visible, focus, selected,
+                               row_focused=True):
+                        def ready():
+                            pump()
+                            showing = [i for i, row in enumerate(row_nodes)
+                                if row.get_state_set().contains(
+                                    Atspi.StateType.SHOWING)]
+                            focused = [i for i, row in enumerate(row_nodes)
+                                if row.get_state_set().contains(
+                                    Atspi.StateType.FOCUSED)]
+                            return (showing == expected_visible and focused ==
+                                    ([focus] if row_focused else []))
+                        wait_for_predicate('coherent row visibility ' + label,
+                            ready, time.monotonic() + 3, process=process)
+                        parent = rectangle(listing)
+                        bounds = [rectangle(row) for row in row_nodes]
+                        showing = []
+                        for index, (row, rect) in enumerate(zip(row_nodes, bounds)):
+                            assert row.path == ids[index]
+                            assert row.get_state_set().contains(Atspi.StateType.VISIBLE)
+                            assert row.get_state_set().contains(Atspi.StateType.SELECTABLE)
+                            assert row.get_state_set().contains(
+                                Atspi.StateType.SELECTED) == (index in selected)
+                            if index not in expected_visible:
+                                assert rect == [-1, -1, 0, 0], (index, rect)
+                                continue
+                            showing.append(rect)
+                            assert rect[2] > 0 and rect[3] > 0
+                            assert rect[0] >= parent[0] and rect[1] >= parent[1]
+                            assert rect[0] + rect[2] <= parent[0] + parent[2]
+                            assert rect[1] + rect[3] <= parent[1] + parent[3]
+                        assert len({r[0] for r in showing}) == 2, showing
+                        assert len({r[1] for r in showing}) == 2, showing
+                        ordered = sorted(showing, key=lambda r: (r[1], r[0]))
+                        for a, b in ((ordered[0], ordered[1]),
+                                     (ordered[2], ordered[3])):
+                            assert a[0] + a[2] <= b[0]
+                        assert max(r[1] + r[3] for r in ordered[:2]) <= ordered[2][1]
+                        value = {'label': label, 'container': parent,
+                            'bounds': bounds, 'visible_indices': expected_visible,
+                            'focused_indices': [i for i, row in enumerate(row_nodes)
+                                if row.get_state_set().contains(
+                                    Atspi.StateType.FOCUSED)],
+                            'native': native(label, focus, selected)}
+                        result['samples'].append(value)
+                        return value
+
+                    initial = sample('initial', [0, 1, 2, 3], 0, [],
+                                     row_focused=False)
+                    def native_rectangle(window):
+                        attr = WindowAttributes()
+                        assert x.XGetWindowAttributes(connection, window, C.byref(attr))
+                        px, py, child = C.c_int(), C.c_int(), W()
+                        assert x.XTranslateCoordinates(connection, window, root,
+                            0, 0, C.byref(px), C.byref(py), C.byref(child))
+                        return [px.value, py.value, attr.width, attr.height]
+                    matches = [w for w in children(shown)
+                               if native_rectangle(w) == initial['container']]
+                    assert len(matches) == 1, matches
+                    native_list = matches[0]
+                    base_frame_size = native_rectangle(shown)[2:]
+                    result['native_list_window'] = native_list
+                    assert Atspi.Component.grab_focus(row_nodes[5])
+                    sample('offscreen focus reveals', [2, 3, 4, 5], 5, [])
+                    assert Atspi.Selection.select_child(listing, 5)
+                    sample('revealed selection', [2, 3, 4, 5], 5, [5])
+                    atom = x.XInternAtom(connection, b'FormAtspiRows', 0)
+                    assert atom
+
+                    def scale_status(epoch, quarters):
+                        nonlocal serial
+                        serial += 1
+                        token = f'rowscale{serial}'
+                        prefix = 'Echo FVWM_FORM_UI_SCALE ' + token + ' '
+                        update('UIScaleStatus ' + token)
+                        receive(lambda: any(c.startswith(prefix) for c in commands))
+                        raw = next(c for c in commands if c.startswith(prefix))
+                        parts = raw.removeprefix('Echo ').split()
+                        assert len(parts) == 15, raw
+                        result['scale_status'].append(raw)
+                        return (parts[2] == '1' and parts[3] == 'ready' and
+                            int(parts[4]) == int(parts[5]) == quarters and
+                            parts[6] == parts[7] == f'{epoch:016x}' and
+                            int(parts[8]) == int(parts[9]) == atom)
+
+                    for epoch, quarters in ((1, 4), (2, 8), (3, 4)):
+                        tag = f'{epoch:016x}'
+                        for line in [f'MonitorUI 1 BEGIN {tag} 1 0',
+                            f'MonitorUI 1 ROW {tag} 0 {atom} {quarters} 1 0 0 '
+                            f'{screen_width} {screen_height} 466f726d4174737069526f7773',
+                            f'MonitorUI 1 END {tag} 1']:
+                            os.write(producer, packet(1 << 18, (0, 0, 0), line))
+                        os.write(producer, packet(1 << 19))
+                        wait_for_predicate('adopted list module scale', lambda:
+                            scale_status(epoch, quarters), time.monotonic() + 5,
+                            process=process)
+                        # A client resize keeps comparable viewport capacity;
+                        # module scale does not scale arbitrary X client pixels.
+                        target = [v * quarters // 4 for v in base_frame_size]
+                        assert x.XResizeWindow(connection, shown, *target)
+                        x.XSync(connection, 0)
+                        wait_for_predicate('fixture frame resize', lambda:
+                            native_rectangle(shown)[2:] == target,
+                            time.monotonic() + 3, process=process)
+                        value = sample(f'scale-{epoch}-{quarters}',
+                                       [2, 3, 4, 5], 5, [5])
+                        assert [listing.get_child_at_index(i).path
+                                for i in range(6)] == ids
+                        assert native_list in children(shown)
+                        wait_for_predicate('scaled native list pixels', lambda:
+                            native_rectangle(native_list) == rectangle(listing),
+                            time.monotonic() + 3, process=process)
+                        value['native_rectangle'] = native_rectangle(native_list)
+                        value['fixture_frame_size'] = target
+                        if args.capture:
+                            capture = subprocess.run([str(args.capture.resolve()),
+                                str(args.artifacts_dir.resolve() /
+                                    f'rows-scale-{epoch}-{quarters}')],
+                                env=environment, capture_output=True, text=True,
+                                timeout=10)
+                            assert capture.returncode == 0, capture.stderr
+                            value['capture'] = capture.stdout.strip()
+                    scales = result['samples'][-3:]
+                    assert scales[1]['container'][2] > scales[0]['container'][2]
+                    assert scales[2]['container'][2:] == scales[0]['container'][2:]
+                    result['commands'] = list(commands)
+                    evidence['checks'].extend(['offscreen row states and zero bounds',
+                        'row focus reveals without selecting',
+                        'two-column visible cells inside actual native list pixels',
+                        '100/200/100 module scale acknowledged',
+                        'same generation row IDs/selection/focus preserved'])
+                    evidence['status'] = 'passed'
+                    return
                 if args.list_selection:
                     listing = next(c for c in controls
                                    if c.get_role() == Atspi.Role.LIST)
@@ -992,12 +1278,16 @@ def run(args):
             evidence['status'] = 'passed'
         finally:
             list_exit_failed = False
+            if row_profile:
+                evidence['commands'] = list(commands)
+                evidence['events'] = events
+                evidence['native_frame'] = locals().get('shown')
             if args.list_selection and 'list_selection' in evidence:
                 evidence['list_selection']['commands'] = list(commands)
             if process is not None:
                 process.close(time.monotonic() + 3)
                 (args.artifacts_dir / 'form.log').write_bytes(process.log_path.read_bytes())
-                if args.list_selection:
+                if args.list_selection or row_profile:
                     code = process.poll()
                     evidence['form_exit'] = {'returncode': code,
                         'forced_kill': code == -9, 'clean': code == 0}
@@ -1044,6 +1334,16 @@ if __name__ == '__main__':
         help='query native list rows and mutate selection through libatspi')
     parser.add_argument('--unicode-scale', action='store_true',
         help='check Unicode code-point interfaces and protocol-driven module scaling')
+    parser.add_argument('--row-boundaries', action='store_true',
+        help='check offscreen grid rows and acknowledged module scale')
+    parser.add_argument('--row-screen-width', type=int, choices=(1600, 2400),
+        help='bounded row-boundaries screen width (default: 1600)')
+    parser.add_argument('--export-limit', action='store_true',
+        help='check complete optional export at exactly 256 objects')
+    parser.add_argument('--export-over-limit', action='store_true',
+        help='check 257-object optional refusal with native keyboard usable')
+    parser.add_argument('--adapter-disabled', action='store_true',
+        help='check disabled adapter with enabled service and native keyboard')
     options = parser.parse_args()
     if options.queued_timeout and (options.absent or options.whole_frame_destroy):
         parser.error('--queued-timeout requires the normal live assistive profile')
@@ -1053,4 +1353,12 @@ if __name__ == '__main__':
     if options.list_selection and (options.absent or options.whole_frame_destroy or
                                    options.queued_timeout or options.unicode_scale):
         parser.error('--list-selection is a separate live assistive profile')
+    if options.row_screen_width is not None and not options.row_boundaries:
+        parser.error('--row-screen-width requires --row-boundaries')
+    profiles = [options.row_boundaries, options.export_limit,
+                options.export_over_limit, options.adapter_disabled]
+    if any(profiles) and (sum(profiles) != 1 or options.absent or
+        options.whole_frame_destroy or options.list_selection or
+        options.queued_timeout or options.unicode_scale):
+        parser.error('row/export/disabled checks are separate assistive profiles')
     run(options)

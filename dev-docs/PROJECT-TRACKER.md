@@ -29,6 +29,49 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 assistive row boundaries and disabled build — #57
+
+Owner Cam; lead current text/input chat. Base merged PR417 `30074d89c`,
+branch `codex/r1-form-assistive-boundaries`. Select three related qualification
+stories: actual offscreen/grid row focus/reveal and module100/200/100 scale;
+Run the row profile across Slate, Dune and enlarged Classic at this combined
+checkpoint; exact256-object export versus257-object fail-closed with native keyboard still
+usable; and a complete native Form build with the adapter disabled. User task
+is discovering/selecting collection entries at different viewport sizes with
+optional services absent or bounded. Preserve native selection/command behavior,
+row identity within a generation and actual-pixel bounds. No dependency/engine
+adoption, toolkit, new controls, global cleanup or #43/#80 work. Hardware stays
+flagged and full #54/#57 contracts remain open.
+
+Acceptance: actual client/independent native status for visible/offscreen state,
+focus/reveal, stable IDs and scale geometry; exact-cap client discovers all rows,
+over-cap exports no partial tree and native keyboard still works; disabled ELF
+and policy/build/keyboard evidence with no libdbus linkage. Reuse PR417 row
+selection/queued/stale/ordinary8 and PR416 text/cost evidence for unchanged inputs.
+One combined native campaign, at most one diagnosed correction per failing
+profile; preserve failures and stop/replan at repeated unexplained failure.
+Separate review/static, signed actual-author DCO and canonical tree verification
+gate ready integration. Other targets/install/themes/sanitizers/physical remain
+in shared acceptance, not promoted by these focused results.
+
+Artifact owner current chat: reuse isolated source and stopped owned Linux lab,
+new `r1-ime-isolation/row-boundaries` evidence cap30MiB; disabled incremental
+build cap1GiB within existing8GiB lab increment, CPU2/RAM8GiB/pids512, host
+reserve200GiB. Preflight before generation, no downloads/new VM/cleanup. Preserve
+source, failures/binaries and prior assets; stop owned lab after capture. Bounded
+fixture ownership may be delegated; lead owns native builds/evidence/docs and
+integration; separate reviewer final, no nested agents. Requested existing roles,
+backend attestation unavailable.
+
+Checkpoint: row/offscreen/native-focus/100→200→100 passes in Slate, Dune and
+corrected enlarged Classic; exact256-object export and257-object no-partial-export
+with keyboard pass. Complete disabled Form build/policies/no-libdbus and enabled-
+launcher/no-export keyboard scene pass. First Classic capture clipping is retained;
+one wider-screen fixture correction was repeated alone. Production unchanged.
+[Report](verification/VERIFICATION-2026-11-29-FORM-ASSISTIVE-BOUNDARIES.md) records
+source versions, finite absence interpretation, reuse and pending broader gates.
+Separate final review and signed canonical verification precede ready merge.
+
 ## R1 native assistive list rows and selection — #57
 
 Owner Cam; lead current text/input chat. Base merged PR416 `910b99e78`,
@@ -52,6 +95,7 @@ diagnosed correction; repeated unexplained failures checkpoint without expansion
 Separate final read-only review, source/static and signed actual-author DCO/tree
 verification precede ready integration. Full #57 stays open until all criteria.
 
+Merged in [PR417](https://github.com/gonz0w/fvwm-x/pull/417).
 Implementation checkpoint: native rows/Selection, nonreused generation IDs,
 current queued-subset publication and native notification routing are complete.
 Unchanged baseline discovery is red; current actual client, two policy suites,

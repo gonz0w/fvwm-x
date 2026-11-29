@@ -42,6 +42,22 @@ Controller-generated strings, manual/comment localization, language review
 and release platform/layout/input checks remain separate acceptance.
 
 
+## R1 live Slate menu localization — #45 and #80
+
+PR393 merged as `fc8b6acb6`. Lead owns `codex/r1-live-menu-locale`.
+Connect the controller's stable Launcher, System, Sound, Session and
+Appearance menu labels to the same locale catalog as the Slate config.
+Keep rendered labels separate from menu actions, control tokens and dynamic
+application, search and provider text. Retain menu publication/recovery
+ordering. Reconcile the new IDs across all eleven catalogs and verify the
+mixed native menu path together. All 179 active IDs appear in each catalog.
+The focused Go and Linux/Xvfb checks passed fixed/data separation, fallback,
+localized selection, disabled rows and popdown recovery.
+[Live menu evidence](verification/VERIFICATION-2026-11-29-R1-LIVE-MENU-LOCALE.md).
+Provider-specific status sentences, general settings dialogs and documentation
+translations have separate acceptance under the same issue owners.
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

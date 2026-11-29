@@ -80,6 +80,9 @@ const func_t func_table[] =
 	CMD_ENT("addtomenu", CMD_AddToMenu, F_ADDMENU, 0, 0),
 	/* - Add a menu definition */
 
+	CMD_ENT("addtomenulocalized", CMD_AddToMenuLocalized, F_ADDMENU, 0, 0),
+	/* - Add a localized literal menu label */
+
 	CMD_ENT("all", CMD_All, F_ALL, 0, 0),
 	/* - Operate on all windows matching the given condition */
 

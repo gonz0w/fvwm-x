@@ -45,9 +45,19 @@ func splitFields(text string) []string { return strings.Fields(text) }
 func found(name string) string         { path, _ := exec.LookPath(name); return path }
 func (d *Controller) menu(menu desktopsettings.Menu) {
 	d.emit("DestroyMenu recreate " + menu.Name)
-	d.emit("AddToMenu " + menu.Name + " " + quote(menu.Title) + " Title")
-	for _, row := range menu.Rows {
-		if row[1] == "Greyed" {
+	if menu.LocalizedTitle {
+		d.emit("AddToMenuLocalized " + menu.Name + " normal " + quote(menu.Title) + " Title")
+	} else {
+		d.emit("AddToMenu " + menu.Name + " " + quote(menu.Title) + " Title")
+	}
+	for index, row := range menu.Rows {
+		if menu.IsLocalizedRow(index) {
+			if row[1] == "Greyed" {
+				d.emit("AddToMenuLocalized " + menu.Name + " greyed " + quote(row[0]))
+			} else {
+				d.emit("AddToMenuLocalized " + menu.Name + " normal " + quote(row[0]) + " " + row[1])
+			}
+		} else if row[1] == "Greyed" {
 			d.emit("AddToMenu " + menu.Name + " Greyed " + quote(row[0]))
 		} else {
 			d.emit("AddToMenu " + menu.Name + " " + quote(row[0]) + " " + row[1])
@@ -292,30 +302,44 @@ func (d *Controller) applicationMenus(query *string) []desktopsettings.Menu {
 				name = "SlateResults"
 			}
 			name += strconv.Itoa(page / 20)
-			menus = append(menus, desktopsettings.Menu{Name: name, Title: "Applications", Rows: itemsFor(group)})
+			pageMenu := desktopsettings.NewLocalizedMenu(name, desktopsettings.MenuMessage("Applications"))
+			pageMenu.Rows = itemsFor(group)
+			menus = append(menus, pageMenu)
 			rows = append(rows, desktopsettings.Row{d.apps[group[0]].Name + " ...", "Popup " + name})
 		}
 	}
+	menu := desktopsettings.NewLocalizedMenu("SlateLauncherMenu", desktopsettings.MenuMessage("Applications"))
 	if !available {
-		label := "Application discovery pending"
 		if d.appBinding.lost {
-			label = "Application discovery unavailable; discover again"
+			menu.AddMessage(desktopsettings.MenuMessage("Application discovery unavailable; discover again"), "Greyed")
+		} else {
+			menu.AddMessage(desktopsettings.MenuMessage("Application discovery pending"), "Greyed")
 		}
-		rows = append([]desktopsettings.Row{{label, "Greyed"}}, rows...)
 	}
+	menu.Rows = append(menu.Rows, rows...)
 	if query != nil {
-		if len(rows) == 0 {
-			rows = []desktopsettings.Row{{"No matching applications", "Greyed"}}
+		if len(menu.Rows) == 0 {
+			menu.AddMessage(desktopsettings.MenuMessage("No matching applications"), "Greyed")
 		}
-		return append(menus, desktopsettings.Menu{Name: "SlateSearchResults", Title: "Search: " + *query, Rows: rows})
+		menu.Name = "SlateSearchResults"
+		menu.Title = "Search: " + *query
+		menu.LocalizedTitle = false
+		return append(menus, menu)
 	}
-	rows = append(rows, desktopsettings.Row{"", "Nop"}, desktopsettings.Row{"Action palette...", "SendToModule FvwmDesktop palette"}, desktopsettings.Row{"Terminal", "SendToModule FvwmDesktop terminal"},
-		desktopsettings.Row{"Window overview...", "SendToModule FvwmDesktop overview"}, desktopsettings.Row{"Scratchpads...", "SendToModule FvwmDesktop scratchpads"},
-		desktopsettings.Row{"Search applications...", "Module FvwmForm SlateSearchForm"}, desktopsettings.Row{"Run command...", "Module FvwmForm SlateRunForm"},
-		desktopsettings.Row{"Launch activity...", "SendToModule FvwmDesktop launch-activity"},
-		desktopsettings.Row{"Files", "SendToModule FvwmDesktop files"}, desktopsettings.Row{"Workspaces", "Module FvwmPager 0 3"},
-		desktopsettings.Row{"Appearance", "Popup SlateAppearance"}, desktopsettings.Row{"System", "Popup SlateSystem"}, desktopsettings.Row{"Session", "Popup SlateSession"})
-	return append(menus, desktopsettings.Menu{Name: "SlateLauncherMenu", Title: "Applications", Rows: rows})
+	menu.Rows = append(menu.Rows, desktopsettings.Row{"", "Nop"})
+	menu.AddMessage(desktopsettings.MenuMessage("Action palette..."), "SendToModule FvwmDesktop palette")
+	menu.AddMessage(desktopsettings.MenuMessage("Terminal"), "SendToModule FvwmDesktop terminal")
+	menu.AddMessage(desktopsettings.MenuMessage("Window overview..."), "SendToModule FvwmDesktop overview")
+	menu.AddMessage(desktopsettings.MenuMessage("Scratchpads..."), "SendToModule FvwmDesktop scratchpads")
+	menu.AddMessage(desktopsettings.MenuMessage("Search applications..."), "Module FvwmForm SlateSearchForm")
+	menu.AddMessage(desktopsettings.MenuMessage("Run command..."), "Module FvwmForm SlateRunForm")
+	menu.AddMessage(desktopsettings.MenuMessage("Launch activity..."), "SendToModule FvwmDesktop launch-activity")
+	menu.AddMessage(desktopsettings.MenuMessage("Files"), "SendToModule FvwmDesktop files")
+	menu.AddMessage(desktopsettings.MenuMessage("Workspaces"), "Module FvwmPager 0 3")
+	menu.AddMessage(desktopsettings.MenuMessage("Appearance"), "Popup SlateAppearance")
+	menu.AddMessage(desktopsettings.MenuMessage("System"), "Popup SlateSystem")
+	menu.AddMessage(desktopsettings.MenuMessage("Session"), "Popup SlateSession")
+	return append(menus, menu)
 }
 func (d *Controller) systemMenu() {
 	if d.closed {
@@ -331,11 +355,16 @@ func (d *Controller) systemMenu() {
 	if !available {
 		network = "unavailable (last: " + network + ")"
 	}
-	menus = append(menus, desktopsettings.Menu{Name: "SlateSystem", Title: "System", Rows: []desktopsettings.Row{
-		{"Network: " + network, "SendToModule FvwmDesktop network"}, {"Sound", "Popup SlateSound"}, {"Battery: " + battery, "Nop"},
-		{"Calendar", "SendToModule FvwmDesktop calendar"}, {"Display information", "SendToModule FvwmDesktop displays"},
-		{"Docking profiles...", "SendToModule FvwmDesktop dock"},
-		{"Screenshot", "SendToModule FvwmDesktop screenshot"}, {"System monitor", "SendToModule FvwmDesktop monitor"}}})
+	system := desktopsettings.NewLocalizedMenu("SlateSystem", desktopsettings.MenuMessage("System"))
+	system.Rows = append(system.Rows, desktopsettings.Row{"Network: " + network, "SendToModule FvwmDesktop network"})
+	system.AddMessage(desktopsettings.MenuMessage("Sound"), "Popup SlateSound")
+	system.Rows = append(system.Rows, desktopsettings.Row{"Battery: " + battery, "Nop"})
+	system.AddMessage(desktopsettings.MenuMessage("Calendar"), "SendToModule FvwmDesktop calendar")
+	system.AddMessage(desktopsettings.MenuMessage("Display information"), "SendToModule FvwmDesktop displays")
+	system.AddMessage(desktopsettings.MenuMessage("Docking profiles..."), "SendToModule FvwmDesktop dock")
+	system.AddMessage(desktopsettings.MenuMessage("Screenshot"), "SendToModule FvwmDesktop screenshot")
+	system.AddMessage(desktopsettings.MenuMessage("System monitor"), "SendToModule FvwmDesktop monitor")
+	menus = append(menus, system)
 	backend := "amixer"
 	if d.system == "OpenBSD" {
 		backend = "sndioctl"
@@ -343,14 +372,17 @@ func (d *Controller) systemMenu() {
 	if d.system == "FreeBSD" {
 		backend = "mixer"
 	}
-	rows := []desktopsettings.Row{{"No sound control backend is available", "Greyed"}}
-	if available && found(backend) != "" {
-		rows = []desktopsettings.Row{{"Volume up", "SendToModule FvwmDesktop volume up"}, {"Volume down", "SendToModule FvwmDesktop volume down"}, {"Mute / unmute", "SendToModule FvwmDesktop volume mute"}}
-	}
+	sound := desktopsettings.NewLocalizedMenu("SlateSound", desktopsettings.MenuMessage("Sound"))
 	if !available {
-		rows = []desktopsettings.Row{{"Sound control unavailable; waiting for desktop worker", "Greyed"}}
+		sound.AddMessage(desktopsettings.MenuMessage("Sound control unavailable; waiting for desktop worker"), "Greyed")
+	} else if found(backend) == "" {
+		sound.AddMessage(desktopsettings.MenuMessage("No sound control backend is available"), "Greyed")
+	} else {
+		sound.AddMessage(desktopsettings.MenuMessage("Volume up"), "SendToModule FvwmDesktop volume up")
+		sound.AddMessage(desktopsettings.MenuMessage("Volume down"), "SendToModule FvwmDesktop volume down")
+		sound.AddMessage(desktopsettings.MenuMessage("Mute / unmute"), "SendToModule FvwmDesktop volume mute")
 	}
-	menus = append(menus, desktopsettings.Menu{Name: "SlateSound", Title: "Sound", Rows: rows})
+	menus = append(menus, sound)
 	menus = append(menus, d.sessionMenu())
 	d.publishMenus(d.systemBinding, menus)
 }

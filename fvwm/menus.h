@@ -38,6 +38,7 @@ struct MenuRoot *FollowMenuContinuations(
 	struct MenuRoot *mr, struct MenuRoot **pmrPrior);
 struct MenuRoot *NewMenuRoot(char *name);
 void AddToMenu(struct MenuRoot *, char *, char *, Bool, Bool, Bool);
+void add_to_menu_literal(struct MenuRoot *, char *, char *, Bool);
 void menu_enter_tear_off_menu(const exec_context_t *exc);
 void menu_close_tear_off_menu(FvwmWindow *fw);
 Bool menu_redraw_transparent_tear_off_menu(FvwmWindow *fw, Bool pr_only);

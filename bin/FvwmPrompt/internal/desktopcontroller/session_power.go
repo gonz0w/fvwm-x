@@ -134,7 +134,9 @@ func (d *Controller) sessionControlsIdentity() string {
 	return text
 }
 func (d *Controller) sessionMenu() desktopsettings.Menu {
-	rows := []desktopsettings.Row{{"Session and services...", "SendToModule FvwmDesktop session-panel"}, {"Session settings...", "SendToModule FvwmDesktop edit-settings group:session"}}
+	menu := desktopsettings.NewLocalizedMenu("SlateSession", desktopsettings.MenuMessage("Session"))
+	menu.AddMessage(desktopsettings.MenuMessage("Session and services..."), "SendToModule FvwmDesktop session-panel")
+	menu.AddMessage(desktopsettings.MenuMessage("Session settings..."), "SendToModule FvwmDesktop edit-settings group:session")
 	for _, action := range []string{"lock", "poweroff", "reboot", "suspend"} {
 		view := d.sessionAction(action)
 		command := "Greyed"
@@ -155,10 +157,12 @@ func (d *Controller) sessionMenu() desktopsettings.Menu {
 				command = "SendToModule FvwmDesktop confirm " + action
 			}
 		}
-		rows = append(rows, desktopsettings.Row{sessionPanelText(title(action) + ": " + view.detail), command})
+		menu.Rows = append(menu.Rows, desktopsettings.Row{sessionPanelText(title(action) + ": " + view.detail), command})
 	}
-	rows = append(rows, desktopsettings.Row{"Probe power provider", "SendToModule FvwmDesktop session-power-probe"}, desktopsettings.Row{"Log out...", "SendToModule FvwmDesktop confirm logout"}, desktopsettings.Row{"Restart FVWM", "Restart"})
-	return desktopsettings.Menu{Name: "SlateSession", Title: "Session", Rows: rows}
+	menu.AddMessage(desktopsettings.MenuMessage("Probe power provider"), "SendToModule FvwmDesktop session-power-probe")
+	menu.AddMessage(desktopsettings.MenuMessage("Log out..."), "SendToModule FvwmDesktop confirm logout")
+	menu.AddMessage(desktopsettings.MenuMessage("Restart FVWM"), "Restart")
+	return menu
 }
 
 func publicSessionProviders(s sessionservice.Snapshot) (sessionservice.PowerObservation, sessionservice.LockerObservation) {

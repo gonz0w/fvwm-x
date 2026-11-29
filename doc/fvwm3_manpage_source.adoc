@@ -2405,6 +2405,15 @@ with blue the region of the menu containing the picture.
 In all the above cases, the name of the resulting menu is name
 specified, stripped of the substrings between the various delimiters.
 
+*AddToMenuLocalized* _menu-name_ _normal|greyed_ _message-id_ [_action_]::
+	Add a menu row whose label is looked up in the current locale catalogs.
+	Quote the English message ID if it contains spaces. The lookup result is
+	display text. It cannot specify a menu control token, icon or mnemonic.
+	Missing translations display the message ID. Use `normal` for a regular
+	row or a title with the `Title` action, and `greyed` for a disabled row.
+	For example, `AddToMenuLocalized Work normal "Applications" Title` adds
+	a localized title to the `Work` menu.
+
 *DestroyMenu* [recreate] _menu_::
 Deletes a menu, so that subsequent references to it are no longer
 valid. You can use this to change the contents of a menu during an

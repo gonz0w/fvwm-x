@@ -28,6 +28,21 @@ def messages(text):
     return sorted(found)
 
 
+def go_menu_messages(text):
+    """Extract fixed menu labels, never application or provider text."""
+    found = []
+    for match in re.finditer(r'\bMenuMessage\s*\(\s*', text):
+        literal = re.match(r'"(?:\\.|[^"\\])*"\s*\)', text[match.end():])
+        if literal is None:
+            raise ValueError('MenuMessage requires a quoted string literal')
+        value = json.loads(literal[0].removesuffix(')').rstrip())
+        if (not value or len(value) > 1024 or value != value.strip() or
+                not value.isprintable() or any(c in value for c in '\\"$%&')):
+            raise ValueError('MenuMessage requires a literal menu-safe message ID')
+        found.append((text.count('\n', 0, match.start()) + 1, value))
+    return found
+
+
 def potfiles(source):
     paths = []
     for line in source_file(source, 'po/POTFILES').read_text().splitlines():
@@ -115,7 +130,8 @@ def maintain(source, output, action, language=None, template=None, use_fuzzy=Fal
                 for name in paths:
                     if name in native:
                         continue
-                    for line, message in messages(source_file(source, name).read_text()):
+                    extract = go_menu_messages if name.endswith('.go') else messages
+                    for line, message in extract(source_file(source, name).read_text()):
                         stream.write(f'\n#: {name}:{line}\nmsgid ' +
                                      json.dumps(message, ensure_ascii=False) + '\nmsgstr ""\n')
             subprocess.run(['msguniq', '--sort-output', '-o', str(stage / 'fvwm3.pot'),

@@ -1149,3 +1149,103 @@ msgstr ""
 #: default-config/desktop.fvwm:183
 msgid "Workspace 4"
 msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:314
+msgid "Application discovery unavailable; discover again"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:316
+msgid "Application discovery pending"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:322
+msgid "No matching applications"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:336
+msgid "Launch activity..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:360 bin/FvwmPrompt/internal/desktopcontroller/ui.go:375
+msgid "Sound"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:362
+msgid "Calendar"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:363
+msgid "Display information"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:364
+msgid "Docking profiles..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:365
+msgid "Screenshot"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:366
+msgid "System monitor"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:377
+msgid "Sound control unavailable; waiting for desktop worker"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:379
+msgid "No sound control backend is available"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:381
+msgid "Volume up"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:382
+msgid "Volume down"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/ui.go:383
+msgid "Mute / unmute"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:138
+msgid "Session and services..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:139
+msgid "Session settings..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:162
+msgid "Probe power provider"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopsettings/ui.go:455
+msgid "Configuration inspector..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopsettings/ui.go:456
+msgid "Refresh application list"
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopsettings/ui.go:457
+msgid "Desktop settings..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopsettings/ui.go:458
+msgid "Edit saved preferences..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopsettings/ui.go:459
+msgid "Desktop components..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopsettings/ui.go:460
+msgid "Application preferences..."
+msgstr ""
+
+#: bin/FvwmPrompt/internal/desktopsettings/ui.go:461
+msgid "Tray settings..."
+msgstr ""

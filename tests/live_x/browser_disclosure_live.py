@@ -56,9 +56,10 @@ class ClassHint(C.Structure):
 
 
 
-def run(args, profile, run_root):
+def run(args, profile, run_root, text_points=None):
     source, build = Path(__file__).resolve().parents[2], args.build.resolve()
-    out = run_root / profile
+    out = run_root / (profile if text_points is None else
+        profile + '-text-' + str(text_points))
     out.mkdir()
     inputs = ['tests/live_x/browser_disclosure_live.py', 'tests/live_x/settings_snapshot.py',
         'tests/live_x/native_bindings_live.py', 'bin/FvwmPrompt/cmd/fvwmfilebrowser/details.go',
@@ -78,6 +79,7 @@ def run(args, profile, run_root):
         operations=[], requested_scale=args.scale, startup_continuity=args.startup_continuity,
         editable_continuity_only=args.editable_continuity_only,
         scale_sweep=args.scale_sweep,
+        text_points=text_points,
         startup_workarea=args.startup_workarea, startup_monitor=args.startup_monitor,
         startup_oversized=args.startup_oversized,
         limits={'entries': ENTRIES, 'native_children': 64,
@@ -175,6 +177,7 @@ def run(args, profile, run_root):
             body = (assets / 'config').read_text().replace('$[FVWM_DATADIR]/default-config', str(assets))
             if profile == 'classic-large':
                 body = body.replace('Sans:size=10:antialias=True',
+                    'Sans:size=%d:antialias=True' % text_points if text_points else
                     'DejaVu Sans Mono:size=18:antialias=True')
                 body += ('\n*FvwmFormDefault: Fore wheat\n*FvwmFormDefault: Back navy\n'
                          '*FvwmFormDefault: ItemFore black\n*FvwmFormDefault: ItemBack ivory\n')
@@ -184,7 +187,8 @@ def run(args, profile, run_root):
                 '\nStyle FvwmFiles-* PositionPlacement 0p 0p\n'
                 'AddToFunc StartFunction I Module FvwmMFL\n')
             evidence['config_sha256'] = hashlib.sha256(config.read_bytes()).hexdigest()
-            evidence['font'] = 'DejaVu Sans Mono 18' if profile == 'classic-large' else 'Sans 10'
+            evidence['font'] = ('Sans ' + str(text_points) if text_points else
+                'DejaVu Sans Mono 18' if profile == 'classic-large' else 'Sans 10')
             env = runtime.environment({'DISPLAY': display, 'HOME': str(runtime.root),
                 'FVWM_USERDIR': str(user), 'FVWM_DESKTOP_ROOT': str(assets),
                 'FVWMMFL_SOCKET_PATH': str(runtime.root), 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8',
@@ -1435,6 +1439,8 @@ def run(args, profile, run_root):
             baseline, native_before = ready_state(), status()
             started = time.monotonic()
             page = open_details()
+            if text_points is not None:
+                evidence['details_text_geometry'] = geometry(page['input'])
             capture('details-path-first.png')
             first = page
             page = change_page(page, 'F9')
@@ -1686,6 +1692,7 @@ def run(args, profile, run_root):
     assert not evidence.get('observer_unexpected_x_errors'), evidence.get('observer_unexpected_x_errors')
     assert all(code is not None for code in evidence['children_after_cleanup'].values())
     print('native browser disclosure ' + profile + ' passed: ' + str(out))
+    return evidence
 
 
 def main():
@@ -1699,6 +1706,8 @@ def main():
     parser.add_argument('--scale', choices=tuple(SCALE_MILLIMETRES), default='1')
     parser.add_argument('--scale-sweep', action='store_true',
         help='check all four real RandR factors and restore the initial scale in one editable scene')
+    parser.add_argument('--double-text', action='store_true',
+        help='compare complete Classic disclosure scenes using the same Sans font at 10pt and 20pt')
     parser.add_argument('--editable-continuity-only', action='store_true',
         help='run editable drafts, pointer/paste, resize/view/scale and native byte callbacks')
     parser.add_argument('--startup-continuity', action='store_true',
@@ -1717,12 +1726,29 @@ def main():
         parser.error('--scale requires --xorg-config for real RandR millimetres')
     if args.scale_sweep and not (args.xorg_config and args.editable_continuity_only):
         parser.error('--scale-sweep requires --xorg-config and --editable-continuity-only')
+    if args.double_text and (args.profiles != ['classic-large'] or args.scale != '1' or
+            args.editable_continuity_only or args.scale_sweep):
+        parser.error('--double-text requires --profiles classic-large --scale 1 and the complete disclosure scene')
     if args.startup_monitor == 'DUMMY1' and not (args.xorg_config and args.startup_workarea):
         parser.error('--startup-monitor DUMMY1 requires --xorg-config and --startup-workarea')
     if args.startup_oversized and not (args.startup_workarea and args.startup_continuity):
         parser.error('--startup-oversized requires --startup-workarea and --startup-continuity')
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     run_root = Path(tempfile.mkdtemp(prefix='browser-disclosure-', dir=args.artifacts_dir.resolve()))
+    if args.double_text:
+        measurements = []
+        for points in (10, 20):
+            result = run(args, 'classic-large', run_root, text_points=points)
+            identity = result['native_identity']
+            measurements.append(dict(points=points, font=result['font'],
+                current_q=result['browser_first_ready']['current_q'],
+                filter=identity['boxes'][identity['filter_input']],
+                details=result['details_text_geometry']))
+        atomic_json(run_root / 'text-enlargement.json', measurements)
+        assert all(row['current_q'] == 4 for row in measurements), measurements
+        assert all(measurements[1][control][3] > measurements[0][control][3]
+            for control in ('filter', 'details')), measurements
+        return 0
     for profile in args.profiles:
         run(args, profile, run_root)
     return 0

@@ -272,6 +272,21 @@ def run(args):
             evidence['automatic_physical_change_and_ownership'] = dict(before=initial, server=physical,
                 omitted=omitted, aborted=aborted, after=current, left=left, right=right)
 
+            # Read a later config through the real command parser. Startup
+            # scale settings stay fixed while RandR updates remain live.
+            reload_config = runtime.root / 'runtime-scale-reload.config'
+            reload_config.write_text('MonitorScale DUMMY1 1.25\n'
+                'MonitorScaleFallback 1.5\nEcho scale-reload-read-complete\n')
+            control.send(('Read ' + shlex.quote(str(reload_config)) + '\n').encode())
+            control.expect_echo('scale-reload-read-complete')
+            after_reload = request(report)
+            assert after_reload['snapshot'] == current['snapshot'], after_reload
+            diagnostics = (runtime.root / 'automatic-live-core.log').read_text()
+            for setting in ('MonitorScale', 'MonitorScaleFallback'):
+                assert setting + ': scale configuration is already finalized' in diagnostics
+            evidence['late_scale_config_read'] = dict(snapshot=after_reload,
+                diagnosed=['MonitorScale', 'MonitorScaleFallback'])
+
             # Withhold this *real* synchronized string's unlock. A following
             # command from the same producer must not bypass it using spare
             # acknowledgements left by the preceding config bundle.

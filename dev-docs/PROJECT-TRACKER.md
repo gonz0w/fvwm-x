@@ -17,13 +17,10 @@ rows and use each issue's frozen outcome. Close issues when all applicable
 evidence is linked. Carry the physical docking row under #222. Keep parked
 Daybreak work under its existing owners.
 
-The next product batch is the browser and module-scale pair, #69 and #51.
-Recheck the recorded clipping of browser status/properties/count labels and
-shortcut text against current main. Repair any remaining task-critical
-layout defects while preserving the existing full-value disclosure and
-selection/draft continuity. Exercise 1x, 1.25x, 1.5x and 2x through the
-actual monitor-scale path in one focused checkpoint. Reuse accepted browser
-and Form evidence. Keep support and physical rows with their owners.
+The browser clipping and four-factor batch (#69/#51) merged in PR405.
+The follow-up batches affected browser platform and accessibility checks with
+mixed-output Form qualification and the #51 consumer inventory. Use the
+linked results to decide each issue's closure. Keep #43 and #80 parked.
 
 Fix measured release-blocking speed, memory and reliability regressions as
 they arise. Run the #29 performance budgets and profile costs at the combined
@@ -31,6 +28,24 @@ candidate checkpoint. Keep discretionary optimization and unrelated
 modernization in their existing R2/R3 scope. R1 evaluations retain their accepted
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
+
+
+## R1 browser platform and accessibility checkpoint — #69 and #51
+
+Lead owns `codex/r1-scale-platform-accessibility` from `ca8c3b0ab`.
+Reuse PR405's focused scale passes and accepted browser/install evidence.
+Cover independent 200% text, monitor movement/removal and startup-only scale
+config, plus the same focused browser cases in the six support profiles.
+Use the owned Linux build and one independent BSD guest at a time.
+Retain failed attempts and test only changed fixture preconditions.
+The same 19 browser cases passed on Linux, FreeBSD and OpenBSD on both
+architectures. Native Xorg passes at 100% and 200% text, mixed-output
+movement/removal, the replacement browser and late scale-setting refusal.
+The [qualification report](verification/VERIFICATION-2026-11-29-R1-SCALE-PLATFORM-ACCESSIBILITY.md)
+links prior installed, keyboard, theme and collection results for #69
+closure on merge. #51 stays open for affected native-module platform
+coverage. Physical mixed-DPI displays, hotplug and input remain flagged
+for #51/#79. AT-SPI continues under #57. #43 and #80 stay parked.
 
 
 ## R1 browser layout and scale checkpoint — #69 and #51

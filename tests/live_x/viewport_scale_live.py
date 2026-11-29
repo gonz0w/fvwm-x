@@ -36,6 +36,7 @@ from module_ui_scale_live import wait_children
 from native_bindings_live import module_proxy, rows
 from native_capture import NativeCapture
 from session_x_errors import SessionXErrors
+from settings_snapshot import expanded_settings
 
 PROFILES = ('slate-dark', 'dune-light', 'classic-large')
 ENTRIES = 4096
@@ -63,7 +64,8 @@ def run(args, profile, destination):
         failures=[], cleanup_failures=[], scale_samples=[],
         limits={'entries': ENTRIES, 'children': 64, 'physical_or_assistive_qualified': False},
         source_sha256={name: hashlib.sha256((source/name).read_bytes()).hexdigest() for name in
-            ['tests/live_x/viewport_scale_live.py', 'tests/live_x/native_bindings_live.py',
+            ['tests/live_x/viewport_scale_live.py', 'tests/live_x/settings_snapshot.py',
+             'tests/live_x/native_bindings_live.py',
              'tests/live_x/module_ui_scale_live.py',
              'modules/FvwmForm/FvwmForm.c', 'modules/FvwmForm/ReadXServer.c',
              'modules/FvwmForm/form_scale.c', 'modules/FvwmForm/form_scale_policy.c',
@@ -154,7 +156,7 @@ def run(args, profile, destination):
                 'FVWM_DESKTOP_ROOT':str(assets),'FVWMMFL_SOCKET_PATH':str(runtime.root),
                 'FVWM_TEST_FORM_SCALE_FAIL_FILE':str(arm), 'LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
                 'XDG_DATA_HOME':str(runtime.root/'data'),'XDG_DATA_DIRS':str(runtime.root/'absent')})
-            core = runtime.start('core',[str(build/'fvwm3'),'-d',display,'-f',str(config)],'core.log',env)
+            core = runtime.start('core',[str(build/'fvwm3'),'-d',display,'-f',str(config),'-v','-o','-'],'core.log',env)
             endpoint = runtime.root/('fvwm_mfl_'+display.replace(':','_')+'.sock')
             wait_for_predicate('scale fixture MFL',endpoint.exists,time.monotonic()+12,process=core)
             control,rpc_peer = Connection(endpoint),Connection(endpoint)
@@ -194,12 +196,14 @@ def run(args, profile, destination):
                 raise AssertionError('missing actual native reply '+prefix)
 
             def configured_theme():
-                control.send(b'SendToModule FvwmDesktop query-settings scale-theme all\n')
-                values={}
-                while True:
-                    raw=receipt('desktop-settings-scale-theme ')
-                    if raw.endswith(' done'): break
-                    _,name,value=raw.split(' ',2); values[name]=json.loads(value)
+                token = 'vs-theme-' + os.urandom(8).hex()
+                rpc_peer.send(frame(token, resource='settings', scope='all'))
+                response = rpc_peer.record()['reply']
+                assert response['id'] == token, response
+                if response['status'] != 'ok':
+                    assert response['error']['code'] == 'provider_not_ready', response
+                    return None
+                values = expanded_settings(response['result'])['settings']
                 return values if all(values.get(n,{}).get('effective')==v and
                     values[n].get('application')=='submitted-to-fvwm' for n,v in
                     [('palette',palette),('appearance',appearance),('transparency',False)]) else None
@@ -1283,7 +1287,16 @@ def run(args, profile, destination):
             # child reflow before retrying the original generation transition.
             addition=2*geometry(filter_input)[3]
             requested=[before_size[0],before_size[1]+addition]
+            retry_origin = root_rect(window)
+            if retry_origin[1]+requested[1]+40>2160:
+                # Leave room for the user's enlargement within this output.
+                command('WindowId %d Move 2660p 0p' % window)
+                wait_for_predicate('retry frame fits at top of same monitor',lambda:
+                    2560 <= root_rect(window)[0] < 5120 and
+                    root_rect(window)[1]+requested[1]+40<=2160,
+                    time.monotonic()+5,process=core)
             assert root_rect(window)[1]+requested[1]+40<=2160,requested
+            evidence['layout_retry_origin'] = dict(before=retry_origin, after=root_rect(window))
             x.XResizeWindow(d,window,*requested); x.XSync(d,0)
             wait_for_predicate('actual managed enlargement and list reflow',lambda:
                 geometry(window)[2:]==requested and geometry(list_window)[2:]==[
@@ -1359,6 +1372,18 @@ def run(args, profile, destination):
             command('Style FvwmFiles-* PositionPlacement screen DUMMY0 100p 100p, StartsOnScreen DUMMY0')
             browser=runtime.start('browser-successor',[str(build/'bin/FvwmPrompt/fvwm-file-browser'),
                 '--socket',str(endpoint),'--dir',str(folder),'--watch','off'],'browser-successor.log',env)
+            successor_provider=wait_for_predicate('new browser provider',lambda:
+                next((record['provider'] for record in rpc()['providers']
+                    if record['provider']!=provider),None),
+                time.monotonic()+10,process=browser)
+
+            def successor_ready():
+                observed=rpc(provider=successor_provider)
+                return observed if observed and observed['availability']['ready'] and \
+                    not observed['busy'] and observed['loaded']==ENTRIES else None
+
+            successor_state=wait_for_predicate('fresh successor provider snapshot',successor_ready,
+                time.monotonic()+10,process=browser)
             successor=view.wait('File browser')
             hint=ClassHint(); assert x.XGetClassHint(d,successor,C.byref(hint))
             try: successor_alias=C.string_at(hint.name).decode()
@@ -1367,20 +1392,14 @@ def run(args, profile, destination):
                 if hint.class_: x.XFree(hint.class_)
             restarted=ready(successor_alias,successor,4,'DUMMY0')
             assert successor_alias!=alias and browser.process.pid!=old_browser_pid
-            identity=re.fullmatch(r'FvwmFiles-([0-9a-f]{32})-([1-9][0-9]*)-ready',successor_alias)
-            assert identity and identity[1]!=provider,successor_alias
-            def successor_ready():
-                observed=rpc(provider=identity[1])
-                return observed if observed and observed['availability']['ready'] and \
-                    not observed['busy'] and observed['loaded']==ENTRIES else None
-            successor_state=wait_for_predicate('fresh successor provider snapshot',successor_ready,
-                time.monotonic()+10,process=browser)
+            assert re.fullmatch('FvwmFiles-'+successor_provider+r'-[1-9][0-9]*-ready',
+                successor_alias),successor_alias
             successor_packet=list_status(successor_alias)
             assert successor_packet['generation']>0 and successor_state['generation']
             retired_started=time.monotonic()
             command('Echo FVWM_FORM_CHANGED '+browser_watch)
-            command('Echo FVWM_FORM_CHANGED '+identity[1]+'_f01')
-            retired_state=rpc(provider=identity[1])
+            command('Echo FVWM_FORM_CHANGED '+successor_provider+'_f01')
+            retired_state=rpc(provider=successor_provider)
             retired_packet=list_status(successor_alias)
             assert retired_packet['packet']==successor_packet['packet']
             assert retired_state['generation']==successor_state['generation']

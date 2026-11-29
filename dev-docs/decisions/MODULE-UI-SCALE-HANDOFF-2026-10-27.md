@@ -57,10 +57,10 @@ qualify this foundation; broader consumer adoption remains pending.
 
 ## Existing shipped consumer inventory
 
-The top-level [Meson module list](../../meson.build) installs the named modules;
-[Perl metadata](../../perllib/meson.build) remains installed. This is a source
-inventory and handoff, not evidence of release qualification. Each row still
-needs its applicable #51 evidence or explicit release disposition.
+The [Meson module list](../../meson.build) and its optional notification
+target define the installed set. The table records the scale owner and
+geometry boundary for each shipped native consumer. Runtime qualification for
+each entry is limited to its linked evidence.
 
 The core's existing [`Monitor` producer](../../fvwm/module_interface.c) emits a
 name followed by 14 integers in this order: flags, page counts x/y, viewport x/y,
@@ -69,28 +69,30 @@ insets left/right/top/bottom. The existing record has no effective UI scale.
 Page counts and desk/flags are not pixel values; viewport, extents and insets
 represent actual geometry. The record and its consumers remain unchanged here.
 
-| Shipped consumer | Existing input and boundary | Handoff disposition |
+| Shipped consumer | Input and geometry boundary | R1 behavior and evidence |
 | --- | --- | --- |
-| [FvwmPager](../../modules/FvwmPager/messages.c) | Parses all 14 `Monitor` values; uses flags, pages, viewport, desk and screen extents. Its [`DesktopScale`](../../modules/FvwmPager/init_pager.c) is a separate positive projection divisor, with actual-pixel source geometry. | Preserve its existing projection and configuration; future scale adoption needs its own evidence. |
-| [FvwmRearrange](../../modules/FvwmRearrange/FvwmRearrange.c) | Reads the 14 values, desk and work-area insets to prepare an actual-pixel placement box. | Preserve actual-pixel placement. |
-| [FvwmIconMan](../../modules/FvwmIconMan/fvwm.c) | `ConfigWin` monitor ID and frame geometry identify and place managed windows in actual pixels. | Preserve packet geometry; its own UI remains a future consumer decision. |
-| [FvwmIdent](../../modules/FvwmIdent/FvwmIdent.c) | `ConfigWin` monitor ID and frame geometry describe the target in actual pixels. | Preserve displayed target geometry. |
-| [FvwmMFL](../../modules/FvwmMFL/request.c) | The core-current-monitor desktop query labels viewport, page and work-area units as actual pixels; page and desk indices remain indices. | Preserve query units. |
-| [FvwmButtons](../../modules/FvwmButtons/FvwmButtons.c), [FvwmForm](../../modules/FvwmForm/FvwmForm.c), [FvwmScript](../../modules/FvwmScript/FvwmScript.c) | Receive configuration but have no existing `Monitor` record consumer. | Form/browser rendering adoption follows separately; do not infer existing scale behavior. |
-| [FvwmAnimate](../../modules/FvwmAnimate/FvwmAnimate.c) | Uses icon and frame packet geometry for animation in actual pixels. | Preserve geometry; release disposition remains open. |
-| [FvwmAuto](../../modules/FvwmAuto/FvwmAuto.c), [FvwmEvent](../../modules/FvwmEvent/FvwmEvent.c) | Event/command handling; Event recognizes monitor events, rather than parsing `Monitor` geometry. | Preserve event semantics; release disposition remains open. |
-| [FvwmPerl](../../modules/FvwmPerl/FvwmPerl.in) and [perllib](../../perllib/meson.build) | Installed command/event metadata includes scale commands; no `Monitor` record parser was found in `perllib/FVWM`. | Preserve installed metadata and packet ABI. |
-
-FvwmBacker is owned by parked #258 and outside this checkpoint; #257 System is
-also outside it. No new claim is made about either owner's acceptance.
+| [FvwmForm](../../modules/FvwmForm/form_scale.c) and [file browser](../../doc/fvwm-file-browser.adoc) | MonitorUI epoch, atom, quarters, primary and actual root rectangle select the Form UI scale; legacy Monitor work-area insets constrain startup. | Opt-in viewport layout scales Form-owned text and controls. The browser delegates to Form. [Viewport and browser results](../verification/VERIFICATION-2026-10-27-VIEWPORT-SCALE.md) and [four-factor retest](../verification/VERIFICATION-2026-11-29-R1-BROWSER-SCALE-LAYOUT.md). |
+| [FvwmPinboard](../../modules/FvwmPinboard/pinboard.c) | MonitorUI identifies the output and supplies its actual root rectangle and quarters. Desk/page inputs remain independent. | Pinboard scales its own cell dimensions, icon size and fonts. [Installed pinboard acceptance](../verification/VERIFICATION-2026-10-28-PINBOARD-ACCEPTANCE.md). |
+| [FvwmTray](../../modules/FvwmTray/tray.c) | MonitorUI monitor rectangle and quarters inform tray-owned UI. Native selection and embedded clients retain their X geometry. | Tray uses its anchor monitor for its bar and SNI rendering. [Mixed-output tray evidence](../verification/VERIFICATION-2026-10-30-TRAY-BAR.md). |
+| [FvwmNotify](../../modules/FvwmNotify/notify.c) | Optional build target. MonitorUI provides scale and output geometry. Legacy Monitor insets constrain notification placement. | Notification-owned windows, text and action targets use the monitor scale. [Installed and nested-X acceptance](../verification/VERIFICATION-2026-10-30-NOTIFICATION-ACCEPTANCE.md). |
+| [FvwmPager](../../modules/FvwmPager/messages.c) | Parses all 14 legacy Monitor values and projects actual-pixel client geometry. | Its configured `DesktopScale` remains a projection divisor. [Pager monitor tests](../verification/VERIFICATION-2026-10-08-PAGER-MONITOR.md). |
+| [FvwmRearrange](../../modules/FvwmRearrange/FvwmRearrange.c) | Legacy Monitor fields and work-area insets determine the actual-pixel placement box. | Placement stays in actual pixels. [Native monitor and work-area tests](../verification/VERIFICATION-2026-10-08-MODULE-MONITOR.md). |
+| [FvwmIconMan](../../modules/FvwmIconMan/fvwm.c), [FvwmIdent](../../modules/FvwmIdent/FvwmIdent.c) | ConfigWin monitor ID and frame geometry describe managed windows in actual pixels. | Keep configured IconMan and Ident rendering and native packet geometry. |
+| [FvwmMFL](../../modules/FvwmMFL/request.c) | The desktop monitor query declares viewport, page and work-area units as actual pixels and uses indices for desks and pages. | Preserve query units when UI scale changes. |
+| [FvwmButtons](../../modules/FvwmButtons/FvwmButtons.c), [FvwmScript](../../modules/FvwmScript/FvwmScript.c) | Configured layout and native X geometry; no MonitorUI reader. | Existing configured fonts and sizes control their own layout. Swallowed windows retain their client geometry contract. |
+| [FvwmAnimate](../../modules/FvwmAnimate/FvwmAnimate.c) | Icon and frame packet rectangles are actual pixels. | Preserve coordinates in animations. |
+| [FvwmAuto](../../modules/FvwmAuto/FvwmAuto.c), [FvwmEvent](../../modules/FvwmEvent/FvwmEvent.c), [FvwmBacker](../../modules/FvwmBacker/FvwmBacker.c) | Event/command consumers. Event recognizes monitor events; Backer uses desk/page state. | Preserve event interpretation. Backer maintenance remains with #258. |
+| [FvwmPerl](../../modules/FvwmPerl/FvwmPerl.in) and [perllib](../../perllib/meson.build) | Installed command and event metadata. MonitorUI is text inside the existing M_CONFIG_INFO payload. | Preserve installed metadata, packet types and layout until Perl retirement. |
 
 ## Verification and remaining work
 
-The [focused Linux checkpoint](../verification/VERIFICATION-2026-10-27-MODULE-UI-SCALE.md)
-qualifies bounded and atomic native snapshot handling, effective factors, real
-monitor movement/removal, replay and restart. Rendering adoption, live scale
-configuration reload, relevant six-target consumer coverage and the full #51
-manifest dispositions remain outstanding. #69 retains
-its own scale, accessibility, screenshot and support-profile criteria. The
-inventory is based on source inspection; the linked report separately records
-the lead-owned native execution. No rendering or screenshot result is inferred.
+The [module snapshot checkpoint](../verification/VERIFICATION-2026-10-27-MODULE-UI-SCALE.md)
+covers checked publication, real monitor movement and removal, replay and
+restart. [Current results](../verification/VERIFICATION-2026-11-29-R1-SCALE-PLATFORM-ACCESSIBILITY.md)
+cover the runtime config-read boundary and track target-specific gaps.
+`MonitorScale` and `MonitorScaleFallback` apply at startup. Re-reading those
+commands in a running core leaves the committed scale policy intact; live
+RandR changes still update the committed topology. The
+[manual](../../doc/fvwm3_manpage_source.adoc) describes precedence and the
+safe 1× fallback. Keep physical output/input and any remaining affected
+support-profile evidence explicit.

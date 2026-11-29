@@ -29,6 +29,74 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 timeout-client and shared text/assistive qualification — #54/#57
+
+Owner Cam; lead current text/input chat. Base PR413 `6439a2692`, branch
+`codex/r1-text-assistive-qualification`. Explicit owner continuation selects
+queued timeout-client qualification first, then a coherent remaining
+Unicode/grapheme/shaping and AT-SPI checkpoint. Preserve physical #79/#222
+flags and parked #43/#80. Full owner contracts are unchanged.
+
+First outcome: an actual private-bus client queues actions across timeout
+withdrawal, proves revocation before UnmapNotify, observes the timer command
+exactly once and no action side effect. Compare the retained pre-timer-hide ELF
+with merged final ELF where fixture timing permits. One baseline/current
+campaign and one diagnosed fixture/product correction with focused confirmation;
+stop at repeated unexplained failure and retain evidence. Reuse the ten clean
+IME, Compose9/edit16/AT-SPI8 results for unchanged product inputs.
+
+Then audit acceptance-only rows versus missing implementation and select three
+to five related text/assistive stories with one combined checkpoint. Existing
+18-case comparison and all valid theme/support/package evidence are reusable;
+a repeated prototype or deferred adoption cannot close shared text/run contracts.
+No new mandatory toolkit, inferred dependency adoption, broad rewrite, physical
+claim, manual/localization pass or whole-frame repair. Lead records phase-two
+scope/acceptance before edits or costly execution. Separate final review,
+repository/static checks and signed actual-author DCO/tree verification precede
+ready merge. Close #54/#57 only if all frozen criteria have linked results.
+
+Timeout comparison completed: pre-hide binary c17e9b57 accepted both post-timeout
+queued actions and emitted two extra commands while map_state stayed2; merged
+f31efd1a refused both, timer once/no extra action command before UnmapNotify.
+The fixture explicitly queues after timeout, not before the timer deadline.
+
+Selected phase-two checkpoint (evaluation/qualification, no dependency adoption):
+1. Freeze current byte/scalar/assistive index and matching rules, record target
+   grapheme/run contract and exact version/expansion gaps without claiming code.
+2. Add an eval-only exact Flocale width/drawing bridge using production libfvwm3,
+   the frozen18-case workload and actual Form scalar-edit observations; compare
+   with retained candidates without calling scalarXft production baseline.
+3. Qualify actual Form assistive Unicode offsets/caret and scale/focus/remap with
+   the existing helpers, reusing theme/absence results where drawing is unchanged.
+4. Collect complete-vs-incremental available cost inputs and a six-profile ledger;
+   preflight retained build/media ownership before selecting any native VM run.
+   Missing profiles/metrics are pending, not passing or grounds for adoption.
+Batch acceptance: source-bound exact-baseline observations and client outcomes,
+explicit implementation-vs-qualification gaps and reusable costs; one combined
+Linux checkpoint after assembly, then justified affected target checks only.
+No new library/default/control implementation or production grapheme/shaping
+adoption is selected by this evaluation checkpoint. Full owners stay open.
+Disposition: combined Linux qualification passes, including the corrected
+assistive scale profile. The initial replay-boundary fixture failure and expected
+timeout baseline failure are retained. [Report and six-profile ledger](verification/VERIFICATION-2026-11-29-TEXT-ASSISTIVE-QUALIFICATION.md)
+record exact production Flocale18x2, actual Form16 scalar cases/eight grapheme
+gaps, assistive Unicode/scale/remap, forty process samples and bounded package
+cost inputs. Five new target profiles and full adoption costs remain pending.
+No dependency or production engine adoption; full #54/#57 stay open. Separate
+review and static checks gate this ready qualification checkpoint.
+New test probe/link block ownership may be delegated to a second implementer;
+no shared production/library edits. Compact output budget remains30MiB initially.
+
+Artifact owner is this chat: existing isolated worktree and owned stopped Linux
+lab only initially. New `builddir/codex-2026-11-29/r1-ime-isolation/qualification`
+<=30 MiB evidence, incremental lab allocation<=8 GiB, CPU2/RAM8 GiB, host reserve
+200 GiB (729 GiB free). No new downloads or VM launches selected before phase-two
+resource/ownership audit. Retain failures, baseline/final binaries, source,
+images and BSD backing chain; stop owned lab after capture; no deletion selected.
+Implementer owns timeout fixture only; analyst read-only acceptance mapping;
+lead owns execution/source/tracker/integration; separate reviewer final.
+Selected role settings apply; backend attestation unavailable; no nested helpers.
+
 ## R1 IME focused/full protocol divergence — #54/#57
 
 Disposition: mapped XIC ownership correction passed full direct IME (10 value

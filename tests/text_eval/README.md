@@ -107,3 +107,38 @@ through review/integration. Host smoke artifacts are bounded to 1 MiB. Do not
 store binaries, logs, downloaded libraries or generated config in this source
 directory. No six-target, native-Linux sanitizer, physical display, toolkit/IME,
 assistive-client or theme result follows from compiling these prototypes.
+
+## Production and process qualification tools
+
+With the existing live-X Meson test profile, `tests/text-flocale-x` links the
+configured production library. Run the driver against that build:
+
+```sh
+PYTHONPATH=tests/live_x python3 tests/live_x/text_flocale_live.py \
+    --probe BUILD/tests/text-flocale-x --artifacts-dir NEW_FLOCALE_DIR
+PYTHONPATH=tests/live_x python3 tests/live_x/form_text_workload_live.py \
+    --module BUILD/modules/FvwmForm/FvwmForm --artifacts-dir NEW_EDIT_DIR
+PYTHONPATH=tests/live_x python3 tests/live_x/form_atspi_live.py \
+    --module BUILD/modules/FvwmForm/FvwmForm --queued-timeout \
+    --artifacts-dir NEW_TIMEOUT_DIR
+```
+
+Use `--unicode-scale` separately for actual assistive Unicode offset/caret and
+protocol-driven100/200/100 adoption. These require the already provisioned
+native Xvfb/XTest and AT-SPI/D-Bus environment. They install nothing. The exact
+Flocale probe draws originals and scalar-deleted prefixes; actual Form editing
+is characterized separately. Neither establishes grapheme editing or glyph
+coverage. ASCII positive ink is required; other missing glyphs remain observations.
+
+Compile `measure.c` against configured config.h with C11/POSIX200809 and the
+platform's default feature declarations. `sample.py --binaries DIR --launcher
+MEASURE --out NEW_DIR` runs five alternating rounds through this small launcher,
+records whole-child costs and controls for inherited parent peak RSS. Set
+`PYTHONPATH=tests/live_x`. `costs.py --binaries DIR --form FORM --flocale PROBE
+--samples SAMPLE_DIR --out NEW_DIR` collects Linux/Debian installed metadata,
+ELF closure, observed fonts and licenses without downloading. Package roots and
+private-prefix omissions remain explicit; it does not supply complete toolchain,
+idle, allocation or six-target adoption costs. Outputs must remain outside source.
+
+See the [bounded qualification report](../../dev-docs/verification/VERIFICATION-2026-11-29-TEXT-ASSISTIVE-QUALIFICATION.md)
+for source identities, retained failures, reuse and outstanding owner contracts.

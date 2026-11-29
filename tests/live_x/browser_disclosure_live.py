@@ -38,7 +38,7 @@ from live_x_harness import (HarnessRuntime, start_display_server, start_xorg_dum
     wait_for_randr, run_required_xrandr, wait_for_authoritative_state, wait_for_predicate)
 from mfl_request_live import frame
 from mfl_stream_live import Connection
-from native_bindings_live import module_proxy, rows
+from native_bindings_live import rows
 from browser_continuity_live import cleanup_receipts
 from native_capture import NativeCapture
 from selection_live import Event
@@ -62,7 +62,8 @@ def run(args, profile, run_root, text_points=None):
         profile + '-text-' + str(text_points))
     out.mkdir()
     inputs = ['tests/live_x/browser_disclosure_live.py', 'tests/live_x/settings_snapshot.py',
-        'tests/live_x/native_bindings_live.py', 'bin/FvwmPrompt/cmd/fvwmfilebrowser/details.go',
+        'tests/live_x/native_bindings_live.py', 'tests/live_x/native_module_proxy.py',
+        'bin/FvwmPrompt/cmd/fvwmfilebrowser/details.go',
         'modules/FvwmForm/FvwmForm.c', 'modules/FvwmForm/ReadXServer.c',
         'modules/FvwmForm/form_list.c', 'modules/FvwmForm/form_scale.c',
         'modules/FvwmForm/form_scale_policy.c', 'modules/FvwmForm/form_scale.h',
@@ -143,13 +144,14 @@ def run(args, profile, run_root, text_points=None):
                 ('modules', 'user', 'native-records', 'files')]
             for path in (modules, user, native, folder):
                 path.mkdir(mode=0o700)
-            # Real nested directory components keep the path below PATH_MAX,
-            # while requiring several native disclosure parts.
-            for index in range(7):
-                folder = folder / ('component-%d-' % index + 'p' * 140)
-                folder.mkdir()
-            assert 1000 < len(os.fsencode(folder)) < 3000
             special_name = b'000-observed-' + b'n' * 180 + b'-$[%]"\\&-\xff-\n-\t-' + 'é'.encode()
+            path_limit = os.pathconf(folder, 'PC_PATH_MAX')
+            for index in range(7):
+                nested = folder / ('component-%d-' % index + 'p' * 140)
+                if path_limit > 0 and len(os.fsencode(nested / 'x')) + len(special_name) >= path_limit:
+                    break
+                nested.mkdir()
+                folder = nested
             special_path = os.fsencode(folder) + b'/' + special_name
             descriptor = os.open(special_path, os.O_CREAT | os.O_WRONLY, 0o600)
             os.close(descriptor)
@@ -159,15 +161,15 @@ def run(args, profile, run_root, text_points=None):
                 if (path / path.name).is_file() and path.name not in ('FvwmForm', 'FvwmMFL'):
                     (modules / path.name).symlink_to(path / path.name)
             (modules / 'FvwmDesktop').symlink_to(build / 'bin/FvwmPrompt/FvwmDesktop')
-            fixture = Path(__file__).resolve()
+            relay = Path(__file__).with_name('native_module_proxy.py').resolve()
 
             def script(path, arguments, suffix=''):
                 path.write_text('#!/bin/sh\nexec ' + shlex.join([sys.executable,
-                    str(fixture), *map(str, arguments)]) + suffix + '\n')
+                    str(relay), *map(str, arguments)]) + suffix + '\n')
                 path.chmod(0o700)
 
             for name in ('FvwmForm', 'FvwmMFL'):
-                script(modules / name, ['--module-proxy', build / 'modules' / name / name, native],
+                script(modules / name, [build / 'modules' / name / name, native],
                     ' "$@" 2>>' + shlex.quote(str(runtime.root / (name + '.log'))))
             assets = source / 'default-config'
             palette, appearance = ('dune', 'light') if profile == 'dune-light' else ('slate', 'dark')
@@ -304,8 +306,15 @@ def run(args, profile, run_root, text_points=None):
                 return value if value and not value['busy'] and value['availability']['ready'] and \
                     value['bindings']['projection']['state'] == 'current' else None
 
+            startup_deadline = time.monotonic() + 12
+            render_prefix = 'Echo FVWM_FILES_RENDER ' + provider + ' '
+            evidence['initial_browser_render'] = wait_for_predicate(
+                'initial native browser render receipt', lambda: next((
+                    row for row in rows(native) if row['direction'] == 'out'
+                    and row['text'].startswith(render_prefix)), None),
+                startup_deadline, process=browser)
             initial = wait_for_predicate('initial full browser projection', ready_state,
-                time.monotonic() + 12, process=browser)
+                startup_deadline, process=browser)
             assert initial['loaded'] == ENTRIES and initial['visible'] == ENTRIES, initial
             window = view.wait('File browser')
             hint = ClassHint()
@@ -1442,6 +1451,7 @@ def run(args, profile, run_root, text_points=None):
             if text_points is not None:
                 evidence['details_text_geometry'] = geometry(page['input'])
             capture('details-path-first.png')
+            assert page['parts'] > 1, page
             first = page
             page = change_page(page, 'F9')
             assert page['part'] == 1 and page['value'] == first['value']
@@ -1696,8 +1706,6 @@ def run(args, profile, run_root, text_points=None):
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] == '--module-proxy':
-        return module_proxy(sys.argv[2], sys.argv[3], sys.argv[4:])
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)

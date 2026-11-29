@@ -17,10 +17,9 @@ rows and use each issue's frozen outcome. Close issues when all applicable
 evidence is linked. Carry the physical docking row under #222. Keep parked
 Daybreak work under its existing owners.
 
-The browser clipping and four-factor batch (#69/#51) merged in PR405.
-The follow-up batches affected browser platform and accessibility checks with
-mixed-output Form qualification and the #51 consumer inventory. Use the
-linked results to decide each issue's closure. Keep #43 and #80 parked.
+PR405 and PR406 cover browser clipping, live scale and accessibility.
+The native support follow-up completes #69 on merge. Continue #51 with
+the remaining affected native-module support rows. Keep #43 and #80 parked.
 
 Fix measured release-blocking speed, memory and reliability regressions as
 they arise. Run the #29 performance budgets and profile costs at the combined
@@ -28,6 +27,24 @@ candidate checkpoint. Keep discretionary optimization and unrelated
 modernization in their existing R2/R3 scope. R1 evaluations retain their accepted
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
+
+
+## R1 native browser support checkpoint — #69 and #51
+
+Lead owns `codex/r1-native-browser-platform` from PR406's merged tree
+`6c9e8665a`. Run one actual Xvfb Form/browser keyboard and Details scene
+on Linux AMD64 and both architectures of FreeBSD and OpenBSD. Build the
+affected native binaries and check the module scale receiver policy in
+the BSD profiles. Carry forward the broader Linux ARM64 scenes and the
+six-profile browser Go cases from PR406. Use source-verified inputs and
+the existing pinned local lab recipes. Bound each profile to one run
+and a focused recovery for a diagnosed fixture or setup defect.
+All five current native Form/browser scenes and receiver-policy checks
+passed. The [source-bound support report](verification/VERIFICATION-2026-11-29-R1-NATIVE-BROWSER-PLATFORMS.md)
+links the new results and the accepted Linux ARM64, installed browser,
+keyboard and theme evidence. Close #69 on merge. #51 retains affected
+platform coverage for other shipped modules, with physical mixed-DPI
+display and input under #51/#79. #43 and #80 stay parked.
 
 
 ## R1 browser platform and accessibility checkpoint — #69 and #51

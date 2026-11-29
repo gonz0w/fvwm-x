@@ -9,6 +9,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -43,11 +44,34 @@ func title(value string) string {
 }
 
 type Row [2]string
+
+// MenuMessage identifies a fixed catalog key. Application and provider text
+// stays in ordinary rows and never acquires localization by matching a key.
+type MenuMessage string
+
 type Menu struct {
-	Name  string `json:"name"`
-	Title string `json:"title"`
-	Rows  []Row  `json:"rows"`
+	Name           string `json:"name"`
+	Title          string `json:"title"`
+	Rows           []Row  `json:"rows"`
+	LocalizedTitle bool   `json:"localized_title,omitempty"`
+	LocalizedRows  []int  `json:"localized_rows,omitempty"`
 }
+
+func NewLocalizedMenu(name string, title MenuMessage) Menu {
+	return Menu{Name: name, Title: string(title), LocalizedTitle: true}
+}
+
+// AddMessage records the current index as rows are appended. Including this
+// metadata in the retained projection binds locale routing to its revision.
+func (menu *Menu) AddMessage(message MenuMessage, action string) {
+	menu.LocalizedRows = append(menu.LocalizedRows, len(menu.Rows))
+	menu.Rows = append(menu.Rows, Row{string(message), action})
+}
+
+func (menu Menu) IsLocalizedRow(index int) bool {
+	return slices.Contains(menu.LocalizedRows, index)
+}
+
 type EditorPlan struct {
 	Keys  []string `json:"keys"`
 	Lines []string `json:"lines"`
@@ -333,7 +357,7 @@ func Menus(s Snapshot, scope string) ([]Menu, error) {
 			options = append(options, Row{PreviewReason(key), "Greyed"})
 		}
 		options = append(options, Row{"Reset this setting", "SendToModule FvwmDesktop reset " + key})
-		menus = append(menus, Menu{name, key, options})
+		menus = append(menus, Menu{Name: name, Title: key, Rows: options})
 		caption := key + ": " + text(s.Effective[key])
 		if item["runtime_constraint"] == "high-contrast" {
 			caption = key + ": " + text(item["resolved"]) + " (high contrast; requested " + text(s.Effective[key]) + ")"
@@ -352,7 +376,7 @@ func Menus(s Snapshot, scope string) ([]Menu, error) {
 			Row{fmt.Sprint(n) + "%",
 				"SendToModule FvwmDesktop preview-setting " + s.Instance + " " + fmt.Sprint(n)})
 	}
-	menus = append(menus, Menu{"SlateOpacityPreview", "Runtime launcher opacity", opacity})
+	menus = append(menus, Menu{Name: "SlateOpacityPreview", Title: "Runtime launcher opacity", Rows: opacity})
 	if s.Effective["contrast"] == "normal" {
 		rows = append(rows, Row{"Preview high contrast...",
 			"SendToModule FvwmDesktop preview-contrast " + s.Instance})
@@ -384,7 +408,7 @@ func Menus(s Snapshot, scope string) ([]Menu, error) {
 	if s.PersistenceError != nil {
 		rows = append(rows, Row{*s.PersistenceError, "Greyed"})
 	}
-	return append(menus, Menu{"SlateSettings", "Desktop settings", rows}), nil
+	return append(menus, Menu{Name: "SlateSettings", Title: "Desktop settings", Rows: rows}), nil
 }
 
 func AppearanceMenu(settings Values) Menu {
@@ -426,29 +450,27 @@ func AppearanceMenu(settings Values) Menu {
 		}
 		rows = append(rows, Row{pair[1] + state, "SendToModule FvwmDesktop toggle " + pair[0]})
 	}
-	rows = append(rows,
-		Row{"Configuration inspector...", "SendToModule FvwmDesktop inspect all"},
-		Row{"Refresh application list",
-			"SendToModule FvwmDesktop discover"},
-		Row{"Desktop settings...",
-			"SendToModule FvwmDesktop settings"},
-		Row{"Edit saved preferences...",
-			"SendToModule FvwmDesktop edit-settings"})
-	rows = append(rows, Row{"Desktop components...", "SendToModule FvwmDesktop edit-settings group:desktop"})
-	rows = append(rows, Row{"Application preferences...", "SendToModule FvwmDesktop edit-settings group:application"})
-	rows = append(rows, Row{"Tray settings...", "SendToModule FvwmDesktop edit-settings group:tray"})
-	rows = append(rows, Row{"", "Nop"})
+	menu := NewLocalizedMenu("SlateAppearance", MenuMessage("Appearance"))
+	menu.Rows = rows
+	menu.AddMessage(MenuMessage("Configuration inspector..."), "SendToModule FvwmDesktop inspect all")
+	menu.AddMessage(MenuMessage("Refresh application list"), "SendToModule FvwmDesktop discover")
+	menu.AddMessage(MenuMessage("Desktop settings..."), "SendToModule FvwmDesktop settings")
+	menu.AddMessage(MenuMessage("Edit saved preferences..."), "SendToModule FvwmDesktop edit-settings")
+	menu.AddMessage(MenuMessage("Desktop components..."), "SendToModule FvwmDesktop edit-settings group:desktop")
+	menu.AddMessage(MenuMessage("Application preferences..."), "SendToModule FvwmDesktop edit-settings group:application")
+	menu.AddMessage(MenuMessage("Tray settings..."), "SendToModule FvwmDesktop edit-settings group:tray")
+	menu.Rows = append(menu.Rows, Row{"", "Nop"})
 	for _, contrast := range []string{"normal", "high"} {
 		caption := "  " + title(contrast) + " contrast"
 		if settings["contrast"] == contrast {
 			caption = "* " + title(contrast) + " contrast"
 		}
-		rows = append(rows, Row{caption, "SendToModule FvwmDesktop set contrast " + contrast})
+		menu.Rows = append(menu.Rows, Row{caption, "SendToModule FvwmDesktop set contrast " + contrast})
 	}
 	if settings["contrast"] == "high" {
-		rows = append(rows, Row{highContrastHint, "Greyed"})
+		menu.Rows = append(menu.Rows, Row{highContrastHint, "Greyed"})
 	}
-	return Menu{"SlateAppearance", "Appearance", rows}
+	return menu
 }
 
 func Schedule(settings Values) []string {

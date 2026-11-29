@@ -6674,9 +6674,9 @@ MenuRoot *FollowMenuContinuations(MenuRoot *mr, MenuRoot **pmrPrior )
  *       so built in window list can handle windows w/ * and % in title.
  *
  */
-void AddToMenu(
+static void add_menu_item(
 	MenuRoot *mr, char *item, char *action, Bool fPixmapsOk, Bool fNoPlus,
-	Bool is_continuation_item)
+	Bool is_continuation_item, Bool is_literal, Bool greyed)
 {
 	MenuItem *tmp;
 	char *start;
@@ -6687,7 +6687,6 @@ void AddToMenu(
 	int i;
 	int is_empty;
 	Bool do_replace_title;
-	Bool greyed = False;
 
 	if (MR_MAPPED_COPIES(mr) > 0)
 	{
@@ -6708,7 +6707,7 @@ void AddToMenu(
 	 * Handle dynamic actions
 	 */
 
-	if (StrEquals(item, "DynamicPopupAction"))
+	if (!is_literal && StrEquals(item, "DynamicPopupAction"))
 	{
 		if (MR_POPUP_ACTION(mr))
 		{
@@ -6724,7 +6723,7 @@ void AddToMenu(
 		}
 		return;
 	}
-	else if (StrEquals(item, "DynamicPopdownAction"))
+	else if (!is_literal && StrEquals(item, "DynamicPopdownAction"))
 	{
 		if (MR_POPDOWN_ACTION(mr))
 		{
@@ -6740,7 +6739,7 @@ void AddToMenu(
 		}
 		return;
 	}
-	else if (StrEquals(item, "MissingSubmenuFunction"))
+	else if (!is_literal && StrEquals(item, "MissingSubmenuFunction"))
 	{
 		if (MR_MISSING_SUBMENU_FUNC(mr))
 		{
@@ -6756,7 +6755,7 @@ void AddToMenu(
 		}
 		return;
 	}
-	else if (StrEquals(item, "Greyed"))
+	else if (!is_literal && StrEquals(item, "Greyed"))
 	{
 		greyed = True;
 		/* The caller retains item. Only this replacement label is owned
@@ -6862,7 +6861,10 @@ void AddToMenu(
 			if (!MI_HAS_HOTKEY(tmp))
 			{
 				/* pete@tecc.co.uk */
-				scanForHotkeys(tmp, i);
+				if (!is_literal)
+				{
+					scanForHotkeys(tmp, i);
+				}
 
 				if (!MI_HAS_HOTKEY(tmp) &&
 				    *MI_LABEL(tmp)[i] != 0)
@@ -6946,6 +6948,22 @@ void AddToMenu(
 	MR_IS_UPDATED(mr) = 1;
 
 	return;
+}
+
+void AddToMenu(
+	MenuRoot *mr, char *item, char *action, Bool fPixmapsOk, Bool fNoPlus,
+	Bool is_continuation_item)
+{
+	add_menu_item(mr, item, action, fPixmapsOk, fNoPlus,
+		is_continuation_item, False, False);
+}
+
+void add_to_menu_literal(
+	MenuRoot *mr, char *item, char *action, Bool greyed)
+{
+	/* Localized labels have no menu markup or reserved control words. */
+	add_menu_item(mr, item, greyed ? "Nop" : action, False, True, False,
+		True, greyed);
 }
 
 /*

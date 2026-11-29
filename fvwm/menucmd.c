@@ -24,7 +24,9 @@
 #include <stdio.h>
 
 #include "libs/log.h"
+#include "libs/FGettext.h"
 #include "libs/Parse.h"
+#include "libs/safemalloc.h"
 #include "libs/Strings.h"
 #include "fvwm.h"
 #include "functions.h"
@@ -39,6 +41,8 @@
 #include "menuparameters.h"
 
 /* ---------------------------- local definitions -------------------------- */
+
+#define LOCALIZED_MENU_LABEL_MAX_BYTES 4096
 
 /* ---------------------------- local macros ------------------------------- */
 
@@ -55,6 +59,41 @@
 /* ---------------------------- exported variables (globals) --------------- */
 
 /* ---------------------------- local functions ---------------------------- */
+
+static char *localized_menu_label(char *key)
+{
+	const char *translated;
+	char *label;
+	size_t length;
+	size_t i;
+
+	length = strnlen(key, LOCALIZED_MENU_LABEL_MAX_BYTES + 1);
+	if (length > LOCALIZED_MENU_LABEL_MAX_BYTES)
+	{
+		fvwm_debug(__func__, "menu message exceeds label limit");
+		return NULL;
+	}
+	translated = _(key);
+	length = strnlen(translated, LOCALIZED_MENU_LABEL_MAX_BYTES + 1);
+	if (length > LOCALIZED_MENU_LABEL_MAX_BYTES)
+	{
+		fvwm_debug(__func__,
+			"translation exceeds menu label limit; using source");
+		translated = key;
+		length = strlen(key);
+	}
+	label = fxmalloc(length + 1);
+	for (i = 0; i < length; i++)
+	{
+		unsigned char c = (unsigned char)translated[i];
+
+		/* Keep translations in one display field, including tabs. */
+		label[i] = (c < 0x20 || c == 0x7f) ? ' ' : translated[i];
+	}
+	label[length] = 0;
+
+	return label;
+}
 
 static void menu_func(F_CMD_ARGS, Bool fStaysUp)
 {
@@ -175,6 +214,56 @@ void CMD_AddToMenu(F_CMD_ARGS)
 	}
 
 	return;
+}
+
+void CMD_AddToMenuLocalized(F_CMD_ARGS)
+{
+	MenuRoot *mr;
+	MenuRoot *mrPrior;
+	char *name = NULL;
+	char *flavor = NULL;
+	char *key = NULL;
+	char *label = NULL;
+	char *rest;
+	Bool greyed;
+
+	/* Parse the action before lookup so translated text is never code. */
+	rest = GetNextToken(action, &name);
+	rest = GetNextToken(rest, &flavor);
+	rest = GetNextToken(rest, &key);
+	if (name == NULL || *name == 0 || flavor == NULL || key == NULL ||
+	    *key == 0 || (!StrEquals(flavor, "normal") &&
+	    !StrEquals(flavor, "greyed")))
+	{
+		fvwm_debug(__func__,
+			"expected menu, normal or greyed, and message key");
+		goto cleanup;
+	}
+	greyed = StrEquals(flavor, "greyed");
+	mr = menus_find_menu(name);
+	if (mr && MR_MAPPED_COPIES(mr) != 0)
+	{
+		fvwm_debug(__func__, "menu %s is in use", name);
+		goto cleanup;
+	}
+	label = localized_menu_label(key);
+	if (label == NULL)
+	{
+		goto cleanup;
+	}
+	mr = FollowMenuContinuations(mr, &mrPrior);
+	if (mr == NULL)
+	{
+		mr = NewMenuRoot(name);
+	}
+	set_last_added_item(ADDED_MENU, mr);
+	add_to_menu_literal(mr, label, rest, greyed);
+
+cleanup:
+	free(label);
+	free(key);
+	free(flavor);
+	free(name);
 }
 
 void CMD_DestroyMenu(F_CMD_ARGS)

@@ -88,6 +88,19 @@ class TranslationTests(unittest.TestCase):
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
             for p in (self.source / 'po').glob('*.po')})
 
+    def test_go_menu_extraction_accepts_only_fixed_labels(self):
+        text = ('appName := "Terminal"\n'
+                'menu.AppendLocalized(desktopsettings.MenuMessage(\n'
+                '    "Search applications..."), action)\n'
+                'menu.AppendLocalized(MenuMessage("Sound"), action)\n')
+        self.assertEqual(translations.go_menu_messages(text),
+                         [(2, 'Search applications...'), (4, 'Sound')])
+        with self.assertRaises(ValueError):
+            translations.go_menu_messages('MenuMessage(appName)')
+        for unsafe in ('', ' title', 'A&B', '$[width]'):
+            with self.subTest(unsafe=unsafe), self.assertRaises(ValueError):
+                translations.go_menu_messages('MenuMessage(' + json.dumps(unsafe) + ')')
+
     def test_selection_errors_do_not_create_output(self):
         output = self.root / 'output'
         for action, language, all_languages in (

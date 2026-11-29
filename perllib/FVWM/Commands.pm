@@ -17,6 +17,7 @@ $TIME = 0;
     {name => 'AddToDecor', cursor => '', window => 0, descr => 'Add a decor definition (will be obsolete)'},
     {name => 'AddToFunc', cursor => '', window => 0, descr => 'Add a function definition'},
     {name => 'AddToMenu', cursor => '', window => 0, descr => 'Add a menu definition'},
+    {name => 'AddToMenuLocalized', cursor => '', window => 0, descr => 'Add a localized literal menu label'},
     {name => 'All', cursor => '', window => 0, descr => 'Operate on all windows matching the given condition'},
     {name => 'AnimatedMove', cursor => 'MOVE', window => 1, descr => 'Like Move, but uses animation to move windows'},
     {name => 'Any', cursor => '', window => 0, descr => 'Operate if there is any window matching the condition'},

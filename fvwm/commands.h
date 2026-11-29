@@ -202,6 +202,7 @@ void CMD_AddTitleStyle(F_CMD_ARGS);
 void CMD_AddToDecor(F_CMD_ARGS);
 void CMD_AddToFunc(F_CMD_ARGS);
 void CMD_AddToMenu(F_CMD_ARGS);
+void CMD_AddToMenuLocalized(F_CMD_ARGS);
 void CMD_Alias(F_CMD_ARGS);
 void CMD_All(F_CMD_ARGS);
 void CMD_AnimatedMove(F_CMD_ARGS);

@@ -48,6 +48,12 @@
     "descr": "Add a menu definition"
   },
   {
+    "name": "AddToMenuLocalized",
+    "cursor": "",
+    "window": 0,
+    "descr": "Add a localized literal menu label"
+  },
+  {
     "name": "All",
     "cursor": "",
     "window": 0,

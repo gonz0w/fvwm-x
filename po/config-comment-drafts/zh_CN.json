@@ -67,6 +67,108 @@
       "source_sha256": "08acd285881fece92261a79b565f42871e13975b46e3d6be6b727312c4f038f5",
       "source": "Flat vector controls need no bitmap icons or special icon font.",
       "translation": "扁平化矢量控件无需位图图标或专用图标字体。"
+    },
+    {
+      "id": "hooks.customization",
+      "source_sha256": "5a27f019314396f4d035e5eaa62140be84cc5f980eb9ca36c122521e044cdccb",
+      "source": "Set *FvwmDesktop options and custom bindings here; this hook wins on upgrades.",
+      "translation": "在此设置 *FvwmDesktop 选项和自定义按键绑定。升级后，此处的设置仍具有优先权。"
+    },
+    {
+      "id": "tray.settings",
+      "source_sha256": "c7d3f9f996a4ac4112f99ae6fb2be9d9e81ca1c4fc5565244bd5dd28a08068ec",
+      "source": "Tray preferences use `SendToModule FvwmDesktop edit-settings group:tray`.",
+      "translation": "托盘偏好设置使用 `SendToModule FvwmDesktop edit-settings group:tray`。"
+    },
+    {
+      "id": "tray.optional",
+      "source_sha256": "13ca3861a3491d24b92759ecd311343a7f4e4c4b53f3a3c44322d64bf2310858",
+      "source": "The optional tray starts disabled. SlateTray is reserved for desktop ownership;",
+      "translation": "可选托盘在启动时处于禁用状态。SlateTray 保留供桌面管理。"
+    },
+    {
+      "id": "tray.manual",
+      "source_sha256": "50cf183eb9428f2a2da655f5394bb56312185035d3b57d3d5fe22a2098ec79f6",
+      "source": "manual FvwmTray aliases have independent configuration and lifetimes.",
+      "translation": "手动配置的 FvwmTray 别名具有独立的配置和生命周期。"
+    },
+    {
+      "id": "menu.navigation",
+      "source_sha256": "c201b98b42b897d7dd751a8851949d1149f1983d64e49723297780a038ec4fff",
+      "source": "Native FVWM menus support keyboard navigation and type-to-select.",
+      "translation": "原生 FVWM 菜单支持键盘导航和键入选择。"
+    },
+    {
+      "id": "menu.search",
+      "source_sha256": "b2b230094af2b3735f946f7fb4cff78e10ff53d228c498787cb87cdb2add67b3",
+      "source": "Search opens a form and returns a filtered list. Discovery never uses PipeRead.",
+      "translation": "搜索会打开表单并返回筛选后的列表。发现过程绝不使用 PipeRead。"
+    },
+    {
+      "id": "panel.topology",
+      "source_sha256": "f72bc9602834352b50d5ff2fa5fc979c646917352d4ef2bfa16a5fcd1afaa68b",
+      "source": "Rebuild the bar on topology changes, without restarting application windows.",
+      "translation": "显示器拓扑变化时重建面板，无需重新启动应用程序窗口。"
+    },
+    {
+      "id": "panel.assignment",
+      "source_sha256": "a7e04950bfdf720c2e046e917e2255f5abe77cc2c826cd160a03d1e38a635dd1",
+      "source": "The explicit assignment follows its monitor while active, otherwise the",
+      "translation": "显式指定的显示器处于活动状态时，面板会跟随该显示器。"
+    },
+    {
+      "id": "panel.primary",
+      "source_sha256": "89c481ea91ca69e5e554fc31fff4c427e09f204ffff73ee926b432efc92c4bda",
+      "source": "primary reserves the top edge.",
+      "translation": "否则，由主显示器预留顶部边缘。"
+    },
+    {
+      "id": "panel.translation",
+      "source_sha256": "420a4b3e7ca1d0e6bd026d977c259941d9392ead32e25c772dee37dbc9c2e156",
+      "source": "Four dollars defer label lookup through function and module expansion.",
+      "translation": "四个美元符号使标签查找延后到函数和模块展开之后。"
+    },
+    {
+      "id": "forms.palette",
+      "source_sha256": "120b1d8d94f13e0f977bf893173397462b2c9e60126ed782ac32458a4fd23210",
+      "source": "Forms share the desktop palette. They never grab the X server.",
+      "translation": "表单共用桌面的调色板，绝不会独占 X 服务器。"
+    },
+    {
+      "id": "forms.translation",
+      "source_sha256": "d2ff248947f8a99e298e9abcab589e3d3742c8832c7e03c2cf96f55b19dfaa05",
+      "source": "Two dollars defer label lookup to module configuration storage.",
+      "translation": "两个美元符号使标签查找延后到存储模块配置时。"
+    },
+    {
+      "id": "menu.bootstrap",
+      "source_sha256": "4543e050f4ab42e484c85812230f34320d29cb3d10d55d7314a0364144222fe6",
+      "source": "Bootstrap menus remain usable before background discovery finishes.",
+      "translation": "后台发现完成之前，初始菜单仍可使用。"
+    },
+    {
+      "id": "bindings.launcher",
+      "source_sha256": "3704ae6d112966eb585431ef7772b004e17fc29e3b23dbd0f4b32a4bd69241df",
+      "source": "Super+Space: launcher; Super+Enter: terminal; Super+D: files; Super+P: run.",
+      "translation": "Super+Space 打开启动器，Super+Enter 打开终端，Super+D 打开文件，Super+P 打开运行命令。"
+    },
+    {
+      "id": "bindings.workspaces",
+      "source_sha256": "0979e3d1551742cc7b8097d365a010758b2bb76a181b7729830f18ab2548698b",
+      "source": "Ctrl+F1..F4 and Super+1..4 switch workspaces; Alt+Tab selects a window.",
+      "translation": "Ctrl+F1..F4 和 Super+1..4 切换工作区，Alt+Tab 选择窗口。"
+    },
+    {
+      "id": "desktop.wallpaper",
+      "source_sha256": "3983123dedc0780d8a899ddd72998afb1540a9a35a46afd9ad32b2c567cfe174",
+      "source": "Export a retained wallpaper pixmap for compositor-free tinted transparency.",
+      "translation": "导出保留的壁纸像素图，以在不使用合成器的情况下实现着色透明效果。"
+    },
+    {
+      "id": "desktop.monitor-events",
+      "source_sha256": "5da44f3553fbcc923ba300747ec814c6f8c6d69733546332d1b2dd1117a51cde",
+      "source": "Monitor events have no window ID; use separate event module instances.",
+      "translation": "显示器事件不带窗口标识符。请使用独立的事件模块实例。"
     }
   ]
 }

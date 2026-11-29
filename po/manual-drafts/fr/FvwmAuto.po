@@ -122,3 +122,40 @@ msgstr "Ajoutez également ceci à votre .fvwm2rc :"
 #, fuzzy
 msgid "More complex example (three FvwmAuto's are running):"
 msgstr "Exemple plus complexe avec trois instances FvwmAuto en cours :"
+
+#. type: Plain text
+#: FvwmAuto.adoc:13
+#, fuzzy
+msgid "FvwmAuto - the fvwm auto-raise module"
+msgstr "FvwmAuto - le module de mise au premier plan automatique de fvwm"
+
+#. type: Plain text
+#: FvwmAuto.adoc:142
+#, fuzzy
+msgid ""
+"There is a special Raise/Lower support in FvwmAuto. It was added to improve "
+"Raise/Lower callbacks, since most of FvwmAuto usages is auto-raising or "
+"auto-lowering. This improvement includes locking on M_RAISE_WINDOW and "
+"M_LOWER_WINDOW packets and not raising/lowering explicitly raised "
+"windows. The special Raise/Lower support is enabled only when either "
+"_EnterCommand_ or _LeaveCommand_ contain substring \"Raise\" or "
+"\"Lower\". You can use this fact to enable/disable any special support by "
+"renaming these commands, if FvwmAuto does not automatically do want you "
+"expect it to do."
+msgstr "FvwmAuto dispose d’une prise en charge particulière de Raise/Lower pour améliorer les rappels, car ses usages concernent surtout la mise au premier plan ou à l’arrière-plan automatique. Elle comprend le verrouillage sur les paquets M_RAISE_WINDOW et M_LOWER_WINDOW et évite de modifier les fenêtres explicitement mises au premier plan. Cette prise en charge particulière de Raise/Lower n’est activée que si _EnterCommand_ ou _LeaveCommand_ contient la sous-chaîne \"Raise\" ou \"Lower\". Vous pouvez l’activer ou la désactiver en renommant ces commandes si FvwmAuto ne se comporte pas comme prévu."
+
+#. type: Plain text
+#: FvwmAuto.adoc:145
+#, fuzzy
+msgid ""
+"Using _FvwmAuto_ in conjunction with _EdgeCommand_ can be even more "
+"powerful. There is a short example in the _fvwm_ man page."
+msgstr "L’utilisation de _FvwmAuto_ avec _EdgeCommand_ peut être encore plus puissante. Un court exemple figure dans la page de manuel de _fvwm_."
+
+#. type: Plain text
+#: FvwmAuto.adoc:149
+#, fuzzy
+msgid ""
+"FvwmAuto just appeared one day, nobody knows how.  FvwmAuto was simply "
+"rewritten 09/96, nobody knows by whom."
+msgstr "FvwmAuto est apparu un jour, personne ne sait comment. FvwmAuto a été réécrit en 09/96, personne ne sait par qui."

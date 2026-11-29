@@ -1360,40 +1360,49 @@ msgid "Reboot..."
 msgstr "Rechner neu starten..."
 
 #: default-config/desktop.fvwm:173
+#, fuzzy
 msgid "Window"
-msgstr ""
+msgstr "Fenster"
 
 #: default-config/desktop.fvwm:176
+#, fuzzy
 msgid "Minimize / restore"
-msgstr ""
+msgstr "Minimieren oder wiederherstellen"
 
 #: default-config/desktop.fvwm:177
+#, fuzzy
 msgid "Maximize / restore"
-msgstr ""
+msgstr "Maximieren oder wiederherstellen"
 
 #: default-config/desktop.fvwm:178
+#, fuzzy
 msgid "Shade / unshade"
-msgstr ""
+msgstr "Fenster ein- oder ausrollen"
 
 #: default-config/desktop.fvwm:179
+#, fuzzy
 msgid "On every workspace"
-msgstr ""
+msgstr "Auf allen Arbeitsflächen"
 
 #: default-config/desktop.fvwm:180
+#, fuzzy
 msgid "Workspace 1"
-msgstr ""
+msgstr "Arbeitsfläche 1"
 
 #: default-config/desktop.fvwm:181
+#, fuzzy
 msgid "Workspace 2"
-msgstr ""
+msgstr "Arbeitsfläche 2"
 
 #: default-config/desktop.fvwm:182
+#, fuzzy
 msgid "Workspace 3"
-msgstr ""
+msgstr "Arbeitsfläche 3"
 
 #: default-config/desktop.fvwm:183
+#, fuzzy
 msgid "Workspace 4"
-msgstr ""
+msgstr "Arbeitsfläche 4"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:314
 msgid "Application discovery unavailable; discover again"
@@ -1574,8 +1583,9 @@ msgid "Boundary Width:"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:425
+#, fuzzy
 msgid "Cancel work"
-msgstr ""
+msgstr "Vorgang abbrechen"
 
 #: modules/FvwmForm/FvwmForm-Capture:24
 msgid "Capture"
@@ -1602,8 +1612,9 @@ msgid "Click To Focus Raise"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:426
+#, fuzzy
 msgid "Close pinboard"
-msgstr ""
+msgstr "Pinnwand schließen"
 
 #: modules/FvwmForm/FvwmForm-Form:29
 msgid "Color of buttons f/g:"
@@ -1685,8 +1696,9 @@ msgid "East"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:417
+#, fuzzy
 msgid "Edit label/icon"
-msgstr ""
+msgstr "Beschriftung oder Symbol bearbeiten"
 
 #: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1395
 msgid "Emulate:"
@@ -1847,8 +1859,9 @@ msgid "Logout"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:422
+#, fuzzy
 msgid "Manage all references"
-msgstr ""
+msgstr "Alle Verknüpfungen verwalten"
 
 #: modules/FvwmIdent/FvwmIdent.c:1531
 msgid "Maximum aspect ratio:"
@@ -1887,8 +1900,9 @@ msgid "Move Threshold:"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:418
+#, fuzzy
 msgid "Move reference"
-msgstr ""
+msgstr "Verknüpfung verschieben"
 
 #: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1132
 msgid "Moving Edge Resistance (pixels):"
@@ -1904,8 +1918,9 @@ msgid "Name:"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:421
+#, fuzzy
 msgid "New pin"
-msgstr ""
+msgstr "Neue Verknüpfung anheften"
 
 #: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:976
 msgid "New windows grab the focus:"
@@ -1958,8 +1973,9 @@ msgid "Opaque move size (%):"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:416
+#, fuzzy
 msgid "Open"
-msgstr ""
+msgstr "Öffnen"
 
 #: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:251
 msgid "Options:"
@@ -2014,12 +2030,14 @@ msgid "Red"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:423
+#, fuzzy
 msgid "Refresh targets"
-msgstr ""
+msgstr "Ziele aktualisieren"
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:424
+#, fuzzy
 msgid "Reload saved data"
-msgstr ""
+msgstr "Gespeicherte Daten neu laden"
 
 #: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:537
 msgid "Reset \"Defaults\""
@@ -2130,8 +2148,9 @@ msgid "Unknown"
 msgstr ""
 
 #: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:419
+#, fuzzy
 msgid "Unpin reference"
-msgstr ""
+msgstr "Verknüpfung lösen"
 
 #: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1023
 msgid "Use Applications position hints:"

@@ -143,6 +143,18 @@ previews passed, and default UI catalogs match main.
 Fluent review and full release acceptance remain with #80.
 
 
+PR401 merged as `0398c447d`. Lead owns `codex/r1-localization-workspace-actions`.
+Draft the next workspace and window labels, the remaining FvwmAuto prose
+and the remaining 17 selected config comments in every supported language.
+Keep existing wording, document structure, command examples and executable
+config bytes intact. All eleven detached previews passed. This batch
+completes the 17 selected FvwmAuto prose drafts and 28 selected comments
+per locale, and adds 19 UI labels. Default compiled catalogs match main.
+[Draft scope and checks](verification/VERIFICATION-2026-11-29-R1-LOCALIZATION-WORKSPACE-ACTIONS.md).
+Keep the drafts isolated for fluent review and leave release
+qualification under #80.
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

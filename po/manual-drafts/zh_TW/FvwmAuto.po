@@ -122,3 +122,40 @@ msgstr "並將以下內容放入 .fvwm2rc："
 #, fuzzy
 msgid "More complex example (three FvwmAuto's are running):"
 msgstr "較複雜的範例，執行三個 FvwmAuto 執行個體："
+
+#. type: Plain text
+#: FvwmAuto.adoc:13
+#, fuzzy
+msgid "FvwmAuto - the fvwm auto-raise module"
+msgstr "FvwmAuto - fvwm 自動提升視窗模組"
+
+#. type: Plain text
+#: FvwmAuto.adoc:142
+#, fuzzy
+msgid ""
+"There is a special Raise/Lower support in FvwmAuto. It was added to improve "
+"Raise/Lower callbacks, since most of FvwmAuto usages is auto-raising or "
+"auto-lowering. This improvement includes locking on M_RAISE_WINDOW and "
+"M_LOWER_WINDOW packets and not raising/lowering explicitly raised "
+"windows. The special Raise/Lower support is enabled only when either "
+"_EnterCommand_ or _LeaveCommand_ contain substring \"Raise\" or "
+"\"Lower\". You can use this fact to enable/disable any special support by "
+"renaming these commands, if FvwmAuto does not automatically do want you "
+"expect it to do."
+msgstr "FvwmAuto 提供特殊的 Raise/Lower 支援以改善回呼，因為 FvwmAuto 主要用於自動提升或降低視窗。此改進包括對 M_RAISE_WINDOW 和 M_LOWER_WINDOW 封包加鎖，以及不提升或降低已明確提升的視窗。只有當 _EnterCommand_ 或 _LeaveCommand_ 包含子字串 \"Raise\" 或 \"Lower\" 時，才會啟用特殊的 Raise/Lower 支援。如果 FvwmAuto 的行為不符合預期，可透過重新命名這些命令來啟用或停用此支援。"
+
+#. type: Plain text
+#: FvwmAuto.adoc:145
+#, fuzzy
+msgid ""
+"Using _FvwmAuto_ in conjunction with _EdgeCommand_ can be even more "
+"powerful. There is a short example in the _fvwm_ man page."
+msgstr "將 _FvwmAuto_ 與 _EdgeCommand_ 結合使用可以更強大。_fvwm_ 手冊頁中有一個簡短範例。"
+
+#. type: Plain text
+#: FvwmAuto.adoc:149
+#, fuzzy
+msgid ""
+"FvwmAuto just appeared one day, nobody knows how.  FvwmAuto was simply "
+"rewritten 09/96, nobody knows by whom."
+msgstr "FvwmAuto 有一天出現了，沒有人知道它如何出現。FvwmAuto 在 09/96 被重寫，沒有人知道是誰完成的。"

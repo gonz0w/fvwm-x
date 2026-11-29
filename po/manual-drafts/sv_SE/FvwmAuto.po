@@ -122,3 +122,40 @@ msgstr "Lägg även in detta i din .fvwm2rc:"
 #, fuzzy
 msgid "More complex example (three FvwmAuto's are running):"
 msgstr "Ett mer avancerat exempel med tre aktiva FvwmAuto-instanser:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:13
+#, fuzzy
+msgid "FvwmAuto - the fvwm auto-raise module"
+msgstr "FvwmAuto - fvwm-modulen för automatisk höjning"
+
+#. type: Plain text
+#: FvwmAuto.adoc:142
+#, fuzzy
+msgid ""
+"There is a special Raise/Lower support in FvwmAuto. It was added to improve "
+"Raise/Lower callbacks, since most of FvwmAuto usages is auto-raising or "
+"auto-lowering. This improvement includes locking on M_RAISE_WINDOW and "
+"M_LOWER_WINDOW packets and not raising/lowering explicitly raised "
+"windows. The special Raise/Lower support is enabled only when either "
+"_EnterCommand_ or _LeaveCommand_ contain substring \"Raise\" or "
+"\"Lower\". You can use this fact to enable/disable any special support by "
+"renaming these commands, if FvwmAuto does not automatically do want you "
+"expect it to do."
+msgstr "FvwmAuto har särskilt stöd för Raise/Lower för att förbättra återanrop, eftersom modulen oftast används för automatisk höjning eller sänkning. Det omfattar låsning på paketen M_RAISE_WINDOW och M_LOWER_WINDOW och att inte höja eller sänka uttryckligen höjda fönster. Det särskilda Raise/Lower-stödet aktiveras bara när _EnterCommand_ eller _LeaveCommand_ innehåller delsträngen \"Raise\" eller \"Lower\". Du kan slå på eller av stödet genom att byta namn på kommandona om FvwmAuto inte fungerar som väntat."
+
+#. type: Plain text
+#: FvwmAuto.adoc:145
+#, fuzzy
+msgid ""
+"Using _FvwmAuto_ in conjunction with _EdgeCommand_ can be even more "
+"powerful. There is a short example in the _fvwm_ man page."
+msgstr "Att använda _FvwmAuto_ tillsammans med _EdgeCommand_ kan ge ännu fler möjligheter. Ett kort exempel finns på manualsidan för _fvwm_."
+
+#. type: Plain text
+#: FvwmAuto.adoc:149
+#, fuzzy
+msgid ""
+"FvwmAuto just appeared one day, nobody knows how.  FvwmAuto was simply "
+"rewritten 09/96, nobody knows by whom."
+msgstr "FvwmAuto dök upp en dag, ingen vet hur. FvwmAuto skrevs om 09/96, ingen vet av vem."

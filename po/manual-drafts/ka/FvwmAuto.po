@@ -122,3 +122,40 @@ msgstr "ასევე ჩასვით ეს თქვენს .fvwm2rc �
 #, fuzzy
 msgid "More complex example (three FvwmAuto's are running):"
 msgstr "უფრო რთული მაგალითი, რომელშიც FvwmAuto-ის სამი ეგზემპლარი მუშაობს:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:13
+#, fuzzy
+msgid "FvwmAuto - the fvwm auto-raise module"
+msgstr "FvwmAuto - fvwm-ის ავტომატური წინ გამოტანის მოდული"
+
+#. type: Plain text
+#: FvwmAuto.adoc:142
+#, fuzzy
+msgid ""
+"There is a special Raise/Lower support in FvwmAuto. It was added to improve "
+"Raise/Lower callbacks, since most of FvwmAuto usages is auto-raising or "
+"auto-lowering. This improvement includes locking on M_RAISE_WINDOW and "
+"M_LOWER_WINDOW packets and not raising/lowering explicitly raised "
+"windows. The special Raise/Lower support is enabled only when either "
+"_EnterCommand_ or _LeaveCommand_ contain substring \"Raise\" or "
+"\"Lower\". You can use this fact to enable/disable any special support by "
+"renaming these commands, if FvwmAuto does not automatically do want you "
+"expect it to do."
+msgstr "FvwmAuto-ს აქვს Raise/Lower-ის სპეციალური მხარდაჭერა გამოძახებების გასაუმჯობესებლად, რადგან უმეტესად ფანჯრების ავტომატურად წინ ან უკან გადასატანად გამოიყენება. ეს მოიცავს M_RAISE_WINDOW და M_LOWER_WINDOW პაკეტებზე დაბლოკვას და აშკარად წინ გამოტანილი ფანჯრების ხელახლა წინ ან უკან არგადატანას. Raise/Lower-ის სპეციალური მხარდაჭერა მხოლოდ მაშინ ირთვება, როდესაც _EnterCommand_ ან _LeaveCommand_ შეიცავს ქვესტრიქონს \"Raise\" ან \"Lower\". თუ FvwmAuto მოსალოდნელად არ მუშაობს, მხარდაჭერის ჩართვა ან გამორთვა ამ ბრძანებებისთვის სახელის შეცვლით შეგიძლიათ."
+
+#. type: Plain text
+#: FvwmAuto.adoc:145
+#, fuzzy
+msgid ""
+"Using _FvwmAuto_ in conjunction with _EdgeCommand_ can be even more "
+"powerful. There is a short example in the _fvwm_ man page."
+msgstr "_FvwmAuto_-ს _EdgeCommand_-თან ერთად გამოყენება შეიძლება უფრო ეფექტიანი იყოს. მოკლე მაგალითი მოცემულია _fvwm_-ის სახელმძღვანელოში."
+
+#. type: Plain text
+#: FvwmAuto.adoc:149
+#, fuzzy
+msgid ""
+"FvwmAuto just appeared one day, nobody knows how.  FvwmAuto was simply "
+"rewritten 09/96, nobody knows by whom."
+msgstr "FvwmAuto ერთ დღეს გამოჩნდა და არავინ იცის როგორ. FvwmAuto ხელახლა დაიწერა 09/96-ში და არავინ იცის ვის მიერ."

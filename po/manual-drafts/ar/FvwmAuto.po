@@ -122,3 +122,40 @@ msgstr "وأضف هذا إلى .fvwm2rc:"
 #, fuzzy
 msgid "More complex example (three FvwmAuto's are running):"
 msgstr "مثال أكثر تعقيداً، تعمل فيه ثلاث نسخ من FvwmAuto:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:13
+#, fuzzy
+msgid "FvwmAuto - the fvwm auto-raise module"
+msgstr "FvwmAuto - وحدة الرفع التلقائي في fvwm"
+
+#. type: Plain text
+#: FvwmAuto.adoc:142
+#, fuzzy
+msgid ""
+"There is a special Raise/Lower support in FvwmAuto. It was added to improve "
+"Raise/Lower callbacks, since most of FvwmAuto usages is auto-raising or "
+"auto-lowering. This improvement includes locking on M_RAISE_WINDOW and "
+"M_LOWER_WINDOW packets and not raising/lowering explicitly raised "
+"windows. The special Raise/Lower support is enabled only when either "
+"_EnterCommand_ or _LeaveCommand_ contain substring \"Raise\" or "
+"\"Lower\". You can use this fact to enable/disable any special support by "
+"renaming these commands, if FvwmAuto does not automatically do want you "
+"expect it to do."
+msgstr "يتضمن FvwmAuto دعماً خاصاً لـ Raise/Lower لتحسين الاستدعاءات، لأن معظم استخداماته هي الرفع أو الخفض التلقائي. يشمل ذلك القفل على الحزم M_RAISE_WINDOW و M_LOWER_WINDOW وعدم رفع أو خفض النوافذ التي رُفعت صراحةً. يُفعّل دعم Raise/Lower الخاص فقط عندما تحتوي _EnterCommand_ أو _LeaveCommand_ على المقطع \"Raise\" أو \"Lower\". يمكن تفعيل هذا الدعم أو تعطيله بإعادة تسمية هذه الأوامر إذا لم يتصرف FvwmAuto كما تتوقع."
+
+#. type: Plain text
+#: FvwmAuto.adoc:145
+#, fuzzy
+msgid ""
+"Using _FvwmAuto_ in conjunction with _EdgeCommand_ can be even more "
+"powerful. There is a short example in the _fvwm_ man page."
+msgstr "يمكن أن يكون استخدام _FvwmAuto_ مع _EdgeCommand_ أكثر فاعلية. يوجد مثال قصير في صفحة دليل _fvwm_."
+
+#. type: Plain text
+#: FvwmAuto.adoc:149
+#, fuzzy
+msgid ""
+"FvwmAuto just appeared one day, nobody knows how.  FvwmAuto was simply "
+"rewritten 09/96, nobody knows by whom."
+msgstr "ظهر FvwmAuto يوماً ما، ولا يعرف أحد كيف. ثم أُعيدت كتابة FvwmAuto في 09/96، ولا يعرف أحد من فعل ذلك."

@@ -122,3 +122,40 @@ msgstr "Og indsæt dette i din .fvwm2rc:"
 #, fuzzy
 msgid "More complex example (three FvwmAuto's are running):"
 msgstr "Et mere komplekst eksempel med tre kørende FvwmAuto-instanser:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:13
+#, fuzzy
+msgid "FvwmAuto - the fvwm auto-raise module"
+msgstr "FvwmAuto - modulet til automatisk hævning i fvwm"
+
+#. type: Plain text
+#: FvwmAuto.adoc:142
+#, fuzzy
+msgid ""
+"There is a special Raise/Lower support in FvwmAuto. It was added to improve "
+"Raise/Lower callbacks, since most of FvwmAuto usages is auto-raising or "
+"auto-lowering. This improvement includes locking on M_RAISE_WINDOW and "
+"M_LOWER_WINDOW packets and not raising/lowering explicitly raised "
+"windows. The special Raise/Lower support is enabled only when either "
+"_EnterCommand_ or _LeaveCommand_ contain substring \"Raise\" or "
+"\"Lower\". You can use this fact to enable/disable any special support by "
+"renaming these commands, if FvwmAuto does not automatically do want you "
+"expect it to do."
+msgstr "FvwmAuto har særlig understøttelse af Raise/Lower til at forbedre tilbagekald, da modulet mest bruges til automatisk hævning og sænkning. Det omfatter låsning ved pakkerne M_RAISE_WINDOW og M_LOWER_WINDOW samt at undlade at hæve eller sænke vinduer, der er hævet eksplicit. Den særlige Raise/Lower-understøttelse aktiveres kun, når _EnterCommand_ eller _LeaveCommand_ indeholder delstrengen \"Raise\" eller \"Lower\". Du kan aktivere eller deaktivere understøttelsen ved at omdøbe kommandoerne, hvis FvwmAuto ikke gør det forventede."
+
+#. type: Plain text
+#: FvwmAuto.adoc:145
+#, fuzzy
+msgid ""
+"Using _FvwmAuto_ in conjunction with _EdgeCommand_ can be even more "
+"powerful. There is a short example in the _fvwm_ man page."
+msgstr "Brug af _FvwmAuto_ sammen med _EdgeCommand_ kan give endnu flere muligheder. Der er et kort eksempel i manualsiden for _fvwm_."
+
+#. type: Plain text
+#: FvwmAuto.adoc:149
+#, fuzzy
+msgid ""
+"FvwmAuto just appeared one day, nobody knows how.  FvwmAuto was simply "
+"rewritten 09/96, nobody knows by whom."
+msgstr "FvwmAuto dukkede en dag op, og ingen ved hvordan. FvwmAuto blev omskrevet i 09/96, og ingen ved af hvem."

@@ -122,3 +122,40 @@ msgstr "Також додайте це до вашого .fvwm2rc:"
 #, fuzzy
 msgid "More complex example (three FvwmAuto's are running):"
 msgstr "Складніший приклад із трьома запущеними екземплярами FvwmAuto:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:13
+#, fuzzy
+msgid "FvwmAuto - the fvwm auto-raise module"
+msgstr "FvwmAuto - модуль автоматичного підняття вікон fvwm"
+
+#. type: Plain text
+#: FvwmAuto.adoc:142
+#, fuzzy
+msgid ""
+"There is a special Raise/Lower support in FvwmAuto. It was added to improve "
+"Raise/Lower callbacks, since most of FvwmAuto usages is auto-raising or "
+"auto-lowering. This improvement includes locking on M_RAISE_WINDOW and "
+"M_LOWER_WINDOW packets and not raising/lowering explicitly raised "
+"windows. The special Raise/Lower support is enabled only when either "
+"_EnterCommand_ or _LeaveCommand_ contain substring \"Raise\" or "
+"\"Lower\". You can use this fact to enable/disable any special support by "
+"renaming these commands, if FvwmAuto does not automatically do want you "
+"expect it to do."
+msgstr "FvwmAuto має особливу підтримку Raise/Lower для поліпшення зворотних викликів, оскільки модуль найчастіше автоматично піднімає або опускає вікна. Вона включає блокування за пакетами M_RAISE_WINDOW і M_LOWER_WINDOW та запобігає підняттю або опусканню явно піднятих вікон. Особлива підтримка Raise/Lower вмикається лише тоді, коли _EnterCommand_ або _LeaveCommand_ містить підрядок \"Raise\" або \"Lower\". Якщо FvwmAuto працює не так, як очікується, підтримку можна ввімкнути або вимкнути, перейменувавши ці команди."
+
+#. type: Plain text
+#: FvwmAuto.adoc:145
+#, fuzzy
+msgid ""
+"Using _FvwmAuto_ in conjunction with _EdgeCommand_ can be even more "
+"powerful. There is a short example in the _fvwm_ man page."
+msgstr "Спільне використання _FvwmAuto_ і _EdgeCommand_ може надати більше можливостей. Короткий приклад наведено на сторінці посібника _fvwm_."
+
+#. type: Plain text
+#: FvwmAuto.adoc:149
+#, fuzzy
+msgid ""
+"FvwmAuto just appeared one day, nobody knows how.  FvwmAuto was simply "
+"rewritten 09/96, nobody knows by whom."
+msgstr "Одного дня з’явився FvwmAuto, і ніхто не знає як. FvwmAuto було переписано в 09/96, і ніхто не знає ким."

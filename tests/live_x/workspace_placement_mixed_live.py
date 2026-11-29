@@ -16,12 +16,12 @@ import sys
 import tempfile
 import time
 
-from action_palette_live import run
+from action_palette_live import PROFILES, run
 from geometry_transition_live import SizeHints
 from live_x_harness import (HarnessError, run_required_xrandr, start_xorg_dummy,
     wait_for_authoritative_state, wait_for_predicate, wait_for_randr)
 from native_layout_live import process_sample
-from workspace_tools_live import fixture_records, replies, stop_clients
+from workspace_tools_live import MessageEvent, fixture_records, replies, stop_clients
 
 
 LEFT, RIGHT = 'DUMMY0', 'DUMMY1'
@@ -127,7 +127,7 @@ def scene(**s):
         return [dict(frame=frame_rect(client, w), client=client_size(client, w))
                 for w in windows]
 
-    def make_window(title, x, y, hints=None):
+    def make_window(title, x, y, hints=None, transient_for=None):
         window = client.x.XCreateSimpleWindow(client.display, client.root,
             x, y, 390, 180, 0, 0, 0x324452)
         assert window
@@ -135,6 +135,9 @@ def scene(**s):
         client.x.XStoreName(client.display, window, title.encode())
         if hints is not None:
             client.x.XSetWMNormalHints(client.display, window, C.byref(hints))
+        if transient_for is not None:
+            client.x.XSetTransientForHint.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong]
+            client.x.XSetTransientForHint(client.display, window, transient_for)
         client.x.XMapWindow(client.display, window)
         client.x.XSync(client.display, 0)
         wait('managed ' + title, lambda: frame_rect(client, window))
@@ -296,6 +299,58 @@ def scene(**s):
         area = wait('primary desk work area includes actual strut', reserved)
         observations['reserved_primary_area'] = area
 
+        if s['args'].layout_only:
+            core_before = process_sample(core.process.pid)
+            probe.command('OpaqueMoveSize unlimited',
+                'Style "Layout snap client" EdgeMoveDelay 0, '
+                'FPAllowFocusClickFunction, FPAllowRaiseClickFunction',
+                'AddToFunc WorkspaceFixtureSnap I ThisWindow (Desk 0) '
+                'WindowStyle SnapAttraction 16 None ScreenWindows, SnapGrid 1 32',
+                'AddToFunc WorkspaceFixtureSnap I TestRc (NoMatch) '
+                'WindowStyle SnapAttraction 0, SnapGrid 1 1',
+                'AddToFunc WorkspaceFixtureSnap I UpdateStyles',
+                'Key F7 W N Move',
+                'Key F6 A N WorkspaceLayout columns')
+
+            def drag(window, expected):
+                frame = move(window, 200, 224)
+                original_size = client_size(client, window)
+                # Apply the desk-dependent style in the selected window
+                # context before exercising the ordinary title-bar binding.
+                probe.command('WindowId %d WorkspaceFixtureSnap' % window,
+                              'WindowId %d Focus' % window)
+                view.pointer.motion(frame['x'] + frame['width']//2,
+                    frame['y'] + frame['height']//2)
+                start = time.monotonic()
+                view.key('F7')
+                try:
+                    wait('interactive snap move grab', view.pointer.grabbed)
+                    x, y, _ = view.pointer.position()
+                    view.pointer.motion(x + 7 - frame['x'], y + 387 - frame['y'])
+
+                    def moved():
+                        actual = frame_rect(client, window)
+                        observations['last_snap_frame'] = actual
+                        return actual if actual and (actual['x'], actual['y']) == expected else None
+
+                    result = wait('interactive move reaches desk snap position', moved)
+                finally:
+                    view.key('Return')
+                wait('pointer move releases grab', lambda: not view.pointer.grabbed())
+                assert frame_rect(client, window) == result
+                assert client_size(client, window) == original_size
+                return dict(before=frame, after=result,
+                    elapsed_ms=(time.monotonic() - start) * 1000)
+
+            snap = make_window('Layout snap client', 200, 224)
+            snapped = drag(snap, (0, 384))
+            probe.command('WindowId %d MoveToDesk 0 1' % snap, 'GotoDesk 0 1')
+            unsnapped = drag(snap, (7, 387))
+            observations['pointer_snap'] = dict(desk_zero=snapped, desk_one=unsnapped)
+            cases['interactive_screen_and_grid_snap_preserve_client_pixels'] = True
+            retire(snap)
+            probe.command('GotoDesk 0 0')
+
         hint = SizeHints(flags=(1 << 4) | (1 << 6) | (1 << 8),
             min_width=83, min_height=61, width_inc=11, height_inc=7,
             base_width=83, base_height=61)
@@ -304,10 +359,36 @@ def scene(**s):
                   make_window('Mixed layout third', 1180, 200)]
         for i, window in enumerate(layout):
             move(window, 130 + 500*i, 160 + 40*i)
+        if s['args'].layout_only:
+            transient = make_window('Layout excluded transient', 230, 420,
+                transient_for=layout[0])
+            sticky = make_window('Layout excluded sticky', 690, 430)
+            probe.command('WindowId %d Stick on' % sticky)
+            fullscreen = make_window('Layout excluded fullscreen', 820, 445)
+            event = MessageEvent()
+            event.message.type, event.message.display = 33, client.display
+            event.message.window = fullscreen
+            event.message.message_type = client.x.XInternAtom(client.display, b'_NET_WM_STATE', 0)
+            event.message.format = 32
+            atom = client.x.XInternAtom(client.display, b'_NET_WM_STATE_FULLSCREEN', 0)
+            event.message.data.longs[:] = [1, atom, 0, 1, 0]
+            client.x.XSendEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int,
+                                           C.c_long, C.POINTER(MessageEvent)]
+            assert client.x.XSendEvent(client.display, client.root, 0,
+                                       (1 << 19) | (1 << 20), C.byref(event))
+            client.x.XSync(client.display, 0)
+            wait('client enters fullscreen on primary output', lambda:
+                client_size(client, fullscreen) == (1920, 1080))
+            excluded = [transient, sticky, fullscreen]
+            excluded_before = measure(excluded)
         before = measure(layout)
         samples = observations['columns_attempt'] = dict(before=before)
         view.pointer.motion(500, 400)
-        samples['command'] = probe.command('WorkspaceLayout columns')
+        if s['args'].layout_only:
+            started = time.monotonic()
+            view.key('F6')
+        else:
+            samples['command'] = probe.command('WorkspaceLayout columns')
         try:
             columns = positioned(layout, area, changed_from=before, samples=samples)
         except HarnessError:
@@ -316,6 +397,10 @@ def scene(**s):
             except Exception as error:
                 samples['capture_error'] = str(error)
             raise
+        if s['args'].layout_only:
+            samples['keyboard_elapsed_ms'] = (time.monotonic() - started) * 1000
+            assert measure(excluded) == excluded_before
+            observations['layout_exclusions'] = excluded_before
         ordered = sorted((r['frame'] for r in columns), key=lambda r: r['x'])
         for i, rect in enumerate(ordered):
             left, right = (area['width']*i//3, area['width']*(i+1)//3)
@@ -345,11 +430,39 @@ def scene(**s):
         right = sorted((r['frame'] for r in master if r['frame']['x'] >= split_x),
             key=lambda r: r['y'])
         assert len(right) == 2 and right[0]['y'] < split_y <= right[1]['y'], master
+        if s['args'].layout_only:
+            assert measure(excluded) == excluded_before
+            for window in excluded:
+                retire(window)
+            if not s['args'].no_screenshot:
+                s['capture']('workspace-layout-master-stack.png')
         probe.command('WorkspaceLayout floating')
         wait('floating restores the master-stack baseline', lambda: measure(layout) == floated)
         observations['layout'] = dict(original=before, columns=columns,
             manual_away=moved, floating=floated, master_stack=master)
         cases['master_stack_and_owned_floating_restore'] = True
+        if s['args'].layout_only:
+            probe.command('WorkspaceLayout columns')
+            positioned(layout, area, changed_from=floated)
+            retire(layout.pop())
+            probe.command('WorkspaceLayout floating')
+            wait('survivors restore after destruction', lambda: measure(layout) == floated[:2])
+            probe.command('WorkspaceLayout columns')
+            positioned(layout, area, changed_from=floated[:2])
+            mutate('unplug-with-active-layout', ['--output', RIGHT, '--off',
+                '--fb', '1920x1080'])
+            commit('single-output-with-active-layout', LEFT, {LEFT: 4}, initial['epoch'])
+            view.pointer.motion(500, 400)
+            after_topology = measure(layout)
+            probe.command('WorkspaceLayout floating')
+            assert measure(layout) == after_topology
+            cases['layout_releases_destroyed_and_topology_stale_ownership'] = True
+            core_after = process_sample(core.process.pid)
+            observations['layout_resources'] = dict(before=core_before, after=core_after,
+                cpu_seconds=(core_after['cpu_ticks'] - core_before['cpu_ticks']) /
+                    core_before['clock_ticks_per_second'],
+                peak_growth_kib=core_after['high_water_kib'] - core_before['high_water_kib'])
+            return
         for window in layout:
             retire(window)
 
@@ -506,10 +619,15 @@ def main():
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--xorg-config', type=Path,
         default=Path(__file__).with_name('xorg-dummy.conf'))
+    parser.add_argument('--layout-only', action='store_true',
+        help='Exercise input-driven layout and snapping without the docking scene.')
+    parser.add_argument('--profile', choices=PROFILES, default='slate-dark')
     parser.add_argument('--check-resources', action='store_true',
         help='Measure and enforce Linux core, controller and overview Form limits.')
     parser.add_argument('--no-screenshot', action='store_true')
     args = parser.parse_args()
+    if args.layout_only and args.check_resources:
+        parser.error('--check-resources requires the mixed overview scene')
     config = args.xorg_config.resolve(strict=True)
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     root = Path(tempfile.mkdtemp(prefix='workspace-placement-mixed-',
@@ -521,13 +639,13 @@ def main():
     previous = signal.signal(signal.SIGALRM, expired)
     signal.alarm(180)
     try:
-        run(args, 'slate-dark', root, scenario=scene,
+        run(args, args.profile, root, scenario=scene,
             display_initializer=lambda runtime, evidence: start_display(runtime, evidence, config))
-        path = root / 'slate-dark' / 'evidence.json'
+        path = root / args.profile / 'evidence.json'
         evidence = json.loads(path.read_text())
         assert evidence['status'] == 'passed' and not evidence['cleanup_failures'], path
         assert not evidence['observer_unexpected_x_errors'], path
-        assert len(evidence['cases']) == 9 and all(evidence['cases'].values()), path
+        assert len(evidence['cases']) == (5 if args.layout_only else 9) and all(evidence['cases'].values()), path
         assert all(code is not None for code in evidence['children_after_cleanup'].values()), path
         print(path)
     finally:

@@ -1,6 +1,38 @@
 # FVWM-X project tracker
 
 
+## Active R1 priority — finish product code before late polish
+
+Maintainer direction: finish the accepted R1 product implementation and
+release-blocking fixes before full manuals, configuration-comment localization
+and eleven-language review. This restores the existing stage-09 placement for
+#80. Its merged PR397–402 tooling and draft catalogs remain available. Park
+further #80 work until the shipped code and strings stabilize. Schedule the
+full installed manual pass (#43) in the same late window. Keep help and examples
+that a feature needs for its own acceptance in that feature's batch.
+
+Complete shared code required by specific consumers, then batch the highest
+impact incomplete desktop behavior. Separate code gaps from acceptance-only
+rows and use each issue's frozen outcome. Close issues when all applicable
+evidence is linked. Carry the physical docking row under #222. Keep parked
+Daybreak work under its existing owners.
+
+The next product batch is the browser and module-scale pair, #69 and #51.
+Recheck the recorded clipping of browser status/properties/count labels and
+shortcut text against current main. Repair any remaining task-critical
+layout defects while preserving the existing full-value disclosure and
+selection/draft continuity. Exercise 1x, 1.25x, 1.5x and 2x through the
+actual monitor-scale path in one focused checkpoint. Reuse accepted browser
+and Form evidence. Keep support and physical rows with their owners.
+
+Fix measured release-blocking speed, memory and reliability regressions as
+they arise. Run the #29 performance budgets and profile costs at the combined
+candidate checkpoint. Keep discretionary optimization and unrelated
+modernization in their existing R2/R3 scope. R1 evaluations retain their accepted
+decision boundaries. After the coding checkpoint, finish release checks,
+manuals and language review from the stable candidate.
+
+
 ## R1 local release verification — #17
 
 Lead owns the CI-01 closeout on `codex/r1-local-verification`. Publish the
@@ -151,8 +183,8 @@ config bytes intact. All eleven detached previews passed. This batch
 completes the 17 selected FvwmAuto prose drafts and 28 selected comments
 per locale, and adds 19 UI labels. Default compiled catalogs match main.
 [Draft scope and checks](verification/VERIFICATION-2026-11-29-R1-LOCALIZATION-WORKSPACE-ACTIONS.md).
-Keep the drafts isolated for fluent review and leave release
-qualification under #80.
+PR402 merged as `07a5feccf`. The draft evidence is retained under #80.
+Project Status is Backlog until the R1 code and string freeze.
 
 
 ## R1 workspace docking profiles — #222
@@ -9828,7 +9860,8 @@ and supersedes the old M1-M8/O1-before-features schedule.
 | R1 foundation | Roadmap/PR256 merged; #208 closed. Reference profiles, repeat observations and empirical envelope proposals are prepared under #209/#29/#226; complete only their named handoff/metric gaps. Start bounded evaluations early. No all-audits gate. |
 | R1 shared contracts | Reuse accepted CFG/IPC/browser work; complete native text/graphics/layout/theme/icon/binding, data/action/content, protocol/monitor and Lua contracts needed by consumers. |
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
-| R1 release qualification | Complete theme/accessibility/language/manual/package/dependency/native evidence, enforce frozen budgets and record #79 acceptance. No publication is implied. |
+| R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
+| R1 manuals and localization | After implementation, finish installed manuals and examples (#43) and stage-09 language review and release checks (#80) against the stable code and interfaces. |
 | R2 | Finish its finite source/runtime/tool-adoption/Perl retirement, measured optimization and worker-hardening manifests, then its release gate. |
 | R3 | Finish #55 developer-tool language retirement and eligible explicitly parked checkpoints, then its release gate. |
 

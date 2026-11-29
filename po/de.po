@@ -1231,12 +1231,14 @@ msgid "Applications"
 msgstr "Anwendungen"
 
 #: default-config/desktop.fvwm:102
+#, fuzzy
 msgid "Windows"
-msgstr ""
+msgstr "Fenster"
 
 #: default-config/desktop.fvwm:104
+#, fuzzy
 msgid "Tray"
-msgstr ""
+msgstr "Infobereich"
 
 #: default-config/desktop.fvwm:105 default-config/desktop.fvwm:157 default-config/desktop.fvwm:163
 #, fuzzy
@@ -1249,32 +1251,38 @@ msgid "Session"
 msgstr "Sitzung"
 
 #: default-config/desktop.fvwm:124
+#, fuzzy
 msgid "Search applications"
-msgstr ""
+msgstr "Anwendungen suchen"
 
 #: default-config/desktop.fvwm:126
+#, fuzzy
 msgid "Find an application by name"
-msgstr ""
+msgstr "Eine Anwendung anhand ihres Namens suchen"
 
 #: default-config/desktop.fvwm:130
+#, fuzzy
 msgid "Search"
-msgstr ""
+msgstr "Suchen"
 
 #: default-config/desktop.fvwm:134
+#, fuzzy
 msgid "Run command"
-msgstr ""
+msgstr "Befehl ausführen"
 
 #: default-config/desktop.fvwm:136
+#, fuzzy
 msgid "Run a command with your login environment"
-msgstr ""
+msgstr "Einen Befehl in der Anmeldeumgebung ausführen"
 
 #: default-config/desktop.fvwm:140
 msgid "Run"
 msgstr ""
 
 #: default-config/desktop.fvwm:148
+#, fuzzy
 msgid "Action palette..."
-msgstr ""
+msgstr "Aktionspalette..."
 
 #: default-config/desktop.fvwm:149
 #, fuzzy
@@ -1282,8 +1290,9 @@ msgid "Window overview..."
 msgstr "Fensterübersicht..."
 
 #: default-config/desktop.fvwm:150
+#, fuzzy
 msgid "Scratchpads..."
-msgstr ""
+msgstr "Temporäre Fenster..."
 
 #: default-config/desktop.fvwm:151
 #, fuzzy
@@ -1291,12 +1300,14 @@ msgid "Terminal"
 msgstr "Terminal"
 
 #: default-config/desktop.fvwm:152
+#, fuzzy
 msgid "Search applications..."
-msgstr ""
+msgstr "Anwendungen suchen..."
 
 #: default-config/desktop.fvwm:153
+#, fuzzy
 msgid "Run command..."
-msgstr ""
+msgstr "Befehl ausführen..."
 
 #: default-config/desktop.fvwm:154
 #, fuzzy
@@ -1314,12 +1325,14 @@ msgid "Appearance"
 msgstr "Erscheinungsbild"
 
 #: default-config/desktop.fvwm:161
+#, fuzzy
 msgid "Loading desktop settings..."
-msgstr ""
+msgstr "Arbeitsplatzeinstellungen werden geladen..."
 
 #: default-config/desktop.fvwm:164
+#, fuzzy
 msgid "Loading system services..."
-msgstr ""
+msgstr "Systemdienste werden geladen..."
 
 #: default-config/desktop.fvwm:167
 msgid "Lock"
@@ -1390,8 +1403,9 @@ msgid "No matching applications"
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:336
+#, fuzzy
 msgid "Launch activity..."
-msgstr ""
+msgstr "Startaktivität..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:360 bin/FvwmPrompt/internal/desktopcontroller/ui.go:375
 msgid "Sound"
@@ -1442,8 +1456,9 @@ msgid "Session and services..."
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:139
+#, fuzzy
 msgid "Session settings..."
-msgstr ""
+msgstr "Sitzungseinstellungen..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:162
 msgid "Probe power provider"

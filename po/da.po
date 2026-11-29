@@ -1203,12 +1203,14 @@ msgid "Applications"
 msgstr "Programmer"
 
 #: default-config/desktop.fvwm:102
+#, fuzzy
 msgid "Windows"
-msgstr ""
+msgstr "Vinduer"
 
 #: default-config/desktop.fvwm:104
+#, fuzzy
 msgid "Tray"
-msgstr ""
+msgstr "Statusfelt"
 
 #: default-config/desktop.fvwm:105 default-config/desktop.fvwm:157 default-config/desktop.fvwm:163
 #, fuzzy
@@ -1221,32 +1223,38 @@ msgid "Session"
 msgstr "Session"
 
 #: default-config/desktop.fvwm:124
+#, fuzzy
 msgid "Search applications"
-msgstr ""
+msgstr "Søg efter programmer"
 
 #: default-config/desktop.fvwm:126
+#, fuzzy
 msgid "Find an application by name"
-msgstr ""
+msgstr "Find et program efter navn"
 
 #: default-config/desktop.fvwm:130
+#, fuzzy
 msgid "Search"
-msgstr ""
+msgstr "Søg"
 
 #: default-config/desktop.fvwm:134
+#, fuzzy
 msgid "Run command"
-msgstr ""
+msgstr "Kør kommando"
 
 #: default-config/desktop.fvwm:136
+#, fuzzy
 msgid "Run a command with your login environment"
-msgstr ""
+msgstr "Kør en kommando med dit loginmiljø"
 
 #: default-config/desktop.fvwm:140
 msgid "Run"
 msgstr ""
 
 #: default-config/desktop.fvwm:148
+#, fuzzy
 msgid "Action palette..."
-msgstr ""
+msgstr "Handlingspalet..."
 
 #: default-config/desktop.fvwm:149
 #, fuzzy
@@ -1254,8 +1262,9 @@ msgid "Window overview..."
 msgstr "Vinduesoversigt..."
 
 #: default-config/desktop.fvwm:150
+#, fuzzy
 msgid "Scratchpads..."
-msgstr ""
+msgstr "Midlertidige vinduer..."
 
 #: default-config/desktop.fvwm:151
 #, fuzzy
@@ -1263,12 +1272,14 @@ msgid "Terminal"
 msgstr "Terminal"
 
 #: default-config/desktop.fvwm:152
+#, fuzzy
 msgid "Search applications..."
-msgstr ""
+msgstr "Søg efter programmer..."
 
 #: default-config/desktop.fvwm:153
+#, fuzzy
 msgid "Run command..."
-msgstr ""
+msgstr "Kør kommando..."
 
 #: default-config/desktop.fvwm:154
 #, fuzzy
@@ -1286,12 +1297,14 @@ msgid "Appearance"
 msgstr "Udseende"
 
 #: default-config/desktop.fvwm:161
+#, fuzzy
 msgid "Loading desktop settings..."
-msgstr ""
+msgstr "Indlæser skrivebordsindstillinger..."
 
 #: default-config/desktop.fvwm:164
+#, fuzzy
 msgid "Loading system services..."
-msgstr ""
+msgstr "Indlæser systemtjenester..."
 
 #: default-config/desktop.fvwm:167
 msgid "Lock"
@@ -1362,8 +1375,9 @@ msgid "No matching applications"
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:336
+#, fuzzy
 msgid "Launch activity..."
-msgstr ""
+msgstr "Startaktivitet..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:360 bin/FvwmPrompt/internal/desktopcontroller/ui.go:375
 msgid "Sound"
@@ -1414,8 +1428,9 @@ msgid "Session and services..."
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:139
+#, fuzzy
 msgid "Session settings..."
-msgstr ""
+msgstr "Sessionsindstillinger..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:162
 msgid "Probe power provider"

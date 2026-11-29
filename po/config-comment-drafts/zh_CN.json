@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "language": "zh_CN",
+  "comments": [
+    {
+      "id": "baseline.summary",
+      "source_sha256": "1e0859ac015402ae4c13aace7b60f3e66a54c0080fb789c1f563f8d40e8c593a",
+      "source": "FVWM-X baseline: Slate layout, centered launcher, four interchangeable palettes.",
+      "translation": "FVWM-X 基础配置采用 Slate 布局、居中的应用启动器和四套可切换的配色方案。"
+    },
+    {
+      "id": "baseline.personal-overrides",
+      "source_sha256": "005dd77f672c2c88978cbb14c512f4026bca5b9a5c8c9dab3d39e8ffa73f9683",
+      "source": "This is the only shipped default. Keep personal overrides in local.config;",
+      "translation": "这是随软件提供的唯一默认配置。请将个人自定义设置保存在 local.config 中。"
+    },
+    {
+      "id": "baseline.toolkit-themes",
+      "source_sha256": "f0e07b517fc1bd815e3420834f85c18ddefe254f525e7988ad40446d83d5f475",
+      "source": "the desktop never writes to that file or changes application toolkit themes.",
+      "translation": "桌面绝不会写入该文件，也不会更改应用程序图形工具包的主题。"
+    }
+  ]
+}

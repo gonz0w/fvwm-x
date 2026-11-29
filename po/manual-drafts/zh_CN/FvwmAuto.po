@@ -1,0 +1,68 @@
+# zh_CN FvwmAuto translation draft. Language review is pending.
+msgid ""
+msgstr ""
+"Project-Id-Version: FVWM-X\n"
+"PO-Revision-Date: 2026-11-29 00:00+0000\n"
+"Last-Translator: Review pending\n"
+"Language-Team: Review pending\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: Plain text
+#: FvwmAuto.adoc:20
+#, fuzzy
+msgid ""
+"_FvwmAuto_ can only be invoked by fvwm. Command line invocation of the "
+"_FvwmAuto_ will not work."
+msgstr "_FvwmAuto_ 只能由 fvwm 调用。从命令行调用 _FvwmAuto_ 不会生效。"
+
+#. type: Plain text
+#: FvwmAuto.adoc:25
+#, fuzzy
+msgid ""
+"The _FvwmAuto_ module is most often used to automatically raise focused "
+"windows."
+msgstr "_FvwmAuto_ 模块最常用于自动提升获得焦点的窗口。"
+
+#. type: Plain text
+#: FvwmAuto.adoc:29
+#, fuzzy
+msgid "The correct syntax is:"
+msgstr "正确语法为："
+
+#. type: Plain text
+#: FvwmAuto.adoc:42
+#, fuzzy
+msgid ""
+"The _Timeout_ argument is required. It specifies how long a window must "
+"retain the keyboard input focus before the command is executed. The delay is "
+"measured in milliseconds, and any integer greater than zero is valid."
+msgstr "必须提供 _Timeout_ 参数。它指定窗口在执行命令前必须保持键盘输入焦点的时间。延迟以毫秒计，任何大于零的整数均有效。"
+
+#. type: Plain text
+#: FvwmAuto.adoc:46
+#, fuzzy
+msgid ""
+"If the literal option _-passid_ is given, the window id of the window just "
+"entered or left is appended to the command that is sent to fvwm.  This can "
+"be used with the *WindowId* command of fvwm."
+msgstr "如果指定字面选项 _-passid_，刚刚进入或离开的窗口 ID 会附加到发送给 fvwm 的命令中。该 ID 可与 fvwm 的 *WindowId* 命令一起使用。"
+
+#. type: Plain text
+#: FvwmAuto.adoc:59
+#, fuzzy
+msgid ""
+"The options _-menter_, _-menterleave_ and _-mfocus_ influence the actions "
+"FvwmAuto reacts to. No more than one of the options can be chosen. In "
+"_-mfocus_ mode, FvwmAuto raises the window that has the focus. In _-menter_ "
+"mode, FvwmAuto raises the window under the pointer when the pointer enters a "
+"window. The _LeaveCommand_ is executed on the window that was below the "
+"pointer before it entered the new window. When the pointer leaves a window "
+"and enters the root window, the _EnterCommand_ is executed too, but without "
+"a window to operate on. In _-menterleave_ mode, FvwmAuto works just like in "
+"_-menter_ mode, but the _LeaveCommand_ is also executed if the pointer moves "
+"out of a window but does not enter a new window. The latter two modes of "
+"operation are useful with windows that do not accept the focus."
+msgstr "选项 _-menter_、_-menterleave_ 和 _-mfocus_ 决定 FvwmAuto 响应哪些操作。最多只能选择其中一个。在 _-mfocus_ 模式下，FvwmAuto 提升具有焦点的窗口。在 _-menter_ 模式下，当指针进入窗口时，FvwmAuto 提升指针下的窗口。_LeaveCommand_ 在指针进入新窗口之前位于指针下的窗口上执行。当指针离开窗口并进入根窗口时，也会执行 _EnterCommand_，但没有目标窗口。_-menterleave_ 模式与 _-menter_ 类似，但当指针离开窗口而未进入新窗口时也会执行 _LeaveCommand_。后两种模式适用于不接受焦点的窗口。"

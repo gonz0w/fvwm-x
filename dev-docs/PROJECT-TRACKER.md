@@ -1,5 +1,20 @@
 # FVWM-X project tracker
 
+
+## R1 local release verification — #17
+
+Lead owns the CI-01 closeout on `codex/r1-local-verification`. Publish the
+candidate freeze, verification entry points, source and installed artifact
+identity, failure evidence and review workflow as one linked recipe. Use
+focused controls and accepted native receipts. Reuse the recipe for #5 and
+#79 when selecting the combined candidate. Keep unresolved release rows
+with their owners, including physical docking under #222.
+The archive and offline asset checks passed with 125 focused controls.
+Close #17 with the recipe and reconcile its Project state after merge.
+[Recipe and controls](verification/VERIFICATION-2026-11-29-R1-LOCAL-RECIPE.md).
+
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

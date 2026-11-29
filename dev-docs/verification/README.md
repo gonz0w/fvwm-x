@@ -1,5 +1,7 @@
 # Verification reports
 
+- [IME baseline isolation](VERIFICATION-2026-11-29-IME-ISOLATION.md): independent Xlib positive, inherited baseline failure, partial correction held after hide/remap stall; reusable diagnostics only.
+
 - [PR369 lifecycle tail completion](VERIFICATION-2026-11-07-AUTHORING-TAIL.md) records the repaired replacement oracle, four fresh native passes, eight reused cases and RELOAD-01 acceptance mapping.
 
 - [Reload/inspector feature closeout](VERIFICATION-2026-11-07-AUTHORING-CLOSEOUT.md) maps accepted evidence, new lifecycle cases, the retained readiness failure and remaining inspector provenance.

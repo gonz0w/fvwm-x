@@ -1,0 +1,757 @@
+{
+  "schema_version": 1,
+  "owners": [
+    54,
+    57
+  ],
+  "status": "diagnostics ready; production correction held",
+  "ready_base": "0e0e23608ec326d11faefa1bc4a9829ad083775b",
+  "held_commit": "2c9802621fbbbedc34fd2841d6bc22070a9545df",
+  "held_branch": "codex/r1-ime-isolation",
+  "baseline": {
+    "pr409": {
+      "commit": "ac0ce66def5c7c493dce557f82cb9cafa09bac5c",
+      "source_sha256": {
+        "FvwmForm.c": "4a56896a91a96bdf87494fa01289d7c9a5f2a68940b149d9fdb53d21dafbdba4",
+        "ReadXServer.c": "5f1d7c850120e9820b70a374bd48b36a41e804518108b926a42028f1c5300479",
+        "meson.build": "f4565e6dcae15501c004eb14d4e0d5e48cb210f1269e201969f8e8b837028fad"
+      }
+    },
+    "main": {
+      "commit": "0e0e23608ec326d11faefa1bc4a9829ad083775b",
+      "source_sha256": {
+        "FvwmForm.c": "a236c1137b7a8c3081bf9343deb51181881ed22bb4a0bf61ff2fbb4dfb8b4990",
+        "ReadXServer.c": "2e17e696ac09f4685087e5356a103c35d520a4ad7ddc54d4dcc2c81132f92e6d",
+        "meson.build": "c67e91d14009a522646df0d9f06f2fdc6e134b46b9f21761759818740317c4e5"
+      }
+    }
+  },
+  "environment": {
+    "platform": {
+      "system": "Linux",
+      "node": "9cfcd66ede98",
+      "release": "6.12.76-linuxkit",
+      "version": "#1 SMP Wed May 13 14:27:18 UTC 2026",
+      "machine": "aarch64",
+      "processor": "aarch64"
+    },
+    "packages": "fcitx5 5.1.7-1build3\nfcitx5-hangul 5.1.1-1\ngcc 4:13.2.0-7ubuntu1\nlibhangul1 0.1.0+git20230314-2build1\nlibx11-6 2:1.8.7-1ubuntu0.1\nlibxtst6 2:1.2.3-1.1ubuntu0.1\nxvfb 2:21.1.12-1ubuntu1.9\n"
+  },
+  "retained_image": {
+    "tag": "fvwm-x-local/text-atspi:20261129-ready",
+    "id": "sha256:4c888f9ecc8e74eb207a3f465c5c9f4a1f6ee83d10ab315a71bf182b7ff1f012"
+  },
+  "runs": {
+    "reference-corrected": {
+      "status": "passed diagnostic",
+      "target_sha256": "396aad79257c337338580c85a395d5c1db3d6d076a586867d72716ca90d2efa0",
+      "driver_sha256": "e35a2be43608de00b37b7c3c16d77095ca889d60f470a2bc2d4efa4e43ebcc40",
+      "shim_sha256": "4eb09d33c67da5b7a0db0a80fc4925da1f6a35249b2896c54d45736167a71857"
+    },
+    "pr409": {
+      "status": "failed",
+      "error": "RuntimeError: Form transport deadline expired",
+      "target_sha256": "896fa0e8c120a5c3a2d6ef933ccdf00df38ad02158f9ff8fd9fc407c595cb586",
+      "driver_sha256": "e35a2be43608de00b37b7c3c16d77095ca889d60f470a2bc2d4efa4e43ebcc40",
+      "shim_sha256": "4eb09d33c67da5b7a0db0a80fc4925da1f6a35249b2896c54d45736167a71857"
+    },
+    "main": {
+      "status": "failed",
+      "error": "HarnessError: deadline expired while waiting for nondestructive lookup eab080",
+      "target_sha256": "7bfa0aa703deaefb78c5b1dbeaf4befa2541d8ceb52838c0741be00be0bc826c",
+      "driver_sha256": "e35a2be43608de00b37b7c3c16d77095ca889d60f470a2bc2d4efa4e43ebcc40",
+      "shim_sha256": "4eb09d33c67da5b7a0db0a80fc4925da1f6a35249b2896c54d45736167a71857"
+    },
+    "fixed": {
+      "status": "failed",
+      "error": "RuntimeError: Form transport deadline expired",
+      "target_sha256": "059bf87a90c660e99dba25e6a92880ea34e39234f73ff4cfdb82b9b521a78e28",
+      "driver_sha256": "e35a2be43608de00b37b7c3c16d77095ca889d60f470a2bc2d4efa4e43ebcc40",
+      "shim_sha256": "4eb09d33c67da5b7a0db0a80fc4925da1f6a35249b2896c54d45736167a71857"
+    },
+    "stages": {
+      "status": "passed diagnostic",
+      "target_sha256": "1fdcc98673f9cd1bed8557a31bf4492afe279ed5e059cb7bd0e6fe7f24bba9f7",
+      "driver_sha256": "e35a2be43608de00b37b7c3c16d77095ca889d60f470a2bc2d4efa4e43ebcc40",
+      "shim_sha256": "4eb09d33c67da5b7a0db0a80fc4925da1f6a35249b2896c54d45736167a71857"
+    },
+    "acceptance": {
+      "status": "failed",
+      "error": "HarnessError: deadline expired while waiting for remapped target",
+      "target_sha256": "47c7f72081261796893fb488eb354d2a2a5a524e1cb349f8e08a9b42f79bee48",
+      "driver_sha256": "1e0792eb6fe024b9f41a4cee07bc47fc3f6c85f5140bd2b7967e82b575f1999c",
+      "module_exit": {
+        "returncode": -9,
+        "forced_kill": true,
+        "clean": false
+      }
+    },
+    "reference-initial": {
+      "status": "fixture failure",
+      "observed": "ASCII commit; immediate Backspace snapshot raced forwarded key; cleanup XIO before JSON",
+      "raw_retained": true
+    }
+  },
+  "final_observations": [
+    {
+      "expected": [
+        "a",
+        ""
+      ],
+      "actual": [
+        "a",
+        ""
+      ],
+      "actual_hex": [
+        "61",
+        ""
+      ],
+      "case": "ASCII control"
+    },
+    {
+      "expected": [
+        "가",
+        ""
+      ],
+      "actual": [
+        "가",
+        ""
+      ],
+      "actual_hex": [
+        "eab080",
+        ""
+      ],
+      "case": "Hangul Return commit"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after Tab owner transition"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after pointer owner transition"
+    },
+    {
+      "expected": [
+        "ㄱ",
+        ""
+      ],
+      "actual": [
+        "ㄱ",
+        ""
+      ],
+      "actual_hex": [
+        "e384b1",
+        ""
+      ],
+      "case": "Backspace edits pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "restart discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "focus loss discards pending Hangul"
+    }
+  ],
+  "acceptance_failure": {
+    "status": "failed",
+    "current_case": "hide discards pending Hangul",
+    "error": "HarnessError: deadline expired while waiting for remapped target",
+    "target_sha256": "47c7f72081261796893fb488eb354d2a2a5a524e1cb349f8e08a9b42f79bee48",
+    "driver_sha256": "1e0792eb6fe024b9f41a4cee07bc47fc3f6c85f5140bd2b7967e82b575f1999c",
+    "module_exit": {
+      "returncode": -9,
+      "forced_kill": true,
+      "clean": false
+    }
+  },
+  "source_sha256": {
+    "tests/live_x/form_ime_isolation_live.py": "1e0792eb6fe024b9f41a4cee07bc47fc3f6c85f5140bd2b7967e82b575f1999c",
+    "tests/live_x/xim_reference.c": "5e9806f24bc6873d32b9cca7762be851cc3a3ddca8424b8faeaed051e02da049",
+    "tests/live_x/xim_trace.c": "e35a0bbd1bfddb5ce65a9c2bcc6e644a9a039f2cbe34713687c796919afdaf1e"
+  },
+  "fresh_held_regressions": {
+    "policy": "passed",
+    "compose": 9,
+    "editable": 16,
+    "atspi": 8
+  },
+  "not_reached": [
+    "long/scrolled input",
+    "provider loss",
+    "clean external teardown"
+  ],
+  "unqualified": [
+    "cold startup wait",
+    "exact hide/remap blocking call",
+    "external IME after AT-SPI focus",
+    "inline callback preedit",
+    "remaining five support profiles",
+    "native Linux sanitizers",
+    "physical input/display/docking"
+  ],
+  "reused": "PR410 comparison samples, readonly policy, scenes/themes and support records remain scoped to their recorded source; ready production is unchanged from PR410.",
+  "raw_evidence_inventory": [
+    {
+      "path": "FvwmForm.1",
+      "bytes": 66730,
+      "sha256": "0d5f5d030e5ab087d5b661bd526e698c80cff3445bfcd4a78cacbff7ff94d795"
+    },
+    {
+      "path": "acceptance/evidence.json",
+      "bytes": 12991,
+      "sha256": "4ac96681c664023850140089f6555bb14f2f78d2b68912a2cf893eff6d3f399c"
+    },
+    {
+      "path": "acceptance/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "acceptance/fcitx.log",
+      "bytes": 20262,
+      "sha256": "e7235fd90e813616c7f7d3d99ec717d94cb2ae93e3f13041d4de718ba240d98f"
+    },
+    {
+      "path": "acceptance/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "acceptance/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "93ec03764ad91667a5260287261cc214b8cfef8aab49d987d6ae87e07387a120"
+    },
+    {
+      "path": "acceptance/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "acceptance/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "acceptance-run.log",
+      "bytes": 524,
+      "sha256": "1451b744a3b21e11786cba740d85bf8a0fe7675cf6396947335b5799b2648510"
+    },
+    {
+      "path": "atspi/atspi-launcher.log",
+      "bytes": 314,
+      "sha256": "e24cba843307af2bf0c575ef42f71efff38625308bb12e72a915cd8171670f69"
+    },
+    {
+      "path": "atspi/evidence.json",
+      "bytes": 4931,
+      "sha256": "21e950fed4912d44dbd6b67eed3789ba2ecbe7b142f461fe96950958704f7311"
+    },
+    {
+      "path": "atspi/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "atspi-run.log",
+      "bytes": 151,
+      "sha256": "7f46eb58db5bf6743c82e4aeeb76534d32624ce7d05699359a3b4df2e3a950bd"
+    },
+    {
+      "path": "compose/evidence.json",
+      "bytes": 1798,
+      "sha256": "e58c9a10fae1decd6c116d6367e3748a4f3ee09f1d741c1c1dfaded5e29f28a9"
+    },
+    {
+      "path": "compose/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "compose-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "editable/editable/after-real-expose.ppm",
+      "bytes": 13874,
+      "sha256": "07bd0b69be75ed498385e77b61cdfa143bca23d92460ba5cbe3f1a35d2a7c681"
+    },
+    {
+      "path": "editable/editable/editable-evidence.json",
+      "bytes": 63737,
+      "sha256": "6c3159d8ef25172c0ec4bc3aac47a79f0d499814bbb4e406db39c65eb48f1dee"
+    },
+    {
+      "path": "editable/editable/evidence.json",
+      "bytes": 805,
+      "sha256": "e30e403fde9af4a7d6f3ed2c50fbcc322dc30b8030247286872f2a4969ee29c6"
+    },
+    {
+      "path": "editable/editable/form-config.txt",
+      "bytes": 1045,
+      "sha256": "cbbdb580241afe0cdbba3073ae00848761ecdd2b70d6ace1c869f11fc8fb7d1c"
+    },
+    {
+      "path": "editable/editable/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "editable/editable/home-restored.ppm",
+      "bytes": 13874,
+      "sha256": "07bd0b69be75ed498385e77b61cdfa143bca23d92460ba5cbe3f1a35d2a7c681"
+    },
+    {
+      "path": "editable/editable/long-end.ppm",
+      "bytes": 13874,
+      "sha256": "6541ad1a8c3cc9fad3f5e094075b4af01de38d40f0a83be16a4fd5a666b6c580"
+    },
+    {
+      "path": "editable/editable/long-home.ppm",
+      "bytes": 13874,
+      "sha256": "07bd0b69be75ed498385e77b61cdfa143bca23d92460ba5cbe3f1a35d2a7c681"
+    },
+    {
+      "path": "editable/editable/neighbor-after.ppm",
+      "bytes": 13874,
+      "sha256": "9aab2924574ad44f31271b5a51fcdc72ee2c4098e337d140121151ab448bf2d6"
+    },
+    {
+      "path": "editable/editable/neighbor-before.ppm",
+      "bytes": 13874,
+      "sha256": "9aab2924574ad44f31271b5a51fcdc72ee2c4098e337d140121151ab448bf2d6"
+    },
+    {
+      "path": "editable/editable/paste-final-destination-after-expose.ppm",
+      "bytes": 13874,
+      "sha256": "19db1ed1b18be71942f90a748d42d0c77ff0f0e4149fcbf34ceeeae6a5c0878d"
+    },
+    {
+      "path": "editable/editable/paste-final-destination-before-expose.ppm",
+      "bytes": 13874,
+      "sha256": "19db1ed1b18be71942f90a748d42d0c77ff0f0e4149fcbf34ceeeae6a5c0878d"
+    },
+    {
+      "path": "editable/editable/paste-original-source-after-expose.ppm",
+      "bytes": 13874,
+      "sha256": "f56703d48e103a8db8c74dcca67f431cc6eb680a50789b522812bbc4b230f1a3"
+    },
+    {
+      "path": "editable/editable/paste-original-source-before-expose.ppm",
+      "bytes": 13874,
+      "sha256": "f56703d48e103a8db8c74dcca67f431cc6eb680a50789b522812bbc4b230f1a3"
+    },
+    {
+      "path": "editable/editable/pointer-first-boundary.ppm",
+      "bytes": 13874,
+      "sha256": "8faaec92193e9028152be3a0e5b146b0cd75491d370195e74540be10d15bcd1c"
+    },
+    {
+      "path": "editable/editable/pointer-multibyte-boundary.ppm",
+      "bytes": 13874,
+      "sha256": "aaffd6ebc5b31cf5d2ef24eb47ccbb4e8ce43c6e767679f9dd5c334c51635a4e"
+    },
+    {
+      "path": "editable/editable/pointer-scrolled-boundary.ppm",
+      "bytes": 13874,
+      "sha256": "aa60cccad9dafcb55c55c4996eeccddf0bd6bb3718692b8d1d0bd401c87e5172"
+    },
+    {
+      "path": "editable/editable/pointer-start-boundary.ppm",
+      "bytes": 13874,
+      "sha256": "bf7a40f9c0729132bb8475d694fbe6ef679867b79fd15255409b15cf5ea1792b"
+    },
+    {
+      "path": "editable/editable/reference-home.ppm",
+      "bytes": 13874,
+      "sha256": "07bd0b69be75ed498385e77b61cdfa143bca23d92460ba5cbe3f1a35d2a7c681"
+    },
+    {
+      "path": "editable/editable/xserver.log",
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    {
+      "path": "editable/evidence.json",
+      "bytes": 865,
+      "sha256": "01c976a085c5003239a8919f2acad70bf97fbca9dce80662a9d392c77366d524"
+    },
+    {
+      "path": "editable-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-build.log",
+      "bytes": 1592,
+      "sha256": "843ebd00d516f60d3622f929faa487ea3577b599d22791112f965a0b4e3e4c35"
+    },
+    {
+      "path": "final-policy.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-source-binary.sha256",
+      "bytes": 500,
+      "sha256": "10760ee1214055525774e9101a41a0fb629dd84049b61ac27bd18236e60de864"
+    },
+    {
+      "path": "fix-build.log",
+      "bytes": 9884,
+      "sha256": "1275dedc23495ba5a1eec90d73b76c97b34b2f36605064aeeb52e8005a438608"
+    },
+    {
+      "path": "fix-startup-build.log",
+      "bytes": 1258,
+      "sha256": "325a229198cd160dc390851078c188467ed9b4ab6d4f1f422a06d1994ecc4612"
+    },
+    {
+      "path": "fixed/evidence.json",
+      "bytes": 6885,
+      "sha256": "5c224e57abc39e0c91232adb884f087c55051b7b7887d6aa8cf9231fdc400923"
+    },
+    {
+      "path": "fixed/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "fixed/fcitx.log",
+      "bytes": 2422,
+      "sha256": "34c5e7151cd72b4338ad111c2a2061673000bbcb75fe87de0b5c206a3919e62e"
+    },
+    {
+      "path": "fixed/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fixed/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "95f8289d6403a78d975673d6ccf1ce11b92cddb41738bf05dd6a75f82de897e1"
+    },
+    {
+      "path": "fixed/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "fixed/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "fixed-run.log",
+      "bytes": 491,
+      "sha256": "3889b211b7b530286199959abfa694289deb1cd7185c6b88e26329095d0418ab"
+    },
+    {
+      "path": "main/evidence.json",
+      "bytes": 7763,
+      "sha256": "27afd65608489fb9fd7dc85179ee5c8456ca44b361dab21f15c374244d82a30a"
+    },
+    {
+      "path": "main/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "main/fcitx.log",
+      "bytes": 5221,
+      "sha256": "1bda1ab888790210da60e6e371fdd6a5e279ac989b58e0559c66fe0087cba631"
+    },
+    {
+      "path": "main/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "main/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "88d72f106b97306b6a3092b8c0a4aa41928600b9e17cc648c74dfcac276a4a41"
+    },
+    {
+      "path": "main/xim-trace.jsonl",
+      "bytes": 17681,
+      "sha256": "3d3f73121fb9557c0d343b38c151a4dc25479d206e8f50432767dafaef6391f3"
+    },
+    {
+      "path": "main/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "main/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "main-run.log",
+      "bytes": 770,
+      "sha256": "bfa859068cc3ed37b4a70e9dc43899cb481b9659d7354a3ad36aefbb42988272"
+    },
+    {
+      "path": "man-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "policy.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pr409/evidence.json",
+      "bytes": 6845,
+      "sha256": "e0f0dc31774a1c024ac3b38693f5b0e26c30c1d1967eea31800d87bab68f68c0"
+    },
+    {
+      "path": "pr409/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "pr409/fcitx.log",
+      "bytes": 2422,
+      "sha256": "5f1ec5a7b36c800e4e516900ef81613fdd4c7018dfa3fa62020d2b075bdb5ba9"
+    },
+    {
+      "path": "pr409/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pr409/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "112085f1c7d16b65ece81ede7aa8272e728113c65dc637aadbc766c82b49a47d"
+    },
+    {
+      "path": "pr409/xim-trace.jsonl",
+      "bytes": 422,
+      "sha256": "42d61ec3c1bcd0fb98b897ecee3d1e39b61ee164b4121c77bca8b318f03cda75"
+    },
+    {
+      "path": "pr409/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "pr409/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "pr409-build.log",
+      "bytes": 9476,
+      "sha256": "5bb39cd764212b70395c3b343a00988d538a36fda3db100e0d4ac4af43347a94"
+    },
+    {
+      "path": "pr409-run.log",
+      "bytes": 491,
+      "sha256": "3889b211b7b530286199959abfa694289deb1cd7185c6b88e26329095d0418ab"
+    },
+    {
+      "path": "reference/fcitx.log",
+      "bytes": 2993,
+      "sha256": "813bf604da9b7cc935b5103c926c3ec39e3b47bb860f059a58bed4096d218ac7"
+    },
+    {
+      "path": "reference/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "68d8f2829e65ecf3fa68d6ff0c633d0b41c7f564d10da871a72c21fa24ef8f1b"
+    },
+    {
+      "path": "reference/reference.jsonl",
+      "bytes": 1019,
+      "sha256": "21001653baf41da5407ca512bd33560ce5753f6a58c1f69cd0ef77ff93f4fa6b"
+    },
+    {
+      "path": "reference/reference.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reference/xim-trace.jsonl",
+      "bytes": 4364,
+      "sha256": "4d5557ac513630fde75b4385e2cfa39508623887d594a9c1ea6dd8b8b35be4bb"
+    },
+    {
+      "path": "reference/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "reference-corrected/evidence.json",
+      "bytes": 2464,
+      "sha256": "22079fb57a72b7f6fea65b1d2f25550111c2f7de84096e15bae3ebf2cd77ac54"
+    },
+    {
+      "path": "reference-corrected/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "reference-corrected/fcitx.log",
+      "bytes": 4800,
+      "sha256": "9295d8440d63f9099f391d1080d03bef887d31907dcfcf1c525f335ad720af28"
+    },
+    {
+      "path": "reference-corrected/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "33c14b4a6691347bec77f428158c3dba2869ea28e9ea80c5ebda204d5c9286fb"
+    },
+    {
+      "path": "reference-corrected/reference.jsonl",
+      "bytes": 2731,
+      "sha256": "8807c203d4383cead36bad489a870260e8eccf896610b755f0a06196bef14297"
+    },
+    {
+      "path": "reference-corrected/reference.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reference-corrected/xim-trace.jsonl",
+      "bytes": 12471,
+      "sha256": "a0e3109a047fc033c1d50dcd6a83ead58dde955e0e58dd5ea85e6939ed7e8aa5"
+    },
+    {
+      "path": "reference-corrected/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "reference-corrected/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "reference-corrected-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reference-run.log",
+      "bytes": 146,
+      "sha256": "c552d88c51fe28857d34ca58fd7c2aa83e25847c6861a813804392c6b9d6bf30"
+    },
+    {
+      "path": "regression-results.json",
+      "bytes": 50,
+      "sha256": "984b1791e7d1156027f441e819e3ba5cb558ad8e92522b6fd7ceea85d06d6404"
+    },
+    {
+      "path": "review-fixed-build.log",
+      "bytes": 1620,
+      "sha256": "ed01fe7eaf50d3f5065489a528c49310b326a3210608c30393e500a5754340c8"
+    },
+    {
+      "path": "review-fixed-policy.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "review-fixed-source-binary.sha256",
+      "bytes": 785,
+      "sha256": "c74e9a550d7258f0ff9efcf3e861d1f0017a806875d94718b857e9406ff0c917"
+    },
+    {
+      "path": "stages/evidence.json",
+      "bytes": 2567,
+      "sha256": "596b2f45c6799bb666d02e929dc15fcf9e75974fa314e1149cff304fd44da8c3"
+    },
+    {
+      "path": "stages/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "stages/fcitx.log",
+      "bytes": 5708,
+      "sha256": "e8d722908b5673f7c83e4f3ebc67bbe365fa88e176cf03ff3ff16ebb258d2779"
+    },
+    {
+      "path": "stages/form.log",
+      "bytes": 179,
+      "sha256": "dde8cefee75484dd72fb37e1d93d8723b62f121614bff00852d3cdcc53d7ac82"
+    },
+    {
+      "path": "stages/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "685acc57861812ef2d28d7bba10981f19f6991f3259c20dd5a515c49ba26cef9"
+    },
+    {
+      "path": "stages/xim-trace.jsonl",
+      "bytes": 20147,
+      "sha256": "2930843103fde27be4cb3723034626ef6b615a01edf4d4ae88ad5e1dfa76eb0b"
+    },
+    {
+      "path": "stages/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "stages/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "stages-build.log",
+      "bytes": 173,
+      "sha256": "9d6e3bac983ee210a5d497fe224381383b2af796bfa8834de176d1be47ca97a1"
+    },
+    {
+      "path": "stages-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -244,6 +244,8 @@ Properties panel fields. When available, it also includes the complete focused
 filename and single inspected filename from the original filename bytes. The
 single-entry Properties name is complete here even when its ordinary label was
 shortened. Multiple-entry Properties retain their observed aggregate fields.
+With file transfer enabled, the final Transfer field includes its full retained
+summary.
 No filesystem query or file-content read runs to open or navigate Details.
 
 Tab to the section chooser, use its arrows and press Read (Enter) to display
@@ -261,7 +263,7 @@ invalid UTF-8 bytes become `[BYTE+XX]`. Concatenating every part gives the entir
 escaped value without shortened prefixes. This representation is metadata for
 inspection, not file content or a clipboard transfer. Each part has at most
 400 ASCII bytes and ends between escape tokens; InputHex installs it literally.
-One snapshot admits at most 13 fields, 128 KiB of source bytes, 512 KiB of
+One snapshot admits at most 14 fields, 128 KiB of source bytes, 512 KiB of
 escaped text and 1024 parts. Exceeding any bound displays an explicit refusal
 instead of a partial snapshot.
 

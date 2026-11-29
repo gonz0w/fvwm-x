@@ -33,6 +33,24 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 browser layout and scale checkpoint — #69 and #51
+
+PR403 merged as `bc4aa0abe`. Lead owns `codex/r1-browser-scale-layout`.
+Recheck current browser geometry and shortcut/summary feedback, then fix
+remaining layout defects in one batch. The optional transfer summary is
+viewport-limited and missing from the browser's F1 full-value snapshot.
+Include the retained transfer summary without changing its action or
+lifetime. Preserve the existing status/details, selection and draft
+continuity. Exercise actual monitor scales 1x, 1.25x, 1.5x and 2x in one
+focused native checkpoint with linked observations. Reuse previously
+qualified independent browser and Form paths. Full #69/#51 support
+acceptance and physical rows retain their owners. Keep #43 and #80 parked.
+The grouped ARM64 Linux run passed all four factors in Slate Dark and
+enlarged Classic, with control containment, selection, and editable draft
+and cursor continuity. The browser Go package passed for the Transfer F1
+disclosure and F7 refusal updates. See [focused verification](verification/VERIFICATION-2026-11-29-R1-BROWSER-SCALE-LAYOUT.md).
+
+
 ## R1 local release verification — #17
 
 Lead owns the CI-01 closeout on `codex/r1-local-verification`. Publish the

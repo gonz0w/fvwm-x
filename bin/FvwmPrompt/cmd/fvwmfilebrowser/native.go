@@ -163,7 +163,7 @@ func iconName(kind string) string {
 }
 
 func (b *browser) updateLayout() (err error) {
-	const refused = "View unchanged; enlarge and retry F7."
+	const refused = "F7: enlarge and retry."
 	mode := b.requestedView()
 	if mode == b.renderView {
 		return nil

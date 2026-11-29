@@ -26,6 +26,22 @@ review, layout and input, and release qualification.
 [Catalog evidence](verification/VERIFICATION-2026-11-29-R1-CATALOG-RECONCILIATION.md).
 
 
+## R1 Slate config localization — #45 and #80
+
+PR392 merged as `36d896874`. Lead owns the Slate configuration batch on
+`codex/r1-slate-locale`. Route the shipped Slate bootstrap menu, panel and
+search/run Form labels through the existing configuration gettext lookup,
+preserving menu actions, bindings, module payloads and English fallback.
+Represent the new keys in the template and all eleven catalogs. Verify the
+affected config paths together, reusing the native NLS build. The focused
+ARM64 Linux/Xvfb run passed English fallback, Georgian Cancel, and
+fixture-only translated Form, panel and launcher checks. All eleven
+default compiled catalogs match main.
+[Slate evidence and surface inventory](verification/VERIFICATION-2026-11-29-R1-SLATE-LOCALE.md).
+Controller-generated strings, manual/comment localization, language review
+and release platform/layout/input checks remain separate acceptance.
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

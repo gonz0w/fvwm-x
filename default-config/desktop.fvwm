@@ -93,17 +93,18 @@ AddToFunc SlatePanel
 + I *SlateBar: Padding 6 0
 + I *SlateBar: Font "$[infostore.slate_font]"
 + I *SlateBar: StartupAction SendToModule FvwmDesktop refresh $[monitor.panel_width]
-+ I *SlateBar: (12x1, Title "Applications", Action SlateLauncher)
+# Four dollars defer label lookup through function and module expansion.
++ I *SlateBar: (12x1, Title "$$$$[gt.Applications]", Action SlateLauncher)
 + I *SlateBar: (3x1, Id desk0, Title "1", Action GotoDesk 0 0)
 + I *SlateBar: (3x1, Id desk1, Title "2", Action GotoDesk 0 1)
 + I *SlateBar: (3x1, Id desk2, Title "3", Action GotoDesk 0 2)
 + I *SlateBar: (3x1, Id desk3, Title "4", Action GotoDesk 0 3)
-+ I *SlateBar: (10x1, Title "Windows", Action WindowList Monitor c c NoGeometry)
++ I *SlateBar: (10x1, Title "$$$$[gt.Windows]", Action WindowList Monitor c c NoGeometry)
 + I *SlateBar: (24x1, Id clock, Title "FVWM-X", Action SendToModule FvwmDesktop calendar)
-+ I *SlateBar: (8x1, Id tray, Title "Tray", Disabled, Action SendToModule SlateTray ToggleAt $left $top $width $height)
-+ I *SlateBar: (16x1, Id status, Title "System", Action Menu SlateSystem Monitor c c)
++ I *SlateBar: (8x1, Id tray, Title "$$$$[gt.Tray]", Disabled, Action SendToModule SlateTray ToggleAt $left $top $width $height)
++ I *SlateBar: (16x1, Id status, Title "$$$$[gt.System]", Action Menu SlateSystem Monitor c c)
 + I *SlateBar: (9x1, Id appearance, Title "Slate", Action Menu SlateAppearance Monitor c c)
-+ I *SlateBar: (9x1, Title "Session", Action Menu SlateSession Monitor c c)
++ I *SlateBar: (9x1, Title "$$$$[gt.Session]", Action Menu SlateSession Monitor c c)
 + I Module FvwmButtons SlateBar
 Style SlateBar !Title, !Borders, !Handles, Sticky, WindowListSkip, \
     NeverFocus, Layer 6, FixedPosition, FixedSize
@@ -113,74 +114,75 @@ Style FvwmPager WindowListSkip, Layer 6
 Style FvwmIdent WindowListSkip
 
 # Forms share the desktop palette. They never grab the X server.
+# Two dollars defer label lookup to module configuration storage.
 *FvwmFormDefault: Font "$[infostore.slate_font]"
 *FvwmFormDefault: InputFont "$[infostore.slate_font]"
 *FvwmFormDefault: ButtonFont "$[infostore.slate_font]"
 *FvwmFormDefault: Colorset 0
 *FvwmFormDefault: ItemColorset 12
 *FvwmFormDefault: PadVText 12
-*SlateSearchForm: Title "Search applications"
+*SlateSearchForm: Title "$$[gt.Search applications]"
 *SlateSearchForm: Line left
-*SlateSearchForm: Text "Find an application by name"
+*SlateSearchForm: Text "$$[gt.Find an application by name]"
 *SlateSearchForm: Line left
 *SlateSearchForm: Input query 36 ""
 *SlateSearchForm: Line expand
-*SlateSearchForm: Button quit "Search" ^M
+*SlateSearchForm: Button quit "$$[gt.Search]" ^M
 *SlateSearchForm: Command SendToModule FvwmDesktop search $(query)
-*SlateSearchForm: Button quit "Cancel" ^[
+*SlateSearchForm: Button quit "$$[gt.Cancel]" ^[
 *SlateSearchForm: Command Nop
-*SlateRunForm: Title "Run command"
+*SlateRunForm: Title "$$[gt.Run command]"
 *SlateRunForm: Line left
-*SlateRunForm: Text "Run a command with your login environment"
+*SlateRunForm: Text "$$[gt.Run a command with your login environment]"
 *SlateRunForm: Line left
 *SlateRunForm: Input command 40 ""
 *SlateRunForm: Line expand
-*SlateRunForm: Button quit "Run" ^M
+*SlateRunForm: Button quit "$$[gt.Run]" ^M
 *SlateRunForm: Command SendToModule FvwmDesktop run $(command)
-*SlateRunForm: Button quit "Cancel" ^[
+*SlateRunForm: Button quit "$$[gt.Cancel]" ^[
 *SlateRunForm: Command Nop
 
 # Bootstrap menus remain usable before background discovery finishes.
 DestroyMenu SlateLauncherMenu
-AddToMenu SlateLauncherMenu "Applications" Title
-+ "Action palette..." SlatePalette
-+ "Window overview..." SendToModule FvwmDesktop overview
-+ "Scratchpads..." SendToModule FvwmDesktop scratchpads
-+ "Terminal" SendToModule FvwmDesktop terminal
-+ "Search applications..." Module FvwmForm SlateSearchForm
-+ "Run command..." Module FvwmForm SlateRunForm
-+ "Files" SendToModule FvwmDesktop files
-+ "Workspaces" Module FvwmPager 0 3
-+ "Appearance" Popup SlateAppearance
-+ "System" Popup SlateSystem
-+ "Session" Popup SlateSession
+AddToMenu SlateLauncherMenu "$[gt.Applications]" Title
++ "$[gt.Action palette...]" SlatePalette
++ "$[gt.Window overview...]" SendToModule FvwmDesktop overview
++ "$[gt.Scratchpads...]" SendToModule FvwmDesktop scratchpads
++ "$[gt.Terminal]" SendToModule FvwmDesktop terminal
++ "$[gt.Search applications...]" Module FvwmForm SlateSearchForm
++ "$[gt.Run command...]" Module FvwmForm SlateRunForm
++ "$[gt.Files]" SendToModule FvwmDesktop files
++ "$[gt.Workspaces]" Module FvwmPager 0 3
++ "$[gt.Appearance]" Popup SlateAppearance
++ "$[gt.System]" Popup SlateSystem
++ "$[gt.Session]" Popup SlateSession
 DestroyMenu SlateAppearance
-AddToMenu SlateAppearance "Appearance" Title
-+ "Loading desktop settings..." Greyed
+AddToMenu SlateAppearance "$[gt.Appearance]" Title
++ "$[gt.Loading desktop settings...]" Greyed
 DestroyMenu SlateSystem
-AddToMenu SlateSystem "System" Title
-+ "Loading system services..." Greyed
+AddToMenu SlateSystem "$[gt.System]" Title
++ "$[gt.Loading system services...]" Greyed
 DestroyMenu SlateSession
-AddToMenu SlateSession "Session" Title
-+ "Lock" SendToModule FvwmDesktop lock
-+ "Log out..." SendToModule FvwmDesktop confirm logout
-+ "Restart FVWM" Restart
-+ "Power off..." SendToModule FvwmDesktop confirm poweroff
-+ "Reboot..." SendToModule FvwmDesktop confirm reboot
+AddToMenu SlateSession "$[gt.Session]" Title
++ "$[gt.Lock]" SendToModule FvwmDesktop lock
++ "$[gt.Log out...]" SendToModule FvwmDesktop confirm logout
++ "$[gt.Restart FVWM]" Restart
++ "$[gt.Power off...]" SendToModule FvwmDesktop confirm poweroff
++ "$[gt.Reboot...]" SendToModule FvwmDesktop confirm reboot
 DestroyMenu SlateWindow
-AddToMenu SlateWindow "Window" Title
-+ "Move" Move
-+ "Resize" Resize
-+ "Minimize / restore" Iconify
-+ "Maximize / restore" Maximize
-+ "Shade / unshade" WindowShade
-+ "On every workspace" Stick
-+ "Workspace 1" SlateSendDesk 0
-+ "Workspace 2" SlateSendDesk 1
-+ "Workspace 3" SlateSendDesk 2
-+ "Workspace 4" SlateSendDesk 3
+AddToMenu SlateWindow "$[gt.Window]" Title
++ "$[gt.Move]" Move
++ "$[gt.Resize]" Resize
++ "$[gt.Minimize / restore]" Iconify
++ "$[gt.Maximize / restore]" Maximize
++ "$[gt.Shade / unshade]" WindowShade
++ "$[gt.On every workspace]" Stick
++ "$[gt.Workspace 1]" SlateSendDesk 0
++ "$[gt.Workspace 2]" SlateSendDesk 1
++ "$[gt.Workspace 3]" SlateSendDesk 2
++ "$[gt.Workspace 4]" SlateSendDesk 3
 + "" Nop
-+ "Close" Close
++ "$[gt.Close]" Close
 
 # Super+Space: launcher; Super+Enter: terminal; Super+D: files; Super+P: run.
 # Ctrl+F1..F4 and Super+1..4 switch workspaces; Alt+Tab selects a window.

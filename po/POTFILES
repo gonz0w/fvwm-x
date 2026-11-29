@@ -4,6 +4,7 @@
   '../fvwm/virtual.c'
   '../fvwm/menus.c'
   '../default-config/config'
+  '../default-config/desktop.fvwm'
   '../modules/FvwmPager/FvwmPager.c'
   '../modules/FvwmPager/x_pager.c'
   '../modules/FvwmForm/FvwmForm-XDGMenuHelp'

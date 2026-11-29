@@ -8,6 +8,23 @@ Current work, status and execution order belong to
 [PROJECT-TRACKER.md](PROJECT-TRACKER.md). This document records scope and the
 requirements migration; it is not another backlog.
 
+## Stage-specific guidance
+
+Keep [../policy.toml](../policy.toml) as the sole declaration of selected
+modules and dependencies. Directory presence does not select a module. Read the owning work record
+and the [method entry](../.agent-temper/METHOD.md#start-here). Follow the
+[reading paths](../.agent-temper/docs/reference/workflow.md#find-the-guidance-for-your-next-step)
+and applicable local requirements before each action. Read any governing
+prerequisites and current exceptions before relying on their scope.
+Use the sections of the local rules that govern the action.
+
+| Before this action | Local policy |
+| --- | --- |
+| Select or resume work | [work and issue selection](policy/work.md) |
+| Plan or run verification | [verification](policy/verification.md) |
+| Resolve a permission or review boundary | [action authority](policy/authority.md) |
+| Choose or apply an optional role | [optional role selection](policy/routing.md) |
+
 ## Product constraints
 
 Read the canonical [product and compatibility contracts](policy/product.md#product-constraints).
@@ -65,9 +82,8 @@ Read the canonical [codex routing and resources](policy/routing.md#terra-product
 ## Explicit policy selection
 
 The owner-selected modular adoption in [issue #282](https://github.com/gonz0w/fvwm-x/issues/282)
-uses root [policy.toml](../policy.toml) as the sole selected-module record. Read every
-selected module and its declared prerequisites before work; linked local contracts
-retain their existing applicability. PROJECT remains the entry point and retains
+uses root [policy.toml](../policy.toml) as the sole selected-module record. Use the [stage-specific guidance](#stage-specific-guidance) before work.
+Linked local contracts retain their existing applicability. PROJECT remains the entry point and retains
 its prior heading anchors as pointers to the canonical extracted clauses.
 
 Compatible stronger rules apply together. The owner controls required-policy,

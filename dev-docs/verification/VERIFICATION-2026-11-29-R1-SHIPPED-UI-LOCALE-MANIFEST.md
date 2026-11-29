@@ -22,10 +22,13 @@ noted. Manuals and configuration-comment translations belong to #80.
 | Producer | Source and string boundary | Disposition |
 | --- | --- | --- |
 | FVWM core | `fvwm/fvwm3.c`, `expand.c`, `windowlist.c`, `virtual.c`, `menus.c`, `menucmd.c`; core windows, menus, workspace labels, command diagnostics and client titles | Marked gettext strings and `AddToMenuLocalized` labels are cataloged. Client titles and user-defined menu entries are data. Inventory remaining fixed prompts and diagnostics under #45. |
+| Built-in fallback configuration | `fvwm/ConfigFvwmDefaults` | Installed as the default directives. Any fixed presentation text still needs disposition. Default IDs, tokens and actions retain their configured semantics. |
 | Slate defaults | `default-config/config`, `desktop.fvwm`, `palettes.json`; bootstrap panel, menus and Search/Run forms | The 47 marked Slate labels are cataloged with fallback. Controller publications replace some bootstrap text. Workspace names, actions and configuration tokens retain their configured values. |
+| Optional Lucide menu example | `default-config/lucide-menus.fvwm.in`, installed as `lucide-menus.fvwm` with `-Dlucide-menu-icons=true` | Fixed example captions still need disposition. Icon names, actions and package artwork are data. |
 | Installed Form samples and FvwmTalk | `modules/FvwmForm/meson.build`, `modules/FvwmForm/FvwmForm-*`, `FvwmTalk-wrapper.in` | XDGMenu and XDGOptions help markers are cataloged. Form, Capture, Desktop, QuitVerify, Rlogin, RootCursor, Talk and TalkHelp samples and wrapper-generated labels require a fixed-string disposition. Input and user-authored content are data. |
 | Installed Script samples | `modules/FvwmScript/meson.build`, `modules/FvwmScript/Scripts/FvwmScript-*` | BellSetup, FileBrowser, KeyboardSetup, PointerSetup and ScreenSetup locale markers are cataloged. BaseConfig, Buttons, Colorset, Date, Find, Quit, ScreenDump, WidgetDemo and the generated ComExample retain pending label inventory. Script-supplied values are data. |
-| Installed examples and X session | `doc/meson.build`, `doc/examples/`, `contrib/xsession/fvwm3.desktop.in` | Example labels and session entry text need a source disposition. Directives, paths and actions are configuration data. Manuals and translated comment exports remain #80. |
+| Installed desktop entries | `contrib/xsession/fvwm3.desktop.in` and `bin/FvwmPrompt/fvwm-file-browser.desktop` | Session entry text and the browser Name, GenericName and Comment need a fixed-string disposition. Exec and MIME entries are data. |
+| Repository configuration examples | `doc/examples/` | Reference-only here. Meson does not install this directory. Manuals and translated comment exports remain #80. |
 
 ## Native module producers
 
@@ -90,7 +93,10 @@ These are the scope and platforms recorded in those reports.
 A focused ARM64 Ubuntu/Xvfb Form input run passed the `home` case with
 `xft:DejaVu Sans:size=14`. Its receipt records actual cut-buffer insertion
 of `é終Q`, cursor navigation, delete and backspace, scrolling, redraw and
-neighbor preservation. The run staged all eleven catalogs. Fontconfig
+neighbor preservation. The fixture compares input values at each step. Its
+JSON receipt keeps some expected arrays by reference, so later edits may
+change those arrays in the serialized receipt. The recorded actual values
+and immediate assertions establish the individual outcomes. The run staged all eleven catalogs. Fontconfig
 identified Noto Sans CJK JP for U+7D42 after the guest installed
 `fonts-noto-cjk`; this records font availability, not a direct per-glyph
 rendering assertion. The owned raw receipt is

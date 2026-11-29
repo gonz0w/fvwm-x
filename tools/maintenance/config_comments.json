@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "default-config/config",
+      "sha256": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+      "comments": [
+        {
+          "id": "baseline.summary",
+          "line": 1,
+          "sha256": "1e0859ac015402ae4c13aace7b60f3e66a54c0080fb789c1f563f8d40e8c593a",
+          "text": "FVWM-X baseline: Slate layout, centered launcher, four interchangeable palettes."
+        },
+        {
+          "id": "baseline.personal-overrides",
+          "line": 2,
+          "sha256": "005dd77f672c2c88978cbb14c512f4026bca5b9a5c8c9dab3d39e8ffa73f9683",
+          "text": "This is the only shipped default. Keep personal overrides in local.config;"
+        },
+        {
+          "id": "baseline.toolkit-themes",
+          "line": 3,
+          "sha256": "f0e07b517fc1bd815e3420834f85c18ddefe254f525e7988ad40446d83d5f475",
+          "text": "the desktop never writes to that file or changes application toolkit themes."
+        },
+        {
+          "id": "colors.bootstrap",
+          "line": 9,
+          "sha256": "4768d41e49442b04a5fea41eb488d3bf4454144a32878ad9f1f44269f2a004bb",
+          "text": "Bootstrap colors keep the desktop readable if FvwmDesktop cannot start."
+        },
+        {
+          "id": "colors.background",
+          "line": 10,
+          "sha256": "1a0513d60317d9349b820b2980761fcbc536cddfc945a4976cf1a1e370de1baa",
+          "text": "The background helper applies the saved palette and appearance after startup."
+        },
+        {
+          "id": "colors.roles-surface",
+          "line": 11,
+          "sha256": "5617e925215f069bd75642829d8e367c2e97ca5bb36083e96ad84c1ecc715094",
+          "text": "Roles: 0 surface, 1 inactive title, 2 active title, 3 border, 4 focus border,"
+        },
+        {
+          "id": "colors.roles-menu",
+          "line": 12,
+          "sha256": "ebf3817d290ca2dc56e7e29f27fd3645d8e0f03be9e1eb39629948fe55d996e1",
+          "text": "5 menu, 6 selection, 7 muted, 8 heading, 10 bar, 11 workspace, 12 hover,"
+        },
+        {
+          "id": "colors.roles-wallpaper",
+          "line": 13,
+          "sha256": "7120aabfb32d819944d192eaf57165f6e7898c21b78a52348386a603db94a766",
+          "text": "13 pager selection, 14 minimized, 20 wallpaper. Keep these IDs stable."
+        },
+        {
+          "id": "hooks.customization",
+          "line": 30,
+          "sha256": "5a27f019314396f4d035e5eaa62140be84cc5f980eb9ca36c122521e044cdccb",
+          "text": "Set *FvwmDesktop options and custom bindings here; this hook wins on upgrades."
+        },
+        {
+          "id": "tray.settings",
+          "line": 31,
+          "sha256": "c7d3f9f996a4ac4112f99ae6fb2be9d9e81ca1c4fc5565244bd5dd28a08068ec",
+          "text": "Tray preferences use `SendToModule FvwmDesktop edit-settings group:tray`."
+        },
+        {
+          "id": "tray.optional",
+          "line": 32,
+          "sha256": "13ca3861a3491d24b92759ecd311343a7f4e4c4b53f3a3c44322d64bf2310858",
+          "text": "The optional tray starts disabled. SlateTray is reserved for desktop ownership;"
+        },
+        {
+          "id": "tray.manual",
+          "line": 33,
+          "sha256": "50cf183eb9428f2a2da655f5394bb56312185035d3b57d3d5fe22a2098ec79f6",
+          "text": "manual FvwmTray aliases have independent configuration and lifetimes."
+        }
+      ]
+    },
+    {
+      "path": "default-config/desktop.fvwm",
+      "sha256": "8a1ec70d4f5706e123425f86a3908c4df4ca01c7b08917661287df358640b5f2",
+      "comments": [
+        {
+          "id": "desktop.layout",
+          "line": 1,
+          "sha256": "3a60f35d4b46a5e1a3cb0e32feae85c1c588af3ff6e4475d7a533b574183cec5",
+          "text": "Layout and behavior are shared by Slate, Dune, Grove, and Ink."
+        },
+        {
+          "id": "desktop.workspace",
+          "line": 2,
+          "sha256": "0bff0bf898365684f85f9b5bc093e13a8fdfb64c014a20426bffc41c3129ba4b",
+          "text": "One page per workspace prevents accidental edge panning into hidden pages."
+        },
+        {
+          "id": "desktop.controls",
+          "line": 25,
+          "sha256": "08acd285881fece92261a79b565f42871e13975b46e3d6be6b727312c4f038f5",
+          "text": "Flat vector controls need no bitmap icons or special icon font."
+        },
+        {
+          "id": "menu.navigation",
+          "line": 37,
+          "sha256": "c201b98b42b897d7dd751a8851949d1149f1983d64e49723297780a038ec4fff",
+          "text": "Native FVWM menus support keyboard navigation and type-to-select."
+        },
+        {
+          "id": "menu.search",
+          "line": 38,
+          "sha256": "b2b230094af2b3735f946f7fb4cff78e10ff53d228c498787cb87cdb2add67b3",
+          "text": "Search opens a form and returns a filtered list. Discovery never uses PipeRead."
+        },
+        {
+          "id": "panel.topology",
+          "line": 71,
+          "sha256": "f72bc9602834352b50d5ff2fa5fc979c646917352d4ef2bfa16a5fcd1afaa68b",
+          "text": "Rebuild the bar on topology changes, without restarting application windows."
+        },
+        {
+          "id": "panel.assignment",
+          "line": 72,
+          "sha256": "a7e04950bfdf720c2e046e917e2255f5abe77cc2c826cd160a03d1e38a635dd1",
+          "text": "The explicit assignment follows its monitor while active, otherwise the"
+        },
+        {
+          "id": "panel.primary",
+          "line": 73,
+          "sha256": "89c481ea91ca69e5e554fc31fff4c427e09f204ffff73ee926b432efc92c4bda",
+          "text": "primary reserves the top edge."
+        },
+        {
+          "id": "panel.translation",
+          "line": 96,
+          "sha256": "420a4b3e7ca1d0e6bd026d977c259941d9392ead32e25c772dee37dbc9c2e156",
+          "text": "Four dollars defer label lookup through function and module expansion."
+        },
+        {
+          "id": "forms.palette",
+          "line": 116,
+          "sha256": "120b1d8d94f13e0f977bf893173397462b2c9e60126ed782ac32458a4fd23210",
+          "text": "Forms share the desktop palette. They never grab the X server."
+        },
+        {
+          "id": "forms.translation",
+          "line": 117,
+          "sha256": "d2ff248947f8a99e298e9abcab589e3d3742c8832c7e03c2cf96f55b19dfaa05",
+          "text": "Two dollars defer label lookup to module configuration storage."
+        },
+        {
+          "id": "menu.bootstrap",
+          "line": 145,
+          "sha256": "4543e050f4ab42e484c85812230f34320d29cb3d10d55d7314a0364144222fe6",
+          "text": "Bootstrap menus remain usable before background discovery finishes."
+        },
+        {
+          "id": "bindings.launcher",
+          "line": 187,
+          "sha256": "3704ae6d112966eb585431ef7772b004e17fc29e3b23dbd0f4b32a4bd69241df",
+          "text": "Super+Space: launcher; Super+Enter: terminal; Super+D: files; Super+P: run."
+        },
+        {
+          "id": "bindings.workspaces",
+          "line": 188,
+          "sha256": "0979e3d1551742cc7b8097d365a010758b2bb76a181b7729830f18ab2548698b",
+          "text": "Ctrl+F1..F4 and Super+1..4 switch workspaces; Alt+Tab selects a window."
+        },
+        {
+          "id": "desktop.wallpaper",
+          "line": 225,
+          "sha256": "3983123dedc0780d8a899ddd72998afb1540a9a35a46afd9ad32b2c567cfe174",
+          "text": "Export a retained wallpaper pixmap for compositor-free tinted transparency."
+        },
+        {
+          "id": "desktop.monitor-events",
+          "line": 237,
+          "sha256": "5da44f3553fbcc923ba300747ec814c6f8c6d69733546332d1b2dd1117a51cde",
+          "text": "Monitor events have no window ID; use separate event module instances."
+        }
+      ]
+    }
+  ]
+}

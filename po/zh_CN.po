@@ -974,8 +974,9 @@ msgstr ""
 #~ msgstr "您当然可以稍后再复制。"
 
 #: default-config/desktop.fvwm:97 default-config/desktop.fvwm:147
+#, fuzzy
 msgid "Applications"
-msgstr ""
+msgstr "应用程序"
 
 #: default-config/desktop.fvwm:102
 msgid "Windows"
@@ -986,12 +987,14 @@ msgid "Tray"
 msgstr ""
 
 #: default-config/desktop.fvwm:105 default-config/desktop.fvwm:157 default-config/desktop.fvwm:163
+#, fuzzy
 msgid "System"
-msgstr ""
+msgstr "系统"
 
 #: default-config/desktop.fvwm:107 default-config/desktop.fvwm:158 default-config/desktop.fvwm:166
+#, fuzzy
 msgid "Session"
-msgstr ""
+msgstr "会话"
 
 #: default-config/desktop.fvwm:124
 msgid "Search applications"
@@ -1022,16 +1025,18 @@ msgid "Action palette..."
 msgstr ""
 
 #: default-config/desktop.fvwm:149
+#, fuzzy
 msgid "Window overview..."
-msgstr ""
+msgstr "窗口概览..."
 
 #: default-config/desktop.fvwm:150
 msgid "Scratchpads..."
 msgstr ""
 
 #: default-config/desktop.fvwm:151
+#, fuzzy
 msgid "Terminal"
-msgstr ""
+msgstr "终端"
 
 #: default-config/desktop.fvwm:152
 msgid "Search applications..."
@@ -1042,16 +1047,19 @@ msgid "Run command..."
 msgstr ""
 
 #: default-config/desktop.fvwm:154
+#, fuzzy
 msgid "Files"
-msgstr ""
+msgstr "文件"
 
 #: default-config/desktop.fvwm:155
+#, fuzzy
 msgid "Workspaces"
-msgstr ""
+msgstr "工作区"
 
 #: default-config/desktop.fvwm:156 default-config/desktop.fvwm:160
+#, fuzzy
 msgid "Appearance"
-msgstr ""
+msgstr "外观"
 
 #: default-config/desktop.fvwm:161
 msgid "Loading desktop settings..."

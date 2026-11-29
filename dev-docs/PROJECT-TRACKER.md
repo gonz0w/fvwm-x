@@ -88,6 +88,22 @@ Use #54 for full shaping, grapheme and external IME work, and #80 for
 reviewed language coverage and localized documentation.
 
 
+PR396 merged as `41f44efe1`. #45 is closed and Project Status is Done.
+
+## R1 reviewed localization workflow — #80
+
+Lead owns `codex/r1-localization-workflow`. Use the #45 source manifest and
+native evidence. Freeze the eleven-language UI/catalog and installed
+manual/config-comment inventory.
+[Language coverage and manifest](verification/VERIFICATION-2026-11-29-R1-LANGUAGE-INVENTORY.md).
+The offline Git-owned PO pilot rendered the same fixture paragraph in roff
+and HTML and preserved twelve literal examples. The split command include needs
+separate extraction. The config pilot preserves the executable bytes.
+[Workflow evidence](verification/VERIFICATION-2026-11-29-R1-LOCALIZATION-WORKFLOW.md).
+Language review, localized package placement and the offline platform checks
+remain open.
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

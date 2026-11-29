@@ -66,3 +66,59 @@ msgid ""
 "out of a window but does not enter a new window. The latter two modes of "
 "operation are useful with windows that do not accept the focus."
 msgstr "تحدد الخيارات _-menter_ و _-menterleave_ و _-mfocus_ الأحداث التي يستجيب لها FvwmAuto. يمكن اختيار خيار واحد فقط. في وضع _-mfocus_ يرفع FvwmAuto النافذة ذات التركيز. في وضع _-menter_ يرفع النافذة التي يدخلها المؤشر، ويُنفَّذ _LeaveCommand_ على النافذة السابقة تحت المؤشر. عندما يغادر المؤشر نافذة إلى النافذة الجذرية، يُنفَّذ _EnterCommand_ أيضاً من دون نافذة مستهدفة. يعمل وضع _-menterleave_ مثل _-menter_، لكنه ينفذ _LeaveCommand_ أيضاً عند خروج المؤشر من نافذة من دون دخول نافذة جديدة. يفيد الوضعان الأخيران مع النوافذ التي لا تقبل التركيز."
+
+#. type: Plain text
+#: FvwmAuto.adoc:63
+#, fuzzy
+msgid ""
+"Note: -menterleave mode can interfere with popup windows of some "
+"applications. One example is the zoom menu of Ghostview. Please do not "
+"complain about this to us - it is a bug in Ghostview."
+msgstr "ملاحظة: قد يتداخل وضع -menterleave مع النوافذ المنبثقة لبعض التطبيقات، مثل قائمة التكبير في Ghostview. يرجع ذلك إلى خطأ في Ghostview. يرجى عدم الشكوى إلينا بشأن ذلك."
+
+#. type: Plain text
+#: FvwmAuto.adoc:73
+#, fuzzy
+msgid ""
+"_EnterCommand_ and _LeaveCommand_ are optional. _EnterCommand_ is executed "
+"_Timeout_ milliseconds after a window gets the input focus, _LeaveCommand_ "
+"is executed _Timeout_ milliseconds after the window has lost focus. Note "
+"that you always should use the 'Silent' keyword before the command "
+"itself. FvwmAuto prepends \"Silent \" to the command string on its own if "
+"yor forget this. Without this prefix fvwm would ask you for a window to act "
+"on if the window has died before the command sent by FvwmAuto has been "
+"processed by fvwm. This can for example happen with popup menus."
+msgstr "_EnterCommand_ و _LeaveCommand_ اختياريان. يُنفَّذ _EnterCommand_ بعد مرور _Timeout_ مللي ثانية على حصول النافذة على تركيز الإدخال، ويُنفَّذ _LeaveCommand_ بعد مرور _Timeout_ مللي ثانية على فقدانه. استخدم الكلمة Silent قبل الأمر. يضيف FvwmAuto السابقة \"Silent \" تلقائياً عند نسيانها. بدونها قد يطلب fvwm نافذة للعمل عليها إذا انتهت النافذة قبل معالجة الأمر، كما قد يحدث مع القوائم المنبثقة."
+
+#. type: Plain text
+#: FvwmAuto.adoc:78
+#, fuzzy
+msgid ""
+"\"Silent Raise\" is the default for _EnterCommand_, but any fvwm function is "
+"allowed. I would not use \"Close\" or \"Destroy\" with a low timeout, "
+"though. The _LeaveCommand_ can be handy for a tidy desktop. Experiment with:"
+msgstr "القيمة الافتراضية لـ _EnterCommand_ هي \"Silent Raise\"، لكن أي دالة من fvwm مسموحة. تجنب استخدام \"Close\" أو \"Destroy\" مع مهلة قصيرة. يمكن أن تساعد _LeaveCommand_ في تنظيم سطح المكتب. جرّب:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:85
+#, fuzzy
+msgid "An example for auto raising windows with ClickToFocus:"
+msgstr "مثال لرفع النوافذ تلقائياً باستخدام ClickToFocus:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:92
+#, fuzzy
+msgid "An example for auto raising and lowering only some windows:"
+msgstr "مثال لرفع بعض النوافذ وخفضها تلقائياً:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:101
+#, fuzzy
+msgid "And put this in your .fvwm2rc:"
+msgstr "وأضف هذا إلى .fvwm2rc:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:111
+#, fuzzy
+msgid "More complex example (three FvwmAuto's are running):"
+msgstr "مثال أكثر تعقيداً، تعمل فيه ثلاث نسخ من FvwmAuto:"

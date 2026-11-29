@@ -1267,24 +1267,29 @@ msgid "Loading system services..."
 msgstr "正在載入系統服務..."
 
 #: default-config/desktop.fvwm:167
+#, fuzzy
 msgid "Lock"
-msgstr ""
+msgstr "鎖定螢幕"
 
 #: default-config/desktop.fvwm:168
+#, fuzzy
 msgid "Log out..."
-msgstr ""
+msgstr "登出..."
 
 #: default-config/desktop.fvwm:169
+#, fuzzy
 msgid "Restart FVWM"
-msgstr ""
+msgstr "重新啟動 FVWM"
 
 #: default-config/desktop.fvwm:170
+#, fuzzy
 msgid "Power off..."
-msgstr ""
+msgstr "關機..."
 
 #: default-config/desktop.fvwm:171
+#, fuzzy
 msgid "Reboot..."
-msgstr ""
+msgstr "重新啟動電腦..."
 
 #: default-config/desktop.fvwm:173
 msgid "Window"
@@ -1340,52 +1345,64 @@ msgid "Launch activity..."
 msgstr "啟動活動..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:360 bin/FvwmPrompt/internal/desktopcontroller/ui.go:375
+#, fuzzy
 msgid "Sound"
-msgstr ""
+msgstr "聲音"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:362
+#, fuzzy
 msgid "Calendar"
-msgstr ""
+msgstr "行事曆"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:363
+#, fuzzy
 msgid "Display information"
-msgstr ""
+msgstr "顯示器資訊"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:364
+#, fuzzy
 msgid "Docking profiles..."
-msgstr ""
+msgstr "擴充基座設定檔..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:365
+#, fuzzy
 msgid "Screenshot"
-msgstr ""
+msgstr "螢幕擷取"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:366
+#, fuzzy
 msgid "System monitor"
-msgstr ""
+msgstr "系統監視器"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:377
+#, fuzzy
 msgid "Sound control unavailable; waiting for desktop worker"
-msgstr ""
+msgstr "聲音控制無法使用，正在等待桌面工作程序"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:379
+#, fuzzy
 msgid "No sound control backend is available"
-msgstr ""
+msgstr "沒有可用的音訊控制後端"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:381
+#, fuzzy
 msgid "Volume up"
-msgstr ""
+msgstr "提高音量"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:382
+#, fuzzy
 msgid "Volume down"
-msgstr ""
+msgstr "降低音量"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:383
+#, fuzzy
 msgid "Mute / unmute"
-msgstr ""
+msgstr "靜音或取消靜音"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:138
+#, fuzzy
 msgid "Session and services..."
-msgstr ""
+msgstr "工作階段與服務..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:139
 #, fuzzy
@@ -1393,8 +1410,9 @@ msgid "Session settings..."
 msgstr "工作階段設定..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:162
+#, fuzzy
 msgid "Probe power provider"
-msgstr ""
+msgstr "探測電源管理服務"
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:455
 msgid "Configuration inspector..."
@@ -1405,8 +1423,9 @@ msgid "Refresh application list"
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:457
+#, fuzzy
 msgid "Desktop settings..."
-msgstr ""
+msgstr "桌面設定..."
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:458
 msgid "Edit saved preferences..."
@@ -1417,12 +1436,14 @@ msgid "Desktop components..."
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:460
+#, fuzzy
 msgid "Application preferences..."
-msgstr ""
+msgstr "應用程式偏好設定..."
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:461
+#, fuzzy
 msgid "Tray settings..."
-msgstr ""
+msgstr "系統匣設定..."
 
 #: modules/FvwmForm/FvwmForm-RootCursor:155
 msgid "   Finish   "

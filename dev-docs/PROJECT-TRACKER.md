@@ -131,6 +131,18 @@ catalogs match main.
 Language review and release installs remain separate acceptance under #80.
 
 
+PR399 merged as `8170c668d`. Lead owns `codex/r1-localization-desktop-actions`.
+Batch the next eleven-language drafts for system/session menu actions,
+the FvwmAuto invocation examples and desktop configuration comments.
+Preserve existing drafts, command tokens, colorset identities and executable
+bytes. Reuse the detached offline review tools and accepted runtime evidence
+when default catalogs match main. Added 21 UI labels, seven manual passages
+and eight config comments per locale. All eleven detached manual and config
+previews passed, and default UI catalogs match main.
+[Draft scope and checks](verification/VERIFICATION-2026-11-29-R1-LOCALIZATION-DESKTOP-ACTIONS.md).
+Fluent review and full release acceptance remain with #80.
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

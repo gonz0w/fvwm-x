@@ -1,9 +1,9 @@
 # FVWM-X development instructions
 
-Read root [policy.toml](policy.toml), every selected module and its prerequisites
-before work. PROJECT remains the policy entry point; selection grants no authority.
+Use the [project reading route](dev-docs/PROJECT.md#stage-specific-guidance) to find
+applicable rules before each action.
 
-Read the pinned [Agent Temper method](.agent-temper/METHOD.md),
+Read the pinned [Agent Temper method](.agent-temper/METHOD.md#start-here),
 [local project policy](dev-docs/PROJECT.md) and the selected owning work item first.
 Only the Codex profile is selected in local project policy. Product/platform rules below are local
 extensions; the method does not choose them. Follow the existing work authority

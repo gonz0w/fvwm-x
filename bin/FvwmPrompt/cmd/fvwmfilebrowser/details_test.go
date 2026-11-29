@@ -83,7 +83,7 @@ func detailPacket(rows, focus int) string {
 }
 
 func TestDetailSectionRequiresExactPacket(t *testing.T) {
-	for _, rows := range []int{1, 11, 13} {
+	for _, rows := range []int{1, 11, 13, 14} {
 		for _, focus := range []int{0, rows - 1} {
 			got, err := detailSection(detailPacket(rows, focus), rows)
 			if err != nil || got != focus {
@@ -298,5 +298,65 @@ func TestDetailsRemainFrozenDuringSameFolderUpdate(t *testing.T) {
 		if strings.Contains(command, frozen.alias) {
 			t.Fatal("same-folder update replaced snapshot", command)
 		}
+	}
+}
+
+func TestDetailsRetainFullOptedInTransferSummary(t *testing.T) {
+	b, peer := layoutBrowser(t, "list")
+	b.snapshot.Items = []filemodel.Item{{ID: "b", Name: []byte("inspected-name")}}
+	b.inspected = []string{"b"}
+	summary := strings.Repeat("retained transfer outcome ", 80) + "last outcome"
+	b.transfer = &browserTransfer{summary: summary}
+	ordinary := b.detailValues()
+	if len(ordinary) != 13 {
+		t.Fatal("unexpected ordinary detail field count", len(ordinary))
+	}
+	for _, field := range ordinary {
+		if field.name == "Transfer" {
+			t.Fatal("opted-out transfer summary entered details")
+		}
+	}
+	b.transferOptIn = true
+	_, err := layoutScript(t, b, peer, b.openDetails, func(string) string { return "" })
+	if err != nil {
+		t.Fatal(err)
+	}
+	frozen := b.details
+	if len(frozen.fields) != len(ordinary)+1 {
+		t.Fatal("opted-in transfer summary missing from snapshot", frozen.fields)
+	}
+	for i, field := range ordinary {
+		if frozen.fields[i].name != field.name {
+			t.Fatal("existing detail field order changed", i, frozen.fields[i].name)
+		}
+	}
+	transfer := frozen.fields[len(ordinary)]
+	if transfer.name != "Transfer" || len(transfer.parts) < 2 || strings.Join(transfer.parts, "") != summary {
+		t.Fatal("full transfer summary was shortened", transfer)
+	}
+	b.transfer.summary = "new transfer state"
+	commands, err := layoutScript(t, b, peer, b.show, func(command string) string {
+		if strings.Contains(command, " ListStatus ") {
+			return layoutReply(command, 7, 0, []byte{0, 1, 1})
+		}
+		return ""
+	})
+	if err != nil || b.details != frozen || strings.Join(frozen.fields[len(ordinary)].parts, "") != summary {
+		t.Fatal("same-folder transfer update rewrote snapshot", err)
+	}
+	for _, command := range commands {
+		if strings.Contains(command, frozen.alias) {
+			t.Fatal("transfer update replaced detail snapshot", command)
+		}
+	}
+}
+
+func TestDetailsTransferSummarySharesSnapshotLimits(t *testing.T) {
+	b, _ := layoutBrowser(t, "list")
+	b.status = strings.Repeat("s", detailSourceLimit/2)
+	b.transferOptIn = true
+	b.transfer = &browserTransfer{summary: strings.Repeat("t", detailSourceLimit/2)}
+	if _, err := admitDetailFields(b.detailValues()); err == nil {
+		t.Fatal("transfer summary bypassed cumulative snapshot byte limit")
 	}
 }

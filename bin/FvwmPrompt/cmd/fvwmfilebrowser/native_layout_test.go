@@ -260,7 +260,8 @@ func TestNativeLayoutUnchangedObservationRetainsControlsAndAllowsRetry(t *testin
 	if err != nil || b.viewing() != "list" || b.requestedView() != "list" || b.nativeGeneration != 7 ||
 		b.projectionBinding.State() != viewbinding.Current || b.intentBinding.State() != viewbinding.Current ||
 		b.providerGeneration() != before || b.alias != "same-form" || b.form != 3 || b.lastControl != 1 ||
-		!reflect.DeepEqual(b.model.SelectedIDs(), selected) || b.model.Focus != "b" || !strings.Contains(b.status, "enlarge") {
+		!reflect.DeepEqual(b.model.SelectedIDs(), selected) || b.model.Focus != "b" ||
+		!strings.HasPrefix(b.status, "F7:") || !strings.Contains(b.status, "enlarge") {
 		t.Fatal("known unchanged native layout retired usable state or claimed a mode change", err, b.status)
 	}
 	for _, command := range commands {

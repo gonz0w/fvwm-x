@@ -7,7 +7,8 @@
 
 Transparent native proxies retain original commands and actual Form callbacks.
 No module packets, worker data or metadata replies are synthesized. Runs the
-three representative themes; optional real RandR DPI selects one focused scale.
+three representative themes; real RandR DPI selects a focused scale or sweeps
+all four supported browser factors within one editable continuity scene.
 --startup-workarea uses stable initial core Monitor reservations. Optional
 secondary-monitor and oversized cases use genuine RandR/EwmhBaseStruts inputs;
 malformed metadata and atomic strut/hotplug freshness are outside native scope.
@@ -42,8 +43,11 @@ from browser_continuity_live import cleanup_receipts
 from native_capture import NativeCapture
 from selection_live import Event
 from session_x_errors import SessionXErrors
+from settings_snapshot import expanded_settings
 
 PROFILES = ('slate-dark', 'dune-light', 'classic-large')
+SCALE_MILLIMETRES = {'1': (677, 572), '1.25': (542, 458),
+                    '1.5': (452, 381), '2': (339, 286)}
 ENTRIES = 128
 
 
@@ -56,7 +60,8 @@ def run(args, profile, run_root):
     source, build = Path(__file__).resolve().parents[2], args.build.resolve()
     out = run_root / profile
     out.mkdir()
-    inputs = ['tests/live_x/browser_disclosure_live.py', 'tests/live_x/native_bindings_live.py', 'bin/FvwmPrompt/cmd/fvwmfilebrowser/details.go',
+    inputs = ['tests/live_x/browser_disclosure_live.py', 'tests/live_x/settings_snapshot.py',
+        'tests/live_x/native_bindings_live.py', 'bin/FvwmPrompt/cmd/fvwmfilebrowser/details.go',
         'modules/FvwmForm/FvwmForm.c', 'modules/FvwmForm/ReadXServer.c',
         'modules/FvwmForm/form_list.c', 'modules/FvwmForm/form_scale.c',
         'modules/FvwmForm/form_scale_policy.c', 'modules/FvwmForm/form_scale.h',
@@ -72,6 +77,7 @@ def run(args, profile, run_root):
                       build / 'bin/fvwm-desktop-capture')},
         operations=[], requested_scale=args.scale, startup_continuity=args.startup_continuity,
         editable_continuity_only=args.editable_continuity_only,
+        scale_sweep=args.scale_sweep,
         startup_workarea=args.startup_workarea, startup_monitor=args.startup_monitor,
         startup_oversized=args.startup_oversized,
         limits={'entries': ENTRIES, 'native_children': 64,
@@ -92,8 +98,7 @@ def run(args, profile, run_root):
                 xorg.write_text(original)
                 _, display = start_xorg_dummy(runtime, xorg, time.monotonic() + 10)
                 wait_for_randr(runtime, display, time.monotonic() + 10)
-                width_mm, height_mm = {'1': (677, 572), '1.25': (542, 458),
-                    '2': (339, 286)}[args.scale]
+                width_mm, height_mm = SCALE_MILLIMETRES[args.scale]
                 run_required_xrandr(runtime, display, ['--output', 'DUMMY0',
                     '--mode', '2560x2160', '--pos', '0x0', '--primary',
                     '--set', 'WIDTH_MM', str(width_mm), '--set', 'HEIGHT_MM', str(height_mm)],
@@ -185,7 +190,7 @@ def run(args, profile, run_root):
                 'FVWMMFL_SOCKET_PATH': str(runtime.root), 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8',
                 'XDG_DATA_HOME': str(runtime.root / 'data'), 'XDG_DATA_DIRS': str(runtime.root / 'absent')})
             core = runtime.start('core', [str(build / 'fvwm3'), '-d', display,
-                '-f', str(config)], 'core.log', env)
+                '-f', str(config), '-v', '-o', '-'], 'core.log', env)
             endpoint = runtime.root / ('fvwm_mfl_' + display.replace(':', '_') + '.sock')
             wait_for_predicate('browser disclosure MFL', endpoint.exists, time.monotonic() + 12, process=core)
             control, rpc_peer = Connection(endpoint), Connection(endpoint)
@@ -209,16 +214,23 @@ def run(args, profile, run_root):
                 raise AssertionError('missing real native receipt ' + prefix)
 
             def configured_theme():
-                control.send(b'SendToModule FvwmDesktop query-settings continuity all\n')
-                values = {}
-                while True:
-                    text = receipt('desktop-settings-continuity ')
-                    if text.endswith(' done'):
-                        break
-                    _, name, value = text.split(' ', 2)
-                    values[name] = json.loads(value)
-                return values if all(values.get(name, {}).get('effective') == value for name, value in
-                    [('palette', palette), ('appearance', appearance), ('transparency', False)]) else None
+                nonlocal serial
+                serial += 1
+                token = 'disclosure-theme-' + str(serial)
+                rpc_peer.send(frame(token, resource='settings', scope='all'))
+                response = rpc_peer.record()['reply']
+                assert response['id'] == token, response
+                if response['status'] != 'ok':
+                    assert response['error']['code'] == 'provider_not_ready', response
+                    return None
+                snapshot = expanded_settings(response['result'])
+                values = snapshot['settings']
+                if not all(values.get(name, {}).get('effective') == value for name, value in
+                        [('palette', palette), ('appearance', appearance), ('transparency', False)]):
+                    return None
+                evidence['theme_settings_identity'] = dict(provider=snapshot['provider'],
+                    generation=snapshot['generation'], resource='settings', scope='all')
+                return values
 
             evidence['theme_settings'] = wait_for_predicate('requested real desktop palette applied',
                 configured_theme, time.monotonic() + 12, process=core)
@@ -326,6 +338,8 @@ def run(args, profile, run_root):
                 raise AssertionError('explicit Form parent depth')
 
             def scale_ready(target, name, expected_q=None):
+                requested_q = int(float(args.scale)*4) if expected_q is None else expected_q
+
                 def observed():
                     token = 'startup' + os.urandom(8).hex()
                     control.send(('SendToModule ' + name + ' UIScaleStatus ' + token + '\n').encode())
@@ -348,7 +362,7 @@ def run(args, profile, run_root):
                     if expected_q is not None and (value['current_q'] != expected_q or
                             value['desired_q'] != expected_q):
                         return None
-                    assert value['current_q'] == value['desired_q'] == int(float(args.scale)*4), value
+                    assert value['current_q'] == value['desired_q'] == requested_q, value
                     assert value['current_epoch'] == value['desired_epoch'] and int(value['current_epoch'], 16) > 0, value
                     assert value['current_atom'] == value['desired_atom'] != 0, value
                     assert all(actual >= minimum > 0 for actual, minimum in
@@ -900,10 +914,26 @@ def run(args, profile, run_root):
                     alternate = '1.25' if original_scale != '1.25' else '1'
                     previous_scale = before_scale
                     transitions = []
+                    requested_scales = ([scale for scale in SCALE_MILLIMETRES
+                        if scale != original_scale] + [original_scale]
+                        if args.scale_sweep else [alternate, original_scale])
                     evidence['editable_scale_continuity'] = dict(before=before_scale,
-                        transitions=transitions)
-                    for requested in (alternate, original_scale):
-                        mm = {'1': (677, 572), '1.25': (542, 458), '2': (339, 286)}[requested]
+                        requested_scales=requested_scales, transitions=transitions)
+
+                    def scaled_layout():
+                        frame = geometry(window)
+                        controls = {child: geometry(child) for child in children}
+                        if not all(box[0] >= 0 and box[1] >= 0 and
+                                box[0] + box[2] <= frame[2] and
+                                box[1] + box[3] <= frame[3]
+                                for box in controls.values()):
+                            return None
+                        return dict(client=frame, controls=controls,
+                            filter=controls[filter_input], path=controls[path_input],
+                            list=controls[list_window])
+
+                    for requested in requested_scales:
+                        mm = SCALE_MILLIMETRES[requested]
                         run_required_xrandr(runtime, display, ['--output', 'DUMMY0',
                             '--set', 'WIDTH_MM', str(mm[0]), '--set', 'HEIGHT_MM', str(mm[1])],
                             'editable-scale-' + requested, evidence['operations'])
@@ -929,9 +959,20 @@ def run(args, profile, run_root):
                         # RandR millimetres; the font cache key includes its
                         # factor separately from the retained resource owner.
                         assert observed_scale['resource_generation'] == previous_scale['resource_generation'] >= 1
-                        identity_and_selection(packet, 'scale-' + requested)
+                        list_status = identity_and_selection(packet, 'scale-' + requested)
+                        if args.scale_sweep:
+                            layout = wait_for_predicate('scaled browser controls contained',
+                                scaled_layout, time.monotonic() + 6, process=browser)
+                            transitions[-1]['layout'] = layout
+                            transitions[-1]['list_status'] = list_status
                         previous_scale = observed_scale
                     evidence['editable_scale_continuity']['after'] = observed_scale
+                    if args.scale_sweep:
+                        observed_factors = {before_scale['current_q']}
+                        observed_factors.update(row['after']['current_q'] for row in transitions)
+                        assert observed_factors == {4, 5, 6, 8}, observed_factors
+                        assert observed_scale['current_q'] == before_scale['current_q']
+                        evidence['editable_scale_continuity']['observed_quarters'] = sorted(observed_factors)
                 else:
                     evidence['editable_scale_continuity'] = 'unavailable: real RandR configuration not supplied'
 
@@ -1655,7 +1696,9 @@ def main():
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--profiles', nargs='+', choices=PROFILES, default=list(PROFILES))
     parser.add_argument('--xorg-config', type=Path)
-    parser.add_argument('--scale', choices=('1', '1.25', '2'), default='1')
+    parser.add_argument('--scale', choices=tuple(SCALE_MILLIMETRES), default='1')
+    parser.add_argument('--scale-sweep', action='store_true',
+        help='check all four real RandR factors and restore the initial scale in one editable scene')
     parser.add_argument('--editable-continuity-only', action='store_true',
         help='run editable drafts, pointer/paste, resize/view/scale and native byte callbacks')
     parser.add_argument('--startup-continuity', action='store_true',
@@ -1672,6 +1715,8 @@ def main():
         parser.error('--editable-continuity-only cannot combine with startup scenarios')
     if args.scale != '1' and not args.xorg_config:
         parser.error('--scale requires --xorg-config for real RandR millimetres')
+    if args.scale_sweep and not (args.xorg_config and args.editable_continuity_only):
+        parser.error('--scale-sweep requires --xorg-config and --editable-continuity-only')
     if args.startup_monitor == 'DUMMY1' and not (args.xorg_config and args.startup_workarea):
         parser.error('--startup-monitor DUMMY1 requires --xorg-config and --startup-workarea')
     if args.startup_oversized and not (args.startup_workarea and args.startup_continuity):

@@ -21,7 +21,7 @@ const (
 	detailSourceLimit   = 128 * 1024
 	detailExpandedLimit = 512 * 1024
 	detailChunkLimit    = 1024
-	detailFieldLimit    = 13
+	detailFieldLimit    = 14
 )
 
 type detailField struct {
@@ -143,6 +143,9 @@ func (b *browser) detailValues() []nativeLabel {
 				}
 			}
 		}
+	}
+	if b.transferOptIn {
+		values = append(values, nativeLabel{"Transfer", b.transferSummary()})
 	}
 	return values
 }

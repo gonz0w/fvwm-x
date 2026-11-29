@@ -1,0 +1,68 @@
+# ru FvwmAuto translation draft. Language review is pending.
+msgid ""
+msgstr ""
+"Project-Id-Version: FVWM-X\n"
+"PO-Revision-Date: 2026-11-29 00:00+0000\n"
+"Last-Translator: Review pending\n"
+"Language-Team: Review pending\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: Plain text
+#: FvwmAuto.adoc:20
+#, fuzzy
+msgid ""
+"_FvwmAuto_ can only be invoked by fvwm. Command line invocation of the "
+"_FvwmAuto_ will not work."
+msgstr "_FvwmAuto_ может запускаться только из fvwm. Запуск _FvwmAuto_ из командной строки не работает."
+
+#. type: Plain text
+#: FvwmAuto.adoc:25
+#, fuzzy
+msgid ""
+"The _FvwmAuto_ module is most often used to automatically raise focused "
+"windows."
+msgstr "Модуль _FvwmAuto_ чаще всего используется для автоматического поднятия окон, получивших фокус."
+
+#. type: Plain text
+#: FvwmAuto.adoc:29
+#, fuzzy
+msgid "The correct syntax is:"
+msgstr "Правильный синтаксис:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:42
+#, fuzzy
+msgid ""
+"The _Timeout_ argument is required. It specifies how long a window must "
+"retain the keyboard input focus before the command is executed. The delay is "
+"measured in milliseconds, and any integer greater than zero is valid."
+msgstr "Аргумент _Timeout_ обязателен. Он задаёт, сколько времени окно должно сохранять фокус клавиатуры до выполнения команды. Задержка измеряется в миллисекундах; допустимо любое целое число больше нуля."
+
+#. type: Plain text
+#: FvwmAuto.adoc:46
+#, fuzzy
+msgid ""
+"If the literal option _-passid_ is given, the window id of the window just "
+"entered or left is appended to the command that is sent to fvwm.  This can "
+"be used with the *WindowId* command of fvwm."
+msgstr "Если указан буквальный параметр _-passid_, идентификатор окна, в которое указатель только что вошёл или из которого вышел, добавляется к команде, отправляемой в fvwm. Его можно использовать с командой fvwm *WindowId*."
+
+#. type: Plain text
+#: FvwmAuto.adoc:59
+#, fuzzy
+msgid ""
+"The options _-menter_, _-menterleave_ and _-mfocus_ influence the actions "
+"FvwmAuto reacts to. No more than one of the options can be chosen. In "
+"_-mfocus_ mode, FvwmAuto raises the window that has the focus. In _-menter_ "
+"mode, FvwmAuto raises the window under the pointer when the pointer enters a "
+"window. The _LeaveCommand_ is executed on the window that was below the "
+"pointer before it entered the new window. When the pointer leaves a window "
+"and enters the root window, the _EnterCommand_ is executed too, but without "
+"a window to operate on. In _-menterleave_ mode, FvwmAuto works just like in "
+"_-menter_ mode, but the _LeaveCommand_ is also executed if the pointer moves "
+"out of a window but does not enter a new window. The latter two modes of "
+"operation are useful with windows that do not accept the focus."
+msgstr "Параметры _-menter_, _-menterleave_ и _-mfocus_ определяют события, на которые реагирует FvwmAuto. Можно выбрать не более одного параметра. В режиме _-mfocus_ FvwmAuto поднимает окно с фокусом. В режиме _-menter_ он поднимает окно под указателем при входе указателя в окно. Команда _LeaveCommand_ выполняется для окна, которое ранее находилось под указателем. Когда указатель выходит из окна в корневое окно, также выполняется _EnterCommand_, но без целевого окна. Режим _-menterleave_ работает как _-menter_, но выполняет _LeaveCommand_ и при выходе указателя из окна без входа в новое. Последние два режима полезны для окон, не принимающих фокус."

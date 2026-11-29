@@ -979,12 +979,14 @@ msgid "Applications"
 msgstr "应用程序"
 
 #: default-config/desktop.fvwm:102
+#, fuzzy
 msgid "Windows"
-msgstr ""
+msgstr "窗口"
 
 #: default-config/desktop.fvwm:104
+#, fuzzy
 msgid "Tray"
-msgstr ""
+msgstr "系统托盘"
 
 #: default-config/desktop.fvwm:105 default-config/desktop.fvwm:157 default-config/desktop.fvwm:163
 #, fuzzy
@@ -997,32 +999,38 @@ msgid "Session"
 msgstr "会话"
 
 #: default-config/desktop.fvwm:124
+#, fuzzy
 msgid "Search applications"
-msgstr ""
+msgstr "搜索应用程序"
 
 #: default-config/desktop.fvwm:126
+#, fuzzy
 msgid "Find an application by name"
-msgstr ""
+msgstr "按名称查找应用程序"
 
 #: default-config/desktop.fvwm:130
+#, fuzzy
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: default-config/desktop.fvwm:134
+#, fuzzy
 msgid "Run command"
-msgstr ""
+msgstr "运行命令"
 
 #: default-config/desktop.fvwm:136
+#, fuzzy
 msgid "Run a command with your login environment"
-msgstr ""
+msgstr "在登录环境中运行命令"
 
 #: default-config/desktop.fvwm:140
 msgid "Run"
 msgstr ""
 
 #: default-config/desktop.fvwm:148
+#, fuzzy
 msgid "Action palette..."
-msgstr ""
+msgstr "操作面板..."
 
 #: default-config/desktop.fvwm:149
 #, fuzzy
@@ -1030,8 +1038,9 @@ msgid "Window overview..."
 msgstr "窗口概览..."
 
 #: default-config/desktop.fvwm:150
+#, fuzzy
 msgid "Scratchpads..."
-msgstr ""
+msgstr "临时窗口..."
 
 #: default-config/desktop.fvwm:151
 #, fuzzy
@@ -1039,12 +1048,14 @@ msgid "Terminal"
 msgstr "终端"
 
 #: default-config/desktop.fvwm:152
+#, fuzzy
 msgid "Search applications..."
-msgstr ""
+msgstr "搜索应用程序..."
 
 #: default-config/desktop.fvwm:153
+#, fuzzy
 msgid "Run command..."
-msgstr ""
+msgstr "运行命令..."
 
 #: default-config/desktop.fvwm:154
 #, fuzzy
@@ -1062,12 +1073,14 @@ msgid "Appearance"
 msgstr "外观"
 
 #: default-config/desktop.fvwm:161
+#, fuzzy
 msgid "Loading desktop settings..."
-msgstr ""
+msgstr "正在加载桌面设置..."
 
 #: default-config/desktop.fvwm:164
+#, fuzzy
 msgid "Loading system services..."
-msgstr ""
+msgstr "正在加载系统服务..."
 
 #: default-config/desktop.fvwm:167
 msgid "Lock"
@@ -1138,8 +1151,9 @@ msgid "No matching applications"
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:336
+#, fuzzy
 msgid "Launch activity..."
-msgstr ""
+msgstr "启动活动..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:360 bin/FvwmPrompt/internal/desktopcontroller/ui.go:375
 msgid "Sound"
@@ -1190,8 +1204,9 @@ msgid "Session and services..."
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:139
+#, fuzzy
 msgid "Session settings..."
-msgstr ""
+msgstr "会话设置..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:162
 msgid "Probe power provider"

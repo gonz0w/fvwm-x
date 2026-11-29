@@ -109,12 +109,26 @@ Batch first-pass Slate menu wording for all eleven locales with repeatable
 manual and config-comment review inputs. Keep wording fuzzy until review.
 Use the manual include manifest and the existing renderer to prepare
 offline review artifacts. Export comments from known shipped source lines
-and preserve executable configuration bytes. All eleven default catalogs match main. The disconnected manual tool
+and preserve executable configuration bytes. All eleven default catalogs
+match main. The disconnected manual tool
 generated 38 templates for 34 pages and the French draft rendered in roff
 and HTML. The detached config export retained all executable bytes.
 [Review inputs and checks](verification/VERIFICATION-2026-11-29-R1-LOCALIZATION-REVIEW-BATCH.md).
 Full fluent review, localized package installation and final locale/theme
 acceptance remain under #80.
+
+
+PR398 merged as `73a37782e`. Lead owns `codex/r1-localization-first-languages`.
+Extend the eleven-language review set together for Slate UI labels, FvwmAuto
+prose and the shipped configuration introductions. Reuse the offline review
+tools and prior checked product builds. Preserve approved wording, executable
+examples and default catalog bytes. Store all new wording as review drafts.
+All eleven locales have fifteen new Slate drafts, plus draft FvwmAuto
+prose and config introductions. Detached roff/HTML previews passed, and
+config exports changed only the selected three comments. Default compiled
+catalogs match main.
+[Draft scope and checks](verification/VERIFICATION-2026-11-29-R1-LOCALIZATION-FIRST-LANGUAGES.md).
+Language review and release installs remain separate acceptance under #80.
 
 
 ## R1 workspace docking profiles — #222

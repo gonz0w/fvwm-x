@@ -1,5 +1,7 @@
 # Verification reports
 
+- [IME withdrawal comparison](VERIFICATION-2026-11-29-IME-WITHDRAWAL.md): unchanged baseline passes; held trace waits in XUnsetICFocus; correction still fails full remap and remains unmerged.
+
 - [IME baseline isolation](VERIFICATION-2026-11-29-IME-ISOLATION.md): independent Xlib positive, inherited baseline failure, partial correction held after hide/remap stall; reusable diagnostics only.
 
 - [PR369 lifecycle tail completion](VERIFICATION-2026-11-07-AUTHORING-TAIL.md) records the repaired replacement oracle, four fresh native passes, eight reused cases and RELOAD-01 acceptance mapping.

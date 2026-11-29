@@ -3,10 +3,12 @@
 #include "config.h"
 #include "libs/flocale_font_types.h"
 #include "libs/FftInterface.h"
+#include "libs/FBidi.h"
 #include "libs/PictureBase.h"
 #include <assert.h>
 #include <locale.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define CLIP_TEST_WIDTH 256
@@ -85,9 +87,67 @@ static unsigned long clipped_draw(Display *display, FlocaleFont *font,
 	return count;
 }
 
+#if HAVE_BIDI && defined(HAVE_XFT)
+static unsigned long locale_ink(Display *display, FlocaleFont *font,
+	FlocaleWinString *string, char *text)
+{
+	clear_surface(display, string->win, string->gc);
+	string->str = text;
+	string->len = strlen(text);
+	int width = FlocaleTextWidth(font, text, string->len);
+	assert(width > 0 && width < CLIP_TEST_WIDTH - 24);
+	FlocaleDrawString(display, font, string, FWS_HAVE_LENGTH);
+	XRectangle area = {0, 0, CLIP_TEST_WIDTH, CLIP_TEST_HEIGHT};
+	assert(pixels(display, string->win, &area) > 0);
+
+	XImage *image = XGetImage(display, string->win, 0, 0,
+	    CLIP_TEST_WIDTH, CLIP_TEST_HEIGHT, AllPlanes, ZPixmap);
+	assert(image);
+	unsigned long hash = 5381;
+	for (int y = 0; y < CLIP_TEST_HEIGHT; y++)
+		for (int x = 0; x < CLIP_TEST_WIDTH; x++)
+			hash = 33 * hash + XGetPixel(image, x, y);
+	XDestroyImage(image);
+	return hash;
+}
+
+static void locale_samples(Display *display, FlocaleWinString *string)
+{
+	FlocaleFont *font = FlocaleLoadFont(display, "xft:DejaVu Sans:size=14",
+	    "text-locale-test");
+	assert(font && font->fftf.fftfont[0]);
+	XftFont *base = font->fftf.fftfont[0];
+	assert(!XftCharExists(display, base, 0x7d42));
+	assert(!XftCharExists(display, base, 0x6587));
+	string->x = 8;
+	string->y = 64;
+	unsigned long first = locale_ink(display, font, string, "終");
+	unsigned long second = locale_ink(display, font, string, "文");
+
+	/* Both glyphs are missing from DejaVu. Equal ink would indicate that
+	 * both were drawn with the same missing-glyph box. */
+	assert(first != second);
+	first = locale_ink(display, font, string, "ა");
+	second = locale_ink(display, font, string, "ბ");
+	assert(first != second);
+
+	char mixed[] = "العربية FvwmForm";
+	int visual_length = 0;
+	char *visual = FBidiConvert(mixed, "utf-8", -1, NULL, &visual_length,
+	    NULL, NULL);
+	assert(visual && visual_length > 0 &&
+	    strncmp(visual, "FvwmForm", strlen("FvwmForm")) == 0);
+	assert(strcmp(visual, mixed) != 0);
+	free(visual);
+	locale_ink(display, font, string, mixed);
+	FlocaleUnloadFont(display, font);
+}
+#endif
+
 int main(int argc, char **argv)
 {
-	Bool xft = argc == 2 && !strcmp(argv[1], "--xft");
+	Bool samples = argc == 2 && !strcmp(argv[1], "--locale-samples");
+	Bool xft = samples || (argc == 2 && !strcmp(argv[1], "--xft"));
 	Display *display;
 	const char *backend;
 	FlocaleFont *font;
@@ -99,6 +159,10 @@ int main(int argc, char **argv)
 
 	if (argc != 1 && !xft)
 		return 2;
+#if !HAVE_BIDI || !defined(HAVE_XFT)
+	if (samples)
+		return 77;
+#endif
 	FlocaleInit(LC_CTYPE, xft ? "" : "C", NULL, "text-clip-test");
 	display = XOpenDisplay(NULL);
 	if (!display)
@@ -185,6 +249,15 @@ int main(int argc, char **argv)
 	assert(!flocale_draw_string_clipped(display, font, NULL, 0, clip));
 	assert(!flocale_draw_string_clipped(NULL, font, &string, 0, clip));
 
+#if HAVE_BIDI && defined(HAVE_XFT)
+	if (samples)
+	{
+		string.flags.has_clip_region = False;
+		string.clip_region = NULL;
+		locale_samples(display, &string);
+		puts("CJK fallback, Georgian glyphs and Arabic mixed-direction ink passed");
+	}
+#endif
 	XDestroyRegion(previous);
 	XFreeGC(display, gc);
 	XDestroyWindow(display, window);

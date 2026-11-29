@@ -1,9 +1,10 @@
+UseGettext
 # An FvwmScript GUI to change colorsets
 # I can't believe how big this is
 # I haven't got the energy to implement a Save button
 # Just goes to show that command lines are better
 # Don't switch on Dynamic update unless using ReadWriteColors
-WindowTitle	{Colorset Editor}
+WindowLocaleTitle	{Colorset Editor}
 WindowSize	380 290
 Colorset 0
 
@@ -28,7 +29,7 @@ Widget 13
 Property
  Position	120 10
  Type		RadioButton
- Title		{Background}
+ LocaleTitle		{Background}
 Main
  Case message of
  SingleClic :
@@ -53,7 +54,7 @@ Widget 10
 Property
  Position	220 10
  Type		RadioButton
- Title		{Foreground}
+ LocaleTitle		{Foreground}
 Main
  Case message of
  SingleClic :
@@ -78,7 +79,7 @@ Widget 11
 Property
  Position	120 30
  Type		RadioButton
- Title		{Hilite}
+ LocaleTitle		{Hilite}
 Main
  Case message of
  SingleClic :
@@ -103,7 +104,7 @@ Widget 12
 Property
  Position	220 30
  Type		RadioButton
- Title		{Shadow}
+ LocaleTitle		{Shadow}
 Main
  Case message of
  SingleClic :
@@ -208,7 +209,7 @@ Widget 6
 Property
  Position       120 250
  Type           CheckBox
- Title		{Auto Apply}
+ LocaleTitle		{Auto Apply}
 Main
  Case message of
  1 :
@@ -225,7 +226,7 @@ Widget 7
 Property
  Position       10 250
  Type           PushButton
- Title		{Apply}
+ LocaleTitle		{Apply}
 Main
  Case message of
  SingleClic :
@@ -274,7 +275,7 @@ Property
  Size		10 0
  Position	10 80
  Type		ItemDraw
- Title		{Red}
+ LocaleTitle		{Red}
 End
 
 Widget 2
@@ -297,7 +298,7 @@ Property
  Size		10 0
  Position	10 140
  Type		ItemDraw
- Title		{Green}
+ LocaleTitle		{Green}
 End
 
 Widget 3
@@ -320,5 +321,5 @@ Property
  Size		10 0
  Position	10 200
  Type		ItemDraw
- Title		{Blue}
+ LocaleTitle		{Blue}
 End

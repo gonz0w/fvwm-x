@@ -1152,3 +1152,743 @@ msgstr ""
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:461
 msgid "Tray settings..."
 msgstr ""
+
+#: modules/FvwmForm/FvwmForm-RootCursor:155
+msgid "   Finish   "
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-RootCursor:153
+msgid "   Set Root Cursor   "
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1504
+msgid "  - Input Field:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1505
+msgid "  - WM_TAKE_FOCUS:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Quit:49
+msgid " What do you want to do? "
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:63
+msgid " on press"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:62
+msgid " on release (default)"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1474
+msgid "Absent"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:60
+msgid "Activate buttons:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-TalkHelp:18
+msgid "All other commands are sent to fvwm for execution."
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Colorset:212
+msgid "Auto Apply"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:2
+msgid "Base Config"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Colorset:324
+msgid "Blue"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Find:163
+msgid "Body:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1342
+msgid "Boundary Width:"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:425
+msgid "Cancel work"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:24
+msgid "Capture"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:5
+msgid "Capture Window"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1376
+msgid "Center"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1332
+msgid "Class:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:721
+msgid "Click To Focus Passes Click"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:704
+msgid "Click To Focus Raise"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:426
+msgid "Close pinboard"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:29
+msgid "Color of buttons f/g:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:22
+msgid "Color of text f/g:   "
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Colorset:7
+msgid "Colorset Editor"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:208
+msgid "Command line"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Talk:9
+msgid "Command:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-RootCursor:9
+msgid "Cursor font"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-RootCursor:107
+msgid "Cursor inner color"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-RootCursor:129
+msgid "Cursor outer color"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Date:2
+#: modules/FvwmScript/Scripts/FvwmScript-Date:260
+msgid "Date"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Date:273
+msgid "Day:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1336
+msgid "Desk:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1540
+msgid "Desktop"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1542
+msgid "Dialog"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-QuitVerify:7
+msgid "Do you really want to logout?"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1544
+msgid "Dock"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:70
+msgid "Dump to:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1610
+msgid "EWMH Init State:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1540 modules/FvwmIdent/FvwmIdent.c:1542
+#: modules/FvwmIdent/FvwmIdent.c:1544 modules/FvwmIdent/FvwmIdent.c:1546
+#: modules/FvwmIdent/FvwmIdent.c:1548 modules/FvwmIdent/FvwmIdent.c:1550
+msgid "EWMH Window Type:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1379
+msgid "East"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:417
+msgid "Edit label/icon"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1395
+msgid "Emulate:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Talk:18
+msgid "F1 - Help"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:68
+msgid "F1 - Save & Restart This Form"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:101
+msgid "F3 - Reset"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Talk:20
+msgid "F3 - Reset input"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:102 modules/FvwmForm/FvwmForm-Talk:22
+msgid "F4 - Dismiss"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1460
+msgid "False"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:84
+msgid "File"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:7
+msgid "File: "
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Find:2
+msgid "Find"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1503
+msgid "Focus Policy:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:655
+msgid "Focus:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:16
+msgid "Font for button:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:13
+msgid "Font for input: "
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:10
+msgid "Font for text:  "
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:19
+msgid "Font for timeout text:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Colorset:57
+msgid "Foreground"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1361
+msgid "Forget"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:130
+msgid "Format"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:6
+msgid "FvwmForm Set Form Defaults:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1446
+msgid "Geometry:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1489
+msgid "Globally Active"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1361 modules/FvwmIdent/FvwmIdent.c:1364
+#: modules/FvwmIdent/FvwmIdent.c:1367 modules/FvwmIdent/FvwmIdent.c:1370
+#: modules/FvwmIdent/FvwmIdent.c:1373 modules/FvwmIdent/FvwmIdent.c:1376
+#: modules/FvwmIdent/FvwmIdent.c:1379 modules/FvwmIdent/FvwmIdent.c:1382
+#: modules/FvwmIdent/FvwmIdent.c:1385 modules/FvwmIdent/FvwmIdent.c:1388
+#: modules/FvwmIdent/FvwmIdent.c:1391 modules/FvwmIdent/FvwmIdent.c:1394
+msgid "Gravity:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Colorset:301
+msgid "Green"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1339
+msgid "Height:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1235
+msgid "Hide Geometry:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Colorset:82
+msgid "Hilite"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:738
+msgid "Horizontal Paging:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Rlogin:7
+msgid "Host:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Date:133
+msgid "Hours:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1331
+msgid "Icon Name:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1353
+msgid "Iconified:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:264
+msgid "Include frame"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1337
+msgid "Layer:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1485
+msgid "Locally Active"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Rlogin:15
+msgid "Login"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Rlogin:5
+msgid "Login to Remote Host"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-QuitVerify:9
+#: modules/FvwmScript/Scripts/FvwmScript-Quit:122
+msgid "Logout"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:422
+msgid "Manage all references"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1531
+msgid "Maximum aspect ratio:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1546
+msgid "Menu"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1524
+msgid "Minimum aspect ratio:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Date:190
+msgid "Minutes:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:614
+msgid "Misc Config"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1335
+msgid "Monitor:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Date:397
+msgid "Month:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:687
+msgid "Mouse Focus Click Raise"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1161
+msgid "Move Threshold:"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:418
+msgid "Move reference"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1132
+msgid "Moving Edge Resistance (pixels):"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Talk:12
+msgid "Msg:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1330
+#: modules/FvwmScript/Scripts/FvwmScript-Find:136
+msgid "Name:"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:421
+msgid "New pin"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:976
+msgid "New windows grab the focus:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:198
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1003
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1050
+msgid "No"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1500
+msgid "No Input"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:20
+msgid "No border"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1352
+msgid "NoTitle:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1548
+msgid "Normal"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1367
+msgid "North"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1370
+msgid "NorthEast"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1364
+msgid "NorthWest"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:416
+msgid "Ok"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1198
+msgid "Opaque"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1104
+msgid "Opaque move size (%):"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:416
+msgid "Open"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:251
+msgid "Options:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1215
+msgid "Out line"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:842
+msgid "Paging Delay (ms):"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1496
+msgid "Passive"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:37
+msgid "Pointer over button:    "
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:52
+msgid "Pointer over input:     "
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:45
+msgid "Pointer while button in:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1474
+msgid "Present"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:26
+msgid "Preview"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:28
+msgid "Print"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:100
+msgid "Printer"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:10
+msgid "Printer: "
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Find:206
+msgid "Recursive Search"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Colorset:278
+msgid "Red"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:423
+msgid "Refresh targets"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:424
+msgid "Reload saved data"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:537
+msgid "Reset \"Defaults\""
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1188
+msgid "Resize:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1333
+msgid "Resource:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Quit:141
+msgid "Restart fvwm"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Quit:212
+msgid "Restart the computer"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Quit:160
+msgid "Restart with:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-TalkHelp:27
+msgid "Return - Dismiss"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Talk:16
+msgid "Return - Execute"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:2
+msgid "Screen Grabber"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-ScreenDump:281
+msgid "Select the root window"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Colorset:107
+msgid "Shadow"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Quit:193
+msgid "Shut down the computer"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1312
+msgid "Snap Attraction:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1385
+msgid "South"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1388
+msgid "SouthEast"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1382
+msgid "SouthWest"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1391
+msgid "Static"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1346
+msgid "StickyDesk:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1350
+msgid "StickyDeskIcon:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1344
+msgid "StickyPage:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1348
+msgid "StickyPageIcon:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Talk:7
+msgid "Talk to Fvwm"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-TalkHelp:7
+msgid "Talk to Fvwm - Help"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:870
+msgid "Thickness:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Date:93
+msgid "Time"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1550
+msgid "ToolBar"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1354
+msgid "Transient:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1460
+msgid "True"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1394
+msgid "Unknown"
+msgstr ""
+
+#: bin/FvwmPrompt/cmd/fvwmpinboard/forms.go:419
+msgid "Unpin reference"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1023
+msgid "Use Applications position hints:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:790
+msgid "Vertical Paging:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1373
+msgid "West"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1338
+msgid "Width:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1334
+msgid "Window ID:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:908
+msgid "Window Placement:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:948
+msgid "Window shade animation steps:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1355
+msgid "WindowListSkip:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:21
+msgid "With frame"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1340
+msgid "X (current page):"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1479
+msgid "XGetWMProtocols failed"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1465
+msgid "XWMHints missing"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:22
+msgid "XY format"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:1341
+msgid "Y (current page):"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-Date:330
+msgid "Year:"
+msgstr ""
+
+#: modules/FvwmIdent/FvwmIdent.c:197
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:986
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1033
+msgid "Yes"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:41 modules/FvwmForm/FvwmForm-Form:49
+#: modules/FvwmForm/FvwmForm-Form:56
+msgid "b/g"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:24 modules/FvwmForm/FvwmForm-Form:31
+msgid "b/g:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1353
+msgid "behavior:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:26 modules/FvwmForm/FvwmForm-Form:33
+msgid "colorset:"
+msgstr ""
+
+#: modules/FvwmScript/Scripts/FvwmScript-BaseConfig:1325
+msgid "distance (pixels):"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Form:39 modules/FvwmForm/FvwmForm-Form:47
+#: modules/FvwmForm/FvwmForm-Form:54
+msgid "f/g"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Rlogin:11
+msgid "same user"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-TalkHelp:16
+msgid "shell as a sub-process of the form."
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Rlogin:12
+msgid "user:"
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-Capture:17
+msgid "xwd options:"
+msgstr ""

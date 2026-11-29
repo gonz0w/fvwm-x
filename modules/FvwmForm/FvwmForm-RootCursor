@@ -1,3 +1,4 @@
+# Two dollars defer label lookup to module configuration storage.
 # This form changes the root cursor font and color.
 
 DestroyModuleConfig FvwmForm-RootCursor: *
@@ -5,7 +6,7 @@ DestroyModuleConfig FvwmForm-RootCursor: *
 *FvwmForm-RootCursor: Font	fixed
 *FvwmForm-RootCursor: ButtonFont	6x13
 
-*FvwmForm-RootCursor: Text	"Cursor font"
+*FvwmForm-RootCursor: Text	"$$[gt.Cursor font]"
 *FvwmForm-RootCursor: Selection	cursor_font single
 
 *FvwmForm-RootCursor: Line   expand
@@ -103,7 +104,7 @@ DestroyModuleConfig FvwmForm-RootCursor: *
 *FvwmForm-RootCursor: Choice cursor_font xterm               off "xterm              "
 
 *FvwmForm-RootCursor: Line	expand
-*FvwmForm-RootCursor: Text	"Cursor inner color"
+*FvwmForm-RootCursor: Text	"$$[gt.Cursor inner color]"
 *FvwmForm-RootCursor: Line	expand
 
 *FvwmForm-RootCursor: Selection	cursor_fg single
@@ -125,7 +126,7 @@ DestroyModuleConfig FvwmForm-RootCursor: *
 *FvwmForm-RootCursor: Choice cursor_fg white    off "  white   "
 
 *FvwmForm-RootCursor: Line	expand
-*FvwmForm-RootCursor: Text	"Cursor outer color"
+*FvwmForm-RootCursor: Text	"$$[gt.Cursor outer color]"
 *FvwmForm-RootCursor: Line	expand
 
 *FvwmForm-RootCursor: Selection	cursor_bg single
@@ -149,7 +150,7 @@ DestroyModuleConfig FvwmForm-RootCursor: *
 *FvwmForm-RootCursor: Line	expand
 *FvwmForm-RootCursor: Line	expand
 
-*FvwmForm-RootCursor: Button	continue "   Set Root Cursor   "
+*FvwmForm-RootCursor: Button	continue "$$[gt.   Set Root Cursor   ]"
 *FvwmForm-RootCursor: Command	CursorStyle ROOT $(cursor_font!none) $(cursor_fg) $(cursor_bg)
-*FvwmForm-RootCursor: Button	quit "   Finish   " ^[
+*FvwmForm-RootCursor: Button	quit "$$[gt.   Finish   ]" ^[
 *FvwmForm-RootCursor: Command	Nop

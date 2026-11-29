@@ -1,4 +1,5 @@
-WindowTitle {Find}
+UseGettext
+WindowLocaleTitle {Find}
 WindowSize 520 340		# Size
 #ForeColor	{black}
 #BackColor	{grey85}
@@ -34,7 +35,7 @@ Property
  Position 25 300
  Flags NoReliefString
  Type PushButton
- Title {Search}
+ LocaleTitle {Search}
 Main
  Case message of
   SingleClic :
@@ -78,7 +79,7 @@ Property
  Position 425 300
  Flags NoReliefString
  Type PushButton
- Title {Quit}
+ LocaleTitle {Quit}
 Main
  Case message of
   SingleClic :
@@ -104,7 +105,7 @@ Property
  Position 20 42
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Path:}
+ LocaleTitle {Path:}
 Main
  Case message of
   SingleClic :
@@ -132,7 +133,7 @@ Property
  Position 20 67
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Name:}
+ LocaleTitle {Name:}
 Main
  Case message of
   SingleClic :
@@ -159,7 +160,7 @@ Property
  Position 20 92
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Body:}
+ LocaleTitle {Body:}
 Main
  Case message of
   SingleClic :
@@ -187,7 +188,7 @@ Property
  Position 410 35
  Flags NoReliefString
  Type PushButton
- Title {Browser...}
+ LocaleTitle {Browser...}
 Main
  Case message of
   SingleClic :
@@ -202,7 +203,7 @@ Property
  Position 20 125
  Flags NoReliefString
  Type CheckBox
- Title {Recursive Search}
+ LocaleTitle {Recursive Search}
  Value 0
 Main
  Case message of

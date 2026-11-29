@@ -88,13 +88,19 @@ class TranslationTests(unittest.TestCase):
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
             for p in (self.source / 'po').glob('*.po')})
 
+    def test_script_brace_labels_preserve_quotes(self):
+        self.assertEqual(
+            translations.messages('LocaleTitle {Reset "Defaults"}'),
+            [(1, 'Reset "Defaults"')])
+
     def test_go_menu_extraction_accepts_only_fixed_labels(self):
         text = ('appName := "Terminal"\n'
                 'menu.AppendLocalized(desktopsettings.MenuMessage(\n'
                 '    "Search applications..."), action)\n'
-                'menu.AppendLocalized(MenuMessage("Sound"), action)\n')
+                'menu.AppendLocalized(MenuMessage("Sound"), action)\n'
+                'add(menuMessage("Unpin reference"), "unpin")\n')
         self.assertEqual(translations.go_menu_messages(text),
-                         [(2, 'Search applications...'), (4, 'Sound')])
+                         [(2, 'Search applications...'), (4, 'Sound'), (5, 'Unpin reference')])
         with self.assertRaises(ValueError):
             translations.go_menu_messages('MenuMessage(appName)')
         for unsafe in ('', ' title', 'A&B', '$[width]'):

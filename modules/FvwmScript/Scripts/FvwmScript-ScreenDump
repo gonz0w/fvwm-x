@@ -1,4 +1,5 @@
-WindowTitle {Screen Grabber}
+UseGettext
+WindowLocaleTitle {Screen Grabber}
 WindowSize 360 360		# Size
 #WindowPosition 191 50		# Position
 #ForeColor	{black}
@@ -20,7 +21,7 @@ Property
  Position 190 320
  Flags NoReliefString
  Type PushButton
- Title {Save}
+ LocaleTitle {Save}
 Main
  Case message of
   SingleClic :
@@ -39,7 +40,7 @@ Property
  Position 280 320
  Flags NoReliefString
  Type PushButton
- Title {Quit}
+ LocaleTitle {Quit}
 Main
  Case message of
   SingleClic :
@@ -66,7 +67,7 @@ Property
  Position 15 2
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Dump to:}
+ LocaleTitle {Dump to:}
 Main
  Case message of
   SingleClic :
@@ -80,7 +81,7 @@ Property
  Position 30 30
  Flags NoReliefString
  Type RadioButton
- Title {File}
+ LocaleTitle {File}
  Value 1
 Main
  Case message of
@@ -96,7 +97,7 @@ Property
  Position 30 110
  Flags NoReliefString
  Type RadioButton
- Title {Printer}
+ LocaleTitle {Printer}
  Value 0
 Main
  Case message of
@@ -126,7 +127,7 @@ Property
  Position 74 65
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Format}
+ LocaleTitle {Format}
  Value 1
 Main
  Case message of
@@ -204,7 +205,7 @@ Property
  Position 74 138
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Command line}
+ LocaleTitle {Command line}
  Value 1
 Main
  Case message of
@@ -247,7 +248,7 @@ Property
  Position 15 192
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Options:}
+ LocaleTitle {Options:}
 Main
  Case message of
   SingleClic :
@@ -260,7 +261,7 @@ Property
  Position 30 220
  Flags NoReliefString
  Type CheckBox
- Title {Include frame}
+ LocaleTitle {Include frame}
 Main
  Case message of
   SingleClic :
@@ -277,7 +278,7 @@ Property
  Position 30 260
  Flags NoReliefString
  Type CheckBox
- Title {Select the root window}
+ LocaleTitle {Select the root window}
 Main
  Case message of
   SingleClic :

@@ -18,5 +18,8 @@ short form_accessibility_ui_events(void);
 int form_accessibility_ui_timeout(void);
 bool form_accessibility_control(union _item *item,
 	enum form_accessibility_operation operation, int argument);
+/* Shared native focus/watch/redraw path; this never activates a row. */
+bool form_list_accessibility_selection(union _item *item,
+	enum form_accessibility_operation operation, int index);
 
 #endif

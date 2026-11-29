@@ -25,6 +25,14 @@ int form_list_columns(const form_list_state *state);
 int form_list_lines(const form_list_state *state);
 bool form_list_extend(form_list_state *state, int index);
 bool form_list_toggle(form_list_state *state, int index);
+enum form_list_selection_operation
+{
+	FORM_LIST_SELECT, FORM_LIST_DESELECT, FORM_LIST_SELECT_ALL, FORM_LIST_CLEAR
+};
+/* Add/remove are idempotent. Refusal is atomic; clear/remove preserve focus,
+ * anchor and viewport. Selecting one child uses native focus/reveal policy. */
+bool form_list_selection(form_list_state *state,
+	enum form_list_selection_operation operation, int index);
 void form_list_focus(form_list_state *state, int index);
 bool form_list_focus_version(form_list_state *state, int generation, int index);
 void form_list_scroll(form_list_state *state, int amount);

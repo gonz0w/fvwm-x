@@ -7,18 +7,28 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Item records are startup-owned and never replaced while this process lives.
- * Their list ordinal is a nonreused semantic identity; list entries are not
- * exported as if they shared that stable identity. Bus code holds no Item *. */
+/* Items are startup-owned; their ordinals never change. Each list generation
+ * owns a separately allocated row-ID range. Bus code holds no Item pointers. */
+typedef struct
+{
+	Item *item;
+	form_accessibility_row_set ids;
+} form_accessibility_ui_rows;
+
 static struct
 {
 	form_accessibility *bridge;
 	const char *name;
-	bool mapped, focused, retired;
+	bool mapped, focused, retired, declined;
 	int x, y;
 	bool querying;
 	unsigned long query_serial;
+	uint64_t next_row_id;
+	unsigned int lists;
+	form_accessibility_ui_rows rows[FORM_ACCESSIBILITY_MAX];
 } form_accessibility_ui;
+
+static bool form_accessibility_ui_publish(void);
 
 static bool form_accessibility_ui_action(void *context, uint32_t id,
 	enum form_accessibility_operation operation, int argument)
@@ -26,11 +36,62 @@ static bool form_accessibility_ui_action(void *context, uint32_t id,
 	uint32_t ordinal = 2;
 
 	(void)context;
-	if (!form_accessibility_ui.mapped || form_accessibility_ui.retired)
+	if (!form_accessibility_ui.mapped || form_accessibility_ui.retired ||
+	    form_accessibility_ui.declined)
 		return false;
 	for (Item *p = root_item_ptr; p != NULL; p = p->header.next, ordinal++)
 		if (ordinal == id)
-			return form_accessibility_control(p, operation, argument);
+		{
+			if (operation == FORM_A11Y_SELECT || operation == FORM_A11Y_DESELECT)
+				return false;
+			if (operation == FORM_A11Y_SELECT_ALL ||
+			    operation == FORM_A11Y_CLEAR_SELECTION)
+			{
+				bool current = false;
+
+				for (unsigned int i = 0; i < form_accessibility_ui.lists; i++)
+				{
+					const form_accessibility_ui_rows *rows =
+						&form_accessibility_ui.rows[i];
+
+					if (rows->item == p && rows->ids.parent == id &&
+					    rows->ids.generation == p->list.state->generation &&
+					    rows->ids.count == p->list.state->count)
+						current = true;
+				}
+				if (!current)
+					return false;
+			}
+			bool accepted = form_accessibility_control(p, operation, argument);
+
+			if (accepted)
+				form_accessibility_ui_publish();
+			return accepted;
+		}
+	for (unsigned int i = 0; i < form_accessibility_ui.lists; i++)
+	{
+		form_accessibility_ui_rows *rows = &form_accessibility_ui.rows[i];
+		form_list_state *state = rows->item->list.state;
+		int index;
+
+		if (!form_accessibility_row_resolve(&rows->ids, id,
+		    state->generation, state->count, &index))
+			continue;
+		if (operation == FORM_A11Y_FOCUS)
+		{
+			if (!rows->item->list.entries[index].label[0])
+				return false;
+			operation = FORM_A11Y_ROW_FOCUS;
+		}
+		if (operation != FORM_A11Y_ROW_FOCUS && operation != FORM_A11Y_SELECT &&
+		    operation != FORM_A11Y_DESELECT)
+			return false;
+		bool accepted = form_accessibility_control(rows->item, operation, index);
+
+		if (accepted)
+			form_accessibility_ui_publish();
+		return accepted;
+	}
 	return false;
 }
 
@@ -40,6 +101,21 @@ void form_accessibility_ui_initialize(const char *name)
 	form_accessibility_ui.bridge = form_accessibility_new(
 		getenv("DBUS_SESSION_BUS_ADDRESS"),
 		form_accessibility_ui_action, NULL);
+	form_accessibility_ui.next_row_id = 2;
+	for (Item *p = root_item_ptr; p != NULL; p = p->header.next)
+	{
+		if (form_accessibility_ui.next_row_id > UINT32_MAX)
+		{
+			form_accessibility_ui.declined = true;
+			break;
+		}
+		form_accessibility_ui.next_row_id++;
+	}
+	if (form_accessibility_ui.declined)
+	{
+		fvwm_debug(__func__, "Optional assistive identity space exhausted");
+		form_accessibility_publish(form_accessibility_ui.bridge, NULL, 0);
+	}
 	if (atexit(form_accessibility_ui_finish) != 0)
 		form_accessibility_ui_finish();
 }
@@ -125,31 +201,44 @@ static const char *form_accessibility_ui_name(const char *name)
 		name : "";
 }
 
-void form_accessibility_ui_service(void)
+static bool form_accessibility_ui_decline(const char *reason)
+{
+	if (!form_accessibility_ui.declined)
+	{
+		form_accessibility_ui.declined = true;
+		fvwm_debug(__func__, "Optional assistive tree declined: %s", reason);
+		form_accessibility_publish(form_accessibility_ui.bridge, NULL, 0);
+	}
+	return false;
+}
+
+static bool form_accessibility_ui_publish(void)
 {
 	form_accessibility_node nodes[FORM_ACCESSIBILITY_MAX];
 	form_accessibility *bridge = form_accessibility_ui.bridge;
 	size_t count = 2;
 	uint32_t ordinal = 2;
+	unsigned int list_index = 0;
 	uint64_t visible = form_accessibility_ui.mapped ?
 		FORM_A11Y_STATE(25) | FORM_A11Y_STATE(30) : 0;
 	const char *label = NULL;
 
-	if (bridge == NULL || form_accessibility_state(bridge) ==
+	if (form_accessibility_ui.declined || bridge == NULL ||
+	    form_accessibility_state(bridge) ==
 	    FORM_A11Y_DISABLED || form_accessibility_state(bridge) ==
 	    FORM_A11Y_UNAVAILABLE)
-		return;
+		return false;
 	if (form_accessibility_ui.retired)
 	{
-		form_accessibility_service(bridge);
-		return;
+		return false;
 	}
 	nodes[0] = (form_accessibility_node){.id = 0, .parent = 0,
 		.role = FORM_A11Y_APPLICATION,
 		.name = form_accessibility_ui_name(form_accessibility_ui.name)};
 	nodes[1] = (form_accessibility_node){.id = 1, .parent = 0,
 		.role = FORM_A11Y_DIALOG,
-		.name = form_accessibility_ui_name(CF.title ? CF.title : form_accessibility_ui.name),
+		.name = form_accessibility_ui_name(CF.title ? CF.title :
+			form_accessibility_ui.name),
 		.states = visible | (form_accessibility_ui.focused ?
 			FORM_A11Y_STATE(1) : 0),
 		.x = form_accessibility_ui.x, .y = form_accessibility_ui.y,
@@ -213,7 +302,8 @@ void form_accessibility_ui_service(void)
 			node.role = FORM_A11Y_LIST;
 			node.name = form_accessibility_ui_name(p->header.name);
 			node.focus = true;
-			node.states |= FORM_A11Y_STATE(11);
+			node.selection = true;
+			node.states |= FORM_A11Y_STATE(11) | FORM_A11Y_STATE(18);
 			if (form_accessibility_ui.focused && p == CF.cur_list)
 				node.states |= FORM_A11Y_STATE(12);
 			break;
@@ -222,16 +312,71 @@ void form_accessibility_ui_service(void)
 		}
 		if (count == FORM_ACCESSIBILITY_MAX)
 		{
-			/* Never publish a truncated tree as the complete native UI. */
-			form_accessibility_publish(bridge, NULL, 0);
-			form_accessibility_service(bridge);
-			return;
+			return form_accessibility_ui_decline("node limit");
 		}
 		nodes[count++] = node;
+		if (p->type == I_LIST)
+		{
+			form_list_state *state = p->list.state;
+			int columns = form_list_columns(state);
+			int cell_width = (p->header.size_x - 2 * BOX_SPC - LIST_GUTTER) /
+				columns;
+			form_accessibility_ui_rows *rows;
+
+			if (state->count < 0 || (size_t)state->count >
+			    FORM_ACCESSIBILITY_MAX - count || cell_width < 1 ||
+			    p->list.row_height < 1 || list_index == FORM_ACCESSIBILITY_MAX)
+				return form_accessibility_ui_decline("list row limit/geometry");
+			rows = &form_accessibility_ui.rows[list_index++];
+			rows->item = p;
+			if (!form_accessibility_row_prepare(&rows->ids,
+			    &form_accessibility_ui.next_row_id, node.id,
+			    state->generation, state->count))
+				return form_accessibility_ui_decline("row identity exhaustion");
+			for (int index = 0; index < state->count; index++)
+			{
+				int cell = index - state->top;
+				const char *name = form_accessibility_ui_name(
+					p->list.entries[index].label);
+				form_accessibility_node row = {
+					.id = rows->ids.first_id + (unsigned)index,
+					.parent = node.id, .role = FORM_A11Y_LIST_ITEM,
+					.name = name, .focus = name[0] != '\0',
+					.states = (visible & ~FORM_A11Y_STATE(25)) |
+						FORM_A11Y_STATE(8) | FORM_A11Y_STATE(22) |
+						FORM_A11Y_STATE(24), .x = -1, .y = -1};
+
+				if (row.focus)
+					row.states |= FORM_A11Y_STATE(11);
+				if (state->bits[index / 8] & (1u << (index % 8)))
+					row.states |= FORM_A11Y_STATE(23);
+				if (form_accessibility_ui.focused && p == CF.cur_list &&
+				    index == state->focus)
+					row.states |= FORM_A11Y_STATE(12);
+				if (cell >= 0 && cell / columns < state->rows)
+				{
+					row.x = node.x + BOX_SPC +
+						(cell % columns) * cell_width;
+					row.y = node.y + BOX_SPC +
+						(cell / columns) * p->list.row_height;
+					row.width = cell_width;
+					row.height = p->list.row_height;
+					row.states |= visible & FORM_A11Y_STATE(25);
+				}
+				nodes[count++] = row;
+			}
+		}
 	}
+	form_accessibility_ui.lists = list_index;
 	if (!form_accessibility_publish(bridge, nodes, count))
-		fvwm_debug(__func__, "Native accessibility snapshot refused");
-	form_accessibility_service(bridge);
+		return form_accessibility_ui_decline("snapshot admission");
+	return true;
+}
+
+void form_accessibility_ui_service(void)
+{
+	form_accessibility_ui_publish();
+	form_accessibility_service(form_accessibility_ui.bridge);
 }
 
 int form_accessibility_ui_fd(void)

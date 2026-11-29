@@ -77,7 +77,8 @@ Neither that bridge nor direct HarfBuzz is a complete layout/edit implementation
 
 Production grapheme editing, shared measured runs, wrapping/ellipsis/hit testing,
 full fallback/font-loss behavior and cross-profile adoption remain open. The
-optional adapter still exports startup-owned controls and list containers,
-not dynamic collection rows or Selection. The [keyboard inventory](R1-NATIVE-KEYBOARD-INVENTORY-2026-11-29.md)
+optional adapter now extends startup-owned controls with
+[snapshot-owned collection rows and Selection](FORM-ASSISTIVE-SELECTION-2026-11-29.md)
+within its existing object bound. The [keyboard inventory](R1-NATIVE-KEYBOARD-INVENTORY-2026-11-29.md)
 retains missing surfaces and focus-return observations. A passing component
 checkpoint cannot close either frozen owner contract.

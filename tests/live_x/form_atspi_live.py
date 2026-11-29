@@ -4,6 +4,7 @@
 # or (at your option) any later version.
 """Query and operate native Form through libatspi on an owned private bus."""
 import argparse
+import base64
 import ctypes as C
 import ctypes.util
 import hashlib
@@ -30,7 +31,8 @@ def run(args):
     args.module = args.module.resolve()
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     evidence = {'module_sha256': hashlib.sha256(args.module.read_bytes()).hexdigest(),
-                'profile': 'queued-timeout' if args.queued_timeout else
+                'profile': 'list-selection' if args.list_selection else
+                           'queued-timeout' if args.queued_timeout else
                            'unicode-scale' if args.unicode_scale else
                            'absent-service' if args.absent else 'libatspi',
                 'font': args.font, 'status': 'failed', 'checks': []}
@@ -87,6 +89,8 @@ def run(args):
             listener = Atspi.EventListener.new(record_event, None)
             listener.register('object:state-changed')
             listener.register('object:text-caret-moved')
+            if args.list_selection:
+                listener.register('object:selection-changed')
 
         x = C.CDLL(ctypes.util.find_library('X11'))
         P, W = C.c_void_p, C.c_ulong
@@ -175,6 +179,18 @@ def run(args):
                     'ListVersioned', 'ListItem off "scale fixture" file',
                     'Line left', 'Button continue "Apply" F12',
                     'Command Nop a11y-activated']
+            if args.list_selection:
+                config = ['Position 20 20', 'Fore ' + args.foreground,
+                    'Back ' + args.background, 'ItemFore ' + args.foreground,
+                    'ItemBack ' + args.background, 'Font ' + args.font,
+                    'InputFont ' + args.font, 'Line left', 'Text "Query"',
+                    'Input query 16 "seed"', 'Line left', 'List picks 32 3',
+                    'ListVersioned', 'ListWatch a11y-list-watch',
+                    'ListItem on "Alpha" file',
+                    'ListItem off "Café" directory',
+                    'ListItem off "Third" file', 'Line left',
+                    'Button continue "Apply" F12',
+                    'Command Nop a11y-activated']
             if args.queued_timeout:
                 # Leave time for actual registry export, then use the existing
                 # live lease renewal to arm one tick after the server grab.
@@ -258,6 +274,283 @@ def run(args):
                 assert any(c.get_role() == Atspi.Role.LABEL and c.get_name() == 'Query'
                            for c in controls)
                 field = next(c for c in controls if c.get_role() == Atspi.Role.TEXT)
+                if args.list_selection:
+                    listing = next(c for c in controls
+                                   if c.get_role() == Atspi.Role.LIST)
+                    result = {'list_path': listing.path,
+                        'bus_name': listing.app.bus_name, 'samples': [],
+                        'native_status': [], 'events': events}
+                    evidence['list_selection'] = result
+                    serial = 0
+
+                    def update(line):
+                        os.write(producer, packet(1 << 18, (0, 0, 0),
+                                                 '*FormAtspi' + line))
+
+                    def rows(names):
+                        def observed():
+                            pump()
+                            count = listing.get_child_count()
+                            result.setdefault('child_count_observations', []).append(
+                                {'count': count, 'monotonic': time.monotonic()})
+                            if count != len(names):
+                                return None
+                            values = [listing.get_child_at_index(i)
+                                      for i in range(len(names))]
+                            return values if (all(r is not None for r in values)
+                                and [r.get_role() for r in values] == [
+                                    Atspi.Role.LIST_ITEM] * len(names)
+                                and [r.get_name() for r in values] == names) else None
+                        return wait_for_predicate('current named accessible rows',
+                            observed, time.monotonic() + 3, process=process)
+
+                    def native(label, selected, generation=1):
+                        nonlocal serial
+                        serial += 1
+                        token = f'a11y-list-{serial}'
+                        update('ListWatchStatus picks a11y-list-watch ' + token)
+                        prefix = 'Echo FVWM_FORM_LIST ' + token + ' '
+                        receive(lambda: any(c.startswith(prefix)
+                                            for c in commands))
+                        raw = next(c for c in commands if c.startswith(prefix))
+                        parts = raw.removeprefix('Echo ').split()
+                        assert len(parts) == 6 and parts[5].startswith('x'), raw
+                        packet_bytes = base64.urlsafe_b64decode(
+                            parts[5][1:] + '===')
+                        assert len(packet_bytes) == 7, packet_bytes
+                        observed = [i for i in range(3)
+                                    if packet_bytes[6] & (1 << i)]
+                        state = {'label': label, 'raw': raw,
+                            'packet_hex': packet_bytes.hex(),
+                            'generation': int.from_bytes(packet_bytes[:4], 'big'),
+                            'focus': int.from_bytes(packet_bytes[4:6], 'big'),
+                            'selected': observed}
+                        result['native_status'].append(state)
+                        assert parts[2:5] == [str(generation), '0', '0'], raw
+                        assert state['generation'] == generation
+                        assert 0 <= state['focus'] < 3
+                        assert packet_bytes[6] & ~7 == 0
+                        assert observed == selected, (state, selected)
+                        return state
+
+                    initial = rows(['Alpha', 'Café', 'Third'])
+                    original_paths = [r.path for r in initial]
+                    result['original_paths'] = original_paths
+                    container_rect = Atspi.Component.get_extents(listing,
+                        Atspi.CoordType.SCREEN)
+                    rectangles = []
+                    for row in initial:
+                        rect = Atspi.Component.get_extents(row,
+                            Atspi.CoordType.SCREEN)
+                        values = [rect.x, rect.y, rect.width, rect.height]
+                        rectangles.append(values)
+                        assert rect.width > 0 and rect.height > 0
+                        assert rect.x >= container_rect.x
+                        assert rect.y >= container_rect.y
+                        assert rect.x + rect.width <= (
+                            container_rect.x + container_rect.width)
+                        assert rect.y + rect.height <= (
+                            container_rect.y + container_rect.height)
+                    assert all(a[1] + a[3] <= b[1] for a, b in
+                               zip(rectangles, rectangles[1:]))
+                    result['container_screen_rectangle'] = [container_rect.x,
+                        container_rect.y, container_rect.width, container_rect.height]
+                    result['row_screen_rectangles'] = rectangles
+
+                    def selection(label, selected, generation=1, names=None):
+                        current = rows(names or ['Alpha', 'Café', 'Third'])
+                        def selection_count():
+                            pump()
+                            return Atspi.Selection.get_n_selected_children(
+                                listing) == len(selected)
+                        wait_for_predicate('selected count ' + label,
+                            selection_count, time.monotonic() + 3, process=process)
+                        count = len(selected)
+                        chosen = [Atspi.Selection.get_selected_child(listing, i)
+                                  for i in range(count)]
+                        chosen_paths = [r.path for r in chosen]
+                        assert chosen_paths == [current[i].path for i in selected]
+                        for index, row in enumerate(current):
+                            assert Atspi.Selection.is_child_selected(
+                                listing, index) == (index in selected)
+                            assert row.get_state_set().contains(
+                                Atspi.StateType.SELECTED) == (index in selected)
+                        result['samples'].append({'label': label,
+                            'row_paths': [r.path for r in current],
+                            'selected_paths': chosen_paths})
+                        return native(label, selected, generation)
+
+                    selection('initial', [0])
+                    # Submit an ordered client batch without pumping callbacks.
+                    # The selected-subset ordinal must see the prior mutation,
+                    # even when both requests are handled in one service turn.
+                    address_reply = session.call_sync('org.a11y.Bus',
+                        '/org/a11y/bus', 'org.a11y.Bus', 'GetAddress', None, None,
+                        Gio.DBusCallFlags.NO_AUTO_START, 1000, None)
+                    queued_caller = Gio.DBusConnection.new_for_address_sync(
+                        address_reply.unpack()[0],
+                        Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
+                        Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None)
+                    queued_replies = []
+
+                    def queued_complete(connection, reply, ordinal):
+                        entry = {'ordinal': ordinal,
+                                 'monotonic': time.monotonic()}
+                        try:
+                            entry['payload'] = connection.call_finish(reply).unpack()
+                        except GLib.Error as error:
+                            entry['error'] = str(error)
+                        queued_replies.append(entry)
+
+                    result['queued_selection'] = {
+                        'initial_selected': [0], 'submitted': [],
+                        'replies': queued_replies,
+                        'ordering': 'same connection; all calls submitted before '
+                            'callback pumping; server turn boundary not asserted'}
+                    requests = [
+                        ('org.a11y.atspi.Selection', 'SelectChild',
+                         GLib.Variant('(i)', (2,))),
+                        ('org.a11y.atspi.Selection', 'DeselectSelectedChild',
+                         GLib.Variant('(i)', (1,))),
+                        ('org.freedesktop.DBus.Properties', 'Get',
+                         GLib.Variant('(ss)', ('org.a11y.atspi.Selection',
+                                              'NSelectedChildren')))]
+                    try:
+                        for ordinal, (interface, method, arguments) in enumerate(
+                                requests):
+                            result['queued_selection']['submitted'].append({
+                                'ordinal': ordinal, 'method': method,
+                                'monotonic': time.monotonic()})
+                            queued_caller.call(listing.app.bus_name, listing.path,
+                                interface, method, arguments, None,
+                                Gio.DBusCallFlags.NO_AUTO_START, 2000, None,
+                                queued_complete, ordinal)
+                        queued_caller.flush_sync(None)
+
+                        def queued_finished():
+                            pump()
+                            return len(queued_replies) == len(requests)
+
+                        wait_for_predicate('ordered selection/subset replies',
+                            queued_finished, time.monotonic() + 3,
+                            process=process)
+                        ordered = sorted(queued_replies,
+                                         key=lambda entry: entry['ordinal'])
+                        assert all('error' not in entry for entry in ordered), ordered
+                        for entry in ordered[:2]:
+                            assert entry['payload'] == (True,), ordered
+                            assert type(entry['payload'][0]) is bool, ordered
+                        assert ordered[2]['payload'] == (1,), ordered
+                        assert type(ordered[2]['payload'][0]) is int, ordered
+                    finally:
+                        queued_caller.close_sync(None)
+                    selection('queued selected-subset uses current state', [0])
+                    marker = commands.count('Echo FVWM_FORM_CHANGED a11y-list-watch')
+                    assert Atspi.Selection.select_child(listing, 1)
+                    receive(lambda: commands.count(
+                        'Echo FVWM_FORM_CHANGED a11y-list-watch') > marker)
+                    selection('select second', [0, 1])
+                    assert Atspi.Selection.deselect_child(listing, 1)
+                    selection('deselect child index one', [0])
+                    assert Atspi.Selection.select_child(listing, 2)
+                    selection('noncontiguous selection', [0, 2])
+                    assert Atspi.Selection.deselect_selected_child(listing, 1)
+                    selection('deselect selected ordinal one', [0])
+                    assert Atspi.Selection.clear_selection(listing)
+                    selection('clear', [])
+                    assert Atspi.Selection.select_all(listing)
+                    selection('all', [0, 1, 2])
+                    for index in (-1, 3):
+                        assert not Atspi.Selection.select_child(listing, index)
+                        assert not Atspi.Selection.deselect_child(listing, index)
+                        assert not Atspi.Selection.deselect_selected_child(
+                            listing, index)
+                        assert not Atspi.Selection.is_child_selected(listing, index)
+                    selection('invalid indices unchanged', [0, 1, 2])
+                    assert Atspi.Component.grab_focus(listing)
+                    update('ListFocus picks 1 3')
+                    state = selection('same-generation focus', [0, 1, 2])
+                    assert state['focus'] == 2
+                    wait_for_predicate('focused third accessible row', lambda:
+                        rows(['Alpha', 'Café', 'Third'])[2].get_state_set().contains(
+                            Atspi.StateType.FOCUSED), time.monotonic() + 3,
+                        process=process)
+                    assert [r.path for r in rows(['Alpha', 'Café', 'Third'])] == \
+                        original_paths
+                    if args.capture:
+                        capture = subprocess.run([str(args.capture.resolve()),
+                            str(args.artifacts_dir.resolve() / 'selected-list')],
+                            env=environment, capture_output=True, text=True,
+                            timeout=10)
+                        assert capture.returncode == 0, capture.stderr
+                        result['capture'] = capture.stdout.strip()
+                    update('ListBegin picks 1 2')
+                    for label in ('New Alpha', 'Nouveau Café', 'New Third'):
+                        update('ListEntry picks 2 0 "' + label + '" file')
+                    update('ListCommit picks 2')
+                    native('replacement acknowledged', [], 2)
+                    replacement_names = ['New Alpha', 'Nouveau Café', 'New Third']
+                    replacement = rows(replacement_names)
+                    new_paths = [r.path for r in replacement]
+                    assert not set(original_paths) & set(new_paths)
+                    result['replacement_paths'] = new_paths
+                    selection('replacement', [], 2, replacement_names)
+                    address_reply = session.call_sync('org.a11y.Bus',
+                        '/org/a11y/bus', 'org.a11y.Bus', 'GetAddress', None, None,
+                        Gio.DBusCallFlags.NO_AUTO_START, 1000, None)
+                    caller = Gio.DBusConnection.new_for_address_sync(
+                        address_reply.unpack()[0],
+                        Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
+                        Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None)
+                    stale = []
+                    try:
+                        for old_path in original_paths:
+                            for interface, method in (
+                                ('Accessible', 'GetRole'), ('Component', 'GrabFocus')):
+                                try:
+                                    caller.call_sync(listing.app.bus_name, old_path,
+                                        'org.a11y.atspi.' + interface, method, None,
+                                        None, Gio.DBusCallFlags.NO_AUTO_START,
+                                        1000, None)
+                                except GLib.Error as error:
+                                    stale.append({'path': old_path, 'method': method,
+                                                  'error': str(error)})
+                                else:
+                                    raise AssertionError('retired row still exported')
+                    finally:
+                        caller.close_sync(None)
+                    result['stale_raw_queries'] = stale
+                    native('stale calls unchanged', [], 2)
+                    update('UnMap')
+                    wait_for_predicate('hidden list', lambda:
+                        x.XGetWindowAttributes(connection, shown,
+                            C.byref(attributes)) and attributes.map_state == 0,
+                        time.monotonic() + 3, process=process)
+                    assert not Atspi.Selection.select_child(listing, 0)
+                    assert not Atspi.Selection.deselect_child(listing, 0)
+                    assert not Atspi.Selection.clear_selection(listing)
+                    assert not Atspi.Selection.select_all(listing)
+                    assert not Atspi.Component.grab_focus(listing)
+                    native('hidden unchanged', [], 2)
+                    update('Map')
+                    wait_for_predicate('remapped list', lambda:
+                        Atspi.Component.grab_focus(listing),
+                        time.monotonic() + 3, process=process)
+                    assert Atspi.Selection.select_child(listing, 1)
+                    selection('remap selection', [1], 2, replacement_names)
+                    result['commands'] = list(commands)
+                    pump()
+                    assert any(e['type'].startswith('object:selection-changed')
+                               for e in events), events
+                    evidence['checks'].extend(['three named list-item rows',
+                        'Selection queries and separate child/selected indices',
+                        'queued mutation/subset/property ordering',
+                        'native selection packets and interactive notification',
+                        'same-generation row identity and focus',
+                        'replacement retires row paths and raw stale queries',
+                        'hidden mutation refusal and remap recovery'])
+                    evidence['status'] = 'passed'
+                    return
                 if args.unicode_scale:
                     assert len(UNICODE_TEXT) == 8
                     assert len(UNICODE_TEXT.encode()) == 23
@@ -698,9 +991,20 @@ def run(args):
                      else 'stale process action refusal')])
             evidence['status'] = 'passed'
         finally:
+            list_exit_failed = False
+            if args.list_selection and 'list_selection' in evidence:
+                evidence['list_selection']['commands'] = list(commands)
             if process is not None:
                 process.close(time.monotonic() + 3)
                 (args.artifacts_dir / 'form.log').write_bytes(process.log_path.read_bytes())
+                if args.list_selection:
+                    code = process.poll()
+                    evidence['form_exit'] = {'returncode': code,
+                        'forced_kill': code == -9, 'clean': code == 0}
+                    if evidence['status'] == 'passed' and code != 0:
+                        evidence.update(status='failed',
+                            error='Form did not exit cleanly')
+                        list_exit_failed = True
             if launcher is not None:
                 (args.artifacts_dir / 'atspi-launcher.log').write_bytes(
                     launcher.log_path.read_bytes())
@@ -717,6 +1021,8 @@ def run(args):
             os.environ.update(previous_environment)
             (args.artifacts_dir / 'evidence.json').write_text(
                 json.dumps(evidence, indent=2) + '\n')
+            if list_exit_failed:
+                raise RuntimeError('Form did not exit cleanly')
 
 
 if __name__ == '__main__':
@@ -734,6 +1040,8 @@ if __name__ == '__main__':
     parser.add_argument('--absent', action='store_true')
     parser.add_argument('--queued-timeout', action='store_true',
         help='queue actions after timeout withdrawal while UnmapNotify is blocked')
+    parser.add_argument('--list-selection', action='store_true',
+        help='query native list rows and mutate selection through libatspi')
     parser.add_argument('--unicode-scale', action='store_true',
         help='check Unicode code-point interfaces and protocol-driven module scaling')
     options = parser.parse_args()
@@ -742,4 +1050,7 @@ if __name__ == '__main__':
     if options.unicode_scale and (options.absent or options.whole_frame_destroy or
                                  options.queued_timeout):
         parser.error('--unicode-scale is a separate live assistive profile')
+    if options.list_selection and (options.absent or options.whole_frame_destroy or
+                                   options.queued_timeout or options.unicode_scale):
+        parser.error('--list-selection is a separate live assistive profile')
     run(options)

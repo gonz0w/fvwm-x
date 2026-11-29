@@ -8,6 +8,57 @@
 #include <string.h>
 #include "modules/FvwmForm/form_list.h"
 
+static void test_explicit_selection(void)
+{
+	form_list_state state = {.rows = 2, .columns = 1, .generation = 7};
+	form_list_state before;
+
+	for (int i = 0; i < 5; i++)
+		assert(form_list_add(&state, i == 0));
+	assert(form_list_selection(&state, FORM_LIST_SELECT, 4));
+	assert(state.selected == 2 && state.focus == 4 && state.top == 3);
+	before = state;
+	assert(form_list_selection(&state, FORM_LIST_SELECT, 4));
+	assert(memcmp(&state, &before, sizeof(state)) == 0);
+	assert(form_list_selection(&state, FORM_LIST_DESELECT, 0));
+	assert(state.selected == 1 && state.focus == before.focus &&
+		state.anchor == before.anchor && state.top == before.top);
+	before = state;
+	assert(form_list_selection(&state, FORM_LIST_DESELECT, 0));
+	assert(memcmp(&state, &before, sizeof(state)) == 0);
+	assert(form_list_selection(&state, FORM_LIST_CLEAR, 0));
+	assert(state.selected == 0 && state.focus == before.focus &&
+		state.anchor == before.anchor && state.top == before.top);
+	assert(form_list_selection(&state, FORM_LIST_SELECT_ALL, 0));
+	assert(state.selected == 5 && state.bits[0] == 31 &&
+		state.focus == before.focus && state.top == before.top);
+	before = state;
+	assert(!form_list_selection(&state, FORM_LIST_SELECT, -1));
+	assert(!form_list_selection(&state, FORM_LIST_DESELECT, 5));
+	assert(!form_list_selection(&state,
+		(enum form_list_selection_operation)99, 0));
+	assert(memcmp(&state, &before, sizeof(state)) == 0);
+	state.refused = true;
+	before = state;
+	assert(!form_list_selection(&state, FORM_LIST_CLEAR, 0));
+	assert(memcmp(&state, &before, sizeof(state)) == 0);
+
+	state = (form_list_state){.rows = 2};
+	assert(form_list_selection(&state, FORM_LIST_CLEAR, 0));
+	assert(form_list_selection(&state, FORM_LIST_SELECT_ALL, 0));
+	assert(!form_list_selection(&state, FORM_LIST_SELECT, 0));
+	for (int i = 0; i < FORM_LIST_SELECTED + 1; i++)
+		assert(form_list_add(&state, i < FORM_LIST_SELECTED));
+	before = state;
+	assert(!form_list_selection(&state, FORM_LIST_SELECT, FORM_LIST_SELECTED));
+	assert(!form_list_selection(&state, FORM_LIST_SELECT_ALL, 0));
+	assert(memcmp(&state, &before, sizeof(state)) == 0);
+	assert(form_list_selection(&state, FORM_LIST_DESELECT, 0));
+	assert(form_list_selection(&state, FORM_LIST_SELECT, FORM_LIST_SELECTED));
+	assert(state.selected == FORM_LIST_SELECTED);
+	assert(!form_list_selection(NULL, FORM_LIST_CLEAR, 0));
+}
+
 static void test_viewport(void)
 {
 	form_list_state s = {.rows = 4, .columns = 4, .generation = 7};
@@ -426,6 +477,7 @@ static void test_watch_mutations(void)
 
 int main(void)
 {
+	test_explicit_selection();
 	test_watch_validation();
 	test_watch_mutations();
 	test_viewport();

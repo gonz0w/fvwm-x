@@ -10,6 +10,39 @@
 #include <stdlib.h>
 #include <string.h>
 
+bool form_accessibility_row_prepare(form_accessibility_row_set *rows,
+	uint64_t *next_id, uint32_t parent, int generation, int count)
+{
+	if (rows == NULL || next_id == NULL || parent == 0 || generation < 0 ||
+	    count < 0 || (unsigned)count > FORM_ACCESSIBILITY_MAX || *next_id == 0 ||
+	    *next_id > (uint64_t)UINT32_MAX + 1)
+		return false;
+	if (rows->parent == parent && rows->generation == generation &&
+	    rows->count == count)
+		return true;
+	if ((uint64_t)count > (uint64_t)UINT32_MAX + 1 - *next_id)
+		return false;
+	*rows = (form_accessibility_row_set){.parent = parent,
+		.first_id = count != 0 ? (uint32_t)*next_id : 0,
+		.generation = generation, .count = count};
+	*next_id += (unsigned)count;
+	return true;
+}
+
+bool form_accessibility_row_resolve(const form_accessibility_row_set *rows,
+	uint32_t id, int generation, int count, int *index)
+{
+	if (index != NULL)
+		*index = -1;
+	if (rows == NULL || index == NULL || rows->parent == 0 ||
+	    rows->generation != generation || rows->count != count || count <= 0 ||
+	    (unsigned)count > FORM_ACCESSIBILITY_MAX || rows->first_id == 0 ||
+	    id < rows->first_id || (uint64_t)id - rows->first_id >= (unsigned)count)
+		return false;
+	*index = (int)(id - rows->first_id);
+	return true;
+}
+
 bool form_accessibility_text(const char *text, size_t limit, int *characters)
 {
 	size_t length, offset = 0;
@@ -110,13 +143,16 @@ bool form_accessibility_nodes(const form_accessibility_node *nodes,
 		    (i && !nodes[i].id) || nodes[i].width < 0 ||
 		    nodes[i].height < 0 || !form_accessibility_text(nodes[i].name,
 		    FORM_ACCESSIBILITY_NAME_MAX, NULL) ||
-		    ((nodes[i].activate || nodes[i].focus) && !nodes[i].name[0]))
+		    ((nodes[i].activate || nodes[i].focus || nodes[i].selection) &&
+		     !nodes[i].name[0]))
 			return false;
 		if (nodes[i].text && (!form_accessibility_text(nodes[i].text,
 		    FORM_ACCESSIBILITY_TEXT_MAX, &characters) || nodes[i].caret < 0 ||
 		    nodes[i].caret > characters))
 			return false;
 		if (!nodes[i].text && nodes[i].set_caret)
+			return false;
+		if (nodes[i].selection && nodes[i].role != FORM_A11Y_LIST)
 			return false;
 		for (size_t j = 0; j < i; j++)
 		{
@@ -442,6 +478,7 @@ static bool append_interfaces(DBusMessageIter *iter,
 		return false;
 	if ((!node->id && !append_string(&array, A11Y "Application")) ||
 	    (node->activate && !append_string(&array, A11Y "Action")) ||
+	    (node->selection && !append_string(&array, A11Y "Selection")) ||
 	    (node->text && !append_string(&array, A11Y "Text")))
 		return false;
 	return dbus_message_iter_close_container(iter, &array);
@@ -454,6 +491,7 @@ static const char *property_signature(const form_accessibility_node *node,
 	    !strcmp(interface, A11Y "Component") ||
 	    (!node->id && !strcmp(interface, A11Y "Application")) ||
 	    (node->activate && !strcmp(interface, A11Y "Action")) ||
+	    (node->selection && !strcmp(interface, A11Y "Selection")) ||
 	    (node->text && !strcmp(interface, A11Y "Text"));
 	if (!supported)
 		return NULL;
@@ -481,6 +519,9 @@ static const char *property_signature(const form_accessibility_node *node,
 	}
 	if (node->activate && !strcmp(interface, A11Y "Action") &&
 	    !strcmp(property, "NActions"))
+		return "i";
+	if (node->selection && !strcmp(interface, A11Y "Selection") &&
+	    !strcmp(property, "NSelectedChildren"))
 		return "i";
 	if (node->text && !strcmp(interface, A11Y "Text") &&
 	    (!strcmp(property, "CharacterCount") || !strcmp(property, "CaretOffset")))
@@ -518,6 +559,13 @@ static bool append_property(form_accessibility *a, DBusMessageIter *iter,
 			value = a->application_id;
 		else if (!strcmp(property, "NActions"))
 			value = 1;
+		else if (!strcmp(property, "NSelectedChildren"))
+		{
+			for (size_t i = 1; i < a->count; i++)
+				if (a->nodes[i].node.parent == node->id &&
+				    (a->nodes[i].node.states & FORM_A11Y_STATE(23)))
+					value++;
+		}
 		else if (!strcmp(property, "CaretOffset"))
 			value = node->caret;
 		else
@@ -569,7 +617,8 @@ static bool properties(form_accessibility *a, DBusMessage *call,
 		const char *names[] = {"Name", "Description", "Parent", "ChildCount",
 			"Locale", "AccessibleId", "ToolkitName", "Version",
 			"ToolkitVersion", "AtspiVersion", "Id", "NActions",
-			"CharacterCount", "CaretOffset", "version", "InterfaceVersion"};
+			"CharacterCount", "CaretOffset", "NSelectedChildren",
+			"version", "InterfaceVersion"};
 		DBusMessageIter array;
 		if (!dbus_message_get_args(call, NULL, DBUS_TYPE_STRING, &interface,
 		    DBUS_TYPE_INVALID) || !dbus_message_iter_open_container(out,
@@ -708,6 +757,69 @@ static bool action_method(form_accessibility *a, DBusMessage *call,
 	if (!strcmp(member, "GetKeyBinding"))
 		return append_string(out, "");
 	return false;
+}
+
+static bool selection_method(form_accessibility *a, DBusMessage *call,
+	DBusMessageIter *out, const form_accessibility_node *node)
+{
+	const char *member = dbus_message_get_member(call);
+	bool get = !strcmp(member, "GetSelectedChild");
+	bool query = !strcmp(member, "IsChildSelected");
+	bool selected_only = get || !strcmp(member, "DeselectSelectedChild");
+	bool all = !strcmp(member, "SelectAll");
+	bool clear = !strcmp(member, "ClearSelection");
+	enum form_accessibility_operation operation;
+	dbus_bool_t result = false;
+	uint32_t target = 0;
+	int index = -1;
+
+	if (all || clear)
+	{
+		if (!dbus_message_has_signature(call, ""))
+			return false;
+		target = node->id;
+	}
+	else
+	{
+		if (!dbus_message_get_args(call, NULL, DBUS_TYPE_INT32, &index,
+		    DBUS_TYPE_INVALID))
+			return false;
+		for (size_t i = 1; index >= 0 && i < a->count; i++)
+		{
+			const form_accessibility_node *child = &a->nodes[i].node;
+			bool selected = (child->states & FORM_A11Y_STATE(23)) != 0;
+
+			if (child->parent != node->id || (selected_only && !selected))
+				continue;
+			if (index-- == 0)
+			{
+				target = child->id;
+				result = selected;
+				break;
+			}
+		}
+	}
+	if (get)
+		return target ? append_node_reference(a, out, target) :
+			append_reference(out, "", NULL_PATH);
+	if (query)
+		return dbus_message_iter_append_basic(out, DBUS_TYPE_BOOLEAN, &result);
+	if (all)
+		operation = FORM_A11Y_SELECT_ALL;
+	else if (clear)
+		operation = FORM_A11Y_CLEAR_SELECTION;
+	else if (!strcmp(member, "SelectChild"))
+		operation = FORM_A11Y_SELECT;
+	else if (!strcmp(member, "DeselectChild") ||
+	    !strcmp(member, "DeselectSelectedChild"))
+		operation = FORM_A11Y_DESELECT;
+	else
+		return false;
+	/* Copy target before the callback: it may publish a new owned tree.
+	 * Subset indices above always resolve against the latest publication. */
+	result = target != 0 && a->action &&
+		a->action(a->context, target, operation, 0);
+	return dbus_message_iter_append_basic(out, DBUS_TYPE_BOOLEAN, &result);
 }
 
 static bool component(form_accessibility *a, DBusMessage *call,
@@ -908,6 +1020,8 @@ static void method(form_accessibility *a, DBusMessage *call)
 		ok = component(a, call, &out, &node);
 	else if (node.activate && !strcmp(interface, A11Y "Action"))
 		ok = action_method(a, call, &out, &node);
+	else if (node.selection && !strcmp(interface, A11Y "Selection"))
+		ok = selection_method(a, call, &out, &node);
 	else if (node.text && !strcmp(interface, A11Y "Text"))
 		ok = text_method(a, call, &out, &node);
 	else if (!node.id && !strcmp(interface, A11Y "Application") &&
@@ -1057,8 +1171,31 @@ static bool node_equal(const form_accessibility_node *a,
 	    a->width == b->width && a->height == b->height &&
 	    a->caret == b->caret && a->activate == b->activate &&
 	    a->focus == b->focus && a->set_caret == b->set_caret &&
+	    a->selection == b->selection &&
 	    !strcmp(a->name, b->name) && (!!a->text == !!b->text) &&
 	    (!a->text || !strcmp(a->text, b->text));
+}
+
+static bool selected_children_equal(const owned_node *old, size_t old_count,
+	const owned_node *next, size_t next_count, uint32_t parent)
+{
+	size_t old_index = 0, next_index = 0;
+
+	for (;;)
+	{
+		while (old_index < old_count &&
+		    (old[old_index].node.parent != parent ||
+		     !(old[old_index].node.states & FORM_A11Y_STATE(23))))
+			old_index++;
+		while (next_index < next_count &&
+		    (next[next_index].node.parent != parent ||
+		     !(next[next_index].node.states & FORM_A11Y_STATE(23))))
+			next_index++;
+		if (old_index == old_count || next_index == next_count)
+			return old_index == old_count && next_index == next_count;
+		if (old[old_index++].node.id != next[next_index++].node.id)
+			return false;
+	}
 }
 
 bool form_accessibility_publish(form_accessibility *a,
@@ -1154,6 +1291,10 @@ bool form_accessibility_publish(form_accessibility *a,
 		if (!find_node(a, copy[i].node.id))
 			event_value(a, copy[i].node.parent, "ChildrenChanged", "add",
 				sibling_index(copy, i), 0, "(so)", &copy[i].node.id);
+	for (size_t i = 1; i < count; i++)
+		if (copy[i].node.selection && !selected_children_equal(a->nodes,
+		    a->count, copy, count, copy[i].node.id))
+			event(a, copy[i].node.id, "SelectionChanged", "", 0);
 	free(a->nodes);
 	a->nodes = copy;
 	a->count = count;

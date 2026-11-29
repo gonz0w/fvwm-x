@@ -1,0 +1,1009 @@
+{
+  "schema": 1,
+  "owner": 57,
+  "base": "910b99e789844baaf45a7396d31963ff15dab3f8",
+  "scope": "bounded native row/Selection component; full owner open",
+  "artifact_root": "builddir/codex-2026-11-29/r1-ime-isolation/list-selection/guest",
+  "source_sha256": {
+    "doc/FvwmForm.adoc": "9446f84608efc9b2abe35f8f07a636232abae867638ba1a2c43b023066054a96",
+    "modules/FvwmForm/ReadXServer.c": "503a83cf48557686fc2d01732afaac6e4675379272319af76d9445b55528d919",
+    "modules/FvwmForm/form_accessibility.c": "03b43503e67f2f36cbebab8878f5ef4129fc7c8c89d4b0b3a596f196416f6dc7",
+    "modules/FvwmForm/form_accessibility.h": "ab5ef5c3965d966e126638955da77a23e97844ae619f3a98a1778ec8578cd655",
+    "modules/FvwmForm/form_accessibility_ui.c": "cfe4bfd08f38be45680f0031ad7c5dfd769c8e5056ba9e82c2090122a948d0bf",
+    "modules/FvwmForm/form_accessibility_ui.h": "0df8a4a32eb47cac649e011f54a0e3fe6bc320096dd82e14f5e9168a796c58da",
+    "modules/FvwmForm/form_list.c": "893a3633af40841f0f49a36ab45b10663f0e90b059bbacf2f2812d919015b9fe",
+    "modules/FvwmForm/form_list.h": "956baeec4c846df0f87a19422bddda9f84e4756b5ae91ef6fc4aa58a0de2986f",
+    "modules/FvwmForm/list_widget.c": "99f3beff7bbb8330ae19713cab8ffb34b7cc3e29728b72f106da5790483ca8f3",
+    "tests/live_x/form_atspi_live.py": "f8de19e8f974ade5e03889d7db5c0158f200a93be8aece6da8cb5a216bca1636",
+    "tests/test_form_accessibility.c": "e748508a6185ee9493274b0da639a7fc23c24ce39ed7a2e90de4de0b0a131ee9",
+    "tests/test_form_list.c": "292c04ea7398fa1c5f3c91a748487732b51cb3b7a25af42ef2291b6b126491c5"
+  },
+  "environment": {
+    "platform": {
+      "system": "Linux",
+      "node": "9cfcd66ede98",
+      "release": "6.12.76-linuxkit",
+      "version": "#1 SMP Wed May 13 14:27:18 UTC 2026",
+      "machine": "aarch64",
+      "processor": "aarch64"
+    },
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "ninja": "1.11.1",
+    "build_profile": "retained docking-product session-dbus enabled; pure accessibility test compiled without FORM_ACCESSIBILITY_DBUS",
+    "deferred": [
+      "full disabled Form build/install",
+      "other five targets",
+      "native sanitizers",
+      "new rows enlarged/mixed-scale/themes/offscreen client qualification",
+      "physical input/display"
+    ]
+  },
+  "results": {
+    "baseline-client": {
+      "status": "failed",
+      "module_sha256": "f31efd1ad8d72bbb8b9b75041560543dcb23d742f18bbe5de56a2646c694ac2c",
+      "checks": [],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "current-client": {
+      "status": "passed",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "three named list-item rows",
+        "Selection queries and separate child/selected indices",
+        "queued mutation/subset/property ordering",
+        "native selection packets and interactive notification",
+        "same-generation row identity and focus",
+        "replacement retires row paths and raw stale queries",
+        "hidden mutation refusal and remap recovery"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "normal-client": {
+      "status": "passed",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "names and roles",
+        "UTF-8 text and caret",
+        "actual X child pixel rectangle",
+        "choice action and state event",
+        "button through Form command engine",
+        "hidden action refusal",
+        "queued withdrawal action revoked before UnmapNotify",
+        "stale process action refusal"
+      ],
+      "form_exit": null
+    },
+    "absent-client": {
+      "status": "passed",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "mapped keyboard action without assistive service"
+      ],
+      "form_exit": null
+    }
+  },
+  "client": {
+    "list_path": "/org/a11y/atspi/accessible/n4",
+    "bus_name": ":1.2",
+    "samples": [
+      {
+        "label": "initial",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6"
+        ]
+      },
+      {
+        "label": "queued selected-subset uses current state",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6"
+        ]
+      },
+      {
+        "label": "select second",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7"
+        ]
+      },
+      {
+        "label": "deselect child index one",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6"
+        ]
+      },
+      {
+        "label": "noncontiguous selection",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n8"
+        ]
+      },
+      {
+        "label": "deselect selected ordinal one",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6"
+        ]
+      },
+      {
+        "label": "clear",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": []
+      },
+      {
+        "label": "all",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ]
+      },
+      {
+        "label": "invalid indices unchanged",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ]
+      },
+      {
+        "label": "same-generation focus",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n6",
+          "/org/a11y/atspi/accessible/n7",
+          "/org/a11y/atspi/accessible/n8"
+        ]
+      },
+      {
+        "label": "replacement",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n9",
+          "/org/a11y/atspi/accessible/n10",
+          "/org/a11y/atspi/accessible/n11"
+        ],
+        "selected_paths": []
+      },
+      {
+        "label": "remap selection",
+        "row_paths": [
+          "/org/a11y/atspi/accessible/n9",
+          "/org/a11y/atspi/accessible/n10",
+          "/org/a11y/atspi/accessible/n11"
+        ],
+        "selected_paths": [
+          "/org/a11y/atspi/accessible/n10"
+        ]
+      }
+    ],
+    "native_status": [
+      {
+        "label": "initial",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-1 1 0 0 xAAAAAQAAAQ",
+        "packet_hex": "00000001000001",
+        "generation": 1,
+        "focus": 0,
+        "selected": [
+          0
+        ]
+      },
+      {
+        "label": "queued selected-subset uses current state",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-2 1 0 0 xAAAAAQACAQ",
+        "packet_hex": "00000001000201",
+        "generation": 1,
+        "focus": 2,
+        "selected": [
+          0
+        ]
+      },
+      {
+        "label": "select second",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-3 1 0 0 xAAAAAQABAw",
+        "packet_hex": "00000001000103",
+        "generation": 1,
+        "focus": 1,
+        "selected": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "deselect child index one",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-4 1 0 0 xAAAAAQABAQ",
+        "packet_hex": "00000001000101",
+        "generation": 1,
+        "focus": 1,
+        "selected": [
+          0
+        ]
+      },
+      {
+        "label": "noncontiguous selection",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-5 1 0 0 xAAAAAQACBQ",
+        "packet_hex": "00000001000205",
+        "generation": 1,
+        "focus": 2,
+        "selected": [
+          0,
+          2
+        ]
+      },
+      {
+        "label": "deselect selected ordinal one",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-6 1 0 0 xAAAAAQACAQ",
+        "packet_hex": "00000001000201",
+        "generation": 1,
+        "focus": 2,
+        "selected": [
+          0
+        ]
+      },
+      {
+        "label": "clear",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-7 1 0 0 xAAAAAQACAA",
+        "packet_hex": "00000001000200",
+        "generation": 1,
+        "focus": 2,
+        "selected": []
+      },
+      {
+        "label": "all",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-8 1 0 0 xAAAAAQACBw",
+        "packet_hex": "00000001000207",
+        "generation": 1,
+        "focus": 2,
+        "selected": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "label": "invalid indices unchanged",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-9 1 0 0 xAAAAAQACBw",
+        "packet_hex": "00000001000207",
+        "generation": 1,
+        "focus": 2,
+        "selected": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "label": "same-generation focus",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-10 1 0 0 xAAAAAQACBw",
+        "packet_hex": "00000001000207",
+        "generation": 1,
+        "focus": 2,
+        "selected": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "label": "replacement acknowledged",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-11 2 0 0 xAAAAAgAAAA",
+        "packet_hex": "00000002000000",
+        "generation": 2,
+        "focus": 0,
+        "selected": []
+      },
+      {
+        "label": "replacement",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-12 2 0 0 xAAAAAgAAAA",
+        "packet_hex": "00000002000000",
+        "generation": 2,
+        "focus": 0,
+        "selected": []
+      },
+      {
+        "label": "stale calls unchanged",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-13 2 0 0 xAAAAAgAAAA",
+        "packet_hex": "00000002000000",
+        "generation": 2,
+        "focus": 0,
+        "selected": []
+      },
+      {
+        "label": "hidden unchanged",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-14 2 0 0 xAAAAAgAAAA",
+        "packet_hex": "00000002000000",
+        "generation": 2,
+        "focus": 0,
+        "selected": []
+      },
+      {
+        "label": "remap selection",
+        "raw": "Echo FVWM_FORM_LIST a11y-list-15 2 0 0 xAAAAAgABAg",
+        "packet_hex": "00000002000102",
+        "generation": 2,
+        "focus": 1,
+        "selected": [
+          1
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 1
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 0
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 0
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 0
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 1
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 0
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 0
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 1
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:defunct",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:defunct",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:defunct",
+        "detail1": 1
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:showing",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:visible",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 0
+      },
+      {
+        "type": "object:state-changed:focused",
+        "detail1": 1
+      },
+      {
+        "type": "object:state-changed:selected",
+        "detail1": 1
+      },
+      {
+        "type": "object:selection-changed",
+        "detail1": 0
+      }
+    ],
+    "child_count_observations": [
+      {
+        "count": 3,
+        "monotonic": 154441.946762676
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.948601967
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.953130342
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.955900676
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.958522384
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.961322217
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.964140884
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.966283051
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.968351884
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.971340092
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.973832009
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.975922801
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.977387217
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.992106217
+      },
+      {
+        "count": 3,
+        "monotonic": 154441.993080551
+      },
+      {
+        "count": 3,
+        "monotonic": 154442.055201301
+      }
+    ],
+    "original_paths": [
+      "/org/a11y/atspi/accessible/n6",
+      "/org/a11y/atspi/accessible/n7",
+      "/org/a11y/atspi/accessible/n8"
+    ],
+    "container_screen_rectangle": [
+      30,
+      70,
+      240,
+      63
+    ],
+    "row_screen_rectangles": [
+      [
+        33,
+        73,
+        218,
+        19
+      ],
+      [
+        33,
+        92,
+        218,
+        19
+      ],
+      [
+        33,
+        111,
+        218,
+        19
+      ]
+    ],
+    "queued_selection": {
+      "initial_selected": [
+        0
+      ],
+      "submitted": [
+        {
+          "ordinal": 0,
+          "method": "SelectChild",
+          "monotonic": 154441.951967092
+        },
+        {
+          "ordinal": 1,
+          "method": "DeselectSelectedChild",
+          "monotonic": 154441.952064384
+        },
+        {
+          "ordinal": 2,
+          "method": "Get",
+          "monotonic": 154441.952082467
+        }
+      ],
+      "replies": [
+        {
+          "ordinal": 0,
+          "monotonic": 154441.952748717,
+          "payload": [
+            true
+          ]
+        },
+        {
+          "ordinal": 1,
+          "monotonic": 154441.952797967,
+          "payload": [
+            true
+          ]
+        },
+        {
+          "ordinal": 2,
+          "monotonic": 154441.952807801,
+          "payload": [
+            1
+          ]
+        }
+      ],
+      "ordering": "same connection; all calls submitted before callback pumping; server turn boundary not asserted"
+    },
+    "capture": "Screenshot saved: /tmp/list-selection/current-client/selected-list/FVWM-X-20261129-233348-eA4xpX.png",
+    "replacement_paths": [
+      "/org/a11y/atspi/accessible/n9",
+      "/org/a11y/atspi/accessible/n10",
+      "/org/a11y/atspi/accessible/n11"
+    ],
+    "stale_raw_queries": [
+      {
+        "path": "/org/a11y/atspi/accessible/n6",
+        "method": "GetRole",
+        "error": "g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.UnknownObject: Control has retired (41)"
+      },
+      {
+        "path": "/org/a11y/atspi/accessible/n6",
+        "method": "GrabFocus",
+        "error": "g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.UnknownObject: Control has retired (41)"
+      },
+      {
+        "path": "/org/a11y/atspi/accessible/n7",
+        "method": "GetRole",
+        "error": "g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.UnknownObject: Control has retired (41)"
+      },
+      {
+        "path": "/org/a11y/atspi/accessible/n7",
+        "method": "GrabFocus",
+        "error": "g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.UnknownObject: Control has retired (41)"
+      },
+      {
+        "path": "/org/a11y/atspi/accessible/n8",
+        "method": "GetRole",
+        "error": "g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.UnknownObject: Control has retired (41)"
+      },
+      {
+        "path": "/org/a11y/atspi/accessible/n8",
+        "method": "GrabFocus",
+        "error": "g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.UnknownObject: Control has retired (41)"
+      }
+    ],
+    "commands": [
+      "Send_ConfigInfo *FvwmFormDefault",
+      "read FormAtspi Quiet",
+      "Send_ConfigInfo *FormAtspi",
+      "SET_MASK 139329536",
+      "SET_MASK 2147483664",
+      "NOP FINISHED STARTUP",
+      "Echo FVWM_FORM_LIST a11y-list-1 1 0 0 xAAAAAQAAAQ",
+      "Echo FVWM_FORM_CHANGED a11y-list-watch",
+      "Echo FVWM_FORM_LIST a11y-list-2 1 0 0 xAAAAAQACAQ",
+      "Echo FVWM_FORM_CHANGED a11y-list-watch",
+      "Echo FVWM_FORM_LIST a11y-list-3 1 0 0 xAAAAAQABAw",
+      "Echo FVWM_FORM_CHANGED a11y-list-watch",
+      "Echo FVWM_FORM_LIST a11y-list-4 1 0 0 xAAAAAQABAQ",
+      "Echo FVWM_FORM_CHANGED a11y-list-watch",
+      "Echo FVWM_FORM_LIST a11y-list-5 1 0 0 xAAAAAQACBQ",
+      "Echo FVWM_FORM_CHANGED a11y-list-watch",
+      "Echo FVWM_FORM_LIST a11y-list-6 1 0 0 xAAAAAQACAQ",
+      "Echo FVWM_FORM_CHANGED a11y-list-watch",
+      "Echo FVWM_FORM_LIST a11y-list-7 1 0 0 xAAAAAQACAA",
+      "Echo FVWM_FORM_CHANGED a11y-list-watch",
+      "Echo FVWM_FORM_LIST a11y-list-8 1 0 0 xAAAAAQACBw",
+      "Echo FVWM_FORM_LIST a11y-list-9 1 0 0 xAAAAAQACBw",
+      "Echo FVWM_FORM_LIST a11y-list-10 1 0 0 xAAAAAQACBw",
+      "Echo FVWM_FORM_LIST a11y-list-11 2 0 0 xAAAAAgAAAA",
+      "Echo FVWM_FORM_LIST a11y-list-12 2 0 0 xAAAAAgAAAA",
+      "Echo FVWM_FORM_LIST a11y-list-13 2 0 0 xAAAAAgAAAA",
+      "Echo FVWM_FORM_LIST a11y-list-14 2 0 0 xAAAAAgAAAA",
+      "Echo FVWM_FORM_CHANGED a11y-list-watch",
+      "Echo FVWM_FORM_LIST a11y-list-15 2 0 0 xAAAAAgABAg"
+    ]
+  },
+  "files": {
+    "FvwmForm.1": {
+      "bytes": 67596,
+      "sha256": "119dbd399dd46b4f4fb8684e0ab7f3d6146c770a07499bf314691bf26ec924de"
+    },
+    "FvwmForm.adoc": {
+      "bytes": 64349,
+      "sha256": "9446f84608efc9b2abe35f8f07a636232abae867638ba1a2c43b023066054a96"
+    },
+    "absent-client/evidence.json": {
+      "bytes": 254,
+      "sha256": "016c8f73b5c1bef2821f02cd2aaf849f6cfda56c0db4d9703842978be21e3966"
+    },
+    "absent-client/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "absent-client.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline/FvwmForm": {
+      "bytes": 2032632,
+      "sha256": "f31efd1ad8d72bbb8b9b75041560543dcb23d742f18bbe5de56a2646c694ac2c"
+    },
+    "baseline-client/atspi-launcher.log": {
+      "bytes": 311,
+      "sha256": "b68fb170b00a85f9010187046297212430ea1d7457a3c4c3f04acd06d86481ab"
+    },
+    "baseline-client/evidence.json": {
+      "bytes": 5048,
+      "sha256": "5a17279a7bd210c5e0b38f81cedb77ca5b3427f987115ee519a6e0aabfd506dc"
+    },
+    "baseline-client/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-client.log": {
+      "bytes": 923,
+      "sha256": "2c66bdae28a328d3b19a07b89b977cceae55b33849300cbb11370ea8d665fbfb"
+    },
+    "binaries/FvwmForm": {
+      "bytes": 2047864,
+      "sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43"
+    },
+    "binaries/test-form-accessibility": {
+      "bytes": 96664,
+      "sha256": "88eddad0fcb0eb9ba8e1f5267ab715405d749e96edcb03128c48fcfa26c0713f"
+    },
+    "binaries/test-form-list": {
+      "bytes": 134824,
+      "sha256": "9123a7c61d6f181df7e9f48660c96a9ad42ab41cd6e591b1e2238d85da1833e7"
+    },
+    "build.log": {
+      "bytes": 2213,
+      "sha256": "1e58dcafe0efc06d81dede1748b57045b64a786d458fea2d5dc3613afe7f0073"
+    },
+    "current-client/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "e9d863ddc929e1e83fec5e83196029a4c495599da79c7f0cb44e0d8d70e41d59"
+    },
+    "current-client/evidence.json": {
+      "bytes": 20165,
+      "sha256": "0ac983995beb205ea27cc15576d1659306c567f6164921b0c19df600a92b0aac"
+    },
+    "current-client/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-client/selected-list/FVWM-X-20261129-233348-eA4xpX.png": {
+      "bytes": 5689,
+      "sha256": "d7946ee19e9d512f735188a5cbd0cc4d4d82a67dc832c2f4fb2685b069d4d18e"
+    },
+    "current-client.log": {
+      "bytes": 151,
+      "sha256": "fdc9a108347e152daeff2205190400e6de480ac8bc4a4f2d1563239aab042abd"
+    },
+    "current-source.tar": {
+      "bytes": 307200,
+      "sha256": "35f1126b416345cef589997af5b6ae9b1c415fea1c9764a7b56c32ad0357ca15"
+    },
+    "environment.json": {
+      "bytes": 644,
+      "sha256": "74bc7b7acce36658ff93c522b67b57caa4a29bd493bf1869e156d9710a7371d1"
+    },
+    "fixture.tar": {
+      "bytes": 60928,
+      "sha256": "e0aa6af033c31e7334246bd8421677cf71bc9d5279645d74d2cb6e641075e693"
+    },
+    "manual.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-client/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "42bb62b2c37c7fc33e70237e49855807e0e07469ffb91d90011dc69cb6dbc44e"
+    },
+    "normal-client/evidence.json": {
+      "bytes": 4931,
+      "sha256": "cee1699678d0e92e7768a0c33b2d6514ab983f0bc2668f3b7d349418574f6351"
+    },
+    "normal-client/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-client.log": {
+      "bytes": 151,
+      "sha256": "967427449b809a2f1bc62f3606f09d4835ddb4692ed94366302f6d612734378c"
+    },
+    "policy-accessibility.log": {
+      "bytes": 37,
+      "sha256": "bd8124883f8db98681ee509f356c23bb87c831212ccda8f8011fb7ff9bdbc00e"
+    },
+    "policy-list.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source-sha256.json": {
+      "bytes": 1262,
+      "sha256": "806f6a92bd7fb6800d9c9875fc6ea65585822fa760b72446f62bad2c7bed5430"
+    }
+  },
+  "reuse": [
+    "PR416 text/Unicode offsets/input scale/costs within unchanged scope",
+    "PR413 IME/Compose within unchanged input scope"
+  ],
+  "limits": [
+    "ordered client batch does not prove one server dispatch turn",
+    "disabled full Form/install and five other targets not run",
+    "new row mixed-scale/theme/offscreen/large-collection qualification pending",
+    "native sanitizer and physical input/display pending"
+  ],
+  "verification": "native policy tests and scoped clients passed; baseline expected failure retained; final separate review required"
+}

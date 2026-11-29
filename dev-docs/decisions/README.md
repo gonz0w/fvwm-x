@@ -253,3 +253,5 @@ separate; the former public-helper output decision is still deferred.
 - [Script selection owner and requestor checkpoint](SCRIPT-SELECTION-2026-10-31.md) — finite staged #22 scope and shared qualification.
 
 - [Current text index and matching policy](TEXT-INDEX-POLICY-2026-11-29.md): byte/scalar/assistive boundaries and outstanding grapheme/run adoption.
+
+- [Native Form assistive rows and selection](FORM-ASSISTIVE-SELECTION-2026-11-29.md): snapshot-owned row identities, Selection indices and bounded export.

@@ -19,6 +19,11 @@ python3 tools/maintenance/translations.py update --all --template builddir-maint
 python3 tools/maintenance/translations.py build --all --output builddir-maint/catalogs-1
 ```
 
+The checked-in template also retains older lookup keys used by existing
+FVWM configs. Fresh extraction describes the current marked sources.
+Reconcile that output with the checked-in template before updating the
+catalogs so older configs retain their translations.
+
 Review candidate updates before applying them. `--language LL_CC` selects one
 catalog instead of `--all`. Updates disable automatic fuzzy matching. Builds
 omit fuzzy translations, matching Meson; `--use-fuzzy` is available for explicit

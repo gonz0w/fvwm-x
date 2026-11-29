@@ -882,3 +882,21 @@ msgstr " დამალული ფაილების ჩვენება
 #: modules/FvwmScript/Scripts/FvwmScript-FileBrowser:246
 msgid "Selected file:"
 msgstr "არჩეული ფაილი:"
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:28
+#, fuzzy
+msgid "This option enables mini-icons. Supported formats depend on the build."
+msgstr "ეს პარამეტრი მცირე ხატულებს რთავს. მხარდაჭერილი ფორმატები აგების კონფიგურაციაზეა დამოკიდებული."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:31
+#, fuzzy
+msgid "The Go provider converts PNG icons and uses native SVG scaling when available."
+msgstr "Go-ს კომპონენტი PNG ხატულებს გარდაქმნის და, თუ ხელმისაწვდომია, SVG-ის ჩაშენებულ მასშტაბირებას იყენებს."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:44
+#, fuzzy
+msgid "Converted icons are stored here. Existing source icons remain unchanged."
+msgstr "გარდაქმნილი ხატულები აქ ინახება. არსებული საწყისი ხატულები უცვლელი რჩება."

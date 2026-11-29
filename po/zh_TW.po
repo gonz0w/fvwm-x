@@ -822,6 +822,36 @@ msgstr " 顯示隱藏檔案"
 msgid "Selected file:"
 msgstr "選取的檔案："
 
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:28
+#, fuzzy
+msgid "This option enables mini-icons. Supported formats depend on the build."
+msgstr "此選項會啟用小圖示。支援的格式取決於建置設定。"
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:31
+#, fuzzy
+msgid "The Go provider converts PNG icons and uses native SVG scaling when available."
+msgstr "Go 提供程式會轉換 PNG 圖示，並在可用時使用原生 SVG 縮放。"
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:44
+#, fuzzy
+msgid "Converted icons are stored here. Existing source icons remain unchanged."
+msgstr "轉換後的圖示會儲存在此處。現有的來源圖示保持不變。"
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmPager/FvwmPager.c:481
+#, fuzzy, c-format
+msgid "Desk %d"
+msgstr "桌面 %d"
+
+#. Compact pager label. Keep the source fallback until a short label is reviewed.
+#: modules/FvwmPager/x_pager.c:742 modules/FvwmPager/x_pager.c:750
+#, c-format
+msgid "D%d"
+msgstr ""
+
 #~ msgid "Issue fvwm commands"
 #~ msgstr "發送 fvwm 命令"
 

@@ -828,3 +828,15 @@ msgstr ""
 #: modules/FvwmScript/Scripts/FvwmScript-FileBrowser:246
 msgid "Selected file:"
 msgstr ""
+
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:28
+msgid "This option enables mini-icons. Supported formats depend on the build."
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:31
+msgid "The Go provider converts PNG icons and uses native SVG scaling when available."
+msgstr ""
+
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:44
+msgid "Converted icons are stored here. Existing source icons remain unchanged."
+msgstr ""

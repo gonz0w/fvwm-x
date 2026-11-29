@@ -831,6 +831,36 @@ msgstr ""
 msgid "Selected file:"
 msgstr ""
 
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:28
+#, fuzzy
+msgid "This option enables mini-icons. Supported formats depend on the build."
+msgstr "يتيح هذا الخيار عرض الأيقونات المصغرة. تعتمد الصيغ المدعومة على إعدادات البناء."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:31
+#, fuzzy
+msgid "The Go provider converts PNG icons and uses native SVG scaling when available."
+msgstr "يحوّل المزوّد المكتوب بلغة Go أيقونات PNG ويستخدم تحجيم SVG الأصلي عند توفّره."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:44
+#, fuzzy
+msgid "Converted icons are stored here. Existing source icons remain unchanged."
+msgstr "تُحفظ الأيقونات المحوّلة هنا. تبقى الأيقونات المصدرية الحالية دون تغيير."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmPager/FvwmPager.c:481
+#, fuzzy, c-format
+msgid "Desk %d"
+msgstr "سطح المكتب %d"
+
+#. Compact pager label. Keep the source fallback until a short label is reviewed.
+#: modules/FvwmPager/x_pager.c:742 modules/FvwmPager/x_pager.c:750
+#, c-format
+msgid "D%d"
+msgstr ""
+
 #~ msgid "Issue fvwm commands"
 #~ msgstr "أصدر أوامر fvwm"
 

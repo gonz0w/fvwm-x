@@ -13,6 +13,17 @@ The archive and offline asset checks passed with 125 focused controls.
 Close #17 with the recipe and reconcile its Project state after merge.
 [Recipe and controls](verification/VERIFICATION-2026-11-29-R1-LOCAL-RECIPE.md).
 
+PR391 merged as `639e69455`. #17 is closed and Project Status is Done.
+Lead owns the R1 catalog reconciliation on `codex/r1-catalog-inventory`
+for #45 and #80. Reconcile the active marked strings across the template and
+all eleven catalogs, preserve existing configuration lookups, and qualify
+the combined catalog build and install. The batch covers the revised XDG
+help and missing pager entries. All 116 active IDs are now represented in
+every catalog, and the template retains 67 legacy IDs. The 42 drafts are
+fuzzy, and all eleven default compiled catalogs match the baseline.
+Keep both issues open for the remaining surface inventory, translation
+review, layout and input, and release qualification.
+[Catalog evidence](verification/VERIFICATION-2026-11-29-R1-CATALOG-RECONCILIATION.md).
 
 
 ## R1 workspace docking profiles — #222

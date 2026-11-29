@@ -833,6 +833,36 @@ msgstr " Отображать скрытые файлы"
 msgid "Selected file:"
 msgstr "Выбранные файлы:"
 
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:28
+#, fuzzy
+msgid "This option enables mini-icons. Supported formats depend on the build."
+msgstr "Этот параметр включает мини-значки. Поддерживаемые форматы зависят от сборки."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:31
+#, fuzzy
+msgid "The Go provider converts PNG icons and uses native SVG scaling when available."
+msgstr "Компонент на Go преобразует значки PNG и использует встроенное масштабирование SVG, когда оно доступно."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:44
+#, fuzzy
+msgid "Converted icons are stored here. Existing source icons remain unchanged."
+msgstr "Преобразованные значки сохраняются здесь. Исходные значки остаются без изменений."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmPager/FvwmPager.c:481
+#, fuzzy, c-format
+msgid "Desk %d"
+msgstr "Рабочий стол %d"
+
+#. Compact pager label. Keep the source fallback until a short label is reviewed.
+#: modules/FvwmPager/x_pager.c:742 modules/FvwmPager/x_pager.c:750
+#, c-format
+msgid "D%d"
+msgstr ""
+
 #~ msgid "Issue fvwm commands"
 #~ msgstr "Список команд FVWM"
 

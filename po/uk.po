@@ -855,6 +855,24 @@ msgstr "Показати приховані файли"
 msgid "Selected file:"
 msgstr "Обраний файл,"
 
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:28
+#, fuzzy
+msgid "This option enables mini-icons. Supported formats depend on the build."
+msgstr "Цей параметр вмикає мініпіктограми. Підтримувані формати залежать від збірки."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:31
+#, fuzzy
+msgid "The Go provider converts PNG icons and uses native SVG scaling when available."
+msgstr "Компонент на Go перетворює піктограми PNG і використовує вбудоване масштабування SVG, якщо воно доступне."
+
+#. Draft translation. Review before removing fuzzy.
+#: modules/FvwmForm/FvwmForm-XDGOptionsHelp:44
+#, fuzzy
+msgid "Converted icons are stored here. Existing source icons remain unchanged."
+msgstr "Перетворені піктограми зберігаються тут. Наявні вихідні піктограми залишаються без змін."
+
 #~ msgid "Accesories"
 #~ msgstr "Службові"
 

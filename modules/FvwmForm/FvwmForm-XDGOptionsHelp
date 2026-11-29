@@ -30,9 +30,6 @@ DestroyModuleConfig  FvwmForm-XDGOptionsHelp: *
 *FvwmForm-XDGOptionsHelp:   Text    "$[gt.                    ]"
 *FvwmForm-XDGOptionsHelp:   Text    "$[gt.The Go provider converts PNG icons and uses native SVG scaling when available.]"
 *FvwmForm-XDGOptionsHelp:   Line    Left
-*FvwmForm-XDGOptionsHelp:   Text    "$[gt.                    ]"
-*FvwmForm-XDGOptionsHelp:   Text    "$[gt.The disabled-Go Python provider can use optional ImageMagick conversion.]"
-*FvwmForm-XDGOptionsHelp:   Line    Left
 *FvwmForm-XDGOptionsHelp:   Line    " "
 *FvwmForm-XDGOptionsHelp:   Line    Left
 *FvwmForm-XDGOptionsHelp:   Text    "$[gt.Icon size:          ]"

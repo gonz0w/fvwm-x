@@ -37,7 +37,8 @@ class NlsBuildTests(unittest.TestCase):
             "cc = meson.get_compiler('c')\n"
             "host = host_machine.system()\n"
             "conf = configuration_data()\n"
-            "all_found_deps = []\n" + detection + '\n' + catalogs +
+            "all_found_deps = []\n"
+            "core_runtime_deps = []\n" + detection + '\n' + catalogs +
             "configure_file(output: 'config.h', configuration: conf)\n"
             "summary({'NLS': nls_enabled}, bool_yn: true)\n")
         (self.source / 'meson.options').write_text(

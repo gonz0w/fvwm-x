@@ -241,6 +241,25 @@ resource and support-profile qualification. #222 still needs physical
 docking. Reuse the earlier theme captures.
 [Lifetime and refresh receipts](verification/VERIFICATION-2026-11-24-WORKSPACE-LIFETIME.md).
 
+PR388 merged as `6e2baa520214553e1e67ee4220541e5ea0ebdb82`. Lead owns the
+#221/#223 platform and resource checkpoint on
+`codex/r1-workspace-platform-resources`. Reuse the matching controller test
+binaries to run the 11 scratchpad and overview tests per supported profile.
+Combine this with one Linux ARM64 measurement of core, Desktop and Form
+through the existing mixed scene. Enforce per-process ceilings of one CPU
+second and 16 MiB high-water RSS growth over the measured interval.
+These are regression guards for this workload. Reuse theme captures,
+installed platform evidence for the unchanged product and the existing
+live user interaction suite. Retain compact receipts and keep physical
+docking under #222. The retained Linux image supports focused follow-ups.
+All six controller profiles passed all 11 tests, and Ubuntu ARM64
+passed the mixed-output scene and each CPU and RSS guard. The evidence
+map satisfies #221 and #223. Close both on integration. Physical docking
+stays open under #222.
+[Platform and resource evidence](verification/VERIFICATION-2026-11-29-WORKSPACE-PLATFORMS.md).
+
+
+
 
 
 

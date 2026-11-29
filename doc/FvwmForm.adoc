@@ -45,6 +45,14 @@ field. Changing fields, restarting the form or losing focus cancels an
 unfinished sequence. The form uses its ordinary key lookup when an input
 context is unavailable.
 
+An external or automatically selected input method receives keys before the
+form handles its shortcuts. A consumed Return or navigation key acts on the
+input method. The form handles the key when the input method leaves it
+unconsumed. With libX11's explicit `@im=none` or `@im=local` selection, local
+Compose keeps immediate cancellation and action for navigation and shortcuts.
+The compatible root input style leaves preedit presentation to the provider;
+the form does not draw inline preedit text.
+
 A selection consists of several choices.
 
 The selection itself is a logical entity that doesn't have any display

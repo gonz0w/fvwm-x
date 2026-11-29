@@ -1073,7 +1073,9 @@ static void form_add_input(const form_input_args *args, char *literal)
     item->input.next_input = CF.first_input; /* next is first item */
     CF.first_input->input.prev_input = item; /* prev in first is this item */
   }
+  form_input_method_reset();
   CF.cur_input = item;			   /* new current input item */
+  form_input_method_rebind();
   myfprintf((stderr, "Input, %s, [%d], \"%s\"\n", item->header.name,
 	  item->input.width, item->input.init_value));
   AddToLine(item);
@@ -2130,6 +2132,7 @@ static void Restart(void)
       break;
     }
   }
+  form_input_method_rebind();
 }
 
 /* redraw the frame */

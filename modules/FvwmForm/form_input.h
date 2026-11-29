@@ -70,6 +70,12 @@ bool form_parse_data(const char *text, form_data_args *args);
 /* Checked capacity for counted arrays; spare includes the next insertion. */
 bool form_array_capacity(int current, int used, int spare, int initial,
 	size_t element_size, int *capacity);
+/* Borrow the indexed scalar or the last valid scalar when *num is negative.
+ * before, when present, is an exclusive bound within the same byte array.
+ * Stop on malformed UTF-8 or disallowed controls without altering the bytes.
+ * Missing indexed scalars return the stop pointer with length zero; num then
+ * records the final valid index, or -1 when no scalar was admitted. */
+char *find_nth_UTF8_char(char *str, char *before, int *num, int *len);
 bool form_input_width(const char *text, int *width);
 bool form_parse_input(const char *text, form_input_args *args);
 /* One complete quoted presentation field; at most 1024 source bytes. */

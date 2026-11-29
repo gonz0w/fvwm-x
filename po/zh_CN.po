@@ -981,3 +981,147 @@ msgstr ""
 
 #~ msgid "Return - Dismiss"
 #~ msgstr "返回 - 丢弃"
+
+#: default-config/desktop.fvwm:97 default-config/desktop.fvwm:147
+msgid "Applications"
+msgstr ""
+
+#: default-config/desktop.fvwm:102
+msgid "Windows"
+msgstr ""
+
+#: default-config/desktop.fvwm:104
+msgid "Tray"
+msgstr ""
+
+#: default-config/desktop.fvwm:105 default-config/desktop.fvwm:157 default-config/desktop.fvwm:163
+msgid "System"
+msgstr ""
+
+#: default-config/desktop.fvwm:107 default-config/desktop.fvwm:158 default-config/desktop.fvwm:166
+msgid "Session"
+msgstr ""
+
+#: default-config/desktop.fvwm:124
+msgid "Search applications"
+msgstr ""
+
+#: default-config/desktop.fvwm:126
+msgid "Find an application by name"
+msgstr ""
+
+#: default-config/desktop.fvwm:130
+msgid "Search"
+msgstr ""
+
+#: default-config/desktop.fvwm:134
+msgid "Run command"
+msgstr ""
+
+#: default-config/desktop.fvwm:136
+msgid "Run a command with your login environment"
+msgstr ""
+
+#: default-config/desktop.fvwm:140
+msgid "Run"
+msgstr ""
+
+#: default-config/desktop.fvwm:148
+msgid "Action palette..."
+msgstr ""
+
+#: default-config/desktop.fvwm:149
+msgid "Window overview..."
+msgstr ""
+
+#: default-config/desktop.fvwm:150
+msgid "Scratchpads..."
+msgstr ""
+
+#: default-config/desktop.fvwm:151
+msgid "Terminal"
+msgstr ""
+
+#: default-config/desktop.fvwm:152
+msgid "Search applications..."
+msgstr ""
+
+#: default-config/desktop.fvwm:153
+msgid "Run command..."
+msgstr ""
+
+#: default-config/desktop.fvwm:154
+msgid "Files"
+msgstr ""
+
+#: default-config/desktop.fvwm:155
+msgid "Workspaces"
+msgstr ""
+
+#: default-config/desktop.fvwm:156 default-config/desktop.fvwm:160
+msgid "Appearance"
+msgstr ""
+
+#: default-config/desktop.fvwm:161
+msgid "Loading desktop settings..."
+msgstr ""
+
+#: default-config/desktop.fvwm:164
+msgid "Loading system services..."
+msgstr ""
+
+#: default-config/desktop.fvwm:167
+msgid "Lock"
+msgstr ""
+
+#: default-config/desktop.fvwm:168
+msgid "Log out..."
+msgstr ""
+
+#: default-config/desktop.fvwm:169
+msgid "Restart FVWM"
+msgstr ""
+
+#: default-config/desktop.fvwm:170
+msgid "Power off..."
+msgstr ""
+
+#: default-config/desktop.fvwm:171
+msgid "Reboot..."
+msgstr ""
+
+#: default-config/desktop.fvwm:173
+msgid "Window"
+msgstr ""
+
+#: default-config/desktop.fvwm:176
+msgid "Minimize / restore"
+msgstr ""
+
+#: default-config/desktop.fvwm:177
+msgid "Maximize / restore"
+msgstr ""
+
+#: default-config/desktop.fvwm:178
+msgid "Shade / unshade"
+msgstr ""
+
+#: default-config/desktop.fvwm:179
+msgid "On every workspace"
+msgstr ""
+
+#: default-config/desktop.fvwm:180
+msgid "Workspace 1"
+msgstr ""
+
+#: default-config/desktop.fvwm:181
+msgid "Workspace 2"
+msgstr ""
+
+#: default-config/desktop.fvwm:182
+msgid "Workspace 3"
+msgstr ""
+
+#: default-config/desktop.fvwm:183
+msgid "Workspace 4"
+msgstr ""

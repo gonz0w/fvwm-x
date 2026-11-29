@@ -1,7 +1,7 @@
 # R1 catalog reconciliation for #45 and #80
 
 The eleven shipped catalogs now contain every message ID emitted by the
-current `po/POTFILES.in` extraction. The template contains 116 actively
+current `po/POTFILES` extraction. The template contains 116 actively
 extracted IDs and 67 historical IDs retained for existing configurations
 that use `$[gt.*]`. This comparison covers the marked inputs in POTFILES.
 

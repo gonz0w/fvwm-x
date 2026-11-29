@@ -7003,6 +7003,24 @@ specified is used.
 	applies to at most 64 eligible windows. Up to eight monitor, workspace
 	and page combinations retain restoration state until topology changes
 	or FVWM restarts.
+	Transient, sticky, fullscreen and move-restricted windows are excluded.
+
+Bind *WorkspaceLayout* to an ordinary key or menu function. The selected
+desk and page are resolved when the function runs. For interactive moves
+that snap on desk 0, use the existing window styles and conditional
+commands. Select the policy with F8 on the target window, then press F7
+to start the move. Move the pointer and press Enter to finish. This example snaps to screen edges within 16 pixels and uses a
+32-pixel vertical grid. Moves on other desks use a one-pixel grid.
+
+....
+Key F6 A N WorkspaceLayout columns
+Key F7 W N Move
+Key F8 W N DeskSnapStyle
+AddToFunc DeskSnapStyle
++ I ThisWindow (Desk 0) WindowStyle SnapAttraction 16 None ScreenWindows, SnapGrid 1 32
++ I TestRc (NoMatch) WindowStyle SnapAttraction 0, SnapGrid 1 1
++ I UpdateStyles
+....
 
 *WorkspaceDock* _Capture NAME CONNECTOR_ | _Restore NAME_::
 	Capture eligible windows from the pointer monitor's current workspace

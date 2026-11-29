@@ -258,6 +258,27 @@ map satisfies #221 and #223. Close both on integration. Physical docking
 stays open under #222.
 [Platform and resource evidence](verification/VERIFICATION-2026-11-29-WORKSPACE-PLATFORMS.md).
 
+Lead owns the #220 layout and snapping checkpoint on
+`codex/r1-layout-snapping`. Reuse the guarded layout policies, mixed-scale
+ownership checks and unchanged installed platform product. Test the
+documented desk-specific snap function through pointer input and layout
+through a key binding. Observe work-area and size-hint geometry, verify
+transient/sticky exclusions and retain the existing floating restoration
+checks. Record input duration, core CPU and peak RSS growth. Run the
+layout-only slice in Slate dark, Dune light and enlarged Classic using
+the same retained Linux ARM64 build, with finished captures. Deliver
+one focused batch and one diagnosed correction if needed. Physical
+docking stays under #222.
+The layout policy and five live cases passed on each selected theme.
+Keyboard layout, desk-specific pointer snapping, transient/sticky/fullscreen
+exclusions, survivor restoration and committed-topology invalidation are
+observed. The failed pointer and scale-only fixture attempts remain recorded.
+The closure combines these results with the unchanged installed support
+profiles and earlier mixed-scale results.
+[Layout receipts and capture hashes](verification/VERIFICATION-2026-11-29-LAYOUT-SNAPPING.md).
+
+
+
 
 
 

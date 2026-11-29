@@ -19,6 +19,8 @@ install_data(
 fvwmform_sources = [
     'FvwmForm.c',
     'form_input.c',
+    'form_accessibility.c',
+    'form_accessibility_ui.c',
     'file_transfer_form.c',
     'form_list.c',
     'form_scale.c',
@@ -28,13 +30,21 @@ fvwmform_sources = [
     'ParseCommand.c',
 ]
 
+form_accessibility_deps = []
+form_accessibility_args = []
+if session_dbus.found()
+    form_accessibility_deps = [session_dbus, dependency('threads')]
+    form_accessibility_args = ['-DFORM_ACCESSIBILITY_DBUS=1']
+endif
+
 fvwm_form = executable(
     'FvwmForm',
     fvwmform_sources,
-    dependencies: all_compile_deps + localized_text_runtime_deps + [
+    dependencies: all_compile_deps + localized_text_runtime_deps + form_accessibility_deps + [
         summary_depvals['libevent'],
     ],
     include_directories: includedirs,
+    c_args: form_accessibility_args,
     install_dir: fvwm_moduledir,
     install: true,
     link_with: libfvwm3,
@@ -46,10 +56,11 @@ if graphics_eval_enabled
             'FvwmForm-' + backend + '-eval',
             fvwmform_sources + ['form_graphics_eval.c'],
             dependencies: all_compile_deps + localized_text_runtime_deps +
+                form_accessibility_deps +
                 [summary_depvals['libevent']] +
                 (backend == 'cairo' ? [graphics_eval_cairo] : []),
             include_directories: includedirs,
-            c_args: ['-DFVWM_GRAPHICS_EVAL=1'],
+            c_args: ['-DFVWM_GRAPHICS_EVAL=1'] + form_accessibility_args,
             install: false,
             link_with: [libfvwm3, graphics_eval_libraries[backend]],
         )

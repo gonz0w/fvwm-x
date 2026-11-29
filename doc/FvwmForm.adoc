@@ -61,6 +61,34 @@ form.
 
 The action buttons can be activated thru keyboard or mouse.
 
+== OPTIONAL ACCESSIBILITY
+
+Build with `-Dsession-dbus=enabled` to include the optional native AT-SPI
+adapter. It uses the session address in `DBUS_SESSION_BUS_ADDRESS` and
+exports controls when an existing accessibility launcher reports that
+accessibility is enabled. Start the assistive service before opening the
+form. The form does not start a missing launcher or reconnect after losing
+it; close and reopen the form after enabling or restoring the service.
+Ordinary keyboard and mouse input remain available without the service.
+
+Labels, input fields, buttons, choices and collection containers expose
+names, roles, supported states and screen-pixel bounds. Place explanatory
+text immediately before an input to supply its accessible name; otherwise
+its configured input name is used. Buttons and choices use their displayed
+labels. Assistive activation uses the same configured commands as ordinary
+activation. Hidden or withdrawn controls refuse actions.
+
+The adapter exports at most 256 objects with names up to 1024 UTF-8 bytes.
+Input values up to 4096 valid UTF-8 bytes expose text and character-based
+caret movement. Larger or invalid values keep their ordinary form behavior
+but omit the Text interface. Give interactive controls nonempty valid UTF-8
+names. Invalid tree metadata disables export for that form.
+
+Dynamic collection rows and selection, text replacement, word/sentence
+navigation and character geometry are not exported in this profile. The
+optional bulk Cache interface is unavailable; clients can query Accessible
+objects directly. Other FVWM modules have separate accessibility support.
+
 == INITIALIZATION
 
 FvwmForm invoked without an alias uses configuration commands starting

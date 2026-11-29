@@ -61,6 +61,7 @@
 #include "libs/ui_layout.h"
 #include "form_input.h"			/* common FvwmForm stuff */
 #include <limits.h>
+#include "form_accessibility_ui.h"
 
 /* globals that are exported, keep in sync with externs in FvwmForm.h */
 Form cur_form;			 /* current form */
@@ -2908,6 +2909,7 @@ void DoCommand (Item *cmd)
   /* pre-command */
   if (cmd->button.key == IB_QUIT)
   {
+	form_accessibility_ui_hide();
     if (!XWithdrawWindow(dpy, CF.frame, screen))
     {
       /* hm, what can we do now? just ignore this situation. */
@@ -3464,6 +3466,7 @@ static void am_Map(char *cp)
 }
 static void am_UnMap(char *cp)
 {
+  form_accessibility_ui_hide();
   form_input_method_reset();
   form_eval_cancel(False);
   form_button_cancel(False);
@@ -3480,7 +3483,7 @@ static void am_Stop(char *cp)
 /* main event loop */
 static void MainLoop(void)
 {
-  struct pollfd ready[3];
+  struct pollfd ready[4];
 
   while ( !isTerminated ) {
     form_transfer_generation();
@@ -3500,17 +3503,24 @@ static void MainLoop(void)
       break;
     }
     form_eval_service();
+    form_accessibility_ui_service();
     int timeout_ms = form_readiness_timeout(FPending(dpy) != 0,
       (pev != NULL && event_pending(pev, EV_TIMEOUT, NULL)) ||
       form_transfer_waiting());
     int graphics_wait = form_eval_timeout();
     if (graphics_wait >= 0 && (timeout_ms < 0 || graphics_wait < timeout_ms))
       timeout_ms = graphics_wait;
+    int accessibility_wait = form_accessibility_ui_timeout();
+    if (accessibility_wait >= 0 &&
+        (timeout_ms < 0 || accessibility_wait < timeout_ms))
+      timeout_ms = accessibility_wait;
     ready[0] = (struct pollfd){ Channel[1], POLLIN, 0 };
     ready[1] = (struct pollfd){ fd_x, POLLIN, 0 };
     ready[2] = (struct pollfd){ form_transfer_fd(),
       form_transfer_poll_events(), 0 };
-    int result = fvwmPoll(ready, 3, timeout_ms);
+    ready[3] = (struct pollfd){ form_accessibility_ui_fd(),
+      form_accessibility_ui_events(), 0 };
+    int result = fvwmPoll(ready, 4, timeout_ms);
     if (result < 0)
     {
       if (errno == EINTR)
@@ -3718,6 +3728,7 @@ int main (int argc, char **argv)
     return 1;
   }
   OpenWindows();			/* create initial window */
+  form_accessibility_ui_initialize(module->name);
   form_scale_retry();
   SendFinishedStartupNotification(Channel);/* tell fvwm we're running */
   for (Item *p = root_item_ptr; p != NULL; p = p->header.next)
@@ -3730,6 +3741,7 @@ int main (int argc, char **argv)
   }
   form_transfer_start(form_timer_base);
   MainLoop();				/* start */
+  form_accessibility_ui_finish();
 
   return 0;				/* */
 }
@@ -3748,6 +3760,8 @@ static int
 ErrorHandler(Display *dpy, XErrorEvent *event)
 {
   if (form_transfer_xerror(event))
+    return 0;
+  if (form_accessibility_ui_xerror(event))
     return 0;
   /* some errors are OK=ish */
   if (event->error_code == BadPixmap)

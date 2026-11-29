@@ -1,0 +1,109 @@
+# Finite TEXT-01 comparison prototypes
+
+These standalone programs compare the #54 alternatives without changing the
+production build, dependencies or installed programs. The lead owns Linux/BSD
+execution, cost inventories, the adoption decision and integration. A successful
+prototype is not acceptance of the shipped text engine or a support profile.
+
+From the source root, in an already authorized environment with the candidate
+development packages and compiler, build separate executables:
+
+```sh
+python3 tests/text_eval/build.py --backend all --out /tmp/text-eval
+python3 tests/text_eval/check.py /tmp/text-eval/scalar /tmp/text-eval/utf8proc
+/tmp/text-eval/pangoxft --backend pangoxft --iterations 1000 \
+    --font 'DejaVu Sans' --size 12 --width 160 \
+    --workload tests/text_eval/workload.tsv
+```
+
+`all` stops on the first unavailable dependency. Select one backend to isolate
+it: `scalar`, `utf8proc`, `libgrapheme`, `xft-scalar`, `harfbuzz`, `pangoxft`,
+`pangocairo`, or `xtext`. Xft and PangoXft require an existing authorized X
+display through `DISPLAY`; this tool never starts a server. `CC` and `GO` select
+existing compilers. No package installation or network download is performed.
+Use `PKG_CONFIG_PATH` for the lead's pinned libgrapheme prefix. `xtext` builds
+against the existing FvwmPrompt vendor tree, without adding a Go module.
+Build commands, including library flags and pkg-config version, are JSON lines.
+`utf8proc` separately reports its runtime library and Unicode data versions.
+
+Each invocation prints one JSON object per case followed by a summary. Exit 0
+means available boundary/normalization assertions passed; 1 means an assertion
+or backend operation failed, 2 means invalid input/options, and 77 means backend
+initialization was unavailable. Missing glyphs are reported observations, not
+silently replaced successes. `check.py` verifies output, known boundary/edit
+positions, metric presence and invalid-option rejection. It does not judge
+glyph appearance or mixed-direction visual correctness.
+
+## Frozen input and expected behavior
+
+`workload.tsv` v1 has 18 cases shared by every backend: ASCII, combining marks,
+emoji ZWJ/family/flags/modifiers, Arabic, an Indic vowel sign, Hangul jamo,
+mixed Hebrew/Latin/digits, three edit states, CRLF, sharp-s case folding,
+fullwidth text, a 256-byte combining label and malformed UTF-8. It stores exact
+hex bytes, a repeat bound, expected scalar/grapheme counts, validity and every
+expected grapheme boundary in bytes. These cases avoid relying on the newer
+Indic-conjunct rule; they are a finite reference, not Unicode conformance data.
+No bytes are normalized in place. Input is bounded to 32 cases and 8192 bytes
+per case. NUL and empty cases are excluded from this label workload.
+
+`edit_backspace_byte` is the start of the final scalar or grapheme, showing the
+bytes a final backspace would preserve. The three edit states are independently
+measured strings; this harness does not implement a widget or simulate XIM.
+Malformed bytes advance individually only in the actual project scalar decoder
+and Go decoder; candidate segmentation/layout operations are skipped and
+reported as `null`. This deliberately avoids inventing a shared replacement
+policy. The original four malformed bytes remain unchanged.
+
+| Backend | Operations actually exercised | Remaining caller work / limits |
+| --- | --- | --- |
+| scalar | Actual `libs/font_text.h` decoder, scalar carets/final deletion | No grapheme database, normalization, case folding or layout |
+| utf8proc | UTF-8 decoding, stateful grapheme breaks, NFC, NFC with case folding | No shaping/layout; exact normalization expectations for combining and sharp-s cases only |
+| libgrapheme | UTF-8 character, word and line break iteration | No normalization/case folding or shaping/layout; word/line counts are segments, not linguistic word counts |
+| xtext | Go decoder, existing vendored x/text v0.9.0 width lookup/folding | Width folding is not case folding, NFC, grapheme boundaries or pixel width; Unicode version is reported from compiled width tables |
+| xft-scalar | FriBidi `log2vis`, per-scalar Xft extents, per-scalar Fontconfig fallback | A scalar model, not the complete current Flocale path: excludes combining preprocessing, private FBidi `shape_n_join`, production font cache, run rendering, wrapping and hit testing |
+| harfbuzz | Fontconfig primary font, FreeType, one guessed-script/direction HarfBuzz run | No bidi/script itemization, font fallback, wrap/ellipsis/hit testing or rendering; mixed runs intentionally expose this gap |
+| pangoxft / pangocairo | Pango layout through separate Xft/Cairo font maps, cursor attrs, glyphs, unknown glyphs, used font files, word/character wrapping, one-line end ellipsis and midpoint hit query | Layout only, no drawing, screenshots, text/icon composition, editable control, fallback-loss or XIM lifecycle qualification |
+
+Pango's reported graphemes are cursor intervals. Byte boundary vectors are
+asserted against this finite input; this does not establish complete equivalence
+between cursor positions and every Unicode grapheme rule. Pango hit results
+keep its byte index and separate trailing-character count; `null` means the
+midpoint was not inside a layout. Width is the unwrapped logical advance.
+Xft `glyphs` counts scalar drawing requests, which need not equal shaped glyph
+count. `fallbacks` counts scalar fallback selections in the Xft model; it is
+zero for the primary-only HB prototype and unavailable for Pango. Font files
+list the actual selected paths, separated by semicolons, with visible truncation.
+Pango may load different fonts per run; requesting the same family does not
+guarantee that family is installed. The default is absolute 12 pixels; callers
+can repeat at 24 pixels to model enlarged text, without claiming real scale
+generation or monitor qualification.
+
+## Measurement boundary
+
+Repeat each executable in separate processes at least five times with fixed
+fonts, workload bytes, size, width, iteration count and environment; alternate
+execution order. Preserve the complete JSON lines and report median/range or
+dispersion. There is no implicit warmup: the first layout/font loads are part of
+`run_wall_s` and `run_cpu_s`. `setup_wall_s` starts at entry to `main` and covers
+workload parsing and backend initialization; process loader/startup cost before
+`main` requires external timing. Run timers exclude JSON output and teardown.
+Pango performs natural layout, wrap, ellipsis and hit work; HB performs one run
+shape; Unicode candidates have different supported operations. These times
+cannot alone rank equivalent end-to-end widgets. Go also includes allocation of
+its output records inside the timed region; C reuses fixed result records.
+
+`peak_rss_bytes` is whole-process `getrusage` peak RSS (Darwin bytes, Linux/BSD
+KiB converted to bytes), not allocation count or incremental library memory.
+Linux `loaded_objects` records mapped files from `/proc/self/maps` after the
+workload; elsewhere it is unavailable. Keep external loader/package tools for
+direct/transitive/static/build/runtime/install closure, licenses and complete
+versus incremental installed bytes. A mapped library list is not that inventory.
+Idle wakeups, process cold startup, allocations and real UI input latency are
+unmeasured here; these finite programs exit and have no idle event loop.
+
+Retain commands, input/source hashes, compiler/library/font identities, backend
+outputs and distinct failures under the lead's batch `text-eval` output directory
+through review/integration. Host smoke artifacts are bounded to 1 MiB. Do not
+store binaries, logs, downloaded libraries or generated config in this source
+directory. No six-target, native-Linux sanitizer, physical display, toolkit/IME,
+assistive-client or theme result follows from compiling these prototypes.

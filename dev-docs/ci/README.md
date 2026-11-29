@@ -5,6 +5,9 @@ GitHub Actions is disabled; inherited workflows are archived. YAML candidates
 remain inactive historical design inputs, not a queue for workflow adoption.
 The shell/Python recipes and verified QEMU runner remain local developer tools.
 Publication, release tags and credentials retain separate ownership.
+Use the [R1 candidate verification recipe](R1-LOCAL-VERIFICATION.md) to freeze
+inputs, select the existing profiles and assemble review evidence.
+
 
 [Action pins](ACTION-PINS-2026-10-12.json) record resolved commit identities and
 SHA256 hashes of reviewed action entry points, package metadata and BSD release

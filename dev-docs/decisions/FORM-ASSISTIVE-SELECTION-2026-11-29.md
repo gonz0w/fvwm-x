@@ -34,3 +34,7 @@ Actual-client/native-state observations, source identities and support limits
 belong in the owning verification report. Full keyboard/control inventory,
 other modules, theme/support and physical acceptance remain under their owners.
 #54 retains its Unicode/shaping adoption boundary; #43/#80 remain parked.
+
+The [viewport/scale/capacity and disabled-profile checkpoint](../verification/VERIFICATION-2026-11-29-FORM-ASSISTIVE-BOUNDARIES.md)
+adds actual-client evidence for these bounded contracts; broader #57 acceptance
+and collections exceeding the existing export bound remain open.

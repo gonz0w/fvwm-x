@@ -1,0 +1,1800 @@
+{
+  "schema": 1,
+  "owner": 57,
+  "base": "30074d89cbd8586c495f34a94db870feafa3618b",
+  "artifact_root": "builddir/codex-2026-11-29/r1-ime-isolation/row-boundaries/guest",
+  "production": "unchanged from PR417",
+  "product_sources_sha256": {
+    "modules/FvwmForm/FvwmForm.c": "d2ae5cc150d45c56d5754a221b9de679df468f1999e0e0aadf462093cc952c25",
+    "modules/FvwmForm/ParseCommand.c": "65a97344b00b0875c9bfba2dfebc947475b8addfa65b668aa00f68e958690d8a",
+    "modules/FvwmForm/ReadXServer.c": "503a83cf48557686fc2d01732afaac6e4675379272319af76d9445b55528d919",
+    "modules/FvwmForm/file_transfer_form.c": "2e03a335ae08fba22c24cb6335da666326e70e9114cddaf174db0c43126980ce",
+    "modules/FvwmForm/form_accessibility.c": "03b43503e67f2f36cbebab8878f5ef4129fc7c8c89d4b0b3a596f196416f6dc7",
+    "modules/FvwmForm/form_accessibility_ui.c": "cfe4bfd08f38be45680f0031ad7c5dfd769c8e5056ba9e82c2090122a948d0bf",
+    "modules/FvwmForm/form_graphics_eval.c": "3b5d9009734aaa758cd624dd104125585f99e62cf84a8e38196edef38422aff3",
+    "modules/FvwmForm/form_input.c": "a8f0f66dcfa33ca20c09ab42ef4264c0805762be9a3d17c64f9ff150100fdf7f",
+    "modules/FvwmForm/form_list.c": "893a3633af40841f0f49a36ab45b10663f0e90b059bbacf2f2812d919015b9fe",
+    "modules/FvwmForm/form_scale.c": "b6a210b8d5b7b22fc381b769d0adf898975c3a1e70c407c19e3ea4e1d7108da6",
+    "modules/FvwmForm/form_scale_policy.c": "96f0ed6ba7a4e94b717d5185a9ae5c0b42aaf725924fb8eda1dfac4979142b72",
+    "modules/FvwmForm/list_widget.c": "99f3beff7bbb8330ae19713cab8ffb34b7cc3e29728b72f106da5790483ca8f3",
+    "modules/FvwmForm/FvwmForm.h": "abe79b2aeb94fa5ae6c2aaf0359115a83ae34954df50f24a38d729444778027e",
+    "modules/FvwmForm/file_transfer_form.h": "db8bda9a3c360fd228b5d522f9968b183945886539a5caa2a90bfe3e4d7c9a3f",
+    "modules/FvwmForm/form_accessibility.h": "ab5ef5c3965d966e126638955da77a23e97844ae619f3a98a1778ec8578cd655",
+    "modules/FvwmForm/form_accessibility_ui.h": "0df8a4a32eb47cac649e011f54a0e3fe6bc320096dd82e14f5e9168a796c58da",
+    "modules/FvwmForm/form_graphics_eval.h": "50472a398ff56496965b016a2b432d4318d395d6f891a1102ed27c0f50e587c8",
+    "modules/FvwmForm/form_input.h": "e2def2503c7c5b78809aa70ea5a06a2886cbaec914e3f9483620f3ed258d4716",
+    "modules/FvwmForm/form_list.h": "956baeec4c846df0f87a19422bddda9f84e4756b5ae91ef6fc4aa58a0de2986f",
+    "modules/FvwmForm/form_scale.h": "b89c041fedf8c975753e07069b60cf4c2448a10d83cde45554d532f4124d7620",
+    "modules/FvwmForm/form_workarea.h": "67971c7d98458659a77a470360177fbf2f2ec47fa66ee3a8403dc070c2a4d7c1"
+  },
+  "retained_uncompiled_sources": {
+    "modules/FvwmForm/form_preedit.c": "ce99c9558d7a26fc03f8741af23c57fcbf22c9ea107ec6d2a96c091d5d9c22ef",
+    "modules/FvwmForm/form_preedit.h": "95667d0502dd2b930c560be9b3b09029369820746ff6543b78856a0ca0367dcc"
+  },
+  "target_metadata": {
+    "docking-product": {
+      "metadata_sha256": "851d94db3c335511ca4f59f04dd996d3cd45a96dd307eb0b22f0b10ac6bd8972",
+      "sources": [
+        "/tmp/docking-source/modules/FvwmForm/FvwmForm.c",
+        "/tmp/docking-source/modules/FvwmForm/form_input.c",
+        "/tmp/docking-source/modules/FvwmForm/form_accessibility.c",
+        "/tmp/docking-source/modules/FvwmForm/form_accessibility_ui.c",
+        "/tmp/docking-source/modules/FvwmForm/file_transfer_form.c",
+        "/tmp/docking-source/modules/FvwmForm/form_list.c",
+        "/tmp/docking-source/modules/FvwmForm/form_scale.c",
+        "/tmp/docking-source/modules/FvwmForm/form_scale_policy.c",
+        "/tmp/docking-source/modules/FvwmForm/list_widget.c",
+        "/tmp/docking-source/modules/FvwmForm/ReadXServer.c",
+        "/tmp/docking-source/modules/FvwmForm/ParseCommand.c"
+      ]
+    },
+    "assistive-disabled": {
+      "metadata_sha256": "e6aec400acdd001df84ab7350a5728b788bae1b3f4268e07acff9839eeb4bdb8",
+      "sources": [
+        "/tmp/docking-source/modules/FvwmForm/FvwmForm.c",
+        "/tmp/docking-source/modules/FvwmForm/form_input.c",
+        "/tmp/docking-source/modules/FvwmForm/form_accessibility.c",
+        "/tmp/docking-source/modules/FvwmForm/form_accessibility_ui.c",
+        "/tmp/docking-source/modules/FvwmForm/file_transfer_form.c",
+        "/tmp/docking-source/modules/FvwmForm/form_list.c",
+        "/tmp/docking-source/modules/FvwmForm/form_scale.c",
+        "/tmp/docking-source/modules/FvwmForm/form_scale_policy.c",
+        "/tmp/docking-source/modules/FvwmForm/list_widget.c",
+        "/tmp/docking-source/modules/FvwmForm/ReadXServer.c",
+        "/tmp/docking-source/modules/FvwmForm/ParseCommand.c"
+      ]
+    }
+  },
+  "results": {
+    "slate": {
+      "status": "passed",
+      "fixture_sha256": "714d0240326d1f3d20c3bbdec40c231f2a077c4cb76fc408ea0ba734da861c6c",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "offscreen row states and zero bounds",
+        "row focus reveals without selecting",
+        "two-column visible cells inside actual native list pixels",
+        "100/200/100 module scale acknowledged",
+        "same generation row IDs/selection/focus preserved"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "visual_status": "reviewed 100/200 captures"
+    },
+    "dune": {
+      "status": "passed",
+      "fixture_sha256": "714d0240326d1f3d20c3bbdec40c231f2a077c4cb76fc408ea0ba734da861c6c",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "offscreen row states and zero bounds",
+        "row focus reveals without selecting",
+        "two-column visible cells inside actual native list pixels",
+        "100/200/100 module scale acknowledged",
+        "same generation row IDs/selection/focus preserved"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "visual_status": "reviewed 100/200 captures"
+    },
+    "classic": {
+      "status": "passed",
+      "fixture_sha256": "714d0240326d1f3d20c3bbdec40c231f2a077c4cb76fc408ea0ba734da861c6c",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "offscreen row states and zero bounds",
+        "row focus reveals without selecting",
+        "two-column visible cells inside actual native list pixels",
+        "100/200/100 module scale acknowledged",
+        "same generation row IDs/selection/focus preserved"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "visual_status": "initial 200% capture clipped; use classic-wide for final qualification"
+    },
+    "classic-wide": {
+      "status": "passed",
+      "fixture_sha256": "8b2034cf2c9fced0bd04137ecfc6bbda114b932cbf16cc86f9a4c5bae4c5ef76",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "offscreen row states and zero bounds",
+        "row focus reveals without selecting",
+        "two-column visible cells inside actual native list pixels",
+        "100/200/100 module scale acknowledged",
+        "same generation row IDs/selection/focus preserved"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "visual_status": "reviewed 100/200 captures"
+    },
+    "exact-limit": {
+      "status": "passed",
+      "fixture_sha256": "714d0240326d1f3d20c3bbdec40c231f2a077c4cb76fc408ea0ba734da861c6c",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "exact 256-object tree complete",
+        "all 250 list children present including final UTF-8 label",
+        "selection remains usable at exact cap"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "visual_status": "not applicable"
+    },
+    "over-limit": {
+      "status": "passed",
+      "fixture_sha256": "714d0240326d1f3d20c3bbdec40c231f2a077c4cb76fc408ea0ba734da861c6c",
+      "module_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "checks": [
+        "enabled assistive service",
+        "257-object export refused: no Form application or partial export over 3s",
+        "native keyboard command remains usable"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "visual_status": "not applicable"
+    },
+    "disabled-client": {
+      "status": "passed",
+      "fixture_sha256": "714d0240326d1f3d20c3bbdec40c231f2a077c4cb76fc408ea0ba734da861c6c",
+      "module_sha256": "5cccfa8b8fc84f40c909ae74a45d2f684dea505fc453562a67a6df857b01fe08",
+      "checks": [
+        "enabled assistive service",
+        "adapter-disabled: no Form application or partial export over 3s",
+        "native keyboard command remains usable"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "visual_status": "not applicable"
+    }
+  },
+  "scale_observations": {
+    "slate": {
+      "row_paths": [
+        "/org/a11y/atspi/accessible/n6",
+        "/org/a11y/atspi/accessible/n7",
+        "/org/a11y/atspi/accessible/n8",
+        "/org/a11y/atspi/accessible/n9",
+        "/org/a11y/atspi/accessible/n10",
+        "/org/a11y/atspi/accessible/n11"
+      ],
+      "scale_status": [
+        "Echo FVWM_FORM_UI_SCALE rowscale4 1 ready 4 4 0000000000000001 0000000000000001 235 235 1 259 170 259 170",
+        "Echo FVWM_FORM_UI_SCALE rowscale6 1 ready 8 8 0000000000000002 0000000000000002 235 235 1 520 340 520 340",
+        "Echo FVWM_FORM_UI_SCALE rowscale8 1 ready 4 4 0000000000000003 0000000000000003 235 235 1 259 170 259 170"
+      ],
+      "samples": [
+        {
+          "label": "initial",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ]
+          ],
+          "visible_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "focused_indices": [],
+          "native": {
+            "label": "initial",
+            "raw": "Echo FVWM_FORM_LIST rowbound1 1 0 0 xAAAAAQAAAA",
+            "hex": "00000001000000",
+            "focus": 0,
+            "selected": []
+          }
+        },
+        {
+          "label": "offscreen focus reveals",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "offscreen focus reveals",
+            "raw": "Echo FVWM_FORM_LIST rowbound2 1 0 0 xAAAAAQAFAA",
+            "hex": "00000001000500",
+            "focus": 5,
+            "selected": []
+          }
+        },
+        {
+          "label": "revealed selection",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "revealed selection",
+            "raw": "Echo FVWM_FORM_LIST rowbound3 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          }
+        },
+        {
+          "label": "scale-1-4",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-1-4",
+            "raw": "Echo FVWM_FORM_LIST rowbound5 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "fixture_frame_size": [
+            692,
+            242
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/slate/rows-scale-1-4/FVWM-X-20261129-235001-bP4G2O.png"
+        },
+        {
+          "label": "scale-2-8",
+          "container": [
+            40,
+            120,
+            1344,
+            300
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              46,
+              126,
+              650,
+              144
+            ],
+            [
+              696,
+              126,
+              650,
+              144
+            ],
+            [
+              46,
+              270,
+              650,
+              144
+            ],
+            [
+              696,
+              270,
+              650,
+              144
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-2-8",
+            "raw": "Echo FVWM_FORM_LIST rowbound7 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            40,
+            120,
+            1344,
+            300
+          ],
+          "fixture_frame_size": [
+            1384,
+            484
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/slate/rows-scale-2-8/FVWM-X-20261129-235001-rLWCVm.png"
+        },
+        {
+          "label": "scale-3-4",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-3-4",
+            "raw": "Echo FVWM_FORM_LIST rowbound9 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "fixture_frame_size": [
+            692,
+            242
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/slate/rows-scale-3-4/FVWM-X-20261129-235001-Eewqog.png"
+        }
+      ]
+    },
+    "dune": {
+      "row_paths": [
+        "/org/a11y/atspi/accessible/n6",
+        "/org/a11y/atspi/accessible/n7",
+        "/org/a11y/atspi/accessible/n8",
+        "/org/a11y/atspi/accessible/n9",
+        "/org/a11y/atspi/accessible/n10",
+        "/org/a11y/atspi/accessible/n11"
+      ],
+      "scale_status": [
+        "Echo FVWM_FORM_UI_SCALE rowscale4 1 ready 4 4 0000000000000001 0000000000000001 235 235 1 261 170 261 170",
+        "Echo FVWM_FORM_UI_SCALE rowscale6 1 ready 8 8 0000000000000002 0000000000000002 235 235 1 522 340 522 340",
+        "Echo FVWM_FORM_UI_SCALE rowscale8 1 ready 4 4 0000000000000003 0000000000000003 235 235 1 261 170 261 170"
+      ],
+      "samples": [
+        {
+          "label": "initial",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ]
+          ],
+          "visible_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "focused_indices": [],
+          "native": {
+            "label": "initial",
+            "raw": "Echo FVWM_FORM_LIST rowbound1 1 0 0 xAAAAAQAAAA",
+            "hex": "00000001000000",
+            "focus": 0,
+            "selected": []
+          }
+        },
+        {
+          "label": "offscreen focus reveals",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "offscreen focus reveals",
+            "raw": "Echo FVWM_FORM_LIST rowbound2 1 0 0 xAAAAAQAFAA",
+            "hex": "00000001000500",
+            "focus": 5,
+            "selected": []
+          }
+        },
+        {
+          "label": "revealed selection",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "revealed selection",
+            "raw": "Echo FVWM_FORM_LIST rowbound3 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          }
+        },
+        {
+          "label": "scale-1-4",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-1-4",
+            "raw": "Echo FVWM_FORM_LIST rowbound5 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "fixture_frame_size": [
+            692,
+            242
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/dune/rows-scale-1-4/FVWM-X-20261129-235045-0P5HqG.png"
+        },
+        {
+          "label": "scale-2-8",
+          "container": [
+            40,
+            120,
+            1344,
+            300
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              46,
+              126,
+              650,
+              144
+            ],
+            [
+              696,
+              126,
+              650,
+              144
+            ],
+            [
+              46,
+              270,
+              650,
+              144
+            ],
+            [
+              696,
+              270,
+              650,
+              144
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-2-8",
+            "raw": "Echo FVWM_FORM_LIST rowbound7 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            40,
+            120,
+            1344,
+            300
+          ],
+          "fixture_frame_size": [
+            1384,
+            484
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/dune/rows-scale-2-8/FVWM-X-20261129-235045-xxt8eB.png"
+        },
+        {
+          "label": "scale-3-4",
+          "container": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              73,
+              325,
+              72
+            ],
+            [
+              358,
+              73,
+              325,
+              72
+            ],
+            [
+              33,
+              145,
+              325,
+              72
+            ],
+            [
+              358,
+              145,
+              325,
+              72
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-3-4",
+            "raw": "Echo FVWM_FORM_LIST rowbound9 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            30,
+            70,
+            672,
+            150
+          ],
+          "fixture_frame_size": [
+            692,
+            242
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/dune/rows-scale-3-4/FVWM-X-20261129-235045-Jgq15p.png"
+        }
+      ]
+    },
+    "classic-wide": {
+      "row_paths": [
+        "/org/a11y/atspi/accessible/n6",
+        "/org/a11y/atspi/accessible/n7",
+        "/org/a11y/atspi/accessible/n8",
+        "/org/a11y/atspi/accessible/n9",
+        "/org/a11y/atspi/accessible/n10",
+        "/org/a11y/atspi/accessible/n11"
+      ],
+      "scale_status": [
+        "Echo FVWM_FORM_UI_SCALE rowscale4 1 ready 4 4 0000000000000001 0000000000000001 235 235 1 355 215 355 215",
+        "Echo FVWM_FORM_UI_SCALE rowscale6 1 ready 8 8 0000000000000002 0000000000000002 235 235 1 710 430 710 430",
+        "Echo FVWM_FORM_UI_SCALE rowscale8 1 ready 4 4 0000000000000003 0000000000000003 235 235 1 355 215 355 215"
+      ],
+      "samples": [
+        {
+          "label": "initial",
+          "container": [
+            30,
+            79,
+            960,
+            204
+          ],
+          "bounds": [
+            [
+              33,
+              82,
+              469,
+              99
+            ],
+            [
+              502,
+              82,
+              469,
+              99
+            ],
+            [
+              33,
+              181,
+              469,
+              99
+            ],
+            [
+              502,
+              181,
+              469,
+              99
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ]
+          ],
+          "visible_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "focused_indices": [],
+          "native": {
+            "label": "initial",
+            "raw": "Echo FVWM_FORM_LIST rowbound1 1 0 0 xAAAAAQAAAA",
+            "hex": "00000001000000",
+            "focus": 0,
+            "selected": []
+          }
+        },
+        {
+          "label": "offscreen focus reveals",
+          "container": [
+            30,
+            79,
+            960,
+            204
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              82,
+              469,
+              99
+            ],
+            [
+              502,
+              82,
+              469,
+              99
+            ],
+            [
+              33,
+              181,
+              469,
+              99
+            ],
+            [
+              502,
+              181,
+              469,
+              99
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "offscreen focus reveals",
+            "raw": "Echo FVWM_FORM_LIST rowbound2 1 0 0 xAAAAAQAFAA",
+            "hex": "00000001000500",
+            "focus": 5,
+            "selected": []
+          }
+        },
+        {
+          "label": "revealed selection",
+          "container": [
+            30,
+            79,
+            960,
+            204
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              82,
+              469,
+              99
+            ],
+            [
+              502,
+              82,
+              469,
+              99
+            ],
+            [
+              33,
+              181,
+              469,
+              99
+            ],
+            [
+              502,
+              181,
+              469,
+              99
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "revealed selection",
+            "raw": "Echo FVWM_FORM_LIST rowbound3 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          }
+        },
+        {
+          "label": "scale-1-4",
+          "container": [
+            30,
+            79,
+            960,
+            204
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              82,
+              469,
+              99
+            ],
+            [
+              502,
+              82,
+              469,
+              99
+            ],
+            [
+              33,
+              181,
+              469,
+              99
+            ],
+            [
+              502,
+              181,
+              469,
+              99
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-1-4",
+            "raw": "Echo FVWM_FORM_LIST rowbound5 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            30,
+            79,
+            960,
+            204
+          ],
+          "fixture_frame_size": [
+            980,
+            314
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/classic-wide/rows-scale-1-4/FVWM-X-20261129-235231-F3SKKo.png"
+        },
+        {
+          "label": "scale-2-8",
+          "container": [
+            40,
+            138,
+            1920,
+            408
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              46,
+              144,
+              938,
+              198
+            ],
+            [
+              984,
+              144,
+              938,
+              198
+            ],
+            [
+              46,
+              342,
+              938,
+              198
+            ],
+            [
+              984,
+              342,
+              938,
+              198
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-2-8",
+            "raw": "Echo FVWM_FORM_LIST rowbound7 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            40,
+            138,
+            1920,
+            408
+          ],
+          "fixture_frame_size": [
+            1960,
+            628
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/classic-wide/rows-scale-2-8/FVWM-X-20261129-235232-SFOJTo.png"
+        },
+        {
+          "label": "scale-3-4",
+          "container": [
+            30,
+            79,
+            960,
+            204
+          ],
+          "bounds": [
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              33,
+              82,
+              469,
+              99
+            ],
+            [
+              502,
+              82,
+              469,
+              99
+            ],
+            [
+              33,
+              181,
+              469,
+              99
+            ],
+            [
+              502,
+              181,
+              469,
+              99
+            ]
+          ],
+          "visible_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "focused_indices": [
+            5
+          ],
+          "native": {
+            "label": "scale-3-4",
+            "raw": "Echo FVWM_FORM_LIST rowbound9 1 0 0 xAAAAAQAFIA",
+            "hex": "00000001000520",
+            "focus": 5,
+            "selected": [
+              5
+            ]
+          },
+          "native_rectangle": [
+            30,
+            79,
+            960,
+            204
+          ],
+          "fixture_frame_size": [
+            980,
+            314
+          ],
+          "capture": "Screenshot saved: /tmp/row-boundaries/classic-wide/rows-scale-3-4/FVWM-X-20261129-235232-stkFAO.png"
+        }
+      ]
+    }
+  },
+  "disabled_build": {
+    "test-form-list": 0,
+    "test-form-accessibility": 0,
+    "binary_sha256": "5cccfa8b8fc84f40c909ae74a45d2f684dea505fc453562a67a6df857b01fe08",
+    "no_direct_or_transitive_libdbus": true,
+    "build_disk_KiB": 14408
+  },
+  "disabled_options": {
+    "bidi": "auto",
+    "colorset-limit": 4096,
+    "docdir": "",
+    "font-shadow-limit": 4096,
+    "freetype": "auto",
+    "graphics-eval": "disabled",
+    "htmldoc": false,
+    "iconv": "auto",
+    "image-decompress-timeout": 5,
+    "image-effect-memory-limit": 1024,
+    "image-effect-timeout": 5,
+    "image-gzip": "",
+    "image-input-limit": 128,
+    "image-svg-memory-limit": 1024,
+    "image-svg-timeout": 5,
+    "image-xpm-expanded-limit": 128,
+    "layout-eval": "disabled",
+    "live-x-tests": true,
+    "lucide-menu-icons": false,
+    "mandoc": false,
+    "nls": "disabled",
+    "pager-max-desks": 4096,
+    "png": "enabled",
+    "png-security-backport": false,
+    "python": "",
+    "session-dbus": "disabled",
+    "settings-portal": false,
+    "sm": "auto",
+    "svg": "enabled",
+    "xcursor": "enabled",
+    "xfixes": "auto",
+    "xpm": "auto",
+    "xrender": "enabled"
+  },
+  "environment": {
+    "uname": {
+      "system": "Linux",
+      "node": "9cfcd66ede98",
+      "release": "6.12.76-linuxkit",
+      "version": "#1 SMP Wed May 13 14:27:18 UTC 2026",
+      "machine": "aarch64",
+      "processor": "aarch64"
+    },
+    "fixture_sha256": "8b2034cf2c9fced0bd04137ecfc6bbda114b932cbf16cc86f9a4c5bae4c5ef76",
+    "binary_sha256": {
+      "enabled-FvwmForm": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "disabled-FvwmForm": "5cccfa8b8fc84f40c909ae74a45d2f684dea505fc453562a67a6df857b01fe08"
+    },
+    "limits": {
+      "evidence_bytes": 31457280,
+      "disabled_build_bytes": 1073741824,
+      "memory_bytes": 8589934592,
+      "cpu": 2,
+      "pids": 512
+    }
+  },
+  "exact_limit": {
+    "object_count": 256,
+    "last_name": "Entry 250 Caf\u00e9"
+  },
+  "absence_interpretation": "bounded no-export observations tied to enabled launcher and same-ELF exact-cap positive control; absence alone does not prove refusal cause or transport health",
+  "files": {
+    "binaries/disabled-FvwmForm": {
+      "bytes": 1466800,
+      "sha256": "5cccfa8b8fc84f40c909ae74a45d2f684dea505fc453562a67a6df857b01fe08"
+    },
+    "binaries/enabled-FvwmForm": {
+      "bytes": 2047864,
+      "sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43"
+    },
+    "capture-correction.tar": {
+      "bytes": 84480,
+      "sha256": "e0efa992677cdf1b1a4c9a202f58f05e4c475f1c176efe2df81f25685fbe12fd"
+    },
+    "checkpoint-results.json": {
+      "bytes": 2157,
+      "sha256": "7229cccc5bbe5b0054a7e336c2c93c1edd7e1a8600a248b8de4a880614356461"
+    },
+    "classic/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "5ab721ef6d6895fcd48efe457cc85e05eff41bdabfffb0a3ef4d067c182d46cc"
+    },
+    "classic/evidence.json": {
+      "bytes": 13664,
+      "sha256": "93ccd5c7a32e763cc755342618f0cffcaac239ed2b968b0c625955e1b217e354"
+    },
+    "classic/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "classic/rows-scale-1-4/FVWM-X-20261129-235045-y3qZ0o.png": {
+      "bytes": 24303,
+      "sha256": "ecc47b0832be9886f7e21cf95d3b9bbaad78a89acc41aaabc930053d056c190d"
+    },
+    "classic/rows-scale-2-8/FVWM-X-20261129-235045-VEdlwS.png": {
+      "bytes": 44661,
+      "sha256": "2d2a1af592d444ee76e352a9d0c586a9dddec58b7b64a6bf18a3814ad0be27c3"
+    },
+    "classic/rows-scale-3-4/FVWM-X-20261129-235045-1aTb5s.png": {
+      "bytes": 24303,
+      "sha256": "ecc47b0832be9886f7e21cf95d3b9bbaad78a89acc41aaabc930053d056c190d"
+    },
+    "classic-wide/atspi-launcher.log": {
+      "bytes": 317,
+      "sha256": "fe37ebc5d53f03110ca408fc63f6577e0485ab23a3718efbd9e71ca96688fc2f"
+    },
+    "classic-wide/evidence.json": {
+      "bytes": 13679,
+      "sha256": "6cabc03f0ca3aa6073bddeaf52d4069b722c7257279fa41019b80b53ea59057c"
+    },
+    "classic-wide/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "classic-wide/rows-scale-1-4/FVWM-X-20261129-235231-F3SKKo.png": {
+      "bytes": 26987,
+      "sha256": "e949b703822f31ba670d56a0b63f2080f899ff0b6f6a6d1bd789e3df895f2be8"
+    },
+    "classic-wide/rows-scale-2-8/FVWM-X-20261129-235232-SFOJTo.png": {
+      "bytes": 48041,
+      "sha256": "c8b40eae09c64fd3b6017a8a253deaaf7b783c8e910f54784977334524b51bd4"
+    },
+    "classic-wide/rows-scale-3-4/FVWM-X-20261129-235232-stkFAO.png": {
+      "bytes": 26987,
+      "sha256": "e949b703822f31ba670d56a0b63f2080f899ff0b6f6a6d1bd789e3df895f2be8"
+    },
+    "classic-wide.log": {
+      "bytes": 152,
+      "sha256": "eeaf1a52d48a16ca7ecae0a874956710a7cee1d282d65d7ba0a269b042684ace"
+    },
+    "classic.log": {
+      "bytes": 151,
+      "sha256": "9d4f53e1033b394877aa237ee6844667df3e684dd062b3ff4502e04d39c47f43"
+    },
+    "disabled-build-result.json": {
+      "bytes": 215,
+      "sha256": "5f690f592409cd027d40bdccaa02b6bbe44245be20d0bff41623888f587486dc"
+    },
+    "disabled-build.log": {
+      "bytes": 38588,
+      "sha256": "c0b161fb611e3596e6c0d8928946e5b5930dd5743657ca2b629f4c469e777b17"
+    },
+    "disabled-client/atspi-launcher.log": {
+      "bytes": 317,
+      "sha256": "333b3cb1d856574fc87b770db66726a65f1e012aa9c40478135f18dcf79d551c"
+    },
+    "disabled-client/evidence.json": {
+      "bytes": 6255,
+      "sha256": "4f2d0b8aacbaac1d402901e4037b28696d5cc20fd50c33fef46f37f1b1f2ba69"
+    },
+    "disabled-client/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disabled-client.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disabled-ldd.log": {
+      "bytes": 2087,
+      "sha256": "e9054fe764cf6fdd5c13704a40e3c1255eabe180f35a9f5275611ee9aa09a9da"
+    },
+    "disabled-options.json": {
+      "bytes": 825,
+      "sha256": "e538128d0e8ea50e01c42d050fdf3a3389e1ee3045ade01743d1844e7e6cee07"
+    },
+    "disabled-readelf.log": {
+      "bytes": 2532,
+      "sha256": "a2b7a05462734f15ac35f4b9430557d5e46ba4d941531cdca91a4c9681df6dc6"
+    },
+    "disabled-setup.log": {
+      "bytes": 6385,
+      "sha256": "4a52eaf6e1d7dc57d6167d10bedff0bdf8127e2701ab0d41a87c34b4dc9dadc8"
+    },
+    "dune/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "cdcf29191d4a53e6f2cb83dcfb277721893ae694049a78f68f188c59ee4403a0"
+    },
+    "dune/evidence.json": {
+      "bytes": 13651,
+      "sha256": "2dd695738be4991a3bde128bbb467a29c1d1eaf782681d263412496ca6400044"
+    },
+    "dune/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dune/rows-scale-1-4/FVWM-X-20261129-235045-0P5HqG.png": {
+      "bytes": 17681,
+      "sha256": "f30568daea25ce5878ce420cc8769e2bde623892f41178721d59b434cee93dae"
+    },
+    "dune/rows-scale-2-8/FVWM-X-20261129-235045-xxt8eB.png": {
+      "bytes": 34312,
+      "sha256": "70c6166d58256d8de31134c18d0461a534ddffea35c71f127825f2209856c191"
+    },
+    "dune/rows-scale-3-4/FVWM-X-20261129-235045-Jgq15p.png": {
+      "bytes": 17681,
+      "sha256": "1f6b57e3a913e089324e50c58b8ddc662cc739f6693b380e5020bdb07d873e94"
+    },
+    "dune.log": {
+      "bytes": 151,
+      "sha256": "1e3abb6e8cdf814e4c82e5e98d7c34a255cba9f2ba51be70c03378d259dd1eaa"
+    },
+    "environment.json": {
+      "bytes": 665,
+      "sha256": "2aaf8347d25cf3f1c90a57a83fe57e184c9f8b629518bf7cf429a8e18d2ccc04"
+    },
+    "exact-limit/atspi-launcher.log": {
+      "bytes": 316,
+      "sha256": "234fc3f03fd258a3d46016c7373404a35e4907856e4ecd286e54e6d0a61358aa"
+    },
+    "exact-limit/evidence.json": {
+      "bytes": 42446,
+      "sha256": "89c01e955b79744e13571fe35c5d2114c9ab3262a0c7b336249d8b32db0cc313"
+    },
+    "exact-limit/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exact-limit.log": {
+      "bytes": 151,
+      "sha256": "9082c97171c3245f589395e43b2c8315083b9f7de7f6b85f29cc525f93067cbe"
+    },
+    "fixture.tar": {
+      "bytes": 83968,
+      "sha256": "ec071ca2f558e295c0258e39c0724b0288bbe97ca0e53b21f05d6656295b507b"
+    },
+    "over-limit/atspi-launcher.log": {
+      "bytes": 317,
+      "sha256": "004b4f36d7b329ac63bee5bb68aea26fee303f58e5b5d6355db54687c23778de"
+    },
+    "over-limit/evidence.json": {
+      "bytes": 13811,
+      "sha256": "42f5da7f1d527b04adcb2c5b0d86b4b0f4add26e6341b49a3c08aa227565ef95"
+    },
+    "over-limit/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "over-limit.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product-source-sha256.json": {
+      "bytes": 2454,
+      "sha256": "da15d7ef3ac906dfe9e97ee666b854f4dfe01db0a733b7d9488dc63fb7d8caca"
+    },
+    "run-checkpoint.py": {
+      "bytes": 1771,
+      "sha256": "6d49e66e952b13693af5a32a411bf72c9db189e8a35eb0b26914a5a0acf25d3d"
+    },
+    "slate/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "a0b498369447b480281901c25a6314ef27528cfb7552a9d325ab32c741b35453"
+    },
+    "slate/evidence.json": {
+      "bytes": 13653,
+      "sha256": "53d575f180551f907c2bcbf55b71db0a6c24ad59e5b776e68ab072110335ba83"
+    },
+    "slate/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slate/rows-scale-1-4/FVWM-X-20261129-235001-bP4G2O.png": {
+      "bytes": 18040,
+      "sha256": "7b85b42fa0ef8395bda95041b9cdf4ddf2d30bd8d5a3d67fb3832b350d30885f"
+    },
+    "slate/rows-scale-2-8/FVWM-X-20261129-235001-rLWCVm.png": {
+      "bytes": 33310,
+      "sha256": "7325da97a047f6f9cbd7eacb54744c43ea3bedba8e003950fa1eaab50bdc964f"
+    },
+    "slate/rows-scale-3-4/FVWM-X-20261129-235001-Eewqog.png": {
+      "bytes": 18039,
+      "sha256": "f4d987691ef490bbc208d89339a05abda0c7349db3a0fa313c08adcf5bc798d7"
+    },
+    "slate.log": {
+      "bytes": 151,
+      "sha256": "acd1a3f5561493a44675ecce51ab509717af87331e503ceffcbfd20ec242ccee"
+    },
+    "test-form-accessibility.log": {
+      "bytes": 37,
+      "sha256": "bd8124883f8db98681ee509f356c23bb87c831212ccda8f8011fb7ff9bdbc00e"
+    },
+    "test-form-list.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "limits": [
+    "module-protocol scale and fixture-owned resize, not core/physical monitor transition",
+    "disabled Form build and runtime, not staged install or whole-WM build",
+    "other five targets and native sanitizer not run",
+    "full control inventory and other modules remain open"
+  ],
+  "retention": {
+    "guest_files_verified": 56,
+    "lab_state": "exited; running=false; preserved",
+    "cap_bytes": 31457280
+  }
+}

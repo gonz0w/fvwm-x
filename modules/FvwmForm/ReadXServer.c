@@ -50,12 +50,215 @@
 
 #include <stdio.h>
 #include <ctype.h>
+#if defined(HAVE_CODESET) && HAVE_CODESET
+#include <langinfo.h>
+#endif
 
 #include "FvwmForm.h"
 #include "form_graphics_eval.h"
 #include "file_transfer_form.h"
 #include "form_input.h"
 #include "libs/flocale_font_types.h"
+#include "libs/font_text.h"
+/* The frame owns one context; pending composition belongs to one input field.
+ * The fixed commit bound also limits work performed by one X key event. */
+#define FORM_INPUT_COMMIT_MAX 4096
+static XIM form_input_method;
+static XIC form_input_context;
+static Item *form_input_context_owner;
+static Bool form_input_context_focused;
+
+static void form_input_method_destroyed(XIM input_method, XPointer client,
+	XPointer call)
+{
+	/* Xlib retires its contexts with the input method. Later events use the
+	 * legacy lookup until this Form exits. */
+	(void)input_method;
+	(void)client;
+	(void)call;
+	form_input_context = NULL;
+	form_input_method = NULL;
+	form_input_context_owner = NULL;
+	form_input_context_focused = False;
+}
+
+void form_input_method_reset(void)
+{
+	char *pending;
+
+	if (form_input_context == NULL)
+		return;
+	pending = Xutf8ResetIC(form_input_context);
+	if (pending != NULL)
+		XFree(pending);
+	form_input_context_owner = CF.cur_input;
+}
+
+static void form_input_method_close(void)
+{
+	if (form_input_context != NULL)
+	{
+		form_input_method_reset();
+		if (form_input_context_focused)
+			XUnsetICFocus(form_input_context);
+		XDestroyIC(form_input_context);
+		form_input_context = NULL;
+	}
+	if (form_input_method != NULL)
+	{
+		XCloseIM(form_input_method);
+		form_input_method = NULL;
+	}
+	form_input_context_owner = NULL;
+	form_input_context_focused = False;
+}
+
+long form_input_method_initialize(void)
+{
+	static XIMCallback destroyed = {NULL, form_input_method_destroyed};
+	XIMStyles *styles = NULL;
+	XIMStyle supported = XIMPreeditNothing | XIMStatusNothing;
+	long filter = 0;
+	Bool found = False;
+#if defined(HAVE_CODESET) && HAVE_CODESET
+	const char *codeset = nl_langinfo(CODESET);
+
+	if (codeset == NULL || (strcasecmp(codeset, "UTF-8") != 0 &&
+	    strcasecmp(codeset, "UTF8") != 0))
+		return 0;
+#else
+	return 0;
+#endif
+	if (CF.first_input == NULL || !XSupportsLocale())
+		return 0;
+	form_input_method = XOpenIM(dpy, NULL, NULL, NULL);
+	if (form_input_method == NULL)
+		return 0;
+	if (XSetIMValues(form_input_method, XNDestroyCallback, &destroyed,
+	    NULL) != NULL)
+	{
+		form_input_method_close();
+		return 0;
+	}
+	if (XGetIMValues(form_input_method, XNQueryInputStyle, &styles,
+	    NULL) == NULL && styles != NULL)
+	{
+		for (unsigned short i = 0; i < styles->count_styles; i++)
+			if (styles->supported_styles[i] == supported)
+				found = True;
+	}
+	if (styles != NULL)
+		XFree(styles);
+	if (found)
+		form_input_context = XCreateIC(form_input_method,
+			XNInputStyle, supported, XNClientWindow, CF.frame,
+			XNFocusWindow, CF.frame, NULL);
+	if (form_input_context == NULL || XGetICValues(form_input_context,
+	    XNFilterEvents, &filter, NULL) != NULL ||
+	    atexit(form_input_method_close) != 0)
+	{
+		form_input_method_close();
+		return 0;
+	}
+	XSetICFocus(form_input_context);
+	form_input_context_focused = True;
+	form_input_context_owner = CF.cur_input;
+	return filter;
+}
+
+/* Navigation and configured button shortcuts cancel composition first, so an
+ * unfinished sequence cannot absorb the existing action or cross its owner. */
+static Bool form_input_method_event(XEvent *event)
+{
+	if (form_input_context == NULL)
+		return False;
+	if (form_input_context_owner != CF.cur_input)
+		form_input_method_reset();
+	if (event->type == ButtonPress)
+		form_input_method_reset();
+	if (event->xany.window == CF.frame)
+	{
+		if (event->type == FocusOut || event->type == UnmapNotify ||
+		    event->type == DestroyNotify)
+		{
+			form_input_method_reset();
+			if (form_input_context_focused)
+				XUnsetICFocus(form_input_context);
+			form_input_context_focused = False;
+		}
+		else if (event->type == FocusIn)
+		{
+			XSetICFocus(form_input_context);
+			form_input_context_focused = True;
+		}
+		else if (event->type == KeyPress)
+		{
+			KeySym key = XLookupKeysym(&event->xkey, 0);
+
+			if ((event->xkey.state & (ControlMask | Mod1Mask)) ||
+			    key == XK_Tab || key == XK_ISO_Left_Tab ||
+			    key == XK_Return || key == XK_KP_Enter ||
+			    key == XK_Escape || key == XK_BackSpace ||
+			    key == XK_Delete || key == XK_Begin ||
+			    key == XK_End || key == XK_Page_Up ||
+			    key == XK_Page_Down ||
+			    (key >= XK_Home && key <= XK_Down) ||
+			    (key >= XK_F1 && key <= XK_F35))
+				form_input_method_reset();
+		}
+	}
+	return XFilterEvent(event, None);
+}
+
+static int form_input_key(XKeyEvent *event, unsigned char *text,
+	int capacity, KeySym *key)
+{
+	Status status = XLookupNone;
+	int bytes;
+
+	*key = NoSymbol;
+	if (form_input_context == NULL)
+		return XLookupString(event, (char *)text, capacity, key, NULL);
+	bytes = Xutf8LookupString(form_input_context, event, (char *)text,
+		capacity, key, &status);
+	switch (status)
+	{
+	case XBufferOverflow:
+		fvwm_debug(__func__, "Input-method commit exceeds the byte limit");
+		form_input_method_reset();
+		return -1;
+	case XLookupNone:
+		return -1;
+	case XLookupKeySym:
+		return 0;
+	case XLookupChars:
+		*key = NoSymbol;
+		break;
+	case XLookupBoth:
+		break;
+	default:
+		return -1;
+	}
+	if (bytes < 0 || bytes > capacity)
+		return -1;
+	for (int offset = 0; offset < bytes;)
+	{
+		uint32_t scalar;
+		size_t count = font_text_utf8(text + offset, bytes - offset,
+			&scalar);
+
+		if ((count == 1 && scalar == 0xfffd) || scalar == 0 ||
+		    (bytes > 1 && (scalar < 0x20 ||
+		     (scalar >= 0x7f && scalar <= 0x9f))))
+		{
+			fvwm_debug(__func__, "Ignoring invalid input-method commit");
+			return -1;
+		}
+		offset += count;
+	}
+	return bytes;
+}
+
 /* Coalesce adjacent events without searching an arbitrarily large X queue. */
 static Bool form_take_next_event(Window window, int type, XEvent *event)
 {
@@ -155,6 +358,8 @@ static void form_focus_input(Item *item)
 {
 	Item *old = CF.cur_input;
 
+	form_input_method_reset();
+
 	CF.cur_input = item;
 	CF.rel_cursor = CF.abs_cursor = 0;
 	item->input.left = 0;
@@ -170,7 +375,7 @@ void ReadXServer (void)
   Item *item, *old_item;
   KeySym ks;
   char *sp, *dp;
-  static unsigned char buf[10];         /* unsigned for international */
+  static unsigned char buf[FORM_INPUT_COMMIT_MAX + 1];         /* unsigned for international */
   static int n;
   unsigned int serviced = 0;
   struct timespec started;
@@ -184,6 +389,8 @@ void ReadXServer (void)
       FEventsQueued(dpy, QueuedAfterReading)) {
     FNextEvent(dpy, &event);
     serviced++;
+    if (form_input_method_event(&event))
+      continue;
     form_eval_event(&event);
     if (event.xany.window == CF.frame &&
         (event.type == UnmapNotify || event.type == DestroyNotify))
@@ -301,7 +508,9 @@ void ReadXServer (void)
 	}
 	break;
       case KeyPress:  /* we do text input here */
-	n = XLookupString(&event.xkey, (char *)buf, sizeof(buf), &ks, NULL);
+	n = form_input_key(&event.xkey, buf, sizeof(buf) - 1, &ks);
+	if (n < 0)
+	  break;
 	/* Only configured Alt shortcuts preempt collection or input editing. */
 	if ((event.xkey.state & Mod1Mask) &&
 	    !(event.xkey.state & (ControlMask | Mod4Mask)))

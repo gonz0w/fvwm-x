@@ -38,7 +38,12 @@ of time left.
 
 A text input field can be used to edit a single-line string. FvwmForm
 accepts Emacs-style cursor movement keys. See FvwmFormInput for details.
-Mouse copy is not supported, but you can paste.
+Mouse copy is not supported, but you can paste. In a UTF-8 locale,
+FvwmForm uses the X input method when it offers a compatible input
+context. Compose and dead-key sequences can commit text to the current
+field. Changing fields, restarting the form or losing focus cancels an
+unfinished sequence. The form uses its ordinary key lookup when an input
+context is unavailable.
 
 A selection consists of several choices.
 

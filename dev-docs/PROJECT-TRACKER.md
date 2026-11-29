@@ -73,6 +73,21 @@ mixed-direction layout with the owning #54 inputs. Keep language review of
 all eleven locales, translated manuals and config comments under #80.
 
 
+## R1 fixed labels and native locale acceptance — #45
+
+PR395 merged as `4725ab03e`. Lead owns `codex/r1-locale-closeout`.
+Batch installed Form/Script and native inspection labels with representative
+translated layout, font fallback and actual input checks. Keep legacy
+commands, bindings, client/provider values and filesystem bytes intact.
+All eleven catalogs cover the 361 active IDs. Native ARM64 Linux/Xvfb
+passed enlarged Form and Ident labels, the translated Script title,
+CJK font fallback, Georgian glyphs, Arabic mixed-direction drawing and
+local Compose commit/cancellation. The prior installed and menu checks
+are reused. [Acceptance and dispositions](verification/VERIFICATION-2026-11-29-R1-LOCALE-CLOSEOUT.md).
+Use #54 for full shaping, grapheme and external IME work, and #80 for
+reviewed language coverage and localized documentation.
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

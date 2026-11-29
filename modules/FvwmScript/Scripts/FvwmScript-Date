@@ -1,4 +1,5 @@
-WindowTitle {Date}
+UseGettext
+WindowLocaleTitle {Date}
 WindowSize 360 330		# Size
 WindowPosition 191 50		# Position
 ForeColor	{black}
@@ -46,7 +47,7 @@ Property
  Position 190 280
  Flags NoReliefString
  Type PushButton
- Title {OK}
+ LocaleTitle {OK}
 Main
  Case message of
   SingleClic :
@@ -62,7 +63,7 @@ Property
  Position 280 280
  Flags NoReliefString
  Type PushButton
- Title {Cancel}
+ LocaleTitle {Cancel}
 Main
  Case message of
   SingleClic :
@@ -89,7 +90,7 @@ Property
  Position 15 2
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Time}
+ LocaleTitle {Time}
 Main
  Case message of
   SingleClic :
@@ -129,7 +130,7 @@ Property
  Position 35 40
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Hours:}
+ LocaleTitle {Hours:}
 Main
  Case message of
   SingleClic :
@@ -186,7 +187,7 @@ Property
  Position 35 90
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Minutes:}
+ LocaleTitle {Minutes:}
 Main
  Case message of
   SingleClic :
@@ -256,7 +257,7 @@ Property
  Position 15 147
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Date}
+ LocaleTitle {Date}
 Main
  Case message of
   SingleClic :
@@ -269,7 +270,7 @@ Property
  Position 30 180
  Flags NoReliefString
  Type ItemDraw
- Title {Day:}
+ LocaleTitle {Day:}
 Main
  Case message of
   SingleClic :
@@ -326,7 +327,7 @@ Property
  Position 200 180
  Flags NoReliefString
  Type ItemDraw
- Title {Year:}
+ LocaleTitle {Year:}
 Main
  Case message of
   SingleClic :
@@ -393,7 +394,7 @@ Property
  Position 30 225
  Flags NoReliefString
  Type ItemDraw
- Title {Month:}
+ LocaleTitle {Month:}
 Main
  Case message of
   SingleClic :

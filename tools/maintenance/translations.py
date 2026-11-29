@@ -16,22 +16,24 @@ from common import ROOT, fresh_output, source_file
 def messages(text):
     # Match existing FVWM expansion and Script literal translation markers.
     # Unsupported escape syntax fails rather than silently changing a msgid.
-    patterns = [r'\[gt\.((?:\\.|[^\]\\])*)\]',
-                r'\b(?:WindowLocaleTitle|LocaleTitle)\s+\{((?:\\.|[^}\\])*)\}']
     found = []
-    for pattern in patterns:
-        for match in re.finditer(pattern, text):
-            raw = match.group(1)
-            value = json.loads('"' + raw.replace('\n', '\\n') + '"')
-            if value:
-                found.append((text.count('\n', 0, match.start()) + 1, value))
+    expansion = r'\[gt\.((?:\\.|[^\]\\])*)\]'
+    for match in re.finditer(expansion, text):
+        raw = match.group(1)
+        value = json.loads('"' + raw.replace('\n', '\\n') + '"')
+        if value:
+            found.append((text.count('\n', 0, match.start()) + 1, value))
+    # The Script scanner copies the brace contents verbatim, including quotes.
+    script = r'\b(?:WindowLocaleTitle|LocaleTitle)\s+\{([^{}\n]+)\}'
+    for match in re.finditer(script, text):
+        found.append((text.count('\n', 0, match.start()) + 1, match.group(1)))
     return sorted(found)
 
 
 def go_menu_messages(text):
     """Extract fixed menu labels, never application or provider text."""
     found = []
-    for match in re.finditer(r'\bMenuMessage\s*\(\s*', text):
+    for match in re.finditer(r'\b[Mm]enuMessage\s*\(\s*', text):
         literal = re.match(r'"(?:\\.|[^"\\])*"\s*\)', text[match.end():])
         if literal is None:
             raise ValueError('MenuMessage requires a quoted string literal')

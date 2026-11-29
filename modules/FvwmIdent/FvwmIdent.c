@@ -40,6 +40,7 @@
 #include "libs/fvwmlib.h"
 #include "libs/FShape.h"
 #include "libs/FEvent.h"
+#include "libs/FGettext.h"
 #include "libs/Module.h"
 #include "libs/module_packet_reader.h"
 #include "libs/module_x_service.h"
@@ -191,6 +192,10 @@ int main(int argc, char **argv)
 
 	atexit(ident_resources_release);
 	xasprintf(&mname, "*%s", module->name);
+	FGettextInit("fvwm3", LOCALEDIR, module->name);
+	/* Rows borrow immutable catalog strings for the module lifetime. */
+	yes = (char *)_("Yes");
+	no = (char *)_("No");
 
 	{
 		struct sigaction  sigact;
@@ -1322,68 +1327,71 @@ void MakeList(void)
 	snprintf(xstr, sizeof(xstr),       "%ld",  target.frame_x);
 	snprintf(ystr, sizeof(ystr),       "%ld",  target.frame_y);
 
-	AddToList("Name:",          target.name);
-	AddToList("Icon Name:",     target.icon_name);
-	AddToList("Class:",         target.class);
-	AddToList("Resource:",      target.res);
-	AddToList("Window ID:",     id);
-	AddToList("Monitor:",       target.monitor);
-	AddToList("Desk:",          desktop);
-	AddToList("Layer:",         layer);
-	AddToList("Width:",         swidth);
-	AddToList("Height:",        sheight);
-	AddToList("X (current page):",   xstr);
-	AddToList("Y (current page):",   ystr);
-	AddToList("Boundary Width:", borderw);
+	AddToList((char *)_("Name:"),          target.name);
+	AddToList((char *)_("Icon Name:"),     target.icon_name);
+	AddToList((char *)_("Class:"),         target.class);
+	AddToList((char *)_("Resource:"),      target.res);
+	AddToList((char *)_("Window ID:"),     id);
+	AddToList((char *)_("Monitor:"),       target.monitor);
+	AddToList((char *)_("Desk:"),          desktop);
+	AddToList((char *)_("Layer:"),         layer);
+	AddToList((char *)_("Width:"),         swidth);
+	AddToList((char *)_("Height:"),        sheight);
+	AddToList((char *)_("X (current page):"),   xstr);
+	AddToList((char *)_("Y (current page):"),   ystr);
+	AddToList((char *)_("Boundary Width:"), borderw);
 
-	AddToList("StickyPage:",    (IS_STICKY_ACROSS_PAGES(targ) ? yes : no));
-	AddToList("StickyDesk:",    (IS_STICKY_ACROSS_DESKS(targ) ? yes : no));
-	AddToList("StickyPageIcon:",
+	AddToList((char *)_("StickyPage:"),
+		(IS_STICKY_ACROSS_PAGES(targ) ? yes : no));
+	AddToList((char *)_("StickyDesk:"),
+		(IS_STICKY_ACROSS_DESKS(targ) ? yes : no));
+	AddToList((char *)_("StickyPageIcon:"),
 		(IS_ICON_STICKY_ACROSS_PAGES(targ) ? yes : no));
-	AddToList("StickyDeskIcon:",
+	AddToList((char *)_("StickyDeskIcon:"),
 		(IS_ICON_STICKY_ACROSS_DESKS(targ) ? yes : no));
-	AddToList("NoTitle:",       (HAS_TITLE(targ)    ? no : yes));
-	AddToList("Iconified:",     (IS_ICONIFIED(targ) ? yes : no));
-	AddToList("Transient:",     (IS_TRANSIENT(targ) ? yes : no));
-	AddToList("WindowListSkip:", (DO_SKIP_WINDOW_LIST(targ) ? yes : no));
+	AddToList((char *)_("NoTitle:"),       (HAS_TITLE(targ)    ? no : yes));
+	AddToList((char *)_("Iconified:"),     (IS_ICONIFIED(targ) ? yes : no));
+	AddToList((char *)_("Transient:"),     (IS_TRANSIENT(targ) ? yes : no));
+	AddToList((char *)_("WindowListSkip:"),
+		(DO_SKIP_WINDOW_LIST(targ) ? yes : no));
 
 	switch(target.gravity)
 	{
 	case ForgetGravity:
-		AddToList("Gravity:", "Forget");
+		AddToList((char *)_("Gravity:"), (char *)_("Forget"));
 		break;
 	case NorthWestGravity:
-		AddToList("Gravity:", "NorthWest");
+		AddToList((char *)_("Gravity:"), (char *)_("NorthWest"));
 		break;
 	case NorthGravity:
-		AddToList("Gravity:", "North");
+		AddToList((char *)_("Gravity:"), (char *)_("North"));
 		break;
 	case NorthEastGravity:
-		AddToList("Gravity:", "NorthEast");
+		AddToList((char *)_("Gravity:"), (char *)_("NorthEast"));
 		break;
 	case WestGravity:
-		AddToList("Gravity:", "West");
+		AddToList((char *)_("Gravity:"), (char *)_("West"));
 		break;
 	case CenterGravity:
-		AddToList("Gravity:", "Center");
+		AddToList((char *)_("Gravity:"), (char *)_("Center"));
 		break;
 	case EastGravity:
-		AddToList("Gravity:", "East");
+		AddToList((char *)_("Gravity:"), (char *)_("East"));
 		break;
 	case SouthWestGravity:
-		AddToList("Gravity:", "SouthWest");
+		AddToList((char *)_("Gravity:"), (char *)_("SouthWest"));
 		break;
 	case SouthGravity:
-		AddToList("Gravity:", "South");
+		AddToList((char *)_("Gravity:"), (char *)_("South"));
 		break;
 	case SouthEastGravity:
-		AddToList("Gravity:", "SouthEast");
+		AddToList((char *)_("Gravity:"), (char *)_("SouthEast"));
 		break;
 	case StaticGravity:
-		AddToList("Gravity:", "Static");
+		AddToList((char *)_("Gravity:"), (char *)_("Static"));
 		break;
 	default:
-		AddToList("Gravity:", "Unknown");
+		AddToList((char *)_("Gravity:"), (char *)_("Unknown"));
 		break;
 	}
 	x1 = target.frame_x;
@@ -1435,7 +1443,7 @@ void MakeList(void)
 		snprintf(loc,sizeof(loc),"+%d",y1);
 	}
 	strlcat(geometry, loc, sizeof(geometry));
-	AddToList("Geometry:", geometry);
+	AddToList((char *)_("Geometry:"), geometry);
 
 	{
 		Atom *protocols = NULL, *ap;
@@ -1449,12 +1457,12 @@ void MakeList(void)
 		if (wmhintsp)
 		{
 			InputField=wmhintsp->input;
-			ifstr=InputField?"True":"False";
+			ifstr=InputField?(char *)_("True"):(char *)_("False");
 			XFree(wmhintsp);
 		}
 		else
 		{
-			ifstr="XWMHints missing";
+			ifstr=(char *)_("XWMHints missing");
 		}
 		if (XGetWMProtocols(dpy,target.id,&protocols,&n))
 		{
@@ -1463,38 +1471,38 @@ void MakeList(void)
 				if (*ap == (Atom)_XA_WM_TAKE_FOCUS)
 					HasTakeFocus = True;
 			}
-			tfstr=HasTakeFocus?"Present":"Absent";
+			tfstr=HasTakeFocus?(char *)_("Present"):(char *)_("Absent");
 			XFree(protocols);
 		}
 		else
 		{
-			tfstr="XGetWMProtocols failed";
+			tfstr=(char *)_("XGetWMProtocols failed");
 		}
 		if (HasTakeFocus)
 		{
 			if (InputField)
 			{
-				focus_policy = "Locally Active";
+				focus_policy = (char *)_("Locally Active");
 			}
 			else
 			{
-				focus_policy = "Globally Active";
+				focus_policy = (char *)_("Globally Active");
 			}
 		}
 		else
 		{
 			if (InputField)
 			{
-				focus_policy = "Passive";
+				focus_policy = (char *)_("Passive");
 			}
 			else
 			{
-				focus_policy = "No Input";
+				focus_policy = (char *)_("No Input");
 			}
 		}
-		AddToList("Focus Policy:",focus_policy);
-		AddToList("  - Input Field:",ifstr);
-		AddToList("  - WM_TAKE_FOCUS:",tfstr);
+		AddToList((char *)_("Focus Policy:"),focus_policy);
+		AddToList((char *)_("  - Input Field:"),ifstr);
+		AddToList((char *)_("  - WM_TAKE_FOCUS:"),tfstr);
 		{
 			/* flags hints that were supplied */
 			long supplied_return;
@@ -1513,14 +1521,14 @@ void MakeList(void)
 						size_hints.min_aspect.x,
 						size_hints.min_aspect.y);
 					AddToList(
-						"Minimum aspect ratio:",
+						(char *)_("Minimum aspect ratio:"),
 						mymin_aspect);
 					snprintf(max_aspect, sizeof(max_aspect),
 						"%d/%d",
 						size_hints.max_aspect.x,
 						size_hints.max_aspect.y);
 					AddToList(
-						"Maximum aspect ratio:",
+						(char *)_("Maximum aspect ratio:"),
 						max_aspect);
 				} /* end aspect ratio */
 			} /* end getsizehints worked */
@@ -1529,19 +1537,19 @@ void MakeList(void)
 
 	/* EWMH window type */
 	if (target.ewmh_window_type == EWMH_WINDOW_TYPE_DESKTOP_ID)
-		AddToList("EWMH Window Type:","Desktop");
+		AddToList((char *)_("EWMH Window Type:"),(char *)_("Desktop"));
 	else if (target.ewmh_window_type == EWMH_WINDOW_TYPE_DIALOG_ID)
-		AddToList("EWMH Window Type:","Dialog");
+		AddToList((char *)_("EWMH Window Type:"),(char *)_("Dialog"));
 	else if (target.ewmh_window_type == EWMH_WINDOW_TYPE_DOCK_ID)
-		AddToList("EWMH Window Type:","Dock");
+		AddToList((char *)_("EWMH Window Type:"),(char *)_("Dock"));
 	else if (target.ewmh_window_type == EWMH_WINDOW_TYPE_MENU_ID)
-		AddToList("EWMH Window Type:","Menu");
+		AddToList((char *)_("EWMH Window Type:"),(char *)_("Menu"));
 	else if (target.ewmh_window_type == EWMH_WINDOW_TYPE_NORMAL_ID)
-		AddToList("EWMH Window Type:","Normal");
+		AddToList((char *)_("EWMH Window Type:"),(char *)_("Normal"));
 	else if (target.ewmh_window_type == EWMH_WINDOW_TYPE_TOOLBAR_ID)
-		AddToList("EWMH Window Type:","ToolBar");
+		AddToList((char *)_("EWMH Window Type:"),(char *)_("ToolBar"));
 
-	/* EWMH wm state */
+	/* EWMH state values retain their protocol and style token spellings. */
 	ewmh_init_state[0] = '\0';
 	if (HAS_EWMH_INIT_FULLSCREEN_STATE(targ) == EWMH_STATE_HAS_HINT)
 	{
@@ -1599,7 +1607,7 @@ void MakeList(void)
 	{
 		/* remove ending space */
 		ewmh_init_state[strlen(ewmh_init_state)-1] = '\0';
-		AddToList("EWMH Init State:",ewmh_init_state);
+		AddToList((char *)_("EWMH Init State:"),ewmh_init_state);
 	}
 }
 

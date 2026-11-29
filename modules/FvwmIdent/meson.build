@@ -6,7 +6,7 @@ install_data(
 fvwm_ident = executable(
     'FvwmIdent',
     sources: 'FvwmIdent.c',
-    dependencies: all_compile_deps + text_runtime_deps,
+    dependencies: all_compile_deps + localized_text_runtime_deps,
     include_directories: includedirs,
     install_dir: fvwm_moduledir,
     install: true,

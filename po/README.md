@@ -39,7 +39,8 @@ committing the source changes.
 ## Extract messages
 
 [`POTFILES`](POTFILES) is the maintained extraction list. It covers C calls to
-`_(string)`, configuration expansion `$[gt.string]`, Go `MenuMessage("string")` markers and FvwmScript
+`_(string)`, configuration expansion `$[gt.string]`, Go `MenuMessage("string")` and
+`menuMessage("string")` markers, and FvwmScript
 `WindowLocaleTitle`/`LocaleTitle` markers. Add a new source path there before
 regenerating the template. FvwmScript uses the existing `UseGettext` option.
 Unsupported literal escapes fail extraction instead of silently changing a key.

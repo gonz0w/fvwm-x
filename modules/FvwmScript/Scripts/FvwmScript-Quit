@@ -1,4 +1,5 @@
-WindowTitle {Quit}
+UseGettext
+WindowLocaleTitle {Quit}
 WindowSize 400 265		# Size
 WindowPosition 191 143		# Position
 #ForeColor	{black}
@@ -45,7 +46,7 @@ End
 
 Widget 3
 Property
- Title { What do you want to do? }
+ LocaleTitle { What do you want to do? }
  Position 100  8
  Flags NoReliefString NoFocus
  Type ItemDraw
@@ -60,7 +61,7 @@ End
 
 Widget 4
 Property
- Title {OK}
+ LocaleTitle {OK}
  Size 60 28
  Position 300 225
  Flags NoReliefString
@@ -102,7 +103,7 @@ End
 
 Widget 5
 Property
- Title {Cancel}
+ LocaleTitle {Cancel}
  Size 60 28
  Position 40 225
  Flags NoReliefString
@@ -118,7 +119,7 @@ End
 
 Widget 6
 Property
- Title {Logout}
+ LocaleTitle {Logout}
  Position 90 45
  Flags NoReliefString
  Type RadioButton
@@ -137,7 +138,7 @@ End
 
 Widget 7
 Property
- Title {Restart fvwm}
+ LocaleTitle {Restart fvwm}
  Position 90 75
  Flags NoReliefString
  Type RadioButton
@@ -156,7 +157,7 @@ End
 
 Widget 8
 Property
- Title {Restart with:}
+ LocaleTitle {Restart with:}
  Position 90 105
  Flags NoReliefString
  Type RadioButton
@@ -189,7 +190,7 @@ End
 
 Widget 9
 Property
- Title {Shut down the computer}
+ LocaleTitle {Shut down the computer}
  Position 90 135
  Flags NoReliefString
  Type RadioButton
@@ -208,7 +209,7 @@ End
 
 Widget 10
 Property
- Title {Restart the computer}
+ LocaleTitle {Restart the computer}
  Position 90 165
  Flags NoReliefString
  Type RadioButton

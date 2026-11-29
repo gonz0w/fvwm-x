@@ -2056,6 +2056,7 @@ Bool form_set_input_value(Item *item, const char *value)
 /* reset all the values (also done on first display) */
 static void Restart(void)
 {
+  form_input_method_reset();
   form_eval_cancel(False);
   Item *item;
 
@@ -2902,6 +2903,7 @@ void DoCommand (Item *cmd)
   }
 
   form_button_cancel(False);
+  form_input_method_reset();
 
   /* pre-command */
   if (cmd->button.key == IB_QUIT)
@@ -3185,7 +3187,8 @@ static void OpenWindows(void)
   XSetWMProtocols(dpy, CF.frame, &wm_del_win, 1);
   XSelectInput(dpy, CF.frame,
 	       KeyPressMask | ExposureMask | StructureNotifyMask |
-	       VisibilityChangeMask);
+	       VisibilityChangeMask | FocusChangeMask |
+	       form_input_method_initialize());
   if (!CF.title) {
     CF.title = module->name;
   }
@@ -3568,6 +3571,7 @@ static void am_Map(char *cp)
 }
 static void am_UnMap(char *cp)
 {
+  form_input_method_reset();
   form_eval_cancel(False);
   form_button_cancel(False);
   XUnmapWindow(dpy, CF.frame);
@@ -3669,6 +3673,7 @@ TimerHandler(evutil_socket_t fd, short ev, void *arg)
 
     /* A refused command leaves the existing form available. */
     form_button_cancel(False);
+    form_input_method_reset();
     if (!XWithdrawWindow(dpy, CF.frame, screen))
     {
       /* hm, what can we do now? just ignore this situation. */

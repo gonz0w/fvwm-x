@@ -407,21 +407,23 @@ func (b *board) showContext(id string) error {
 	b.contextID = id
 	commands = append(commands, "DestroyMenu recreate "+b.contextAlias)
 	cb := fmt.Sprintf("Echo FVWM_PINBOARD_CONTROL %s %d %d %s ", b.protocol.Token, b.contextSerial, b.view, b.epoch)
-	add := func(label, verb string) {
-		commands = append(commands, `AddToMenu `+b.contextAlias+` "`+label+`" `+cb+verb+" "+id)
+	type menuMessage string
+	add := func(label menuMessage, verb string) {
+		commands = append(commands, `AddToMenuLocalized `+b.contextAlias+
+			` normal "`+string(label)+`" `+cb+verb+" "+id)
 	}
 	if id != "-" {
-		add("Open", "open")
-		add("Edit label/icon", "edit")
-		add("Move reference", "move-dialog")
-		add("Unpin reference", "unpin")
+		add(menuMessage("Open"), "open")
+		add(menuMessage("Edit label/icon"), "edit")
+		add(menuMessage("Move reference"), "move-dialog")
+		add(menuMessage("Unpin reference"), "unpin")
 	}
-	add("New pin", "new")
-	add("Manage all references", "manage")
-	add("Refresh targets", "refresh")
-	add("Reload saved data", "reload")
-	add("Cancel work", "cancel-work")
-	add("Close pinboard", "close")
+	add(menuMessage("New pin"), "new")
+	add(menuMessage("Manage all references"), "manage")
+	add(menuMessage("Refresh targets"), "refresh")
+	add(menuMessage("Reload saved data"), "reload")
+	add(menuMessage("Cancel work"), "cancel-work")
+	add(menuMessage("Close pinboard"), "close")
 	if err := b.configure(commands); err != nil {
 		return err
 	}

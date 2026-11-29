@@ -1,4 +1,5 @@
-WindowTitle {Base Config}
+UseGettext
+WindowLocaleTitle {Base Config}
 WindowSize 650 405		# Size
 Font		-adobe-helvetica-bold-r-*-*-12-*
 
@@ -412,7 +413,7 @@ Property
  Position 350 365
  Flags NoReliefString
  Type PushButton
- Title {Ok}
+ LocaleTitle {Ok}
 Main
  Case message of
   SingleClic :
@@ -486,7 +487,7 @@ Property
  Position 450 365
  Flags NoReliefString
  Type PushButton
- Title {Apply}
+ LocaleTitle {Apply}
 Main
  Case message of
   SingleClic :
@@ -518,7 +519,7 @@ Property
  Position 550 365
  Flags NoReliefString
  Type PushButton
- Title {Cancel}
+ LocaleTitle {Cancel}
 Main
  Case message of
   SingleClic :
@@ -533,7 +534,7 @@ Property
  Position 30 365
  Flags NoReliefString
  Type PushButton
- Title {Reset "Defaults"}
+ LocaleTitle {Reset "Defaults"}
 Main
  Case message of
   SingleClic :
@@ -610,7 +611,7 @@ Property
  Position 210 365
  Flags NoReliefString
  Type PushButton
- Title {Misc Config}
+ LocaleTitle {Misc Config}
 Main
  Case message of
   SingleClic :
@@ -651,7 +652,7 @@ Property
  Position 20 30
  Type ItemDraw
  Flags NoReliefString NoFocus
- Title {Focus:}
+ LocaleTitle {Focus:}
 Main
  Case message of
   SingleClic :
@@ -683,7 +684,7 @@ Property
  Position 70 60
  Flags NoReliefString
  Type CheckBox
- Title {Mouse Focus Click Raise}
+ LocaleTitle {Mouse Focus Click Raise}
 Main
  Case message of
   SingleClic :
@@ -700,7 +701,7 @@ Property
  Position 70 80
  Flags NoReliefString
  Type CheckBox
- Title {Click To Focus Raise}
+ LocaleTitle {Click To Focus Raise}
 Main
  Case message of
   SingleClic :
@@ -717,7 +718,7 @@ Property
  Position 70 100
  Flags NoReliefString
  Type CheckBox
- Title {Click To Focus Passes Click}
+ LocaleTitle {Click To Focus Passes Click}
 Main
  Case message of
   SingleClic :
@@ -734,7 +735,7 @@ Property
  Position 20 135
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Horizontal Paging:}
+ LocaleTitle {Horizontal Paging:}
 Main
  Case message of
   SingleClic :
@@ -786,7 +787,7 @@ Property
  Position 20 170
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Vertical Paging:}
+ LocaleTitle {Vertical Paging:}
 Main
  Case message of
   SingleClic :
@@ -838,7 +839,7 @@ Property
  Position 20 205
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Paging Delay (ms):}
+ LocaleTitle {Paging Delay (ms):}
 Main
  Case message of
   SingleClic :
@@ -866,7 +867,7 @@ Property
  Position 190 205
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Thickness:}
+ LocaleTitle {Thickness:}
 Main
  Case message of
   SingleClic :
@@ -904,7 +905,7 @@ Property
  Position 20 235
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Window Placement:}
+ LocaleTitle {Window Placement:}
 Main
  Case message of
   SingleClic :
@@ -944,7 +945,7 @@ Property
  Position 340 323
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Window shade animation steps:}
+ LocaleTitle {Window shade animation steps:}
 Main
  Case message of
   SingleClic :
@@ -972,7 +973,7 @@ Property
  Position 30 310
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {New windows grab the focus:}
+ LocaleTitle {New windows grab the focus:}
 Main
  Case message of
   SingleClic :
@@ -982,7 +983,7 @@ End
 
 Widget 30
 Property
- Title {Yes}
+ LocaleTitle {Yes}
  Position 225 310
  Flags NoReliefString
  Type RadioButton
@@ -999,7 +1000,7 @@ End
 
 Widget 31
 Property
- Title {No}
+ LocaleTitle {No}
  Position 275 310
  Flags NoReliefString
  Type RadioButton
@@ -1019,7 +1020,7 @@ Property
  Position 30 330
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Use Applications position hints:}
+ LocaleTitle {Use Applications position hints:}
 Main
  Case message of
   SingleClic :
@@ -1029,7 +1030,7 @@ End
 
 Widget 33
 Property
- Title {Yes}
+ LocaleTitle {Yes}
  Position 225 330
  Flags NoReliefString
  Type RadioButton
@@ -1046,7 +1047,7 @@ End
 
 Widget 34
 Property
- Title {No}
+ LocaleTitle {No}
  Position 275 330
  Flags NoReliefString
  Type RadioButton
@@ -1100,7 +1101,7 @@ Property
  Position 340 25
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Opaque move size (%):}
+ LocaleTitle {Opaque move size (%):}
 Main
  Case message of
   SingleClic :
@@ -1128,7 +1129,7 @@ Property
  Position 340 70
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Moving Edge Resistance (pixels):}
+ LocaleTitle {Moving Edge Resistance (pixels):}
 Main
  Case message of
   SingleClic :
@@ -1157,7 +1158,7 @@ Property
  Position 340 103
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Move Threshold:}
+ LocaleTitle {Move Threshold:}
 Main
  Case message of
   SingleClic :
@@ -1184,7 +1185,7 @@ Property
  Position 340 135
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Resize:}
+ LocaleTitle {Resize:}
 Main
  Case message of
   SingleClic :
@@ -1194,7 +1195,7 @@ End
 
 Widget 49
 Property
- Title {Opaque}
+ LocaleTitle {Opaque}
  Position 410 135
  Flags NoReliefString
  Type RadioButton
@@ -1211,7 +1212,7 @@ End
 
 Widget 50
 Property
- Title {Out line}
+ LocaleTitle {Out line}
  Position 500 135
  Flags NoReliefString
  Type RadioButton
@@ -1231,7 +1232,7 @@ Property
  Position 340 165
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Hide Geometry:}
+ LocaleTitle {Hide Geometry:}
 Main
  Case message of
   SingleClic :
@@ -1241,7 +1242,7 @@ End
 
 Widget 52
 Property
- Title {Move}
+ LocaleTitle {Move}
  Position 460 165
  Flags NoReliefString
  Type RadioButton
@@ -1273,7 +1274,7 @@ End
 
 Widget 53
 Property
- Title {Resize}
+ LocaleTitle {Resize}
  Position 540 165
  Flags NoReliefString
  Type RadioButton
@@ -1308,7 +1309,7 @@ Property
  Position 340 195
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Snap Attraction:}
+ LocaleTitle {Snap Attraction:}
 Main
  Case message of
   SingleClic :
@@ -1321,7 +1322,7 @@ Property
  Position 350 220
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {distance (pixels):}
+ LocaleTitle {distance (pixels):}
 Main
  Case message of
   SingleClic :
@@ -1349,7 +1350,7 @@ Property
  Position 350 255
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {behavior:}
+ LocaleTitle {behavior:}
 Main
  Case message of
   SingleClic :
@@ -1391,7 +1392,7 @@ Property
  Position 340 290
  Flags NoReliefString NoFocus
  Type ItemDraw
- Title {Emulate:}
+ LocaleTitle {Emulate:}
 Main
  Case message of
   SingleClic :

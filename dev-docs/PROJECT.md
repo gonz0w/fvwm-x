@@ -22,6 +22,7 @@ Use the sections of the local rules that govern the action.
 | --- | --- |
 | Select or resume work | [work and issue selection](policy/work.md) |
 | Plan or run verification | [verification](policy/verification.md) |
+| Plan or review a user-facing change | [UI and UX guidance](#ui-and-ux-guidance) |
 | Resolve a permission or review boundary | [action authority](policy/authority.md) |
 | Choose or apply an optional role | [optional role selection](policy/routing.md) |
 
@@ -41,7 +42,8 @@ Read the canonical [documentation and method maintenance](policy/documentation.m
 
 Adopt the pinned [Agent Temper method](../.agent-temper/METHOD.md) as the portable development
 method. The [source record](../.agent-temper/SOURCE.md) identifies the immutable revision and retained
-bytes. Only the [Codex profile](../.agent-temper/profiles/codex.md) is selected. Existing local
+bytes. This project selects the [Codex profile](../.agent-temper/profiles/codex.md) and the
+[UI and UX profile](#ui-and-ux-guidance). Existing local
 verification and GitHub practices remain local extensions; the bundled GitHub
 and strict-test-first profiles are inactive.
 This project document and its linked product decisions own product scope. This policy owns development decisions and
@@ -66,6 +68,24 @@ Read the canonical [review and action authority](policy/authority.md#decisions-a
 ### Documentation for readers
 
 Read the canonical [documentation and method maintenance](policy/documentation.md#documentation-for-readers).
+
+### UI and UX guidance
+
+Cam selected the [UI and UX profile](policy/temper-ui-ux/profile.md) in
+[issue #414](https://github.com/gonz0w/fvwm-x/issues/414). Read it before changing
+FVWM-X desktop controls, their interactions and their user-facing help.
+Use the native control and evidence contracts for #57. [Current acceptance](https://github.com/gonz0w/fvwm-x/issues/57)
+
+Use the local design, verification, execution and review policy with the profile.
+Plan the affected task and help walkthrough in the owning issue. Reuse applicable
+evidence under local policy. Required native, manual or browser checks remain
+owned by their existing acceptance issues.
+
+Source: [Agent Temper profile](https://github.com/gonz0w/agent-temper/blob/fc48b1cdd8ad90aea14865bede2d5d97f017eb41/extensions/ui-ux.md) at
+`fc48b1cdd8ad90aea14865bede2d5d97f017eb41`, `extensions/ui-ux.md`.
+Profile SHA-256: `a247018e72667bc280ac365addcee1540ab1fd1d38ee2834ed48ea6ecea4a65e`.
+[Retained BSD-3-Clause license](policy/temper-ui-ux/LICENSE) from the same revision's
+`LICENSE`, SHA-256 `1bc9ce76b659a58c7b8edb88304880f36fd2a005f7b7f3349d1efc860d8deb87`.
 
 ### Maintenance of the method
 

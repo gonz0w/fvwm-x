@@ -17,11 +17,9 @@ remain unchanged. Native packet types and installed Perl wire metadata do not
 change. No new resident process, dependency or live `MonitorScale` reload is
 included.
 
-Form and browser rendering adoption is the next dependent batch. This foundation
-alone does not establish automatic UI scaling, screenshots, six-target coverage
-or closure of #51 or #69. Client, X11 and module geometry remains actual pixels;
-scaling applies to FVWM-owned UI. The existing core owns scale and topology, not
-a parallel module authority.
+The foundation introduced the metadata boundary. Subsequent Form and browser
+work adopted it for FVWM-owned UI. Client, X11 and module geometry remains in
+actual pixels. The existing core owns scale and topology.
 
 ## Snapshot contract
 
@@ -53,7 +51,7 @@ Refusal, loss or abort preserves the last good publication. If the core cannot
 prepare a valid complete bundle, it emits no partial `MonitorUI` snapshot and
 continues the existing `Monitor` records. Selection returns a
 borrowed row and reuses existing monitor ownership and hysteresis. [Focused Linux results](../verification/VERIFICATION-2026-10-27-MODULE-UI-SCALE.md)
-qualify this foundation; broader consumer adoption remains pending.
+qualify this foundation. The installed consumer outcomes are linked below.
 
 ## Existing shipped consumer inventory
 
@@ -89,7 +87,9 @@ represent actual geometry. The record and its consumers remain unchanged here.
 The [module snapshot checkpoint](../verification/VERIFICATION-2026-10-27-MODULE-UI-SCALE.md)
 covers checked publication, real monitor movement and removal, replay and
 restart. [Current results](../verification/VERIFICATION-2026-11-29-R1-SCALE-PLATFORM-ACCESSIBILITY.md)
-cover the runtime config-read boundary and track target-specific gaps.
+cover the runtime config-read boundary. [Form and browser support](../verification/VERIFICATION-2026-11-29-R1-NATIVE-BROWSER-PLATFORMS.md)
+and [native module support](../verification/VERIFICATION-2026-11-29-R1-NATIVE-MODULE-SUPPORT.md)
+record the affected platform checks.
 `MonitorScale` and `MonitorScaleFallback` apply at startup. Re-reading those
 commands in a running core leaves the committed scale policy intact; live
 RandR changes still update the committed topology. The

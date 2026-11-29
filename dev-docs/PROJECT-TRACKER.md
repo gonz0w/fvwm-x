@@ -97,7 +97,9 @@ replaces the considered but unrun initialization-movement approach.
 
 Final candidate ELF `47c7f72081261796893fb488eb354d2a2a5a524e1cb349f8e08a9b42f79bee48`:
 seven exact-value observations passed, including immediate Hangul after Tab and
-pointer field changes, composition Backspace, restart and focus-loss discard.
+pointer field changes and composition Backspace. Restart/focus-loss workflows
+returned only z after provider toggling; they do not isolate which step cancelled
+pending text (F12 observation also resets).
 Hide/remap then timed out and Form required SIGKILL. Long/scrolled input and
 provider-loss cases were not reached. No shim was loaded in that run; the exact
 blocking call remains unproved. Local Compose 9, editing 16 and actual AT-SPI 8

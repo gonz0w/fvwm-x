@@ -53,7 +53,10 @@ The final held ELF is
 `47c7f72081261796893fb488eb354d2a2a5a524e1cb349f8e08a9b42f79bee48`.
 Its successful observations are ASCII; Hangul Return; immediate Hangul after Tab;
 immediate Hangul after a real pointer field change; preedit Backspace to `ㄱ`;
-pending-composition discard on restart; and discard on focus loss. The fixture
+restart and focus-loss workflows returning only `z` after provider toggling.
+Those workflows reactivate/deactivate the provider before observing values, and
+F12 itself resets composition. They do not isolate which step cancelled the
+pending text. Cancellation by restart/focus loss alone remains unproved. The fixture
 uses 150 ms between keys and 250 ms before its F12 value observation, recorded
 as timing assumptions. These are exact field-byte observations, not proof of
 inline preedit painting or arbitrary burst-input correctness.

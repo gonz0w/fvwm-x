@@ -234,7 +234,8 @@
     "inline callback preedit",
     "remaining five support profiles",
     "native Linux sanitizers",
-    "physical input/display/docking"
+    "physical input/display/docking",
+    "cancellation mechanism isolated from provider toggling and F12"
   ],
   "reused": "PR410 comparison samples, readonly policy, scenes/themes and support records remain scoped to their recorded source; ready production is unchanged from PR410.",
   "raw_evidence_inventory": [
@@ -753,5 +754,6 @@
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
-  ]
+  ],
+  "cancellation_observation_limit": "The restart and focus-loss labels describe complete workflows. Both toggle the provider before observing z, and F12 resets composition; these passes do not isolate cancellation by restart/focus loss alone."
 }

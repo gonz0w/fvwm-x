@@ -66,3 +66,59 @@ msgid ""
 "out of a window but does not enter a new window. The latter two modes of "
 "operation are useful with windows that do not accept the focus."
 msgstr "პარამეტრები _-menter_, _-menterleave_ და _-mfocus_ განსაზღვრავს, რომელ მოქმედებებზე რეაგირებს FvwmAuto. შეიძლება მხოლოდ ერთი პარამეტრის არჩევა. რეჟიმში _-mfocus_ FvwmAuto წინ გამოიტანს ფოკუსირებულ ფანჯარას. რეჟიმში _-menter_ ის წინ გამოიტანს ფანჯარას, რომელშიც მაჩვენებელი შედის. _LeaveCommand_ სრულდება ფანჯარაზე, რომელიც მანამდე მაჩვენებლის ქვეშ იყო. როცა მაჩვენებელი ფანჯარას ტოვებს და ძირეულ ფანჯარაში შედის, სრულდება _EnterCommand_-იც, მაგრამ სამიზნე ფანჯრის გარეშე. რეჟიმი _-menterleave_ მუშაობს როგორც _-menter_, თუმცა _LeaveCommand_-ს მაშინაც ასრულებს, როცა მაჩვენებელი ფანჯარას ტოვებს ახალში შესვლის გარეშე. ბოლო ორი რეჟიმი სასარგებლოა ფანჯრებისთვის, რომლებიც ფოკუსს არ იღებს."
+
+#. type: Plain text
+#: FvwmAuto.adoc:63
+#, fuzzy
+msgid ""
+"Note: -menterleave mode can interfere with popup windows of some "
+"applications. One example is the zoom menu of Ghostview. Please do not "
+"complain about this to us - it is a bug in Ghostview."
+msgstr "შენიშვნა: რეჟიმმა -menterleave შეიძლება ხელი შეუშალოს ზოგი პროგრამის ამომხტარ ფანჯრებს, მაგალითად Ghostview-ის გადიდების მენიუს. ეს Ghostview-ის შეცდომაა. გთხოვთ, ამის შესახებ ჩვენთან ნუ იჩივლებთ."
+
+#. type: Plain text
+#: FvwmAuto.adoc:73
+#, fuzzy
+msgid ""
+"_EnterCommand_ and _LeaveCommand_ are optional. _EnterCommand_ is executed "
+"_Timeout_ milliseconds after a window gets the input focus, _LeaveCommand_ "
+"is executed _Timeout_ milliseconds after the window has lost focus. Note "
+"that you always should use the 'Silent' keyword before the command "
+"itself. FvwmAuto prepends \"Silent \" to the command string on its own if "
+"yor forget this. Without this prefix fvwm would ask you for a window to act "
+"on if the window has died before the command sent by FvwmAuto has been "
+"processed by fvwm. This can for example happen with popup menus."
+msgstr "_EnterCommand_ და _LeaveCommand_ არასავალდებულოა. _EnterCommand_ სრულდება ფანჯრის მიერ შეყვანის ფოკუსის მიღებიდან _Timeout_ მილიწამის შემდეგ, ხოლო _LeaveCommand_ ფოკუსის დაკარგვიდან _Timeout_ მილიწამის შემდეგ. ბრძანებამდე ყოველთვის გამოიყენეთ საკვანძო სიტყვა Silent. თუ ის გამოგრჩათ, FvwmAuto ავტომატურად ამატებს \"Silent \". ამ პრეფიქსის გარეშე fvwm-მა შეიძლება მოითხოვოს სამიზნე ფანჯარა, თუ ის ბრძანების დამუშავებამდე გაქრა, როგორც ეს ამომხტარ მენიუებთან შეიძლება მოხდეს."
+
+#. type: Plain text
+#: FvwmAuto.adoc:78
+#, fuzzy
+msgid ""
+"\"Silent Raise\" is the default for _EnterCommand_, but any fvwm function is "
+"allowed. I would not use \"Close\" or \"Destroy\" with a low timeout, "
+"though. The _LeaveCommand_ can be handy for a tidy desktop. Experiment with:"
+msgstr "_EnterCommand_-ის ნაგულისხმევი მნიშვნელობაა \"Silent Raise\", თუმცა fvwm-ის ნებისმიერი ფუნქცია დასაშვებია. მოკლე დაყოვნებით მოერიდეთ \"Close\" ან \"Destroy\" ბრძანებებს. _LeaveCommand_ სამუშაო მაგიდის მოწესრიგებაში დაგეხმარებათ. სცადეთ:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:85
+#, fuzzy
+msgid "An example for auto raising windows with ClickToFocus:"
+msgstr "ფანჯრების ავტომატურად წინ გამოტანის მაგალითი ClickToFocus-ით:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:92
+#, fuzzy
+msgid "An example for auto raising and lowering only some windows:"
+msgstr "მხოლოდ ზოგი ფანჯრის ავტომატურად წინ გამოტანისა და უკან გადატანის მაგალითი:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:101
+#, fuzzy
+msgid "And put this in your .fvwm2rc:"
+msgstr "ასევე ჩასვით ეს თქვენს .fvwm2rc ფაილში:"
+
+#. type: Plain text
+#: FvwmAuto.adoc:111
+#, fuzzy
+msgid "More complex example (three FvwmAuto's are running):"
+msgstr "უფრო რთული მაგალითი, რომელშიც FvwmAuto-ის სამი ეგზემპლარი მუშაობს:"

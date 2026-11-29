@@ -1011,24 +1011,29 @@ msgid "Loading system services..."
 msgstr "სისტემური სერვისები იტვირთება..."
 
 #: default-config/desktop.fvwm:167
+#, fuzzy
 msgid "Lock"
-msgstr ""
+msgstr "ეკრანის დაბლოკვა"
 
 #: default-config/desktop.fvwm:168
+#, fuzzy
 msgid "Log out..."
-msgstr ""
+msgstr "სესიიდან გასვლა..."
 
 #: default-config/desktop.fvwm:169
+#, fuzzy
 msgid "Restart FVWM"
-msgstr ""
+msgstr "FVWM-ის გადატვირთვა"
 
 #: default-config/desktop.fvwm:170
+#, fuzzy
 msgid "Power off..."
-msgstr ""
+msgstr "გამორთვა..."
 
 #: default-config/desktop.fvwm:171
+#, fuzzy
 msgid "Reboot..."
-msgstr ""
+msgstr "კომპიუტერის გადატვირთვა..."
 
 #: default-config/desktop.fvwm:173
 msgid "Window"
@@ -1084,52 +1089,64 @@ msgid "Launch activity..."
 msgstr "გაშვების აქტივობა..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:360 bin/FvwmPrompt/internal/desktopcontroller/ui.go:375
+#, fuzzy
 msgid "Sound"
-msgstr ""
+msgstr "ხმა"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:362
+#, fuzzy
 msgid "Calendar"
-msgstr ""
+msgstr "კალენდარი"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:363
+#, fuzzy
 msgid "Display information"
-msgstr ""
+msgstr "ეკრანის ინფორმაცია"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:364
+#, fuzzy
 msgid "Docking profiles..."
-msgstr ""
+msgstr "დოკირების პროფილები..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:365
+#, fuzzy
 msgid "Screenshot"
-msgstr ""
+msgstr "ეკრანის ანაბეჭდი"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:366
+#, fuzzy
 msgid "System monitor"
-msgstr ""
+msgstr "სისტემის მონიტორი"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:377
+#, fuzzy
 msgid "Sound control unavailable; waiting for desktop worker"
-msgstr ""
+msgstr "ხმის მართვა მიუწვდომელია; სამუშაო მაგიდის პროცესის მოლოდინი"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:379
+#, fuzzy
 msgid "No sound control backend is available"
-msgstr ""
+msgstr "ხმის მართვის ინტერფეისი ხელმისაწვდომი არ არის"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:381
+#, fuzzy
 msgid "Volume up"
-msgstr ""
+msgstr "ხმის აწევა"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:382
+#, fuzzy
 msgid "Volume down"
-msgstr ""
+msgstr "ხმის დაწევა"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:383
+#, fuzzy
 msgid "Mute / unmute"
-msgstr ""
+msgstr "ხმის დადუმება ან აღდგენა"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:138
+#, fuzzy
 msgid "Session and services..."
-msgstr ""
+msgstr "სესია და სერვისები..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:139
 #, fuzzy
@@ -1137,8 +1154,9 @@ msgid "Session settings..."
 msgstr "სესიის პარამეტრები..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:162
+#, fuzzy
 msgid "Probe power provider"
-msgstr ""
+msgstr "კვების მართვის სერვისის შემოწმება"
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:455
 msgid "Configuration inspector..."
@@ -1149,8 +1167,9 @@ msgid "Refresh application list"
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:457
+#, fuzzy
 msgid "Desktop settings..."
-msgstr ""
+msgstr "სამუშაო მაგიდის პარამეტრები..."
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:458
 msgid "Edit saved preferences..."
@@ -1161,12 +1180,14 @@ msgid "Desktop components..."
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:460
+#, fuzzy
 msgid "Application preferences..."
-msgstr ""
+msgstr "აპლიკაციების პარამეტრები..."
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:461
+#, fuzzy
 msgid "Tray settings..."
-msgstr ""
+msgstr "სისტემური უჯრის პარამეტრები..."
 
 #: modules/FvwmForm/FvwmForm-RootCursor:155
 msgid "   Finish   "

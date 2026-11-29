@@ -1221,24 +1221,29 @@ msgid "Loading system services..."
 msgstr "Завантаження системних служб..."
 
 #: default-config/desktop.fvwm:167
+#, fuzzy
 msgid "Lock"
-msgstr ""
+msgstr "Заблокувати екран"
 
 #: default-config/desktop.fvwm:168
+#, fuzzy
 msgid "Log out..."
-msgstr ""
+msgstr "Вийти із сеансу..."
 
 #: default-config/desktop.fvwm:169
+#, fuzzy
 msgid "Restart FVWM"
-msgstr ""
+msgstr "Перезапустити FVWM"
 
 #: default-config/desktop.fvwm:170
+#, fuzzy
 msgid "Power off..."
-msgstr ""
+msgstr "Вимкнути..."
 
 #: default-config/desktop.fvwm:171
+#, fuzzy
 msgid "Reboot..."
-msgstr ""
+msgstr "Перезавантажити комп’ютер..."
 
 #: default-config/desktop.fvwm:173
 msgid "Window"
@@ -1294,52 +1299,64 @@ msgid "Launch activity..."
 msgstr "Дії запуску..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:360 bin/FvwmPrompt/internal/desktopcontroller/ui.go:375
+#, fuzzy
 msgid "Sound"
-msgstr ""
+msgstr "Звук"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:362
+#, fuzzy
 msgid "Calendar"
-msgstr ""
+msgstr "Календар"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:363
+#, fuzzy
 msgid "Display information"
-msgstr ""
+msgstr "Відомості про дисплеї"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:364
+#, fuzzy
 msgid "Docking profiles..."
-msgstr ""
+msgstr "Профілі підключення моніторів..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:365
+#, fuzzy
 msgid "Screenshot"
-msgstr ""
+msgstr "Знімок екрана"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:366
+#, fuzzy
 msgid "System monitor"
-msgstr ""
+msgstr "Системний монітор"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:377
+#, fuzzy
 msgid "Sound control unavailable; waiting for desktop worker"
-msgstr ""
+msgstr "Керування звуком недоступне; очікування процесу стільниці"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:379
+#, fuzzy
 msgid "No sound control backend is available"
-msgstr ""
+msgstr "Інтерфейс керування звуком недоступний"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:381
+#, fuzzy
 msgid "Volume up"
-msgstr ""
+msgstr "Збільшити гучність"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:382
+#, fuzzy
 msgid "Volume down"
-msgstr ""
+msgstr "Зменшити гучність"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:383
+#, fuzzy
 msgid "Mute / unmute"
-msgstr ""
+msgstr "Вимкнути або ввімкнути звук"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:138
+#, fuzzy
 msgid "Session and services..."
-msgstr ""
+msgstr "Сеанс і служби..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:139
 #, fuzzy
@@ -1347,8 +1364,9 @@ msgid "Session settings..."
 msgstr "Налаштування сеансу..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:162
+#, fuzzy
 msgid "Probe power provider"
-msgstr ""
+msgstr "Перевірити службу керування живленням"
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:455
 msgid "Configuration inspector..."
@@ -1359,8 +1377,9 @@ msgid "Refresh application list"
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:457
+#, fuzzy
 msgid "Desktop settings..."
-msgstr ""
+msgstr "Налаштування стільниці..."
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:458
 msgid "Edit saved preferences..."
@@ -1371,12 +1390,14 @@ msgid "Desktop components..."
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:460
+#, fuzzy
 msgid "Application preferences..."
-msgstr ""
+msgstr "Налаштування програм..."
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:461
+#, fuzzy
 msgid "Tray settings..."
-msgstr ""
+msgstr "Налаштування області сповіщень..."
 
 #: modules/FvwmForm/FvwmForm-RootCursor:155
 msgid "   Finish   "

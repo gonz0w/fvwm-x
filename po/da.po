@@ -1307,24 +1307,29 @@ msgid "Loading system services..."
 msgstr "Indlæser systemtjenester..."
 
 #: default-config/desktop.fvwm:167
+#, fuzzy
 msgid "Lock"
-msgstr ""
+msgstr "Lås skærmen"
 
 #: default-config/desktop.fvwm:168
+#, fuzzy
 msgid "Log out..."
-msgstr ""
+msgstr "Log ud..."
 
 #: default-config/desktop.fvwm:169
+#, fuzzy
 msgid "Restart FVWM"
-msgstr ""
+msgstr "Genstart FVWM"
 
 #: default-config/desktop.fvwm:170
+#, fuzzy
 msgid "Power off..."
-msgstr ""
+msgstr "Sluk..."
 
 #: default-config/desktop.fvwm:171
+#, fuzzy
 msgid "Reboot..."
-msgstr ""
+msgstr "Genstart computeren..."
 
 #: default-config/desktop.fvwm:173
 msgid "Window"
@@ -1380,52 +1385,64 @@ msgid "Launch activity..."
 msgstr "Startaktivitet..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:360 bin/FvwmPrompt/internal/desktopcontroller/ui.go:375
+#, fuzzy
 msgid "Sound"
-msgstr ""
+msgstr "Lyd"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:362
+#, fuzzy
 msgid "Calendar"
-msgstr ""
+msgstr "Kalender"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:363
+#, fuzzy
 msgid "Display information"
-msgstr ""
+msgstr "Skærmoplysninger"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:364
+#, fuzzy
 msgid "Docking profiles..."
-msgstr ""
+msgstr "Dockingprofiler..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:365
+#, fuzzy
 msgid "Screenshot"
-msgstr ""
+msgstr "Skærmbillede"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:366
+#, fuzzy
 msgid "System monitor"
-msgstr ""
+msgstr "Systemovervågning"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:377
+#, fuzzy
 msgid "Sound control unavailable; waiting for desktop worker"
-msgstr ""
+msgstr "Lydstyring er ikke tilgængelig; venter på skrivebordsprocessen"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:379
+#, fuzzy
 msgid "No sound control backend is available"
-msgstr ""
+msgstr "Der er ingen lydstyring tilgængelig"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:381
+#, fuzzy
 msgid "Volume up"
-msgstr ""
+msgstr "Skru op for lyden"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:382
+#, fuzzy
 msgid "Volume down"
-msgstr ""
+msgstr "Skru ned for lyden"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/ui.go:383
+#, fuzzy
 msgid "Mute / unmute"
-msgstr ""
+msgstr "Slå lyden fra eller til"
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:138
+#, fuzzy
 msgid "Session and services..."
-msgstr ""
+msgstr "Session og tjenester..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:139
 #, fuzzy
@@ -1433,8 +1450,9 @@ msgid "Session settings..."
 msgstr "Sessionsindstillinger..."
 
 #: bin/FvwmPrompt/internal/desktopcontroller/session_power.go:162
+#, fuzzy
 msgid "Probe power provider"
-msgstr ""
+msgstr "Undersøg strømstyringstjenesten"
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:455
 msgid "Configuration inspector..."
@@ -1445,8 +1463,9 @@ msgid "Refresh application list"
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:457
+#, fuzzy
 msgid "Desktop settings..."
-msgstr ""
+msgstr "Skrivebordsindstillinger..."
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:458
 msgid "Edit saved preferences..."
@@ -1457,12 +1476,14 @@ msgid "Desktop components..."
 msgstr ""
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:460
+#, fuzzy
 msgid "Application preferences..."
-msgstr ""
+msgstr "Programindstillinger..."
 
 #: bin/FvwmPrompt/internal/desktopsettings/ui.go:461
+#, fuzzy
 msgid "Tray settings..."
-msgstr ""
+msgstr "Indstillinger for statusfelt..."
 
 #: modules/FvwmForm/FvwmForm-RootCursor:155
 msgid "   Finish   "

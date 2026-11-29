@@ -19,6 +19,54 @@
       "source_sha256": "f0e07b517fc1bd815e3420834f85c18ddefe254f525e7988ad40446d83d5f475",
       "source": "the desktop never writes to that file or changes application toolkit themes.",
       "translation": "Рабочий стол никогда не записывает данные в этот файл и не меняет темы графических библиотек приложений."
+    },
+    {
+      "id": "colors.bootstrap",
+      "source_sha256": "4768d41e49442b04a5fea41eb488d3bf4454144a32878ad9f1f44269f2a004bb",
+      "source": "Bootstrap colors keep the desktop readable if FvwmDesktop cannot start.",
+      "translation": "Начальные цвета сохраняют читаемость рабочего стола, если FvwmDesktop не удаётся запустить."
+    },
+    {
+      "id": "colors.background",
+      "source_sha256": "1a0513d60317d9349b820b2980761fcbc536cddfc945a4976cf1a1e370de1baa",
+      "source": "The background helper applies the saved palette and appearance after startup.",
+      "translation": "Фоновая вспомогательная программа применяет сохранённую палитру и оформление после запуска."
+    },
+    {
+      "id": "colors.roles-surface",
+      "source_sha256": "5617e925215f069bd75642829d8e367c2e97ca5bb36083e96ad84c1ecc715094",
+      "source": "Roles: 0 surface, 1 inactive title, 2 active title, 3 border, 4 focus border,",
+      "translation": "Роли: 0 поверхность, 1 неактивный заголовок, 2 активный заголовок, 3 рамка, 4 рамка фокуса,"
+    },
+    {
+      "id": "colors.roles-menu",
+      "source_sha256": "ebf3817d290ca2dc56e7e29f27fd3645d8e0f03be9e1eb39629948fe55d996e1",
+      "source": "5 menu, 6 selection, 7 muted, 8 heading, 10 bar, 11 workspace, 12 hover,",
+      "translation": "5 меню, 6 выделение, 7 приглушённый элемент, 8 заголовок раздела, 10 панель, 11 рабочее пространство, 12 наведение указателя,"
+    },
+    {
+      "id": "colors.roles-wallpaper",
+      "source_sha256": "7120aabfb32d819944d192eaf57165f6e7898c21b78a52348386a603db94a766",
+      "source": "13 pager selection, 14 minimized, 20 wallpaper. Keep these IDs stable.",
+      "translation": "13 выделение в переключателе рабочих пространств, 14 свёрнутое окно, 20 обои. Сохраняйте эти идентификаторы."
+    },
+    {
+      "id": "desktop.layout",
+      "source_sha256": "3a60f35d4b46a5e1a3cb0e32feae85c1c588af3ff6e4475d7a533b574183cec5",
+      "source": "Layout and behavior are shared by Slate, Dune, Grove, and Ink.",
+      "translation": "Slate, Dune, Grove и Ink используют общую компоновку и поведение."
+    },
+    {
+      "id": "desktop.workspace",
+      "source_sha256": "0bff0bf898365684f85f9b5bc093e13a8fdfb64c014a20426bffc41c3129ba4b",
+      "source": "One page per workspace prevents accidental edge panning into hidden pages.",
+      "translation": "Одна страница на рабочее пространство предотвращает случайное перемещение к скрытым страницам при достижении края экрана."
+    },
+    {
+      "id": "desktop.controls",
+      "source_sha256": "08acd285881fece92261a79b565f42871e13975b46e3d6be6b727312c4f038f5",
+      "source": "Flat vector controls need no bitmap icons or special icon font.",
+      "translation": "Плоские векторные элементы управления не требуют растровых значков или специального шрифта значков."
     }
   ]
 }

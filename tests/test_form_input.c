@@ -688,8 +688,24 @@ static void test_utf8_scalar_refusal(void)
 	assert(number == 6 && length == 3);
 }
 
+static void test_input_method_selection(void)
+{
+	assert(!form_input_local_compose(NULL));
+	assert(!form_input_local_compose(""));
+	assert(!form_input_local_compose("@im="));
+	assert(!form_input_local_compose("@im=fcitx"));
+	assert(!form_input_local_compose("@im=nonetheless"));
+	assert(!form_input_local_compose("@im=Local"));
+	assert(!form_input_local_compose("@im=fcitx@im=none"));
+	assert(form_input_local_compose("@im=none"));
+	assert(form_input_local_compose("@im=local"));
+	assert(form_input_local_compose("@other=value@im=none@im=fcitx"));
+	assert(form_input_local_compose("@im=local@other=value"));
+}
+
 int main(void)
 {
+	test_input_method_selection();
 	test_utf8_scalar_boundaries();
 	test_utf8_scalar_refusal();
 	test_label_text();

@@ -29,6 +29,38 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 IME withdrawal continuation — #54/#57
+
+Disposition: production correction held again; focused withdrawal passed but
+full uninstrumented remap failed. Unchanged baseline passed the narrow case;
+held trace stops inside XUnsetICFocus after successful resets. Preserve failures
+and stop at this attempt limit. Diagnostic fixture/evidence only is ready.
+
+Owner Cam; lead current text/input chat; branch `codex/r1-ime-withdrawal`,
+base PR411 `b37bb430b`. Fresh explicit owner continuation selects hide/remap
+isolation and repair. Preserve all previous failures; #43/#80 remain parked,
+physical #79/#222 flagged. No dependency adoption, whole-frame repair or matrix.
+
+Plan: one focused same-fixture comparison of unchanged PR410/main ELF and held
+`2c9802621` ELF, using a withdrawal-only scenario independent of Return commits.
+Capture ordered XIM filter/reset calls before choosing a correction. One
+source-informed correction and focused confirmation; if another unexplained
+failure occurs, checkpoint/replan rather than retry for green. Reuse passing
+Compose/edit/AT-SPI/comparison evidence only where relevant inputs match.
+Acceptance: baseline result and exact cause/limits; hide/remap and input after
+remap, cancellation/teardown consequences, affected incremental build/static
+checks, separate review, signed DCO and verified canonical tree before merge.
+Full #54/#57 acceptance remains open until their frozen criteria are satisfied.
+
+Artifacts reuse the owned stopped Linux lab and incremental build; new output
+under `builddir/codex-2026-11-29/r1-ime-isolation/withdrawal` <=30 MiB, lab additional
+allocation <=8 GiB, CPU2/RAM8 GiB, host reserve200 GiB (737 GiB free). No new
+packages/VMs or other owner's resources. Preserve unique failures/binaries,
+prior evidence, source branches, image and BSD backing chain. Stop the owned lab
+after capture; no deletion selected. Analyst source-only; implementer owns narrow
+fixture; lead owns execution/source/integration; separate reviewer final. Roles
+use selected policy settings; backend attestation unavailable. No nested helpers.
+
 ## R1 IME baseline isolation and input ownership repair — #54/#57
 
 **Checkpoint disposition: diagnostics ready; production correction held.**

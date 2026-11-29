@@ -200,8 +200,10 @@ static void list_focus_item(Item *next)
 {
 	Item *old = CF.cur_list != NULL ? CF.cur_list : CF.cur_input;
 
+	form_input_method_reset();
 	CF.cur_list = next->type == I_LIST ? next : NULL;
 	CF.cur_input = next->type == I_INPUT ? next : NULL;
+	form_input_method_rebind();
 	CF.abs_cursor = CF.rel_cursor = 0;
 	if (CF.cur_input != NULL)
 		CF.cur_input->input.left = 0;

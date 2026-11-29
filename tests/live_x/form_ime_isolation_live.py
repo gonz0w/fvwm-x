@@ -246,12 +246,16 @@ def run(args):
         'style': 'root (UseOnTheSpot=False)', 'input': 'XTest press/release',
         'target': str(target), 'mode': 'form' if args.module else 'reference',
         'keys': [], 'observations': []}
-    if args.acceptance:
-        evidence.update({'qualification': 'uninstrumented committed values',
+    if args.acceptance or args.withdraw_only:
+        evidence.update({'qualification': ('uninstrumented committed values'
+            if args.acceptance else 'instrumented withdrawal diagnostic'),
             'key_cadence_seconds': 0.15, 'observer_settle_seconds': 0.25,
             'timing_assumption': 'human cadence permits asynchronous IM delivery; '
                 'settling is not a protocol completion barrier',
             'preedit_paint': 'not verified'})
+    if args.withdraw_only:
+        evidence['scenario'] = 'withdraw-only'
+        evidence['pending_settle_seconds'] = 0.25
     reference = form = provider = connection = server = None
     descriptors, streams = [], []
     with HarnessRuntime(prefix='fvwm-ime-isolation-') as runtime:
@@ -357,7 +361,7 @@ def run(args):
                     if not xt.XTestFakeKeyEvent(connection, code, down, 0):
                         raise RuntimeError('XTest key injection failed')
                 x.XSync(connection, 0)
-                if args.acceptance:
+                if args.acceptance or args.withdraw_only:
                     time.sleep(0.15)
 
             def barrier(hex_value, after=0):
@@ -386,7 +390,7 @@ def run(args):
                         time.monotonic() + 3)
                     values = [bytes.fromhex(records[-1]['valuehex']).decode()]
                 else:
-                    if args.acceptance:
+                    if args.acceptance or args.withdraw_only:
                         time.sleep(0.25)
                     previous = sum(c.startswith('Nop ime-values ')
                                    for c in transport.commands)
@@ -463,6 +467,44 @@ def run(args):
                     for r in json_records(out / 'reference.jsonl')),
                     time.monotonic() + 3)
                 snapshot([''])
+            if args.withdraw_only:
+                evidence['current_case'] = 'hide discards pending Hangul'
+                activate()
+                pending()
+                time.sleep(0.25)
+
+                def withdrawal_phase(name):
+                    evidence.setdefault('withdrawal_phases', []).append({
+                        'phase': name, 'monotonic': time.monotonic(),
+                        'last_trace_seq': max((r.get('seq', 0) for r in
+                            json_records(out / 'xim-trace.jsonl')), default=0)})
+
+                withdrawal_phase('before UnMap request')
+                os.write(producer, packet(1 << 18, (0, 0, 0),
+                    '*FormImeIsolationUnMap'))
+                wait_for_predicate('hidden target', lambda:
+                    x.XGetWindowAttributes(connection, shown,
+                        C.byref(attributes)) and attributes.map_state == 0,
+                    time.monotonic() + 3)
+                withdrawal_phase('before Map request')
+                os.write(producer, packet(1 << 18, (0, 0, 0),
+                    '*FormImeIsolationMap'))
+                wait_for_predicate('remapped target', lambda:
+                    x.XGetWindowAttributes(connection, shown,
+                        C.byref(attributes)) and attributes.map_state == 2,
+                    time.monotonic() + 3)
+                withdrawal_phase('after remap')
+                focus(shown)
+                deactivate()
+                last = max((r.get('seq', 0) for r in
+                    json_records(out / 'xim-trace.jsonl')), default=0)
+                key(ord('z'))
+                if shim:
+                    barrier('7a', last)
+                snapshot(['z', ''])
+                evidence['status'] = ('passed acceptance' if args.acceptance
+                                      else 'passed diagnostic')
+                return
             evidence['current_case'] = 'Hangul Return commit'
             activate()
             last = max((r.get('seq', 0) for r in
@@ -643,7 +685,9 @@ if __name__ == '__main__':
         help='uninstrumented Form values, using recorded human key cadence')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--locale', default='C.UTF-8')
+    parser.add_argument('--withdraw-only', action='store_true',
+        help='after ASCII control, isolate pending Hangul hide/remap only')
     options = parser.parse_args()
-    if options.acceptance and options.reference:
-        parser.error('--acceptance requires --module')
+    if (options.acceptance or options.withdraw_only) and options.reference:
+        parser.error('--acceptance and --withdraw-only require --module')
     run(options)

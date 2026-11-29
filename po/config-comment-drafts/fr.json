@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "language": "fr",
+  "comments": [
+    {
+      "id": "baseline.summary",
+      "source_sha256": "1e0859ac015402ae4c13aace7b60f3e66a54c0080fb789c1f563f8d40e8c593a",
+      "source": "FVWM-X baseline: Slate layout, centered launcher, four interchangeable palettes.",
+      "translation": "Base FVWM-X : disposition Slate, lanceur centré et quatre palettes interchangeables."
+    },
+    {
+      "id": "baseline.personal-overrides",
+      "source_sha256": "005dd77f672c2c88978cbb14c512f4026bca5b9a5c8c9dab3d39e8ffa73f9683",
+      "source": "This is the only shipped default. Keep personal overrides in local.config;",
+      "translation": "Cette configuration est la seule fournie par défaut. Placez vos réglages personnels dans local.config ;"
+    },
+    {
+      "id": "baseline.toolkit-themes",
+      "source_sha256": "f0e07b517fc1bd815e3420834f85c18ddefe254f525e7988ad40446d83d5f475",
+      "source": "the desktop never writes to that file or changes application toolkit themes.",
+      "translation": "le bureau n’écrit jamais dans ce fichier et ne modifie pas les thèmes des bibliothèques graphiques des applications."
+    }
+  ]
+}

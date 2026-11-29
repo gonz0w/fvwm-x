@@ -104,6 +104,19 @@ Language review, localized package placement and the offline platform checks
 remain open.
 
 
+PR397 merged as `7d38881ed`. Lead owns `codex/r1-localization-review-batch`.
+Batch first-pass Slate menu wording for all eleven locales with repeatable
+manual and config-comment review inputs. Keep wording fuzzy until review.
+Use the manual include manifest and the existing renderer to prepare
+offline review artifacts. Export comments from known shipped source lines
+and preserve executable configuration bytes. All eleven default catalogs match main. The disconnected manual tool
+generated 38 templates for 34 pages and the French draft rendered in roff
+and HTML. The detached config export retained all executable bytes.
+[Review inputs and checks](verification/VERIFICATION-2026-11-29-R1-LOCALIZATION-REVIEW-BATCH.md).
+Full fluent review, localized package installation and final locale/theme
+acceptance remain under #80.
+
+
 ## R1 workspace docking profiles — #222
 
 PR378 merged as `fc773f3340040029a45e231cb107e7051c981aee`.

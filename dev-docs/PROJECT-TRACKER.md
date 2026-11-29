@@ -42,10 +42,11 @@ The same 19 browser cases passed on Linux, FreeBSD and OpenBSD on both
 architectures. Native Xorg passes at 100% and 200% text, mixed-output
 movement/removal, the replacement browser and late scale-setting refusal.
 The [qualification report](verification/VERIFICATION-2026-11-29-R1-SCALE-PLATFORM-ACCESSIBILITY.md)
-links prior installed, keyboard, theme and collection results for #69
-closure on merge. #51 stays open for affected native-module platform
-coverage. Physical mixed-DPI displays, hotplug and input remain flagged
-for #51/#79. AT-SPI continues under #57. #43 and #80 stay parked.
+links prior installed, keyboard, theme and collection results. #69 remains
+open for matched native Form/browser build and focused X checks on affected
+profiles beyond Linux ARM64. #51 also retains affected native-module
+platform coverage. Physical mixed-DPI displays, hotplug and input remain
+flagged for #51/#79. AT-SPI continues under #57. #43 and #80 stay parked.
 
 
 ## R1 browser layout and scale checkpoint — #69 and #51

@@ -35,7 +35,12 @@ The four BSD test executables ran in disposable guests with those kernels.
 AMD64 BSD used CPU emulation, and Linux AMD64 ran in the local AMD64
 container profile. These are browser policy/transport-side cases. The
 real keyboard, layout and RandR cases above ran on Linux ARM64. Existing
-build and staged results retain their original product/target scope.
+build and staged results retain their original product/target scope. #69 stays
+open for current native Form/browser build and representative X checks on
+the affected profiles beyond Linux ARM64. The older installed docking
+builds precede the current Form locale/input changes. Reuse source-matched
+builds where available and run one browser/Details scene per missing
+profile, carrying forward the live mixed-output and three-theme results.
 
 ## Module scale (#51)
 

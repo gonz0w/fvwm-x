@@ -29,6 +29,95 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 IME baseline isolation and input ownership repair — #54/#57
+
+**Checkpoint disposition: diagnostics ready; production correction held.**
+[Source-bound report](verification/VERIFICATION-2026-11-29-IME-ISOLATION.md)
+and [machine record](verification/VERIFICATION-2026-11-29-IME-ISOLATION.json).
+Signed unqualified source `2c9802621` is retained on `codex/r1-ime-isolation`;
+ready branch `codex/r1-ime-diagnostics` contains no production changes.
+
+Owner: Cam; lead: current text/input chat. Branch `codex/r1-ime-isolation`,
+base merged PR410 `0e0e23608`. The owner explicitly resumed on 2026-11-29:
+isolate the external IME failure against unchanged baseline, fix the blocker,
+reuse passing checks, and merge/close qualified work. This selects a fresh
+finite diagnostic plan; it does not silently renew the earlier failed trials.
+Keep physical #79/#222 flagged and #43/#80 parked.
+
+Bounded outcome: independent minimal Xlib IME observer and exact unchanged PR409
+Form comparison on one private display/provider; distinguish real XTest input
+from the earlier synthetic-event fixture. Observe XFilterEvent/lookup/reset
+ordering without mutating events or using a command that first cancels the
+composition. Identify and repair the selected input ownership/forwarding defect,
+then qualify native commit/preedit/cancel and regressions as one coherent batch.
+No Unicode/shaping dependency adoption, new desktop surface, general whole-frame
+lifetime repair, translation/manual pass or physical-device claim.
+
+Acceptance: establish the failure and cause with source/protocol evidence;
+source-verified baseline and current/fixed binaries with fresh sync times;
+actual external IME positive/cancel/teardown checks, local Compose and affected
+editing controls; separate final source/evidence review, signed author DCO and
+canonical reviewed-tree/signature checks before ready merge. Close #54/#57 only
+if their full frozen criteria are met. Keep partial results and remaining gates
+explicit. Reuse PR410 AT-SPI scenes, prototype comparison samples, early BSD and
+prior keyboard/scale/theme evidence only for unchanged inputs.
+
+Attempt: one matched unchanged-PR409/reference/current control campaign and one
+diagnosed correction with focused confirmation. Capture ordered calls/stacks
+at failure; do not repeat for green. Stop/replan a repeated unexplained failure.
+Agent routing: read-only analyst traces XIM event semantics; bounded implementer
+owns independent probe/shim files only; lead owns production, fixture, native lab,
+tracker and integration. No nested helpers. Effective backend model attestation
+remains unavailable; requested existing role settings are recorded.
+
+Diagnostic setup correction: the first observer reached ASCII lookup/commit,
+then sampled immediately after a forwarded Backspace, before its lookup. Its
+cleanup also closed Xvfb before the driver connection and lost the summary.
+Retain raw logs; fix that observation barrier and cleanup order once before
+the matched campaign. This is a fixture failure, not an IME product result.
+
+Matched results: the corrected independent Xlib client committed exact Hangul;
+PR409 stalled in a startup reset; current main reached input but reset before
+Return and lost the syllable. The first correction built and policy passed,
+but stalled before the first focus trace, earlier than the observed reset.
+Do not call that a passing fix. Replan one diagnostic-only startup-stage trace
+on the source-bound candidate to locate the earlier wait, then choose repair or
+checkpoint. No repeated acceptance run for green; raw failures remain retained.
+
+The single startup-stage diagnostic completed and committed Hangul. It does not
+explain the earlier startup stall. Keep that distinct inherited/qualification
+risk open. Source review corrected the activity guard to cover every filtered
+event (including protocol/release events), and guard provider retirement during
+filtering. One final clean-source, uninstrumented acceptance run plus local
+Compose/edit/AT-SPI input regressions will assess this material correction;
+if it stalls or exposes another unexplained failure, preserve/hold production
+and integrate only independently ready diagnostic work. No matrix repetition.
+Context initialization stays in place; empty startup resets are skipped. This
+replaces the considered but unrun initialization-movement approach.
+
+Final candidate ELF `47c7f72081261796893fb488eb354d2a2a5a524e1cb349f8e08a9b42f79bee48`:
+seven exact-value observations passed, including immediate Hangul after Tab and
+pointer field changes and composition Backspace. Restart/focus-loss workflows
+returned only z after provider toggling; they do not isolate which step cancelled
+pending text (F12 observation also resets).
+Hide/remap then timed out and Form required SIGKILL. Long/scrolled input and
+provider-loss cases were not reached. No shim was loaded in that run; the exact
+blocking call remains unproved. Local Compose 9, editing 16 and actual AT-SPI 8
+checks passed on that candidate. These do not waive the failing IME checkpoint.
+The bounded attempt is exhausted: HOLD all production/manual/policy changes on
+the signed investigation branch; ready delivery is diagnostic fixtures and
+source-bound evidence only. #54/#57 stay open. Future continuation requires a
+new finite plan for cancellation/withdrawal protocol progress, with the saved
+baseline/failure inputs, rather than retrying the same candidate for green.
+
+Artifact plan: `builddir/codex-2026-11-29/r1-ime-isolation`; new source <=160 MiB,
+compact evidence <=30 MiB. Reuse local retained text-atspi image in one owned
+Linux ARM64 container: <=8 GiB additional allocation, two CPUs, 8 GiB RAM.
+Host free 748 GiB before launch; preserve 200 GiB reserve. No new download/base
+VM or other owner's change. Retain unique failure/acceptance and signed source;
+retire only verified owned duplicates after canonical capture. Previous WIP,
+images, source and BSD child/backing chain stay intact.
+
 ## R1 optional assistive adapter and text comparison — #54/#57
 
 Owner: Cam; lead: current text/accessibility chat. Selected branch:

@@ -29,6 +29,60 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 optional assistive adapter and text comparison — #54/#57
+
+Owner: Cam; lead: current text/accessibility chat. Selected branch:
+`codex/r1-atspi-text-comparison`, base merged PR409 `ac0ce66de`.
+The owner requested one grapheme/shaping/IME/AT-SPI batch, reuse of accepted
+passes, and reviewed ready integration. Keep #43/#80 parked, physical
+input/display with #79 and physical docking with #222.
+
+Bounded ready outcome: optional Form Accessible/Application/Component/Action
+and bounded Text export over the existing optional D-Bus profile; stable native
+control IDs, owner-thread action dispatch, service absence and teardown; eight
+isolated text comparison backends over one 18-case workload. No mandatory
+new toolkit/library, dynamic collection row adapter, unrelated surface or
+production text-engine replacement. The [checkpoint decision](decisions/TEXT-ASSISTIVE-CHECKPOINT-2026-11-29.md)
+records the profile, candidate dispositions and unmet acceptance.
+
+The selected IME experiments remain isolated on `codex/r1-text-shaping-atspi`.
+Stop external IME trials after the recorded root/callback failures and deferred
+paint correction. Preserve the failed sources, captures and ownership trace.
+No new external IME activation joins this ready candidate; PR409's local
+Compose path remains its source baseline. This is a checkpoint/replan, not a
+passing or closed IME result. #54 and #57 both retain their frozen acceptance.
+
+Integration acceptance: affected optional/native and disabled-profile compile,
+pure policy, actual libatspi and absent-service scenes, local Compose and
+ordinary editing regressions; one early FreeBSD ARM64 compile/policy check
+for the pthread/libdbus addition; static/reader checks and separate final
+source/evidence review. Reuse the five unchanged text comparison samples,
+PR409 keyboard fixes and accepted scale/theme/browser/module receipts within
+their scope. Do not repeat the full release matrix for this component PR.
+
+Artifact owner/retention: reuse the batch root
+`builddir/codex-2026-11-29/r1-text-shaping-atspi`. Source <=300 MiB total,
+compact evidence <=100 MiB, one owned Linux container <=12 GiB additional
+allocation; one FreeBSD child <=2 GiB actual growth with its entire read-only
+parent chain preserved. Keep >=200 GiB host free (751 GiB before the BSD gate).
+No new base VM or other owner's change. One FreeBSD attempt <=15 minutes,
+no retry after unexplained failure. Preserve canonical unique evidence and
+held IME source; retire only owned disposable duplicates after verified
+capture. Separate peer-agent review is not independent human assurance.
+
+Ready component results: Linux optional build, policies, local Compose and
+ordinary editing pass; actual libatspi and absent-service checks pass, including
+queued quit revocation and three all-font native themes. Early FreeBSD ARM64
+compile/three policies pass with clean shutdown; the later request-error guard
+has affected Linux coverage and an explicit source delta. Eight prototype text
+backends retain five samples each; production adoption is deferred. The added
+whole-frame-survival diagnostic aborts on both adapter and unchanged PR409 and
+remains failed/unresolved. The [source-bound report](verification/VERIFICATION-2026-11-29-R1-TEXT-ASSISTIVE.md)
+records all failures, setup corrections, reuse limits and remaining release
+criteria. Separate source/evidence review found no material blockers for the
+bounded component; the signed author-DCO candidate is prepared for reviewed
+integration. No issue closure or full support/IME qualification is claimed.
+
 ## R1 Form text and keyboard checkpoint — #54 and #57
 
 Lead owns `codex/r1-text-accessibility` from PR408's merged tree

@@ -9,6 +9,7 @@ Preserves FVWM configurations. No compositor or Wayland.
 lite. Builds require Go. [Build/upgrade notes](INSTALL.md).
 
 - Session controls, logout, services and scaling.
+- Optional [Form AT-SPI](doc/FvwmForm.adoc#_optional_accessibility).
 - Opt-in notifications, actions, keyboard center and bounded history;
   [scope and theme screenshots](doc/development-preview.md#native-notifications).
 - Atomic buttons, layout and [component editors](doc/development-preview.md#independent-component-settings-in-progress);
@@ -35,11 +36,9 @@ lite. Builds require Go. [Build/upgrade notes](INSTALL.md).
 - Optional pinboard: shaped cells;
   unpin preserves targets.
 
-Slate pinboard.
 
 ![Slate dark desktop pinboard manager](doc/screenshots/pinboard-acceptance-slate-dark.png)
 
-Dune grid.
 
 ![Dune light file browser showing a selected grid entry](doc/screenshots/browser-dune-grid.png)
 

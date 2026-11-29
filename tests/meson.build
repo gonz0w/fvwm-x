@@ -4398,6 +4398,14 @@ font_text_test = executable(
 )
 test('font-text', font_text_test)
 
+form_accessibility_test = executable(
+    'test-form-accessibility',
+    ['test_form_accessibility.c', '../modules/FvwmForm/form_accessibility.c'],
+    include_directories: includedirs,
+    c_args: ['-UNDEBUG'],
+)
+test('form-accessibility', form_accessibility_test)
+
 config_line_test = executable(
     'test-config-line', 'test_config_line.c',
     include_directories: includedirs,

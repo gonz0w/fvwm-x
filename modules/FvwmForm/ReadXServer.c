@@ -58,6 +58,7 @@
 #include "form_graphics_eval.h"
 #include "file_transfer_form.h"
 #include "form_input.h"
+#include "form_accessibility_ui.h"
 #include "libs/flocale_font_types.h"
 #include "libs/font_text.h"
 /* The frame owns one context; pending composition belongs to one input field.
@@ -389,6 +390,7 @@ void ReadXServer (void)
       FEventsQueued(dpy, QueuedAfterReading)) {
     FNextEvent(dpy, &event);
     serviced++;
+    form_accessibility_ui_event(&event);
     if (form_input_method_event(&event))
       continue;
     form_eval_event(&event);
@@ -1004,4 +1006,55 @@ static void ResizeFrame (void) {
     }
   }
 #endif
+}
+
+/* Assistive actions resolve a current startup-owned item on the UI thread and
+ * use the same mutation/command path as native input. No synthetic X events. */
+bool form_accessibility_control(Item *item,
+	enum form_accessibility_operation operation, int argument)
+{
+	if (item == NULL)
+		return false;
+	if (operation == FORM_A11Y_ACTIVATE)
+	{
+		if (item->type == I_BUTTON && !item->button.command_refused)
+		{
+			DoCommand(item);
+			return true;
+		}
+		if (item->type == I_CHOICE)
+		{
+			ToggleChoice(item);
+			return true;
+		}
+		return false;
+	}
+	if (item->type != I_INPUT && item->type != I_LIST)
+		return false;
+	if (operation == FORM_A11Y_CARET &&
+	    (item->type != I_INPUT || argument < 0 || argument > item->input.n))
+		return false;
+	if (operation != FORM_A11Y_FOCUS && operation != FORM_A11Y_CARET)
+		return false;
+	Item *old_list = CF.cur_list;
+	if (item->type == I_INPUT)
+	{
+		CF.cur_list = NULL;
+		form_focus_input(item);
+		if (operation == FORM_A11Y_CARET)
+		{
+			CF.rel_cursor = argument;
+			form_sync_input_cursor();
+		}
+	}
+	else
+	{
+		form_input_method_reset();
+		CF.cur_list = item;
+	}
+	if (old_list != NULL && old_list != item)
+		RedrawItem(old_list, 0, NULL);
+	XSetInputFocus(dpy, CF.frame, RevertToParent, CurrentTime);
+	RedrawItem(item, 0, NULL);
+	return true;
 }

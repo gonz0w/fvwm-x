@@ -17,9 +17,9 @@ rows and use each issue's frozen outcome. Close issues when all applicable
 evidence is linked. Carry the physical docking row under #222. Keep parked
 Daybreak work under its existing owners.
 
-PR405 and PR406 cover browser clipping, live scale and accessibility.
-The native support follow-up completes #69 on merge. Continue #51 with
-the remaining affected native-module support rows. Keep #43 and #80 parked.
+PR405–407 cover browser clipping, live scale, accessibility and native
+browser support. #69 is closed. The six-profile native module checkpoint
+completes #51 on merge. Keep #43 and #80 parked.
 
 Fix measured release-blocking speed, memory and reliability regressions as
 they arise. Run the #29 performance budgets and profile costs at the combined
@@ -27,6 +27,25 @@ candidate checkpoint. Keep discretionary optimization and unrelated
 modernization in their existing R2/R3 scope. R1 evaluations retain their accepted
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
+
+
+## R1 native module support checkpoint — #51
+
+Lead owns `codex/r1-native-module-support` from PR407's merged tree
+`600a41cb7`. Qualify current Pinboard, Tray and optional Notify alongside the
+MonitorUI receiver and legacy Monitor/Pager boundaries in one affected build
+per support profile. Run current standalone Tray on native X in the selected
+profiles, then compose the accepted six-target Pinboard, Notify and Tray
+feature results with PR405–407 Form, real mixed-output and config-read
+verification. Use prepared dependencies where available. Use one focused
+recovery for a diagnosed lab or fixture failure. Keep installed Perl wire
+metadata and configured non-viewport module geometry in the
+[consumer inventory](decisions/MODULE-UI-SCALE-HANDOFF-2026-10-27.md).
+The [support report](verification/VERIFICATION-2026-11-29-R1-NATIVE-MODULE-SUPPORT.md)
+records all six current native results and the passing Perl packet metadata
+check. The Linux AMD64 kernel guest passes both checks that failed in the
+userspace-emulated profile. Close #51 on merge. Physical mixed-DPI display,
+hotplug and input stay with #79, and docking with #222. #43 and #80 stay parked.
 
 
 ## R1 native browser support checkpoint — #69 and #51

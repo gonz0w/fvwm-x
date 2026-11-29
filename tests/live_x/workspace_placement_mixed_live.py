@@ -20,6 +20,7 @@ from action_palette_live import run
 from geometry_transition_live import SizeHints
 from live_x_harness import (HarnessError, run_required_xrandr, start_xorg_dummy,
     wait_for_authoritative_state, wait_for_predicate, wait_for_randr)
+from native_layout_live import process_sample
 from workspace_tools_live import fixture_records, replies, stop_clients
 
 
@@ -210,6 +211,35 @@ def scene(**s):
             observations.setdefault('overview_refresh_work', []).append(delta)
         return result
 
+    def overview_processes():
+        pids = {'core': core.process.pid}
+        records = [json.loads(path.read_text())
+                   for path in s['native'].glob('module-*.json')]
+        for record in sorted(records, key=lambda item: item['started']):
+            executable = Path(record['real']).name
+            if executable == 'FvwmDesktop':
+                pids['desktop'] = record['child']
+            elif executable == 'FvwmForm' and 'SlatePaletteForm' in record['arguments']:
+                pids['form'] = record['child']
+        assert pids.keys() == {'core', 'desktop', 'form'}, pids
+        return {role: process_sample(pid) for role, pid in pids.items()}
+
+    def verify_resources(before):
+        after = overview_processes()
+        limits = dict(cpu_seconds_per_process=1.0, peak_growth_kib_per_process=16384)
+        evidence['overview_resources'] = dict(before=before, after=after, limits=limits)
+        for role, start in before.items():
+            end = after[role]
+            assert end['pid'] == start['pid'], (role, start, end)
+            hz = start['clock_ticks_per_second']
+            assert hz == end['clock_ticks_per_second']
+            cpu = (end['cpu_ticks'] - start['cpu_ticks']) / hz
+            growth = end['high_water_kib'] - start['high_water_kib']
+            evidence['overview_resources'].setdefault('deltas', {})[role] = dict(
+                cpu_seconds=cpu, peak_growth_kib=growth)
+            assert 0 <= cpu <= limits['cpu_seconds_per_process'], (role, cpu)
+            assert 0 <= growth <= limits['peak_growth_kib_per_process'], (role, growth)
+
     def verify_roles(topology, overview):
         inventory = probe.inventory()
         probe.release()
@@ -369,6 +399,8 @@ def scene(**s):
         wait('secondary scratchpad is hidden', lambda: not view.named(SCRATCH))
 
         native_initial = overview_refresh()
+        if s['args'].check_resources:
+            before_resources = overview_processes()
         observations['overview_initial'] = dict(native=native_initial,
             desktops=verify_roles(initial, native_initial))
         stale = probe.inventory()
@@ -454,6 +486,8 @@ def scene(**s):
         observations['overview_replug'] = dict(native=native_enabled,
             desktops=verify_roles(enabled, native_enabled))
         view.wait(OVERVIEW)
+        if s['args'].check_resources:
+            verify_resources(before_resources)
         if not s['args'].no_screenshot:
             s['capture']('workspace-placement-mixed.png')
         expected = [] if s['args'].no_screenshot else ['workspace-placement-mixed.png']
@@ -472,6 +506,8 @@ def main():
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--xorg-config', type=Path,
         default=Path(__file__).with_name('xorg-dummy.conf'))
+    parser.add_argument('--check-resources', action='store_true',
+        help='Measure and enforce Linux core, controller and overview Form limits.')
     parser.add_argument('--no-screenshot', action='store_true')
     args = parser.parse_args()
     config = args.xorg_config.resolve(strict=True)

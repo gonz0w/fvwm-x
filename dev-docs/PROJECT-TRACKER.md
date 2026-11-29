@@ -29,6 +29,71 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 IME focused/full protocol divergence — #54/#57
+
+Disposition: mapped XIC ownership correction passed full direct IME (10 value
+observations, clean exit), input policy, Compose9/edit16/actual AT-SPI8. Final
+timeout assistive-hide consistency delta compiled; direct queued-timeout-client
+coverage remains pending. [Evidence](verification/VERIFICATION-2026-11-29-IME-PROTOCOL.md)
+and machine record retain the observer-sensitive proxy result and passive failure.
+Both full owner issues remain open. Separate review precedes ready integration.
+
+Owner Cam; lead current text/input chat. Fresh explicit continuation selects
+protocol tracing of focused success versus full remap hang, not another blind
+ordering trial. Base PR412 `00be449b4`, branch `codex/r1-ime-protocol`.
+Physical #79/#222 remain flagged, #43/#80 parked. No dependency adoption,
+whole-frame repair, new desktop scope or full matrix.
+
+Bounded plan: one paired focused/full instrumented campaign on the retained
+`8c415240a` correction binary, with ClientMessage request bytes, API entry/exit
+and case/monotonic markers. Establish the differing wait/response before a
+source-informed correction. One correction and full clean confirmation with
+relevant affected checks; stop/checkpoint if unexplained failure persists.
+Separate review and verified signed-DCO/tree required before ready merge.
+Full #54/#57 criteria remain open unless their frozen acceptance is satisfied.
+Reuse prior checks only for matching inputs; never promote focused/instrumented
+success into full external-IME acceptance.
+
+Passive capture reproduced direct full remap failure with a complete EndOfData
+receipt. GET_IC_VALUES reached the provider; its reply was sent only after Form
+was killed. Provider wait channel was epoll; no synchronous provider query wait
+is proved. The paired proxy trace also exposes hidden pointer FocusIn/repeated
+focus cycles. Select the one correction: release XIC focus before Form's own
+unmap/withdraw requests, keep viewability separate from input focus, and reject
+hidden FocusIn until MapNotify. No private protocol wakeups, sleeps or dependency
+patch. Validate the full direct sequence and affected ownership checks once.
+
+Separate review identified timer withdrawal missing the existing synchronous
+assistive-hide helper. Apply the same authority revocation used by command/hide
+withdrawals before the timer's X request; this is part of the touched withdrawal
+checkpoint. Its source consistency is checked, but direct queued timeout-client
+coverage remains explicitly pending with #57. No claim that the passing quit
+scene exercised timeout delivery. The successful IME sequence has no timer;
+reuse it for this inactive-path delta after incremental compilation.
+
+Artifacts: existing isolated worktree and owned retained Linux lab only; new
+`builddir/codex-2026-11-29/r1-ime-isolation/protocol` <=30 MiB, CPU2/RAM8 GiB,
+additional lab allocation<=8 GiB, host reserve200 GiB. No downloads/VMs selected.
+Before native execution, installed libX11 disassembly showed internal
+XIfEvent/XSendEvent calls are direct, bypassing LD_PRELOAD. No missing-packet
+inference is valid from those hooks. Amend the observer to diagnostic xtrace
+1.4.0-1 (86,604-byte Ubuntu package, 348 KiB installed, existing libc only),
+retained/verified by package SHA-256. This is a lab-only prerequisite, not a
+product dependency. No runtime comparison has yet been spent. Trace wire
+ClientMessages on the target connection alongside application API markers.
+The paired proxy campaign reached remap in both runs and all full scenarios;
+its final proxy SIGTERM was incorrectly treated as product exit failure. Fix
+that fixture classification, retaining target teardown as unqualified. Proxy
+perturbation prevents an explanation of the direct-path hang. Before selecting
+a production correction, amend capture to one passive XRecord full-sequence
+observation on the direct connection, using existing libXtst/RECORD headers.
+No new package or production thread. This tests a changed observer input, not
+a retry for green; if it cannot localize the divergence, checkpoint the gap.
+Retain all unique traces, source and failed binary; preserve all previous assets.
+Lead owns execution/integration/production; implementer owns driver/shim only;
+analyst source-only; separate reviewer final. Selected role settings apply;
+backend attestation unavailable. No nested helpers. Stop lab after verified capture.
+
 ## R1 IME withdrawal continuation — #54/#57
 
 [Withdrawal evidence](verification/VERIFICATION-2026-11-29-IME-WITHDRAWAL.md)

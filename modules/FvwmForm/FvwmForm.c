@@ -1073,7 +1073,9 @@ static void form_add_input(const form_input_args *args, char *literal)
     item->input.next_input = CF.first_input; /* next is first item */
     CF.first_input->input.prev_input = item; /* prev in first is this item */
   }
+  form_input_method_reset();
   CF.cur_input = item;			   /* new current input item */
+  form_input_method_rebind();
   myfprintf((stderr, "Input, %s, [%d], \"%s\"\n", item->header.name,
 	  item->input.width, item->input.init_value));
   AddToLine(item);
@@ -2130,6 +2132,7 @@ static void Restart(void)
       break;
     }
   }
+  form_input_method_rebind();
 }
 
 /* redraw the frame */
@@ -2910,6 +2913,7 @@ void DoCommand (Item *cmd)
   if (cmd->button.key == IB_QUIT)
   {
 	form_accessibility_ui_hide();
+    form_input_method_withdraw();
     if (!XWithdrawWindow(dpy, CF.frame, screen))
     {
       /* hm, what can we do now? just ignore this situation. */
@@ -3467,7 +3471,7 @@ static void am_Map(char *cp)
 static void am_UnMap(char *cp)
 {
   form_accessibility_ui_hide();
-  form_input_method_reset();
+  form_input_method_withdraw();
   form_eval_cancel(False);
   form_button_cancel(False);
   XUnmapWindow(dpy, CF.frame);
@@ -3576,7 +3580,9 @@ TimerHandler(evutil_socket_t fd, short ev, void *arg)
 
     /* A refused command leaves the existing form available. */
     form_button_cancel(False);
+    form_accessibility_ui_hide();
     form_input_method_reset();
+    form_input_method_withdraw();
     if (!XWithdrawWindow(dpy, CF.frame, screen))
     {
       /* hm, what can we do now? just ignore this situation. */

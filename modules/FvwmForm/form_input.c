@@ -17,6 +17,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+bool form_input_local_compose(const char *modifiers)
+{
+	const char *name;
+	size_t length;
+
+	if (modifiers == NULL || (name = strstr(modifiers, "@im=")) == NULL)
+		return false;
+	name += 4;
+	length = strcspn(name, "@");
+	return (length == 4 && memcmp(name, "none", 4) == 0) ||
+		(length == 5 && memcmp(name, "local", 5) == 0);
+}
+
 bool form_append_text(char **owned, const char *tail, size_t limit)
 {
 	size_t length = strlen(*owned), added = strlen(tail);

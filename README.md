@@ -9,7 +9,7 @@ Preserves FVWM configurations. No compositor or Wayland.
 lite. Builds require Go. [Build/upgrade notes](INSTALL.md).
 
 - Session controls, logout, services and scaling.
-- Optional [Form AT-SPI](doc/FvwmForm.adoc#_optional_accessibility).
+- [Form IME](dev-docs/verification/VERIFICATION-2026-11-29-IME-PROTOCOL.md), [AT-SPI](doc/FvwmForm.adoc#_optional_accessibility).
 - Opt-in notifications, actions, keyboard center and bounded history;
   [scope and theme screenshots](doc/development-preview.md#native-notifications).
 - Atomic buttons, layout and [component editors](doc/development-preview.md#independent-component-settings-in-progress);

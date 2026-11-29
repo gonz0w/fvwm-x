@@ -68,6 +68,9 @@ static XIM form_input_method;
 static XIC form_input_context;
 static Item *form_input_context_owner;
 static Bool form_input_context_focused;
+static Bool form_input_context_local;
+static Bool form_input_context_used;
+static Bool form_input_context_mapped;
 
 static void form_input_method_destroyed(XIM input_method, XPointer client,
 	XPointer call)
@@ -81,6 +84,9 @@ static void form_input_method_destroyed(XIM input_method, XPointer client,
 	form_input_method = NULL;
 	form_input_context_owner = NULL;
 	form_input_context_focused = False;
+	form_input_context_local = False;
+	form_input_context_used = False;
+	form_input_context_mapped = False;
 }
 
 void form_input_method_reset(void)
@@ -89,9 +95,40 @@ void form_input_method_reset(void)
 
 	if (form_input_context == NULL)
 		return;
-	pending = Xutf8ResetIC(form_input_context);
-	if (pending != NULL)
-		XFree(pending);
+	/* No event has been offered before startup or since the earlier reset.
+	 * In particular startup must not wait on focus/transport negotiation. */
+	if (form_input_context_used)
+	{
+		form_input_context_used = False;
+		pending = Xutf8ResetIC(form_input_context);
+		if (pending != NULL)
+			XFree(pending);
+	}
+	form_input_context_owner = CF.cur_input;
+}
+
+static void form_input_method_unfocus(void)
+{
+	form_input_method_reset();
+	if (form_input_context != NULL && form_input_context_focused)
+	{
+		form_input_context_focused = False;
+		XUnsetICFocus(form_input_context);
+	}
+}
+
+/* Release input ownership before our unmap request changes server focus.
+ * Later pointer-focus notifications cannot reactivate a withdrawn frame. */
+void form_input_method_withdraw(void)
+{
+	form_input_context_mapped = False;
+	form_input_method_unfocus();
+}
+
+/* The caller has cancelled the old field before changing CF.cur_input.
+ * Publish the new logical owner before any protocol/commit event is filtered. */
+void form_input_method_rebind(void)
+{
 	form_input_context_owner = CF.cur_input;
 }
 
@@ -99,7 +136,8 @@ static void form_input_method_close(void)
 {
 	if (form_input_context != NULL)
 	{
-		form_input_method_reset();
+		/* Context destruction discards composition; do not synchronously
+		 * reset while protocol events can still await filtering. */
 		if (form_input_context_focused)
 			XUnsetICFocus(form_input_context);
 		XDestroyIC(form_input_context);
@@ -112,6 +150,9 @@ static void form_input_method_close(void)
 	}
 	form_input_context_owner = NULL;
 	form_input_context_focused = False;
+	form_input_context_local = False;
+	form_input_context_used = False;
+	form_input_context_mapped = False;
 }
 
 long form_input_method_initialize(void)
@@ -135,6 +176,8 @@ long form_input_method_initialize(void)
 	form_input_method = XOpenIM(dpy, NULL, NULL, NULL);
 	if (form_input_method == NULL)
 		return 0;
+	form_input_context_local = form_input_local_compose(
+		XSetLocaleModifiers(NULL));
 	if (XSetIMValues(form_input_method, XNDestroyCallback, &destroyed,
 	    NULL) != NULL)
 	{
@@ -161,33 +204,49 @@ long form_input_method_initialize(void)
 		form_input_method_close();
 		return 0;
 	}
-	XSetICFocus(form_input_context);
-	form_input_context_focused = True;
+	/* Acquire focus only after the frame is mapped and receives FocusIn. */
+	form_input_context_focused = False;
+	form_input_context_mapped = False;
 	form_input_context_owner = CF.cur_input;
 	return filter;
 }
 
-/* Navigation and configured button shortcuts cancel composition first, so an
- * unfinished sequence cannot absorb the existing action or cross its owner. */
+/* External/unknown methods own filtering before any synchronous reset, including
+ * the acknowledgement of forwarded keys. Explicit local Compose retains its
+ * first-key cancel-and-act policy for navigation and configured shortcuts. */
 static Bool form_input_method_event(XEvent *event)
 {
+	/* Preserve lifecycle reset/focus ordering. Only key/protocol dispatch
+	 * needs IM-first ownership before native key cancellation. */
+	Bool filtered_first = !form_input_context_local &&
+		(event->type == KeyPress || event->type == KeyRelease ||
+		 event->type == ClientMessage);
+
+	if (event->xany.window == CF.frame && event->type == MapNotify)
+		form_input_context_mapped = True;
 	if (form_input_context == NULL)
 		return False;
+	if (filtered_first)
+	{
+		form_input_context_used = True;
+		if (XFilterEvent(event, None))
+			return True;
+		/* Provider loss can retire the context from inside filtering. */
+		if (form_input_context == NULL)
+			return False;
+	}
 	if (form_input_context_owner != CF.cur_input)
 		form_input_method_reset();
 	if (event->type == ButtonPress)
 		form_input_method_reset();
 	if (event->xany.window == CF.frame)
 	{
-		if (event->type == FocusOut || event->type == UnmapNotify ||
-		    event->type == DestroyNotify)
-		{
-			form_input_method_reset();
-			if (form_input_context_focused)
-				XUnsetICFocus(form_input_context);
-			form_input_context_focused = False;
-		}
-		else if (event->type == FocusIn)
+		if (event->type == UnmapNotify || event->type == DestroyNotify)
+			form_input_method_withdraw();
+		else if (event->type == FocusOut)
+			form_input_method_unfocus();
+		else if (event->type == FocusIn && form_input_context_mapped &&
+		    !form_input_context_focused)
 		{
 			XSetICFocus(form_input_context);
 			form_input_context_focused = True;
@@ -208,6 +267,9 @@ static Bool form_input_method_event(XEvent *event)
 				form_input_method_reset();
 		}
 	}
+	if (filtered_first)
+		return False;
+	form_input_context_used = True;
 	return XFilterEvent(event, None);
 }
 
@@ -362,6 +424,7 @@ static void form_focus_input(Item *item)
 	form_input_method_reset();
 
 	CF.cur_input = item;
+	form_input_method_rebind();
 	CF.rel_cursor = CF.abs_cursor = 0;
 	item->input.left = 0;
 	form_sync_input_cursor();
@@ -746,6 +809,7 @@ void ReadXServer (void)
 	      RedrawItem(old_list, 0, NULL);
 	    old_item = CF.cur_input;
 	    CF.cur_input = item;
+	    form_input_method_rebind();
 	    RedrawItem(old_item, 1, NULL);
 	    form_input_click(item, event.xbutton.x);
 	    form_sync_input_cursor();

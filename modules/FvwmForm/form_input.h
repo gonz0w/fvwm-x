@@ -42,6 +42,9 @@ typedef struct
 	int width;
 } form_input_args;
 
+/* Only an explicit first libX11 @im=none/local selects local Compose.
+ * Unknown/default methods must receive their protocol events before reset. */
+bool form_input_local_compose(const char *modifiers);
 bool form_packet_is_valid(unsigned long type, const unsigned long *body,
 	size_t words);
 /* One serial per button invocation, shared by its command substitutions. */

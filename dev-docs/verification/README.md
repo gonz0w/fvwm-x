@@ -1,5 +1,7 @@
 # Verification reports
 
+- [IME protocol and focus ownership](VERIFICATION-2026-11-29-IME-PROTOCOL.md): passive delayed-reply diagnosis, full direct IME pass and mapped withdrawal correction; provider/timer and broader issue limits explicit.
+
 - [IME withdrawal comparison](VERIFICATION-2026-11-29-IME-WITHDRAWAL.md): unchanged baseline passes; held trace waits in XUnsetICFocus; correction still fails full remap and remains unmerged.
 
 - [IME baseline isolation](VERIFICATION-2026-11-29-IME-ISOLATION.md): independent Xlib positive, inherited baseline failure, partial correction held after hide/remap stall; reusable diagnostics only.

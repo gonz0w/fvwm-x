@@ -5,7 +5,8 @@ applicable rules before each action.
 
 Read the pinned [Agent Temper method](.agent-temper/METHOD.md#start-here),
 [local project policy](dev-docs/PROJECT.md) and the selected owning work item first.
-Only the Codex profile is selected in local project policy. Product/platform rules below are local
+For interface or associated help work, read the [UI and UX guidance](dev-docs/PROJECT.md#ui-and-ux-guidance).
+Product/platform rules below are local
 extensions; the method does not choose them. Follow the existing work authority
 and required gates. Recorded owner decisions persist across sessions.
 

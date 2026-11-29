@@ -828,6 +828,20 @@ profiles and earlier mixed-scale results.
 
 
 
+## TEMPER-08 — Optional UI and UX guidance
+
+State: selected for source adoption. Cam selected this policy-only delivery in
+[issue #414](https://github.com/gonz0w/fvwm-x/issues/414). Lead: Temper adoption coordinator.
+
+Apply the independently retained profile to affected desktop controls and help
+through the local policy and instructions. Compare retained files with the exact
+reviewed Temper source, walk the local applicability using [#57](https://github.com/gonz0w/fvwm-x/issues/57),
+run the documentation gate and obtain separate source review. Integrate through
+the existing per-PR approval and signed source verification.
+
+Current product owners, pending native and accessibility acceptance, and existing
+check, executor and release gates continue under their owning records.
+
 ## TEMPER-07 — Economical Temper guidance refresh
 
 Owner: Temper rollout coordinator under Cam's selected existing-adopter update.

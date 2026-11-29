@@ -29,6 +29,46 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 native assistive list rows and selection — #57
+
+Owner Cam; lead current text/input chat. Base merged PR416 `910b99e78`,
+branch `codex/r1-form-assistive-selection`. Selected bounded implementation:
+expose actual native list rows, read/query selection and route assistive selection
+through existing Form operations; retire old row identities on list replacement
+and refuse stale/hidden requests. User is an assistive-client user choosing a
+native collection item; success is matching visible selection and existing
+notification/command behavior. Preserve existing keyboard/focus/scale and byte
+identity. No new dependencies, grapheme/shaping adoption, unrelated controls,
+physical claims or #43/#80 work. #54 remains open under its existing decisions.
+
+Acceptance: unchanged f31 module supplies a negative-control discovery test;
+pure admission/selection tests; affected incremental optional and
+disabled builds where available; actual private-bus client discovers rows,
+selects/deselects with observed native state, observes replacement and stale
+refusal, and hidden refusal. Reuse PR416 Unicode/scale/text evidence for unchanged
+paths; no full matrix per PR. Queue remaining support/theme/shared runtime
+qualification at the next coherent checkpoint. One native campaign plus one
+diagnosed correction; repeated unexplained failures checkpoint without expansion.
+Separate final read-only review, source/static and signed actual-author DCO/tree
+verification precede ready integration. Full #57 stays open until all criteria.
+
+Implementation checkpoint: native rows/Selection, nonreused generation IDs,
+current queued-subset publication and native notification routing are complete.
+Unchanged baseline discovery is red; current actual client, two policy suites,
+existing eight adapter checks and absent-service keyboard regression pass.
+[Source-bound report](verification/VERIFICATION-2026-11-29-FORM-ASSISTIVE-SELECTION.md)
+retains support/theme/disabled-build and physical gaps. Separate final review
+and signed source verification gate the ready component merge. Full #57 remains
+open; this does not adopt a #54 engine or clear its grapheme/shaping gaps.
+
+Resource owner is this chat: reuse clean isolated source and stopped owned Linux
+lab only. New compact evidence under existing r1-ime-isolation/list-selection,
+cap30MiB, incremental lab8GiB, CPU2/RAM8GiB/pids512, host reserve200GiB. Inspect
+capacity before generation; no new downloads/VM or cleanup selected. Preserve old
+assets/failures; stop owned lab after capture. Delegate bounded production/test
+files to implementer; lead owns native execution/docs/tracker/integration and
+separate reviewer. Role settings selected; backend attestation unavailable.
+
 ## R1 timeout-client and shared text/assistive qualification — #54/#57
 
 Owner Cam; lead current text/input chat. Base PR413 `6439a2692`, branch

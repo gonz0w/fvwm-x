@@ -1367,3 +1367,7 @@ Text qualification uses an [exact Flocale probe](../tests/text_eval/flocale_x.c)
 [actual Form workload](../tests/live_x/form_text_workload_live.py) and the
 [current index policy](decisions/TEXT-INDEX-POLICY-2026-11-29.md). These evaluate
 the existing engine; shared grapheme/shaping adoption remains under #54.
+
+Form assistive [row/selection ownership](decisions/FORM-ASSISTIVE-SELECTION-2026-11-29.md)
+keeps native list mutation and watch notifications on the UI thread. Replaced
+snapshots retire their row IDs; bus snapshots borrow no native Item pointers.

@@ -94,10 +94,20 @@ caret movement. Larger or invalid values keep their ordinary form behavior
 but omit the Text interface. Give interactive controls nonempty valid UTF-8
 names. Invalid tree metadata disables export for that form.
 
-Dynamic collection rows and selection, text replacement, word/sentence
-navigation and character geometry are not exported in this profile. The
-optional bulk Cache interface is unavailable; clients can query Accessible
-objects directly. Other FVWM modules have separate accessibility support.
+Collection containers expose their rows and the Selection interface. Assistive
+clients can inspect selected rows, select or deselect a row, select all rows
+within the native limit, and clear selection.
+Selection uses the ordinary collection limits and notifications. Row names use
+the displayed labels; selection does not activate a configured command. Hidden
+collections refuse changes. A replaced collection retires its previous row
+objects; clients must obtain the current children again.
+
+The 256-object limit includes every row, even rows outside the viewport. If the
+complete form exceeds this bound, optional export is disabled rather than
+publishing a partial collection. Ordinary form input continues to work.
+Text replacement, word/sentence navigation and character geometry are not
+exported. The optional bulk Cache interface is unavailable; clients can query
+Accessible objects directly. Other FVWM modules have separate support.
 
 == INITIALIZATION
 
@@ -816,7 +826,7 @@ rules. Bound waits and handle module loss or missing replies explicitly.
 **FvwmForm: ListWatch ``_watch_token_``*::
   After ListVersioned, opt the current list into interactive change notification.
   The token follows the ListStatus token grammar (1..64 ASCII letters/digits,
-  hyphen or underscore). Watching is off by default. When user input actually
+  hyphen or underscore). Watching is off by default. When keyboard, mouse or assistive input actually
   changes focus index, selection or viewport position, the Form sends
   `Echo FVWM_FORM_CHANGED watch_token` once and latches further notifications.
   Programmatic changes, redraws, status queries and unchanged or clamped input

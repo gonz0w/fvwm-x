@@ -1079,6 +1079,11 @@ bool form_accessibility_control(Item *item,
 {
 	if (item == NULL)
 		return false;
+	if (item->type == I_LIST && (operation == FORM_A11Y_SELECT ||
+	    operation == FORM_A11Y_DESELECT || operation == FORM_A11Y_SELECT_ALL ||
+	    operation == FORM_A11Y_CLEAR_SELECTION ||
+	    operation == FORM_A11Y_ROW_FOCUS))
+		return form_list_accessibility_selection(item, operation, argument);
 	if (operation == FORM_A11Y_ACTIVATE)
 	{
 		if (item->type == I_BUTTON && !item->button.command_refused)

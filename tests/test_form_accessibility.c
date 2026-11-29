@@ -7,6 +7,45 @@
 #include <stdio.h>
 #include <string.h>
 
+static void row_identities(void)
+{
+	form_accessibility_row_set rows = {0}, saved;
+	uint64_t next = 10;
+	int index = 99;
+
+	assert(form_accessibility_row_prepare(&rows, &next, 3, 1, 3));
+	assert(rows.first_id == 10 && next == 13);
+	assert(form_accessibility_row_resolve(&rows, 12, 1, 3, &index));
+	assert(index == 2);
+	assert(form_accessibility_row_prepare(&rows, &next, 3, 1, 3));
+	assert(rows.first_id == 10 && next == 13);
+	assert(!form_accessibility_row_resolve(&rows, 12, 2, 3, &index));
+	assert(index == -1);
+	assert(!form_accessibility_row_resolve(&rows, 12, 1, 2, &index));
+	assert(!form_accessibility_row_resolve(&rows, 9, 1, 3, &index));
+	assert(!form_accessibility_row_resolve(&rows, 13, 1, 3, &index));
+	assert(form_accessibility_row_prepare(&rows, &next, 3, 2, 3));
+	assert(rows.first_id == 13 && next == 16);
+	assert(!form_accessibility_row_resolve(&rows, 12, 2, 3, &index));
+	assert(form_accessibility_row_prepare(&rows, &next, 3, 2, 2));
+	assert(rows.first_id == 16 && next == 18);
+	assert(form_accessibility_row_prepare(&rows, &next, 3, 0, 0));
+	assert(rows.first_id == 0 && next == 18);
+	assert(!form_accessibility_row_resolve(&rows, 16, 0, 0, &index));
+	next = UINT32_MAX;
+	assert(form_accessibility_row_prepare(&rows, &next, 3, 3, 1));
+	assert(rows.first_id == UINT32_MAX && next == (uint64_t)UINT32_MAX + 1);
+	assert(form_accessibility_row_resolve(&rows, UINT32_MAX, 3, 1, &index));
+	saved = rows;
+	assert(!form_accessibility_row_prepare(&rows, &next, 3, 4, 1));
+	assert(memcmp(&rows, &saved, sizeof(rows)) == 0);
+	assert(next == (uint64_t)UINT32_MAX + 1);
+	assert(!form_accessibility_row_prepare(&rows, &next, 0, 4, 0));
+	assert(!form_accessibility_row_prepare(&rows, &next, 3, -1, 0));
+	assert(!form_accessibility_row_prepare(&rows, &next, 3, 4,
+		FORM_ACCESSIBILITY_MAX + 1));
+}
+
 static void text_ranges(void)
 {
 	const char text[] = "A\xc3\xa9\xf0\x9f\x98\x80";
@@ -106,8 +145,33 @@ static void trees(void)
 	assert(form_accessibility_nodes(tree, 4));
 }
 
+static void selection_trees(void)
+{
+	form_accessibility_node tree[] = {
+		{.id = 0, .parent = 0, .role = FORM_A11Y_APPLICATION, .name = "Form"},
+		{.id = 1, .parent = 0, .role = FORM_A11Y_LIST, .name = "Files",
+		 .selection = true},
+		{.id = 8, .parent = 1, .role = FORM_A11Y_LIST_ITEM, .name = "",
+		 .states = FORM_A11Y_STATE(23)},
+		{.id = 9, .parent = 1, .role = FORM_A11Y_LIST_ITEM, .name = "row",
+		 .focus = true},
+	};
+
+	assert(form_accessibility_nodes(tree, 4));
+	tree[2].focus = true;
+	assert(!form_accessibility_nodes(tree, 4));
+	tree[2].focus = false;
+	tree[1].role = FORM_A11Y_BUTTON;
+	assert(!form_accessibility_nodes(tree, 4));
+	tree[1].role = FORM_A11Y_LIST;
+	tree[1].name = "";
+	assert(!form_accessibility_nodes(tree, 4));
+}
+
 int main(void)
 {
+	row_identities();
+	selection_trees();
 	text_ranges();
 	paths();
 	trees();

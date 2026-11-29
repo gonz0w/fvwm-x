@@ -8,6 +8,7 @@
 #include "libs/fvwmlib.h"
 #include "libs/Colorset.h"
 #include "FvwmForm.h"
+#include "form_accessibility_ui.h"
 #include "form_graphics_eval.h"
 #include "file_transfer_form.h"
 #include "libs/flocale_font_types.h"
@@ -221,6 +222,54 @@ static void list_watch_change(Item *list, const form_list_state *before)
 	snprintf(command, sizeof(command), "Echo FVWM_FORM_CHANGED %s",
 		list->list.watch.token);
 	SendText(Channel, command, 0);
+}
+
+bool form_list_accessibility_selection(Item *item,
+	enum form_accessibility_operation operation, int index)
+{
+	form_list_state before, candidate;
+	enum form_list_selection_operation selection;
+
+	if (item == NULL || item->type != I_LIST)
+		return false;
+	before = candidate = *item->list.state;
+	if (operation == FORM_A11Y_ROW_FOCUS)
+	{
+		if (candidate.refused || index < 0 || index >= candidate.count)
+			return false;
+		form_list_focus(&candidate, index);
+	}
+	else
+	{
+		switch (operation)
+		{
+		case FORM_A11Y_SELECT:
+			selection = FORM_LIST_SELECT;
+			break;
+		case FORM_A11Y_DESELECT:
+			selection = FORM_LIST_DESELECT;
+			break;
+		case FORM_A11Y_SELECT_ALL:
+			selection = FORM_LIST_SELECT_ALL;
+			break;
+		case FORM_A11Y_CLEAR_SELECTION:
+			selection = FORM_LIST_CLEAR;
+			break;
+		default:
+			return false;
+		}
+		if (!form_list_selection(&candidate, selection, index))
+			return false;
+	}
+	*item->list.state = candidate;
+	if (operation == FORM_A11Y_SELECT || operation == FORM_A11Y_ROW_FOCUS)
+	{
+		list_focus_item(item);
+		XSetInputFocus(dpy, CF.frame, RevertToParent, CurrentTime);
+	}
+	list_watch_change(item, &before);
+	RedrawItem(item, 0, NULL);
+	return true;
 }
 
 /* A real drag preserves an already selected group. An unselected row joins

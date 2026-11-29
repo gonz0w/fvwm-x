@@ -89,6 +89,47 @@ bool form_list_toggle(form_list_state *s, int index)
 	return true;
 }
 
+bool form_list_selection(form_list_state *s,
+	enum form_list_selection_operation operation, int index)
+{
+	form_list_state candidate;
+	bool selected;
+
+	if (s == NULL || s->refused || s->count < 0 || s->count > FORM_LIST_MAX)
+		return false;
+	candidate = *s;
+	switch (operation)
+	{
+	case FORM_LIST_SELECT:
+	case FORM_LIST_DESELECT:
+		if (index < 0 || index >= s->count)
+			return false;
+		selected = (s->bits[index / 8] & (1u << (index % 8))) != 0;
+		if (selected != (operation == FORM_LIST_SELECT) &&
+		    !form_list_toggle(&candidate, index))
+			return false;
+		if (operation == FORM_LIST_SELECT)
+			form_list_focus(&candidate, index);
+		break;
+	case FORM_LIST_SELECT_ALL:
+		if (s->count > FORM_LIST_SELECTED)
+			return false;
+		memset(candidate.bits, 0, sizeof(candidate.bits));
+		for (int i = 0; i < s->count; i++)
+			candidate.bits[i / 8] |= 1u << (i % 8);
+		candidate.selected = s->count;
+		break;
+	case FORM_LIST_CLEAR:
+		memset(candidate.bits, 0, sizeof(candidate.bits));
+		candidate.selected = 0;
+		break;
+	default:
+		return false;
+	}
+	*s = candidate;
+	return true;
+}
+
 /* Zero-initialized callers retain the original one-column layout. */
 int form_list_columns(const form_list_state *s)
 {

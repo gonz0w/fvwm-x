@@ -23,7 +23,9 @@ enum form_accessibility_role
 #define FORM_A11Y_STATE(bit) (UINT64_C(1) << (bit))
 enum form_accessibility_operation
 {
-	FORM_A11Y_ACTIVATE, FORM_A11Y_FOCUS, FORM_A11Y_CARET
+	FORM_A11Y_ACTIVATE, FORM_A11Y_FOCUS, FORM_A11Y_CARET,
+	FORM_A11Y_SELECT, FORM_A11Y_DESELECT, FORM_A11Y_SELECT_ALL,
+	FORM_A11Y_CLEAR_SELECTION, FORM_A11Y_ROW_FOCUS
 };
 
 typedef struct
@@ -35,8 +37,22 @@ typedef struct
 	/* NULL declines Text; invalid UTF-8 must never be exported as text. */
 	const char *text;
 	int caret;
-	bool activate, focus, set_caret;
+	bool activate, focus, set_caret, selection;
 } form_accessibility_node;
+
+/* A published list generation owns one never-reused contiguous row-ID range.
+ * next_id is uint64_t so UINT32_MAX+1 represents exhausted identity space. */
+typedef struct
+{
+	uint32_t parent, first_id;
+	int generation, count;
+} form_accessibility_row_set;
+
+bool form_accessibility_row_prepare(form_accessibility_row_set *rows,
+	uint64_t *next_id, uint32_t parent, int generation, int count);
+/* Reject a stale generation/count before interpreting its row index. */
+bool form_accessibility_row_resolve(const form_accessibility_row_set *rows,
+	uint32_t id, int generation, int count, int *index);
 
 typedef struct form_accessibility form_accessibility;
 typedef bool (*form_accessibility_action)(void *context, uint32_t id,

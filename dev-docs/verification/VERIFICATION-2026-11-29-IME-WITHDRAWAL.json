@@ -1,0 +1,553 @@
+{
+  "owners": [
+    54,
+    57
+  ],
+  "status": "production held; diagnostics only",
+  "runs": {
+    "baseline": {
+      "status": "passed diagnostic",
+      "target_sha256": "7bfa0aa703deaefb78c5b1dbeaf4befa2541d8ceb52838c0741be00be0bc826c",
+      "driver_sha256": "5096052aa4fdddd8c0a4a15a6a14f30b4360707fec06660b53e340313a5db0a7",
+      "module_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "observations": [
+        {
+          "lookup_barrier": {
+            "seq": 38,
+            "event": "lookup_exit",
+            "concurrent_skips": 0,
+            "bytes": 1,
+            "status": 4,
+            "hex": "61",
+            "hex_truncated": false,
+            "key": 97,
+            "keycode": 38,
+            "state": 0,
+            "send_event": 0,
+            "serial": 15401195,
+            "time": 150167964
+          }
+        },
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        },
+        {
+          "lookup_barrier": {
+            "seq": 140,
+            "event": "lookup_exit",
+            "concurrent_skips": 0,
+            "bytes": 1,
+            "status": 4,
+            "hex": "7a",
+            "hex_truncated": false,
+            "key": 122,
+            "keycode": 52,
+            "state": 0,
+            "send_event": 0,
+            "serial": 26149263,
+            "time": 150169389
+          }
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "hide discards pending Hangul"
+        }
+      ],
+      "withdrawal_phases": [
+        {
+          "phase": "before UnMap request",
+          "monotonic": 150169.277681228,
+          "last_trace_seq": 96
+        },
+        {
+          "phase": "before Map request",
+          "monotonic": 150169.33429852,
+          "last_trace_seq": 108
+        },
+        {
+          "phase": "after remap",
+          "monotonic": 150169.386772353,
+          "last_trace_seq": 124
+        }
+      ]
+    },
+    "held": {
+      "status": "failed",
+      "error": "HarnessError: deadline expired while waiting for remapped target",
+      "target_sha256": "47c7f72081261796893fb488eb354d2a2a5a524e1cb349f8e08a9b42f79bee48",
+      "driver_sha256": "5096052aa4fdddd8c0a4a15a6a14f30b4360707fec06660b53e340313a5db0a7",
+      "module_exit": {
+        "returncode": -9,
+        "forced_kill": true,
+        "clean": false
+      },
+      "observations": [
+        {
+          "lookup_barrier": {
+            "seq": 36,
+            "event": "lookup_exit",
+            "concurrent_skips": 0,
+            "bytes": 1,
+            "status": 4,
+            "hex": "61",
+            "hex_truncated": false,
+            "key": 97,
+            "keycode": 38,
+            "state": 0,
+            "send_event": 0,
+            "serial": 15270121,
+            "time": 150170120
+          }
+        },
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        }
+      ],
+      "withdrawal_phases": [
+        {
+          "phase": "before UnMap request",
+          "monotonic": 150171.428232146,
+          "last_trace_seq": 84
+        },
+        {
+          "phase": "before Map request",
+          "monotonic": 150171.480726438,
+          "last_trace_seq": 91
+        }
+      ]
+    },
+    "fixed": {
+      "status": "passed diagnostic",
+      "target_sha256": "20993253503f5ec11240e7ab7f5c083969a3f4a38031f39e55f14cfdf62f96c6",
+      "driver_sha256": "5096052aa4fdddd8c0a4a15a6a14f30b4360707fec06660b53e340313a5db0a7",
+      "module_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "observations": [
+        {
+          "lookup_barrier": {
+            "seq": 36,
+            "event": "lookup_exit",
+            "concurrent_skips": 0,
+            "bytes": 1,
+            "status": 4,
+            "hex": "61",
+            "hex_truncated": false,
+            "key": 97,
+            "keycode": 38,
+            "state": 0,
+            "send_event": 0,
+            "serial": 15270121,
+            "time": 150217456
+          }
+        },
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        },
+        {
+          "lookup_barrier": {
+            "seq": 126,
+            "event": "lookup_exit",
+            "concurrent_skips": 0,
+            "bytes": 1,
+            "status": 4,
+            "hex": "7a",
+            "hex_truncated": false,
+            "key": 122,
+            "keycode": 52,
+            "state": 0,
+            "send_event": 0,
+            "serial": 25624967,
+            "time": 150218887
+          }
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "hide discards pending Hangul"
+        }
+      ],
+      "withdrawal_phases": [
+        {
+          "phase": "before UnMap request",
+          "monotonic": 150218.770591293,
+          "last_trace_seq": 84
+        },
+        {
+          "phase": "before Map request",
+          "monotonic": 150218.823076377,
+          "last_trace_seq": 94
+        },
+        {
+          "phase": "after remap",
+          "monotonic": 150218.878445252,
+          "last_trace_seq": 110
+        }
+      ]
+    },
+    "acceptance": {
+      "status": "failed",
+      "error": "HarnessError: deadline expired while waiting for remapped target",
+      "target_sha256": "20993253503f5ec11240e7ab7f5c083969a3f4a38031f39e55f14cfdf62f96c6",
+      "driver_sha256": "5096052aa4fdddd8c0a4a15a6a14f30b4360707fec06660b53e340313a5db0a7",
+      "module_exit": {
+        "returncode": -9,
+        "forced_kill": true,
+        "clean": false
+      },
+      "observations": [
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        },
+        {
+          "expected": [
+            "가",
+            ""
+          ],
+          "actual": [
+            "가",
+            ""
+          ],
+          "actual_hex": [
+            "eab080",
+            ""
+          ],
+          "case": "Hangul Return commit"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after Tab owner transition"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after pointer owner transition"
+        },
+        {
+          "expected": [
+            "ㄱ",
+            ""
+          ],
+          "actual": [
+            "ㄱ",
+            ""
+          ],
+          "actual_hex": [
+            "e384b1",
+            ""
+          ],
+          "case": "Backspace edits pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "restart discards pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "focus loss discards pending Hangul"
+        }
+      ]
+    }
+  },
+  "raw_inventory": [
+    {
+      "path": "acceptance/evidence.json",
+      "bytes": 12989,
+      "sha256": "f87080697c409d1312f97ce48f6f47c35eb4850d2a9760a8ae21b3d472270559"
+    },
+    {
+      "path": "acceptance/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "acceptance/fcitx.log",
+      "bytes": 20262,
+      "sha256": "c4ef7d686764551bcf925d2067b6c4706a2bf454f9de2f3776fc70457cb7896d"
+    },
+    {
+      "path": "acceptance/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "acceptance/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "e125607380a72d9616faa2db5c5d029cdcaace33b59ef73ba151cf2287abb28d"
+    },
+    {
+      "path": "acceptance/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "acceptance/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "acceptance-run.log",
+      "bytes": 524,
+      "sha256": "6cf1cc15b9fb9359c6f5ac8b2a179d009f734f61def4df3ab9eb258672b570c4"
+    },
+    {
+      "path": "baseline/evidence.json",
+      "bytes": 3828,
+      "sha256": "dc2fdf34623ce65c816998c930f705beb3ec69187423b564d22d3890297315eb"
+    },
+    {
+      "path": "baseline/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "baseline/fcitx.log",
+      "bytes": 5677,
+      "sha256": "934d8b0a0e3ca6f848f555e93ef3c91509f3ae9136397554dcb52f0231b33c2b"
+    },
+    {
+      "path": "baseline/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/ime-bus.log",
+      "bytes": 1958,
+      "sha256": "44f843b7d33d1e50d4d254a05ba5a2e3bb89dbf24a4cf4a4e5308738d9b133ea"
+    },
+    {
+      "path": "baseline/xim-trace.jsonl",
+      "bytes": 25529,
+      "sha256": "13aa82b4650f54702d4b3953a87fd9ff1fb26a4701cb42e9dd31e12ac1f35abf"
+    },
+    {
+      "path": "baseline/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "baseline/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "baseline-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build.log",
+      "bytes": 1899,
+      "sha256": "02d8b9a409773fce1991a2ac95904f418e42f6e27b2847d64a851dbc8b031eee"
+    },
+    {
+      "path": "fixed/evidence.json",
+      "bytes": 3871,
+      "sha256": "052bb047ef9f873c50f56a4895bfe0365719580588aeeadaaa51beafd176d8b4"
+    },
+    {
+      "path": "fixed/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "fixed/fcitx.log",
+      "bytes": 5678,
+      "sha256": "3d0e8a91d36b3934e5dfdc34cb9ee8770b63b81acfd8517b4f52c156946277fd"
+    },
+    {
+      "path": "fixed/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fixed/ime-bus.log",
+      "bytes": 1963,
+      "sha256": "88effcd54ef1556015dd2bb637e5cd2f3ff3b2a370bdc8d8dc4cc9111a3d9702"
+    },
+    {
+      "path": "fixed/xim-trace.jsonl",
+      "bytes": 23902,
+      "sha256": "4646b75895c271ff9f6ec9813a66c03df986db180d6f9ca308d0fcfeeee5b293"
+    },
+    {
+      "path": "fixed/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "fixed/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "fixed-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "held/evidence.json",
+      "bytes": 8713,
+      "sha256": "936135352c2fb751235531ffd0fdd2628968414393f631af5081b999486a45b0"
+    },
+    {
+      "path": "held/fcitx-profile",
+      "bytes": 246,
+      "sha256": "e2eb5a5b1d4a0325c7544742753f5e69be5847d35df4dcce83cd5533096d78a7"
+    },
+    {
+      "path": "held/fcitx.log",
+      "bytes": 4745,
+      "sha256": "61138db00cf18f97a670105c7c6b57dc6bb611c9536ed9a9647864ec65456084"
+    },
+    {
+      "path": "held/form.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "held/ime-bus.log",
+      "bytes": 1958,
+      "sha256": "a519136ab2ae8f25e4ffd593f87e8f636946d2ccc606f9fe17d5c8a0f9e04796"
+    },
+    {
+      "path": "held/xim-trace.jsonl",
+      "bytes": 14854,
+      "sha256": "24ef8816c48c904e05e1dcbd12ae9281133e2bb8898593afc0293dda326a28bc"
+    },
+    {
+      "path": "held/xim.conf",
+      "bytes": 19,
+      "sha256": "ab1664897076a70e125c3a17e16424eb058e6ef26ebc191339afb92b52da2111"
+    },
+    {
+      "path": "held/xserver.log",
+      "bytes": 2348,
+      "sha256": "b987a262609a3720f450ab6815ed90b2069dd47b7b012959ca19c325aebf5d55"
+    },
+    {
+      "path": "held-run.log",
+      "bytes": 524,
+      "sha256": "f2aab9b006c1228c8af32d7d8e259616c8dcbb7465654d6e4f5b66fc7f309f3d"
+    }
+  ],
+  "candidate_binary_sha256": "20993253503f5ec11240e7ab7f5c083969a3f4a38031f39e55f14cfdf62f96c6"
+}

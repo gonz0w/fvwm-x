@@ -531,6 +531,12 @@ void ReadXServer (void)
 	keypress = buf[0];
 	if (n == 0) {  /* not a regular key, translate it into one */
 	  switch (ks) {
+	  case XK_Tab:
+	    buf[0] = '\t';
+	    break;
+	  case XK_ISO_Left_Tab:
+	    buf[0] = '\020';  /* reverse traversal even without text bytes */
+	    break;
 	  case XK_Home:
 	  case XK_Begin:
 	    buf[0] = '\001';  /* ^A */
@@ -560,12 +566,12 @@ void ReadXServer (void)
 	}
 	switch (ks) {                   /* regular key, may need adjustment */
 	case XK_Tab:
-#ifdef XK_XKB_KEYS
-	case XK_ISO_Left_Tab:
-#endif
 	  if (event.xkey.state & ShiftMask) { /* shifted key */
 	    buf[0] = '\020';          /* chg shift tab to ^P */
 	  }
+	  break;
+	case XK_ISO_Left_Tab:
+	  buf[0] = '\020';
 	  break;
 	case '>':
 	  if (CF.cur_input && (event.xkey.state & Mod1Mask)) { /* Meta > */

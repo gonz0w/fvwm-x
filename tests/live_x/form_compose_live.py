@@ -71,6 +71,11 @@ def run(args):
             symbol = W(0xff20)  # Multi_key
             x.XChangeKeyboardMapping(connection, compose_code, 1,
                                      C.byref(symbol), 1)
+            reverse_code = maximum.value - 1
+            assert reverse_code >= minimum.value
+            reverse_symbols = (W * 2)(0xfe20, 0xfe20)  # ISO_Left_Tab
+            x.XChangeKeyboardMapping(connection, reverse_code, 2,
+                                     reverse_symbols, 1)
             x.XSync(connection, 0)
             process = runtime.start('form', [str(args.module), str(outgoing),
                 str(incoming), '/dev/null', '0', '0', 'FormCompose'],
@@ -144,12 +149,18 @@ def run(args):
             x.XSetInputFocus(connection, shown, 1, 0)
             x.XSync(connection, 0)
 
-            def key(symbol):
+            def key(symbol, shift=False):
                 event = Event()
                 event.key.type, event.key.display = 2, connection
                 event.key.window, event.key.root = shown, root
                 event.key.same_screen = 1
-                event.key.keycode = compose_code if symbol == 0xff20 else x.XKeysymToKeycode(connection, symbol)
+                event.key.state = 1 if shift else 0
+                if symbol == 0xff20:
+                    event.key.keycode = compose_code
+                elif symbol == 0xfe20:
+                    event.key.keycode = reverse_code
+                else:
+                    event.key.keycode = x.XKeysymToKeycode(connection, symbol)
                 assert event.key.keycode
                 assert x.XSendEvent(connection, shown, 0, 1, C.byref(event))
                 x.XSync(connection, 0)
@@ -180,6 +191,18 @@ def run(args):
             key(0xff09)
             key(ord('e'))
             observe(['é', 'e'], 'field traversal discards pending composition')
+            pending()
+            key(0xfe20, shift=True)
+            key(ord('a'))
+            observe(['aé', 'e'], 'ISO Left Tab reverses fields and cancels composition')
+            restart()
+            key(ord('a'))
+            key(0xff09)
+            key(ord('b'))
+            pending()
+            key(0xfe20)
+            key(ord('c'))
+            observe(['ca', 'b'], 'ISO Left Tab reverses fields without ShiftMask')
             restart()
             key(ord('a'))
             key(ord('b'))

@@ -17,9 +17,9 @@ rows and use each issue's frozen outcome. Close issues when all applicable
 evidence is linked. Carry the physical docking row under #222. Keep parked
 Daybreak work under its existing owners.
 
-PR405–407 cover browser clipping, live scale, accessibility and native
-browser support. #69 is closed. The six-profile native module checkpoint
-completes #51 on merge. Keep #43 and #80 parked.
+PR405–407 cover the browser and close #69. PR408 closes #51 with the
+six-profile module checkpoint. The current shared work is #54 text/input
+and #57 accessibility. Keep #43 and #80 parked.
 
 Fix measured release-blocking speed, memory and reliability regressions as
 they arise. Run the #29 performance budgets and profile costs at the combined
@@ -27,6 +27,28 @@ candidate checkpoint. Keep discretionary optimization and unrelated
 modernization in their existing R2/R3 scope. R1 evaluations retain their accepted
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
+
+
+## R1 Form text and keyboard checkpoint — #54 and #57
+
+Lead owns `codex/r1-text-accessibility` from PR408's merged tree
+`dd2410a1`. Preserve Compose ownership and restore reverse field traversal
+when XIM returns a keysym without text. Use the shared scalar decoder to
+check Form edit and paste boundaries while preserving stored bytes and
+the C-locale fallback. Record the selected keyboard control inventory,
+with shipped behavior, prior evidence and missing acceptance separated.
+Use one affected Linux build and its focused Compose, input and browser
+checks. Carry forward the accepted scale and enlarged-theme scenes.
+The [focused verification](verification/VERIFICATION-2026-11-29-R1-FORM-TEXT-KEYBOARD.md)
+records both regressions and the passing combined build. The
+[keyboard inventory](decisions/R1-NATIVE-KEYBOARD-INVENTORY-2026-11-29.md)
+links source behavior, evidence and open rows for the selected controls.
+Both issues remain open.
+
+#54 retains Unicode and shaping comparisons, grapheme editing and
+external input-method qualification. #57 retains its optional assistive
+profile and actual assistive-client evidence. Physical input/display
+checks stay flagged under #79. Keep #43 and #80 parked.
 
 
 ## R1 native module support checkpoint — #51

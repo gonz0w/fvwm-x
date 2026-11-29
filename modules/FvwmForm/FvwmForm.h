@@ -310,8 +310,6 @@ int FontWidth (XFontStruct *xfs);        /* FvwmForm.c */
 void RedrawFrame (XEvent *pev);          /* FvwmForm.c */
 char * ParseCommand (int, char *, char, int *, char **s); /* ParseCommand.c */
 Bool form_set_input_value(Item *item, const char *value);
-char* find_nth_UTF8_char(char *str, char *before,
-	int *num, int *len);             /* FvwmForm.c */
 
 RETSIGTYPE DeadPipe(int nonsense);            /* FvwmForm.c */
 

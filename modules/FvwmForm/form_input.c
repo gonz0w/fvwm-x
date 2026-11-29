@@ -100,6 +100,54 @@ invalid:
 	return NULL;
 }
 
+char *find_nth_UTF8_char(char *str, char *before, int *num, int *len)
+{
+	char *current = str, *last = str;
+	int requested = num != NULL ? *num : -1;
+	int count = 0, length = 0;
+
+	if (num != NULL)
+		*num = -1;
+	if (len != NULL)
+		*len = 0;
+	if (str == NULL || (before != NULL && before <= str))
+		return NULL;
+
+	while ((before == NULL || current < before) && *current != '\0' &&
+		(requested < 0 || count <= requested) && count < INT_MAX)
+	{
+		uint32_t scalar;
+		size_t available = before != NULL ? (size_t)(before - current) :
+			strnlen(current, 4);
+		size_t bytes;
+
+		if (available > 4)
+			available = 4;
+		bytes = font_text_utf8((const unsigned char *)current,
+			available, &scalar);
+		/* Keep Form's control-byte rules and stop at the first malformed
+		 * scalar. A cut-buffer bound may precede the end of that scalar. */
+		if ((bytes == 1 && scalar == 0xfffd) ||
+			(scalar < 0x20 && scalar != '\t' && scalar != '\r' &&
+			 scalar != '\n' && scalar != '\f'))
+			break;
+		last = current;
+		length = (int)bytes;
+		current += bytes;
+		count++;
+	}
+	if (requested >= 0 && count <= requested)
+	{
+		last = current;
+		length = 0;
+	}
+	if (num != NULL)
+		*num = count - 1;
+	if (len != NULL)
+		*len = length;
+	return last;
+}
+
 bool form_input_width(const char *text, int *width)
 {
 	long value;

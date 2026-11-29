@@ -599,8 +599,99 @@ static void test_hex_text(void)
 	free(copy);
 }
 
+static void test_utf8_scalar_boundaries(void)
+{
+	char text[] = "A\xc3\xa9\xe6\x97\xa5\xf0\x9f\x98\x80";
+	const size_t offsets[] = {0, 1, 3, 6, 10};
+	const int lengths[] = {1, 2, 3, 4, 0};
+	char empty[] = "";
+	int number, length;
+
+	for (int i = 0; i < 5; i++)
+	{
+		number = i;
+		length = -1;
+		assert(find_nth_UTF8_char(text, NULL, &number, &length) ==
+			text + offsets[i]);
+		assert(number == (i < 4 ? i : 3) && length == lengths[i]);
+	}
+	number = -1;
+	assert(find_nth_UTF8_char(text, NULL, &number, &length) == text + 6);
+	assert(number == 3 && length == 4);
+	assert(find_nth_UTF8_char(text, NULL, NULL, &length) == text + 6);
+	assert(length == 4);
+	number = -1;
+	assert(find_nth_UTF8_char(empty, NULL, &number, &length) == empty);
+	assert(number == -1 && length == 0);
+	number = 7;
+	assert(find_nth_UTF8_char(empty, NULL, &number, &length) == empty);
+	assert(number == -1 && length == 0);
+	number = 0;
+	assert(find_nth_UTF8_char(NULL, NULL, &number, &length) == NULL);
+	assert(number == -1 && length == 0);
+	number = 0;
+	assert(find_nth_UTF8_char(text, text, &number, &length) == NULL);
+	assert(number == -1 && length == 0);
+
+	/* The cut buffer can end within a scalar and need not contain a NUL. */
+	char bounded[] = {'A', (char)0xe6, (char)0x97, (char)0xa5};
+	for (size_t limit = 1; limit < sizeof(bounded); limit++)
+	{
+		number = 1;
+		assert(find_nth_UTF8_char(bounded, bounded + limit,
+			&number, &length) == bounded + 1);
+		assert(number == 0 && length == 0);
+	}
+	number = 1;
+	assert(find_nth_UTF8_char(bounded, bounded + sizeof(bounded),
+		&number, &length) == bounded + 1);
+	assert(number == 1 && length == 3);
+	number = 2;
+	assert(find_nth_UTF8_char(bounded, bounded + sizeof(bounded),
+		&number, &length) == bounded + sizeof(bounded));
+	assert(number == 1 && length == 0);
+	number = -1;
+	assert(find_nth_UTF8_char(bounded, bounded + 2, &number,
+		&length) == bounded);
+	assert(number == 0 && length == 1);
+}
+
+static void test_utf8_scalar_refusal(void)
+{
+	char *invalid[] = {
+		"\x80", "\xc0\xaf", "\xe0\x80\xaf", "\xed\xa0\x80",
+		"\xf0\x80\x80\xaf", "\xf4\x90\x80\x80", "\xf5\x80\x80\x80",
+		"\xc2", "\xe6\x97", "\xf0\x9f\x98", "\x1f"
+	};
+	int number, length;
+
+	for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++)
+	{
+		number = 0;
+		assert(find_nth_UTF8_char(invalid[i], NULL, &number,
+			&length) == invalid[i]);
+		assert(number == -1 && length == 0);
+	}
+	char valid_prefix[] = "a\xc0\xaf";
+	number = -1;
+	assert(find_nth_UTF8_char(valid_prefix, NULL, &number,
+		&length) == valid_prefix);
+	assert(number == 0 && length == 1);
+	number = 1;
+	assert(find_nth_UTF8_char(valid_prefix, NULL, &number,
+		&length) == valid_prefix + 1);
+	assert(number == 0 && length == 0);
+	char controls[] = "\t\r\n\f\x7f\xc2\x80\xef\xbf\xbd";
+	number = -1;
+	assert(find_nth_UTF8_char(controls, NULL, &number,
+		&length) == controls + 7);
+	assert(number == 6 && length == 3);
+}
+
 int main(void)
 {
+	test_utf8_scalar_boundaries();
+	test_utf8_scalar_refusal();
 	test_label_text();
 	test_close_command();
 	test_hex_text();

@@ -86,6 +86,26 @@ fixed checksum-verified SDKs; configure/build never performs that fetch.
 * libxpm-dev
 * libxrender-dev
 
+### Optional grapheme editing
+
+`-Dtext-graphemes=enabled` enables whole-grapheme editing in native Form's
+UTF-8 locale profile. The default is `disabled`; other encodings retain their
+existing input path. This profile requires libgrapheme **3.0.0**, pinned to
+Unicode 17.0.0. It adds no GUI toolkit. Only Form links this dependency; the
+core, Buttons and other modules retain their existing linkage.
+
+Install the exact target development library and expose its `libgrapheme.pc`
+to pkg-config. A private source installation needs a C99 compiler, POSIX make
+and the Unicode data bundled in the release source; it needs no online data
+fetch. Set `PKG_CONFIG_PATH` for a private prefix and configure the target's
+runtime library search path as appropriate. FVWM-X does not download or
+install the library. An unavailable or different version refuses an explicitly
+enabled build. Later versions require qualification before changing the pin.
+
+This option changes editing boundaries, not the shaping renderer or filename/
+configuration identity. Assistive Text offsets remain Unicode code points.
+See `FvwmForm(1)` for interior-caret behavior and current scope.
+
 ### Optional session bus services and accessibility
 
 D-Bus session/notification and login1 power integration are disabled by default.

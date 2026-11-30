@@ -1,8 +1,8 @@
 # Shared text and index policy: current contracts and adoption boundary
 
 Owners TEXT-01 #54 / A11Y-01 #57. This checkpoint freezes the interpretation of
-existing inputs/observations and the required index separation. It does not
-adopt a Unicode/shaping library or claim production grapheme editing.
+existing inputs/observations and the required index separation. The later [optional Form profile](FORM-GRAPHEME-EDITING-2026-11-29.md) adds
+pinned production grapheme editing; shaping and the default path remain unchanged.
 
 ## Byte identity and projections
 
@@ -34,8 +34,8 @@ replacement buffer when performing an operation.
 | Domain | Unit and contract |
 | --- | --- |
 | Identity, module payloads and stored UTF-8 | Bytes, bounded by the owning transport/storage entry point. |
-| Current Form edit cursor/count | Unicode scalar positions; never byte lengths or guaranteed user-perceived characters. |
-| Required future grapheme editing | Extended grapheme boundaries from a selected/pinned algorithm; translate to byte positions before mutation. This is still missing production code. |
+| Form edit cursor/count | Unicode scalar positions, including exact assistive offsets. Optional native editing uses translated grapheme boundaries; default editing remains scalar. |
+| Optional Form grapheme editing | libgrapheme3/Unicode17 boundaries, translated to byte/scalar positions before mutation; the disabled/default profile remains scalar. |
 | Shaping/layout run | Backend cluster and measured pixel positions. A cluster/glyph/caret is not automatically a grapheme or scalar. |
 | AT-SPI Text | Unicode character/code-point offsets into exported text, including combining marks, ZWJ and regional indicators individually. Keep conversion when editor indices change. |
 | X11/EWMH/ICCCM and accessible bounds | Actual pixels. Scaling applies to FVWM-owned layout, not arbitrary client pixels. |
@@ -47,7 +47,8 @@ cluster. Future grapheme navigation must not silently change the AT-SPI units.
 
 ## Version and matching facts
 
-Production has no selected shared Unicode boundary database today. The candidate
+The optional Form profile selects libgrapheme3/Unicode17. The default path has
+no shared Unicode boundary database. The candidate
 facts remain separate: utf8proc runtime 2.9.0 reports Unicode 15.1.0, while this
 installation's pkg-config/SONAME reports 3.0.0; libgrapheme 3.0.0 reports Unicode
 17.0.0. Vendored Go x/text v0.9.0 width reports its compiled table version.
@@ -75,7 +76,7 @@ is not successful font coverage. An exact Flocale bridge now calls production
 width/drawing, while the earlier scalar-Xft model remains separately named.
 Neither that bridge nor direct HarfBuzz is a complete layout/edit implementation.
 
-Production grapheme editing, shared measured runs, wrapping/ellipsis/hit testing,
+Default/shared production grapheme adoption, measured runs, wrapping/ellipsis/hit testing,
 full fallback/font-loss behavior and cross-profile adoption remain open. The
 optional adapter now extends startup-owned controls with
 [snapshot-owned collection rows and Selection](FORM-ASSISTIVE-SELECTION-2026-11-29.md)

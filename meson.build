@@ -354,6 +354,14 @@ if fribidi.found()
     conf.set10('HAVE_BIDI', true)
 endif
 
+# Segmentation belongs only to consumers extracting the private adapter.
+text_graphemes = dependency(
+    'libgrapheme',
+    version: '=3.0.0',
+    required: get_option('text-graphemes'),
+)
+conf.set10('HAVE_TEXT_GRAPHEMES', text_graphemes.found())
+
 iconv_warning = false
 
 # BSD builds also search ports headers. Meson's libc probe does not,
@@ -420,6 +428,25 @@ if iconv.found()
         iconv_warning = true
     endif
 endif
+
+# Grapheme locale admission must not change legacy Flocale/XIM feature gates.
+form_grapheme_codeset = false
+if text_graphemes.found()
+    form_grapheme_codeset = cc.links(
+        '''
+        #include <langinfo.h>
+        int main(void) {
+            const char *codeset = nl_langinfo(CODESET);
+            return codeset == 0;
+        }
+        ''',
+        name: 'Form grapheme locale query',
+    )
+    if not form_grapheme_codeset
+        error('Grapheme editing requires nl_langinfo(CODESET).')
+    endif
+endif
+conf.set10('HAVE_FORM_GRAPHEME_CODESET', form_grapheme_codeset)
 
 # BSD ports install gettext outside the compiler's default library search.
 # Select its headers and library together, as with the ports iconv above.
@@ -891,6 +918,7 @@ summary(
 
 featurevals = {
     'BiDi': fribidi.found() ? fribidi : false,
+    'Grapheme editing': text_graphemes.found() ? text_graphemes : false,
     'FreeType': freetype.found() ? freetype : false,
     'Go Modules': true,
     'iconv': iconv.found(),

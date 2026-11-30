@@ -1,4 +1,10 @@
 option(
+    'text-graphemes',
+    type: 'feature',
+    value: 'disabled',
+    description: 'Enable optional libgrapheme boundaries in native text editing',
+)
+option(
     'bidi',
     type: 'feature',
     value: 'auto',

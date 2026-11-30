@@ -79,6 +79,9 @@ bool form_array_capacity(int current, int used, int spare, int initial,
  * Missing indexed scalars return the stop pointer with length zero; num then
  * records the final valid index, or -1 when no scalar was admitted. */
 char *find_nth_UTF8_char(char *str, char *before, int *num, int *len);
+/* Ordinary paste bytes up to a navigation barrier or invalid scalar. Preserve
+ * Form's existing admitted controls and stop policy; initialize characters. */
+size_t form_input_paste_prefix(const char *text, size_t bytes, int *characters);
 bool form_input_width(const char *text, int *width);
 bool form_parse_input(const char *text, form_input_args *args);
 /* One complete quoted presentation field; at most 1024 source bytes. */

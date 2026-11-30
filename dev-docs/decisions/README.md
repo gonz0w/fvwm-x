@@ -1,5 +1,7 @@
 # Proposals and decisions
 
+- [Optional Form grapheme editing](FORM-GRAPHEME-EDITING-2026-11-29.md): pinned Unicode17 boundaries, byte identity, scalar assistive offsets and native editing semantics.
+
 - [R1 Cairo integration](CAIRO-R1-INTEGRATION-DECISION-2026-11-04.md) and
   [R1 Clay integration](CLAY-R1-INTEGRATION-DECISION-2026-11-04.md): retain native
   production paths; scoped non-adoption decisions preserve pending evaluation gates.

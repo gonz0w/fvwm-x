@@ -4398,6 +4398,14 @@ font_text_test = executable(
 )
 test('font-text', font_text_test)
 
+text_grapheme_test = executable(
+    'test-text-grapheme', 'test_text_grapheme.c',
+    include_directories: includedirs,
+    dependencies: text_grapheme_dep,
+    c_args: ['-UNDEBUG'],
+)
+test('text-grapheme', text_grapheme_test)
+
 form_accessibility_test = executable(
     'test-form-accessibility',
     ['test_form_accessibility.c', '../libs/module_accessibility.c'],

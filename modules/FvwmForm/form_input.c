@@ -161,6 +161,32 @@ char *find_nth_UTF8_char(char *str, char *before, int *num, int *len)
 	return last;
 }
 
+size_t form_input_paste_prefix(const char *text, size_t bytes, int *characters)
+{
+	size_t offset = 0;
+
+	if (characters == NULL)
+		return 0;
+	*characters = 0;
+	if (text == NULL || bytes > INT_MAX)
+		return 0;
+	while (offset < bytes)
+	{
+		char *current = (char *)text + offset;
+		int number = 0, length = 0;
+
+		if (*current == '\t' || *current == '\r' || *current == '\n' ||
+			*current == '\016')
+			break;
+		find_nth_UTF8_char(current, (char *)text + bytes, &number, &length);
+		if (length == 0)
+			break;
+		offset += (size_t)length;
+		(*characters)++;
+	}
+	return offset;
+}
+
 bool form_input_width(const char *text, int *width)
 {
 	long value;

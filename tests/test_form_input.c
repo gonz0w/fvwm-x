@@ -688,6 +688,40 @@ static void test_utf8_scalar_refusal(void)
 	assert(number == 6 && length == 3);
 }
 
+static void test_paste_prefix(void)
+{
+	const char joining[] = "\xe2\x80\x8d" "x";
+	const char barriers[] = {'\t', '\r', '\n', '\016'};
+	const char malformed[] = {'a', (char)0xff, 'b'};
+	int characters = -1;
+
+	assert(form_input_paste_prefix(joining, sizeof(joining) - 1,
+		&characters) == 4 && characters == 2);
+	for (size_t i = 0; i < sizeof(barriers); i++)
+	{
+		char value[] = {'a', barriers[i], 'z'};
+
+		assert(form_input_paste_prefix(value, sizeof(value),
+			&characters) == 1 && characters == 1);
+		assert(form_input_paste_prefix(value + 1, sizeof(value) - 1,
+			&characters) == 0 && characters == 0);
+	}
+	assert(form_input_paste_prefix("a\fb", 3, &characters) == 3 &&
+		characters == 3);
+	assert(form_input_paste_prefix(malformed, sizeof(malformed),
+		&characters) == 1 && characters == 1);
+	assert(form_input_paste_prefix("a\0b", 3, &characters) == 1 &&
+		characters == 1);
+	assert(form_input_paste_prefix(joining, 2, &characters) == 0 &&
+		characters == 0);
+	assert(form_input_paste_prefix("", 0, &characters) == 0 && characters == 0);
+	assert(form_input_paste_prefix(NULL, 1, &characters) == 0 &&
+		characters == 0);
+	assert(form_input_paste_prefix("a", (size_t)INT_MAX + 1,
+		&characters) == 0 && characters == 0);
+	assert(form_input_paste_prefix("a", 1, NULL) == 0);
+}
+
 static void test_input_method_selection(void)
 {
 	assert(!form_input_local_compose(NULL));
@@ -706,6 +740,7 @@ static void test_input_method_selection(void)
 int main(void)
 {
 	test_input_method_selection();
+	test_paste_prefix();
 	test_utf8_scalar_boundaries();
 	test_utf8_scalar_refusal();
 	test_label_text();

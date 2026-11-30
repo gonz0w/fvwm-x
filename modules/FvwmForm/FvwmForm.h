@@ -301,6 +301,7 @@ void form_button_cancel(Bool retiring);
 char *form_encoded_value(const Item *item);
 void RedrawText(Item *item);             /* FvwmForm.c */
 void form_draw_caret(Item *item, int x);
+bool form_input_graphemes(void);
 void form_input_click(Item *item, int x);
 void RedrawTimeout(Item *item);          /* FvwmForm.c */
 void RedrawItem (

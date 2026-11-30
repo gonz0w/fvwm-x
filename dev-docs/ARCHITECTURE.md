@@ -1365,8 +1365,11 @@ teardown authority. [Actual-module ownership evidence](verification/VERIFICATION
 
 Text qualification uses an [exact Flocale probe](../tests/text_eval/flocale_x.c),
 [actual Form workload](../tests/live_x/form_text_workload_live.py) and the
-[current index policy](decisions/TEXT-INDEX-POLICY-2026-11-29.md). These evaluate
-the existing engine; shared grapheme/shaping adoption remains under #54.
+[current index policy](decisions/TEXT-INDEX-POLICY-2026-11-29.md). The opt-in
+[grapheme adapter](../libs/text_grapheme.h) separates byte/scalar boundaries
+and uses a private library linked only by Form. Its [contract](decisions/FORM-GRAPHEME-EDITING-2026-11-29.md)
+keeps assistive code-point offsets and native cluster editing distinct. Shared
+shaping/default-path and full support acceptance remain under #54.
 
 Form assistive [row/selection ownership](decisions/FORM-ASSISTIVE-SELECTION-2026-11-29.md)
 keeps native list mutation and watch notifications on the UI thread. Replaced

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License, version 2 or later.
-"""Observe actual Form deletion on the frozen text-evaluation workload."""
+"""Check actual Form editing on the frozen text-evaluation workload."""
 import argparse
 import base64
 import ctypes as C
@@ -51,7 +51,11 @@ def run(args):
     evidence = dict(status='failed', module_sha256=hashlib.sha256(
         args.module.read_bytes()).hexdigest(), workload_sha256=hashlib.sha256(
         args.workload.read_bytes()).hexdigest(), observations=[],
-        scope='production scalar deletion characterization; not grapheme acceptance')
+        mode='graphemes' if args.graphemes else 'scalar-characterization',
+        locale=args.locale,
+        scope=('native grapheme navigation/deletion/insertion acceptance'
+            if args.graphemes else
+            'production scalar deletion characterization; not grapheme acceptance'))
     with HarnessRuntime(prefix='fvwm-text-workload-') as runtime:
         process = connection = None
         descriptors = []
@@ -60,7 +64,7 @@ def run(args):
                 ['Xvfb', '-screen', '0', '1200x900x24', '-noreset'],
                 'xserver.log', time.monotonic() + 10)
             environment = runtime.environment(dict(DISPLAY=display,
-                LC_ALL='C.UTF-8', LANG='C.UTF-8', XMODIFIERS='@im=none'))
+                LC_ALL=args.locale, LANG=args.locale, XMODIFIERS='@im=none'))
             x, xt, connection = xlib(display)
             incoming, producer = os.pipe()
             consumer, outgoing = os.pipe()
@@ -80,7 +84,9 @@ def run(args):
             os.write(producer, packet(1 << 19))
             transport.receive(lambda: sum('Send_ConfigInfo' in c
                                           for c in transport.commands) >= 2)
-            config = ['Position 0', 'InputFont xft:DejaVu Sans:size=12']
+            config = ['Position 0', 'InputFont ' + args.font,
+                'Fore ' + args.foreground, 'Back ' + args.background,
+                'ItemFore ' + args.foreground, 'ItemBack ' + args.background]
             for i, row in enumerate(rows):
                 config += ['Line left', 'InputHex t%d 24 x%s' %
                            (i, row['value'].hex())]
@@ -88,6 +94,8 @@ def run(args):
             config += ['Line left', 'Button continue "Observe" F12',
                 'Command Nop text-values ' + ' '.join(
                     'x$(' + name + ':Base64)' for name in names)]
+            if args.graphemes:
+                config += ['Button restart "Reset" F10']
             for line in config:
                 os.write(producer, packet(1 << 18, (0, 0, 0),
                                          '*FormTextWorkload' + line))
@@ -127,21 +135,65 @@ def run(args):
                 key(0xff57)  # End
                 key(0xff08)  # Backspace
                 scalar = row['value'].decode('utf-8')[:-1].encode('utf-8')
-                expected[i] = scalar
+                grapheme = row['value'][:row['boundaries'][-2]]
+                expected[i] = grapheme if args.graphemes else scalar
                 values = observe()
                 assert values == expected, (row['id'], values, expected)
-                grapheme = row['value'][:row['boundaries'][-2]]
                 evidence['observations'].append(dict(id=row['id'],
                     original_hex=row['value'].hex(), actual_hex=values[i].hex(),
                     scalar_expected_hex=scalar.hex(),
                     grapheme_expected_hex=grapheme.hex(),
                     matches_grapheme_deletion=values[i] == grapheme))
                 key(0xff09)
+            if args.graphemes:
+                original = [r['value'] for r in admitted]
+                evidence['native_operations'] = []
+
+                def reset(index):
+                    key(0xffc7)  # F10 restores configured bytes and first field.
+                    assert observe() == original
+                    for _ in range(index):
+                        key(0xff09)
+
+                def check_operation(index, label, keys, wanted):
+                    reset(index)
+                    for symbol in keys:
+                        key(symbol)
+                    values = observe()
+                    expected_values = list(original)
+                    expected_values[index] = wanted
+                    value = dict(id=admitted[index]['id'], operation=label,
+                        keysyms=keys, expected_hex=wanted.hex(),
+                        actual_hex=values[index].hex())
+                    evidence['native_operations'].append(value)
+                    assert values == expected_values, value
+
+                for index, row in enumerate(admitted):
+                    value, bounds = row['value'], row['boundaries']
+                    first, last = bounds[1], bounds[-2]
+                    check_operation(index, 'Home Delete first cluster',
+                        [0xff50, 0xffff], value[first:])
+                    check_operation(index, 'Home Right Backspace first cluster',
+                        [0xff50, 0xff53, 0xff08], value[first:])
+                    check_operation(index, 'End Left Delete final cluster',
+                        [0xff57, 0xff51, 0xffff], value[:last])
+                    check_operation(index, 'End Left insert before final cluster',
+                        [0xff57, 0xff51, ord('x')],
+                        value[:last] + b'x' + value[last:])
+                    check_operation(index, 'Home Right insert after first cluster',
+                        [0xff50, 0xff53, ord('x')],
+                        value[:first] + b'x' + value[first:])
+                reset(0)
+                evidence['resolved_grapheme_differences'] = [r['id']
+                    for r in evidence['observations']
+                    if r['scalar_expected_hex'] != r['grapheme_expected_hex']]
+                assert len(evidence['resolved_grapheme_differences']) == 8
             refused = len(rows) - len(admitted)
             assert process.log_path.read_text().count(
                 'invalid InputHex name width literal') == refused
             evidence['inputhex_refusals'] = [r['id'] for r in rows if not r['allowed']]
-            evidence['status'] = 'passed characterization'
+            evidence['status'] = ('passed grapheme editing' if args.graphemes
+                                  else 'passed characterization')
         except BaseException as error:
             evidence['error'] = repr(error)
             raise
@@ -170,4 +222,11 @@ if __name__ == '__main__':
     parser.add_argument('--workload', type=Path,
                         default=Path('tests/text_eval/workload.tsv'))
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--graphemes', action='store_true',
+        help='require whole-grapheme deletion and native navigation/insertion')
+    parser.add_argument('--locale', default='C.UTF-8',
+        help='locale for the native Form process (default: C.UTF-8)')
+    parser.add_argument('--font', default='xft:DejaVu Sans:size=12')
+    parser.add_argument('--foreground', default='black')
+    parser.add_argument('--background', default='white')
     run(parser.parse_args())

@@ -1,0 +1,593 @@
+{
+  "base": "2f6f24129e3e9cc5a57eb0e7044cde3a5968e81a",
+  "branch": "codex/r1-grapheme-editing",
+  "owners": [
+    54,
+    57
+  ],
+  "disposition": "optional Form component qualified on Linux ARM64; full owners open; six-target narrow library prerequisite passed; default/shared shaping adoption deferred",
+  "source": {
+    "INSTALL.md": "6f87aaf763673a45b48a16de3c3bbc3182701f5962a9737684a64fd5e909c158",
+    "doc/FvwmForm.adoc": "6dc313ca31ddae7240361cc3ad5e344a3bb99e3b02cfbbe31f84dcc1dfff064d",
+    "libs/meson.build": "e404f61381f149a9582774dfec8259909aa00f3808e0703f86651fb456b4fee7",
+    "meson.build": "6c91ff35edbe1877c65d1b20ae366d39223b2eddf362a86d187edb3036132ecc",
+    "meson.options": "407589f12114fc6449b8235d91e805935a252a049fce019d20c5b6f6585ad4b9",
+    "modules/FvwmForm/FvwmForm.c": "1152d25f70005b578b3319240eb1fb9751a6c83ce2b22d36bd5f5a1e3dcc9470",
+    "modules/FvwmForm/FvwmForm.h": "596f028e073ed0b8b8ed253eaaf194942ba87dc5771a7c728dafd251ce13fc9a",
+    "modules/FvwmForm/ReadXServer.c": "e68aa7444c0b4dec66b8f9817e2a64dfe8d588f9b1b62e90b5308b2a02367018",
+    "modules/FvwmForm/form_input.c": "d904c0aabc2b97c1c45bb8066c0d1c8cec83a93c647fed8608069a6124d3c42e",
+    "modules/FvwmForm/form_input.h": "be5f5d6a259ad5b37278371988d2db69afb6072cf3914cdb6f30e6de134848ef",
+    "modules/FvwmForm/meson.build": "ddd08a76cb5c36eb8911ace5cfced913885d264e40e7d501410e2e3756e93408",
+    "tests/live_x/form_atspi_live.py": "c7b8d5c60666246e2ca24c4438c0938d6292a7d6b26bd22b3aa24f49989f1b3f",
+    "tests/live_x/form_text_workload_live.py": "59613204509f52a664b651840828d234d9322029ff5589472e5cfa5d3330c4fb",
+    "tests/meson.build": "7301617dda12ab6535d226e6f9a54b70ea1a137d479c29709f30d457529afe6d",
+    "tests/test_form_input.c": "0693dc49d4df4872a5e15ccd253f2d105316f47a1e3d0fdef40065058d4b749a",
+    "libs/text_grapheme.c": "30214d6819d1ca9e8995feb3473774f4fd3bbcd0822d4298192b26aafe6b2bda",
+    "libs/text_grapheme.h": "45b596e8c7a3b4bee8f4644d50a85dcdbcaaae1f99e3f49fb588061fcac97201",
+    "tests/test_text_grapheme.c": "4efc4f4607affa394c2e8e1e056d3827eccefd6719cac2a3fd1f62bd9bf4eb6f"
+  },
+  "environment": {
+    "uname": "Linux 9cfcd66ede98 6.12.76-linuxkit #1 SMP Wed May 13 14:27:18 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux\n",
+    "source_count": 18,
+    "binaries": {
+      "no-iconv-Form": {
+        "sha256": "70fa9d20e3f9b1bf1d29b820e24755b26d88f71fc727e4479e45cc7939c3c7b2",
+        "bytes": 1456368
+      },
+      "disabled-Form": {
+        "sha256": "483bf1c2f8a033f7c46ccbde7e688cf58343307c28b96d76fb9554369d61f58e",
+        "bytes": 1470848
+      },
+      "baseline-Form": {
+        "sha256": "aad611685ea88696e55820f0ee5b68434c78245ff4f60ebfffb2a639ea5f4ffc",
+        "bytes": 2047656
+      },
+      "initial-Form": {
+        "sha256": "1c9e824fd1519dac114e28a89c5c1290b970f7bc55aa0c35d780fb6f0ab4eb10",
+        "bytes": 2062304
+      },
+      "enabled-Form": {
+        "sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+        "bytes": 2063448
+      }
+    },
+    "library_files": {
+      "/tmp/grapheme-qualification/prefix/lib/libgrapheme.so.3.0.0": {
+        "sha256": "448dfb01a838dd2a8316a3bd3c671026205bd22d31b95621215046307433973b",
+        "bytes": 462312
+      }
+    }
+  },
+  "combined_commands": [
+    {
+      "label": "policy-text-grapheme",
+      "argv": [
+        "/tmp/docking-source/builddir-bsd/docking-product/tests/test-text-grapheme"
+      ],
+      "exit": 0,
+      "seconds": 0.00303858399274759
+    },
+    {
+      "label": "policy-form-input",
+      "argv": [
+        "/tmp/docking-source/builddir-bsd/docking-product/tests/test-form-input"
+      ],
+      "exit": 0,
+      "seconds": 0.001573749992530793
+    },
+    {
+      "label": "policy-form-accessibility",
+      "argv": [
+        "/tmp/docking-source/builddir-bsd/docking-product/tests/test-form-accessibility"
+      ],
+      "exit": 0,
+      "seconds": 0.001950625010067597
+    },
+    {
+      "label": "paste-merge-corrected",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--grapheme-regressions-only",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/paste-merge-corrected"
+      ],
+      "exit": 0,
+      "seconds": 0.4958053750160616
+    },
+    {
+      "label": "native-final",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_text_workload_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--graphemes",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/native-final"
+      ],
+      "exit": 0,
+      "seconds": 3.4038135430018883
+    },
+    {
+      "label": "native-c-locale",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_text_workload_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--locale",
+        "C",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/native-c-locale"
+      ],
+      "exit": 0,
+      "seconds": 0.3330214580055326
+    },
+    {
+      "label": "grapheme-slate",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--graphemes",
+        "--font",
+        "xft:DejaVu Sans:size=12",
+        "--foreground",
+        "#e7e9ed",
+        "--background",
+        "#20252b",
+        "--capture",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/fvwm-desktop-capture",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/grapheme-slate"
+      ],
+      "exit": 0,
+      "seconds": 1.0697121669945773
+    },
+    {
+      "label": "grapheme-dune",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--graphemes",
+        "--font",
+        "xft:DejaVu Sans:size=12",
+        "--foreground",
+        "#222222",
+        "--background",
+        "#efeadc",
+        "--capture",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/fvwm-desktop-capture",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/grapheme-dune"
+      ],
+      "exit": 0,
+      "seconds": 1.077919417002704
+    },
+    {
+      "label": "grapheme-classic",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--graphemes",
+        "--font",
+        "xft:DejaVu Sans Mono:size=18",
+        "--foreground",
+        "black",
+        "--background",
+        "#d9d9d9",
+        "--capture",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/fvwm-desktop-capture",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/grapheme-classic"
+      ],
+      "exit": 0,
+      "seconds": 1.0848956260015257
+    },
+    {
+      "label": "unicode-scale",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--unicode-scale",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/unicode-scale"
+      ],
+      "exit": 0,
+      "seconds": 0.2815117510035634
+    },
+    {
+      "label": "ordinary-atspi",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/ordinary-atspi"
+      ],
+      "exit": 0,
+      "seconds": 1.4193602510204073
+    },
+    {
+      "label": "ime-acceptance",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_ime_isolation_live.py",
+        "--module",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--acceptance",
+        "--artifacts-dir",
+        "/tmp/grapheme-editing/ime-acceptance"
+      ],
+      "exit": 0,
+      "seconds": 15.013043507002294
+    }
+  ],
+  "library": {
+    "linux-arm64": {
+      "status": "passed",
+      "installed_regular_bytes": 977248,
+      "evidence": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/grapheme-editing/library-linux-arm64",
+      "files": {
+        "build.err": "430ce7954d498b7c3f17bec8e78a8fe82da3c00119d6f68dee363db75c610fe8",
+        "install.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dynamic-symbols.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "0a56b13717c52dd3add44297504e77cf55573f8ea94c964d987818e6f30ffb7d",
+        "test-character.out": "20b38d45f293de792384947d33f17852cde7dc052881ae915d2aae9e42e0b0a4",
+        "test-character.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dynamic-symbols.err": "99bd8f89b69bed1d42c3e05db173f3446b41f6d542aa9ffbef158a32264265bf",
+        "install.out": "4ac8cbbf81cbc5c74a4a503edb53b884932922a3a20aff15d0bc502cff8aa06f",
+        "build.out": "74d98ee82d6e9c8c6f9e5464966e82d58a5534cec9d3f7727d0a65f38a414279",
+        "pkg-config.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-build.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler.out": "3e8cc208c40f60832f67377aa1b03c3e7e858f20cd5d365464944700c0bd7ad1",
+        "test-utf8-encode.out": "5af34bd5f679c528b3c4087126653e5c831bbc2e3a0837656e78fe0b17b96aa5",
+        "configure.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-decode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-decode.out": "f97f7a3536bac6b7fac83b6285e78f1718d80e41d707baaf2b8c9064c9f7c73e",
+        "test-utf8-encode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "configure.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-build.out": "90e8a782f4be1ddeaa780ec2486a0deb740b38e251e324d969e87338274739de",
+        "pkg-config.out": "2985be8b28d3ade858e8d8fb4bc22f565b1bf6020dff982dce141f7721b9999c"
+      }
+    },
+    "linux-amd64": {
+      "status": "passed",
+      "installed_regular_bytes": 949168,
+      "evidence": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/grapheme-editing/library-linux-amd64",
+      "files": {
+        "build.err": "430ce7954d498b7c3f17bec8e78a8fe82da3c00119d6f68dee363db75c610fe8",
+        "install.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dynamic-symbols.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "97566cfeffb48fb630226dbdb294ae921420f20779310357a564b4f6185a3096",
+        "test-character.out": "20b38d45f293de792384947d33f17852cde7dc052881ae915d2aae9e42e0b0a4",
+        "test-character.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dynamic-symbols.err": "99bd8f89b69bed1d42c3e05db173f3446b41f6d542aa9ffbef158a32264265bf",
+        "install.out": "4ac8cbbf81cbc5c74a4a503edb53b884932922a3a20aff15d0bc502cff8aa06f",
+        "build.out": "74d98ee82d6e9c8c6f9e5464966e82d58a5534cec9d3f7727d0a65f38a414279",
+        "pkg-config.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-build.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler.out": "3e8cc208c40f60832f67377aa1b03c3e7e858f20cd5d365464944700c0bd7ad1",
+        "test-utf8-encode.out": "5af34bd5f679c528b3c4087126653e5c831bbc2e3a0837656e78fe0b17b96aa5",
+        "configure.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-decode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-decode.out": "f97f7a3536bac6b7fac83b6285e78f1718d80e41d707baaf2b8c9064c9f7c73e",
+        "test-utf8-encode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "configure.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-build.out": "90e8a782f4be1ddeaa780ec2486a0deb740b38e251e324d969e87338274739de",
+        "pkg-config.out": "2985be8b28d3ade858e8d8fb4bc22f565b1bf6020dff982dce141f7721b9999c"
+      }
+    },
+    "freebsd-arm64": {
+      "status": "passed",
+      "installed_regular_bytes": 944278,
+      "evidence": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/grapheme-editing/library-freebsd-arm64/evidence",
+      "files": {
+        "build.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "install.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dynamic-symbols.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "c9666266a2eebad37fec873be1a999987d9ce70f68434c36e2d1d3445d54d394",
+        "test-character.out": "20b38d45f293de792384947d33f17852cde7dc052881ae915d2aae9e42e0b0a4",
+        "test-character.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dynamic-symbols.err": "46808a61e51c83f13c3425635e57bccf651aa9f1a757734d3ac5e8f03e53201d",
+        "install.out": "fe23b3571ba32ea97e76eb21cfb6d0e9386cc94172d9bb2273f0e687af45959c",
+        "build.out": "945bbf095be0c0800ca020cd196a7c0abfea9a974ce38dc35048e1058ab83876",
+        "pkg-config.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-build.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler.out": "41e02021522c4628079f59e5cc9f01b47c931574744f263a480ee10fa483294b",
+        "test-utf8-encode.out": "5af34bd5f679c528b3c4087126653e5c831bbc2e3a0837656e78fe0b17b96aa5",
+        "configure.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-decode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-decode.out": "f97f7a3536bac6b7fac83b6285e78f1718d80e41d707baaf2b8c9064c9f7c73e",
+        "test-utf8-encode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "configure.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-build.out": "d2e28ab77d617e6c147105fb7052e672ac1bd479e39215c9adba8df800d3c7d2",
+        "pkg-config.out": "2985be8b28d3ade858e8d8fb4bc22f565b1bf6020dff982dce141f7721b9999c"
+      }
+    },
+    "freebsd-amd64": {
+      "status": "passed",
+      "installed_regular_bytes": 942926,
+      "evidence": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/grapheme-editing/library-freebsd-amd64/evidence",
+      "files": {
+        "build.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "install.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dynamic-symbols.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "902fddfbb8150e15383384175b9784c38633abdaf3b45c0f2ef3536eed2400e1",
+        "test-character.out": "20b38d45f293de792384947d33f17852cde7dc052881ae915d2aae9e42e0b0a4",
+        "test-character.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dynamic-symbols.err": "46808a61e51c83f13c3425635e57bccf651aa9f1a757734d3ac5e8f03e53201d",
+        "install.out": "fe23b3571ba32ea97e76eb21cfb6d0e9386cc94172d9bb2273f0e687af45959c",
+        "build.out": "688e481330ce5fa79f39d1b94d4bfd06cff7c9d12d7893b5201edf8b153e6944",
+        "pkg-config.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-build.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler.out": "2ad8e91967ee9415be8d9db7f9cf04ae2580afdf0897736ca2f7889ca9ae7f18",
+        "test-utf8-encode.out": "5af34bd5f679c528b3c4087126653e5c831bbc2e3a0837656e78fe0b17b96aa5",
+        "configure.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-decode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-decode.out": "f97f7a3536bac6b7fac83b6285e78f1718d80e41d707baaf2b8c9064c9f7c73e",
+        "test-utf8-encode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "configure.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-build.out": "f4a10bdfb33960768e468078f1bc362971ab771100fe7a7ca847be9f0af62cd3",
+        "pkg-config.out": "2985be8b28d3ade858e8d8fb4bc22f565b1bf6020dff982dce141f7721b9999c"
+      }
+    },
+    "openbsd-arm64": {
+      "status": "passed",
+      "installed_regular_bytes": 973170,
+      "evidence": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/grapheme-editing/library-openbsd-arm64/evidence",
+      "files": {
+        "dynamic-symbols.out": "b54e2103c68c7913fe8a06762e935705613abc4ad0603f4c476108fbd366cd1c",
+        "tools.txt": "c0b5b449ac6ff44e5936ffec5e77a8c5bf3c8333672f2a0161354956a451d1c6",
+        "installed-sha256.txt": "f21bed83f332a82541c3eaa7267463d2e60489d66a330c5ff62620afe2b50018",
+        "test-character.out": "20b38d45f293de792384947d33f17852cde7dc052881ae915d2aae9e42e0b0a4",
+        "grapheme.h": "589a50218626fc1b4dad430664eb31dda3c237136b8199715e90543f87159132",
+        "test-character.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source-Makefile": "a94b7489e045686d5501d6fe2a5d6fe010882fb50353dc95ae107ad5a3b90942",
+        "status": "2700165975f68815c97d605c56eca8e90d497ade1264b6282401d13fee99ac27",
+        "config.mk": "dba03e2bb432536e84ea5467256b92852b58daebc724e2f0ec5532aa38f37c1e",
+        "library-LICENSE": "2665f9170b28064c14a31c1c7a0fa27f3689eaad5498d0adce8781d502425073",
+        "qualification.err": "85639c30313bc50733f3fc4845e4c18683db196db95debbad1fc578c366646c9",
+        "installed-symlinks.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-encode.out": "5af34bd5f679c528b3c4087126653e5c831bbc2e3a0837656e78fe0b17b96aa5",
+        "test-utf8-decode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unicode-LICENSE": "abf84f74dea2812799e1dbef7f0581adf7db244881e4febb8684f441568da0ad",
+        "test-utf8-decode.out": "f97f7a3536bac6b7fac83b6285e78f1718d80e41d707baaf2b8c9064c9f7c73e",
+        "installed-bytes.txt": "04743fad006a984fcdd05a9d845113b85532c2c09a9c7ec4970cb5cec11b4f08",
+        "test-utf8-encode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qualification.out": "b6029f77bbedf34ab62b8559b767f12a0494a1c835f984a8adbedef965ff0a79"
+      }
+    },
+    "openbsd-amd64": {
+      "status": "passed",
+      "installed_regular_bytes": 963354,
+      "evidence": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/grapheme-editing/library-openbsd-amd64/evidence",
+      "files": {
+        "dynamic-symbols.out": "b54e2103c68c7913fe8a06762e935705613abc4ad0603f4c476108fbd366cd1c",
+        "tools.txt": "7d2703037b251b0d8239d8eb989bfb9a336041fc7608bff39ebd128d8727fb72",
+        "installed-sha256.txt": "490b508ab6af3c3842b122ea764e7c51c274ae5b4a20a6d61b4e19d0f8e03364",
+        "test-character.out": "20b38d45f293de792384947d33f17852cde7dc052881ae915d2aae9e42e0b0a4",
+        "grapheme.h": "589a50218626fc1b4dad430664eb31dda3c237136b8199715e90543f87159132",
+        "test-character.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source-Makefile": "a94b7489e045686d5501d6fe2a5d6fe010882fb50353dc95ae107ad5a3b90942",
+        "status": "2700165975f68815c97d605c56eca8e90d497ade1264b6282401d13fee99ac27",
+        "config.mk": "dba03e2bb432536e84ea5467256b92852b58daebc724e2f0ec5532aa38f37c1e",
+        "library-LICENSE": "2665f9170b28064c14a31c1c7a0fa27f3689eaad5498d0adce8781d502425073",
+        "qualification.err": "144561679d38af165d5490c6b07e9774a6a47643a905160ceca83b671bfc8e4a",
+        "installed-symlinks.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test-utf8-encode.out": "5af34bd5f679c528b3c4087126653e5c831bbc2e3a0837656e78fe0b17b96aa5",
+        "test-utf8-decode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unicode-LICENSE": "abf84f74dea2812799e1dbef7f0581adf7db244881e4febb8684f441568da0ad",
+        "test-utf8-decode.out": "f97f7a3536bac6b7fac83b6285e78f1718d80e41d707baaf2b8c9064c9f7c73e",
+        "installed-bytes.txt": "0a424aec4924053215e305072e8cda74026f306d4514af4cca4f87d6d1231c49",
+        "test-utf8-encode.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "qualification.out": "5b0328478ccf802e144421de77cf87e196b10d5504fd13a2c8fbc6feb5baae8a"
+      }
+    }
+  },
+  "clients": {
+    "baseline-native": {
+      "status": "failed",
+      "sha256": "bb6122896332dafebe34ba6e3ef4ff61b302d9028e1da0b6a15d5823ef83af3d",
+      "module_sha256": "aad611685ea88696e55820f0ee5b68434c78245ff4f60ebfffb2a639ea5f4ffc",
+      "checks": null,
+      "observations": 1,
+      "native_operations": 0
+    },
+    "initial-native": {
+      "status": "passed grapheme editing",
+      "sha256": "99d51a0e2c127abeca05c75ecb86b6c8108a9bf89c5f35cc1d1faee62ed18366",
+      "module_sha256": "1c9e824fd1519dac114e28a89c5c1290b970f7bc55aa0c35d780fb6f0ab4eb10",
+      "checks": null,
+      "observations": 16,
+      "native_operations": 80
+    },
+    "initial-regressions": {
+      "status": "failed",
+      "sha256": "9d33c0c5cbd9df7c53aad2fe9e6fc1dd2a2b199350b27fdfaea761717818ad3c",
+      "module_sha256": "1c9e824fd1519dac114e28a89c5c1290b970f7bc55aa0c35d780fb6f0ab4eb10",
+      "checks": [],
+      "observations": 0,
+      "native_operations": 0
+    },
+    "native-final": {
+      "status": "passed grapheme editing",
+      "sha256": "a67ba0deb89ee68a009f57a99973fa09af2ca7120a94da7fd6b81521b02fe8dc",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": null,
+      "observations": 16,
+      "native_operations": 80
+    },
+    "native-c-locale": {
+      "status": "passed characterization",
+      "sha256": "519681234f5cfd03ca62078fb65418e578c4662a09978aefe9486c150e04f0a8",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": null,
+      "observations": 16,
+      "native_operations": 0
+    },
+    "disabled-native": {
+      "status": "passed characterization",
+      "sha256": "a828a681c3e73ca80e08d295f345d1cd0281b6cbab12c1743055a664667a4072",
+      "module_sha256": "483bf1c2f8a033f7c46ccbde7e688cf58343307c28b96d76fb9554369d61f58e",
+      "checks": null,
+      "observations": 16,
+      "native_operations": 0
+    },
+    "no-iconv-native": {
+      "status": "passed grapheme editing",
+      "sha256": "5f6b920d33a0d3c4479b47213287c967160a761972a48fcc6972ecb4f5a4c872",
+      "module_sha256": "70fa9d20e3f9b1bf1d29b820e24755b26d88f71fc727e4479e45cc7939c3c7b2",
+      "checks": null,
+      "observations": 16,
+      "native_operations": 80
+    },
+    "paste-merge-corrected": {
+      "status": "passed",
+      "sha256": "50bf047babb014f174686c037d062c7da56753bcf6d3c4bc8b97375b4debf6a5",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": [
+        "contiguous multi-scalar cut-buffer paste preserves byte order",
+        "Delete and Backspace merge RI neighbors with boundary caret"
+      ],
+      "observations": 0,
+      "native_operations": 0
+    },
+    "grapheme-slate": {
+      "status": "passed",
+      "sha256": "4476a9beb7bad0b6409bada8bcb3b34101f594d14ebf2f2f54650ac9f6ce4c01",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": [
+        "all code-point caret offsets unchanged",
+        "interior-cluster native movement and deletion",
+        "interior insertion follows enclosing cluster",
+        "boundary insertion preserves neighboring clusters",
+        "readonly native edit refusal",
+        "actual pointer carets remain on cluster boundaries",
+        "typed-False invalid/hidden refusals and remap recovery"
+      ],
+      "observations": 0,
+      "native_operations": 0
+    },
+    "grapheme-dune": {
+      "status": "passed",
+      "sha256": "a00d25eb507e29620b4dc1e3d65c8d4365a8d1cc5a8d18a3c3c5810c0f92acc1",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": [
+        "all code-point caret offsets unchanged",
+        "interior-cluster native movement and deletion",
+        "interior insertion follows enclosing cluster",
+        "boundary insertion preserves neighboring clusters",
+        "readonly native edit refusal",
+        "actual pointer carets remain on cluster boundaries",
+        "typed-False invalid/hidden refusals and remap recovery"
+      ],
+      "observations": 0,
+      "native_operations": 0
+    },
+    "grapheme-classic": {
+      "status": "passed",
+      "sha256": "d296c54209d1b4caf940e8e68255756553085fd75fa138a5f7e6c53d8e87b104",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": [
+        "all code-point caret offsets unchanged",
+        "interior-cluster native movement and deletion",
+        "interior insertion follows enclosing cluster",
+        "boundary insertion preserves neighboring clusters",
+        "readonly native edit refusal",
+        "actual pointer carets remain on cluster boundaries",
+        "typed-False invalid/hidden refusals and remap recovery"
+      ],
+      "observations": 0,
+      "native_operations": 0
+    },
+    "ordinary-atspi": {
+      "status": "passed",
+      "sha256": "951b586847a18bd339dc37275d0ee85ee572ff499bfe9ffd267c46ce7025388a",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": [
+        "names and roles",
+        "UTF-8 text and caret",
+        "actual X child pixel rectangle",
+        "choice action and state event",
+        "button through Form command engine",
+        "hidden action refusal",
+        "queued withdrawal action revoked before UnmapNotify",
+        "stale process action refusal"
+      ],
+      "observations": 0,
+      "native_operations": 0
+    },
+    "unicode-scale": {
+      "status": "passed",
+      "sha256": "4a510603e4793a5248dc8081f1dcf9da39dafada4ab2905b6e63bebc001c063d",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": [
+        "eight Unicode code-point offsets",
+        "all scalar slices and caret offsets including interior cluster positions",
+        "invalid caret refusal",
+        "adopted module 100/200/100 scale epochs",
+        "stable accessible path and native input window",
+        "scaled actual-pixel bounds and unchanged text/focus",
+        "hidden focus/caret refusal and remap recovery"
+      ],
+      "observations": 0,
+      "native_operations": 0
+    },
+    "ime-acceptance": {
+      "status": "passed acceptance",
+      "sha256": "86d94a64926e32fa26bffb738192e2ccd83d44c835e16e826d924d39d5ff6941",
+      "module_sha256": "f0f2f834b5064c00d281b1ea61c4ae92692b50ba5097e83b18334c947fb88789",
+      "checks": null,
+      "observations": 10,
+      "native_operations": 0
+    }
+  },
+  "guest_inventory": {
+    "count": 106,
+    "sha256": "d13880c32b0fc457dd86cadf3e3c0c31ab6d8da6913cf47d2d15cb20b0e46d75",
+    "path": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/grapheme-editing/guest/inventory.json"
+  },
+  "retention": {
+    "compact_limit_bytes": 62914560,
+    "lab_increment_limit_bytes": 17179869184,
+    "raw_root": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/grapheme-editing",
+    "delete_authorized": false,
+    "owned_labs_stopped": true
+  },
+  "remaining": [
+    "default/shared Unicode and shaping/layout adoption",
+    "integrated repeated cross-profile performance and complete build/runtime/install costs",
+    "full Form six-target/install/default-X qualification",
+    "remaining controls/focus return",
+    "release native sanitizer/physical checks"
+  ],
+  "hardware_flagged": [
+    79,
+    222
+  ],
+  "parked": [
+    43,
+    80
+  ],
+  "library_symbol_limit": {
+    "linux_and_freebsd": "plain nm reports no symbols on stripped libraries; dynamic-symbol closure unavailable",
+    "openbsd": "undefined memcpy; passing linked test programs use existing C runtime",
+    "disposition": "source -nostdlib and passing linked tests do not establish complete dynamic/transitive runtime closure; remains pending"
+  }
+}

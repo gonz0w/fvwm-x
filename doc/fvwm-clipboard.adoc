@@ -39,6 +39,28 @@ Run it in that session's environment. It does not create another socket or
 print the endpoint path or capability token. If the endpoint is unavailable,
 start or return to the owned session and retry the command there.
 
+== NATIVE METADATA WINDOW
+
+When *FvwmDesktop*(1) is running, open its native metadata manager with:
+
+....
+SendToModule FvwmDesktop clipboard-history
+....
+
+The window shows only numeric identifiers, representation, byte count and pin
+state. It uses the same private session endpoint and exact-reference controls
+as this command. Arrows focus a row; F3 pins, F4 unpins, F8 removes, and F5
+refreshes. F1/F2 page through configured slots when available. F9 opens a clear
+confirmation; F10 confirms and Escape cancels. Escape in the main window closes
+it and returns focus by the existing FVWM policy.
+
+Disabled, blocked, unavailable and empty states are explicit. The window does
+not enable capture, show content or previews, search protected data, or restore
+an item to the clipboard. No additional assistive service is needed for ordinary
+keyboard operation. The optional Form accessibility profile exposes the same
+metadata controls. Full text/image consumer and installed capture qualification
+remain separate work.
+
 == COMMANDS
 
 *status*::

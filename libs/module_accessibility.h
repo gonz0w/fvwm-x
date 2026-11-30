@@ -5,7 +5,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define FORM_ACCESSIBILITY_MAX 256U
+#define FORM_ACCESSIBILITY_CONTROLS_MAX 256U
+#define FORM_ACCESSIBILITY_ROWS_MAX 4096U
+#define FORM_ACCESSIBILITY_MAX \
+	(FORM_ACCESSIBILITY_CONTROLS_MAX + FORM_ACCESSIBILITY_ROWS_MAX)
+#define FORM_ACCESSIBILITY_STRINGS_MAX (2U * 1024U * 1024U)
 #define FORM_ACCESSIBILITY_NAME_MAX 1024U
 #define FORM_ACCESSIBILITY_TEXT_MAX 4096U
 #define FORM_ACCESSIBILITY_ROOT "/org/a11y/atspi/accessible/root"
@@ -83,8 +87,12 @@ form_accessibility *form_accessibility_new(const char *session_address,
 void form_accessibility_destroy(form_accessibility *accessibility);
 /* Copy a complete tree: root is id=0,parent=0,role=APPLICATION; parents precede
  * children. IDs must never be reused for a different control in this process.
- * An empty tree retires all controls. Invalid publication retires the old tree
- * and makes the optional service unavailable rather than exporting stale UI. */
+ * Admission bounds row/control counts, individual strings and aggregate copies.
+ * Methods/actions use the newest accepted tree immediately; ordered notifications
+ * may retain a from/to transition and one newer current tree. A further distinct
+ * publication retires export rather than dropping a partially emitted transition.
+ * An empty tree revokes all controls immediately. Invalid publication likewise
+ * makes the optional service unavailable rather than exporting stale UI. */
 bool form_accessibility_publish(form_accessibility *accessibility,
 	const form_accessibility_node *nodes, size_t count);
 void form_accessibility_service(form_accessibility *accessibility);

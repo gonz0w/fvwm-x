@@ -14,7 +14,7 @@ bool form_accessibility_row_prepare(form_accessibility_row_set *rows,
 	uint64_t *next_id, uint32_t parent, int generation, int count)
 {
 	if (rows == NULL || next_id == NULL || parent == 0 || generation < 0 ||
-	    count < 0 || (unsigned)count > FORM_ACCESSIBILITY_MAX || *next_id == 0 ||
+	    count < 0 || (unsigned)count > FORM_ACCESSIBILITY_ROWS_MAX || *next_id == 0 ||
 	    *next_id > (uint64_t)UINT32_MAX + 1)
 		return false;
 	if (rows->parent == parent && rows->generation == generation &&
@@ -36,7 +36,7 @@ bool form_accessibility_row_resolve(const form_accessibility_row_set *rows,
 		*index = -1;
 	if (rows == NULL || index == NULL || rows->parent == 0 ||
 	    rows->generation != generation || rows->count != count || count <= 0 ||
-	    (unsigned)count > FORM_ACCESSIBILITY_MAX || rows->first_id == 0 ||
+	    (unsigned)count > FORM_ACCESSIBILITY_ROWS_MAX || rows->first_id == 0 ||
 	    id < rows->first_id || (uint64_t)id - rows->first_id >= (unsigned)count)
 		return false;
 	*index = (int)(id - rows->first_id);
@@ -129,15 +129,50 @@ bool form_accessibility_path(const char *path, uint32_t *id)
 	return true;
 }
 
-bool form_accessibility_nodes(const form_accessibility_node *nodes,
-	size_t count)
+typedef struct
 {
-	if (count > FORM_ACCESSIBILITY_MAX || (count && !nodes))
+	uint32_t id, position;
+} node_index;
+
+static int node_index_compare(const void *left, const void *right)
+{
+	const node_index *a = left, *b = right;
+
+	return a->id < b->id ? -1 : a->id != b->id;
+}
+
+static size_t node_index_find(const node_index *index, size_t count, uint32_t id)
+{
+	size_t first = 0, last = count;
+
+	while (first < last)
+	{
+		size_t middle = first + (last - first) / 2;
+
+		if (index[middle].id < id)
+			first = middle + 1;
+		else
+			last = middle;
+	}
+	return first < count && index[first].id == id ? index[first].position :
+		SIZE_MAX;
+}
+
+/* Index and aggregate lengths are operation-local. Parents precede children in
+ * source order, while IDs need not be sorted or contiguous. */
+static bool nodes_prepare(const form_accessibility_node *nodes, size_t count,
+	node_index *index, size_t *string_bytes)
+{
+	size_t rows = 0, controls = 0;
+
+	*string_bytes = 0;
+	if (count > FORM_ACCESSIBILITY_MAX || (count && (!nodes || !index)))
 		return false;
 	for (size_t i = 0; i < count; i++)
 	{
 		int characters;
-		bool parent_found = i == 0;
+		size_t bytes;
+
 		if ((i == 0 && (nodes[i].id || nodes[i].parent ||
 		    nodes[i].role != FORM_A11Y_APPLICATION)) ||
 		    (i && !nodes[i].id) || nodes[i].width < 0 ||
@@ -150,21 +185,53 @@ bool form_accessibility_nodes(const form_accessibility_node *nodes,
 		    FORM_ACCESSIBILITY_TEXT_MAX, &characters) || nodes[i].caret < 0 ||
 		    nodes[i].caret > characters))
 			return false;
-		if (!nodes[i].text && nodes[i].set_caret)
+		if ((!nodes[i].text && nodes[i].set_caret) ||
+		    (nodes[i].selection && nodes[i].role != FORM_A11Y_LIST))
 			return false;
-		if (nodes[i].selection && nodes[i].role != FORM_A11Y_LIST)
+		if (nodes[i].role == FORM_A11Y_LIST_ITEM)
+			rows++;
+		else
+			controls++;
+		if (rows > FORM_ACCESSIBILITY_ROWS_MAX ||
+		    controls > FORM_ACCESSIBILITY_CONTROLS_MAX)
 			return false;
-		for (size_t j = 0; j < i; j++)
-		{
-			if (nodes[j].id == nodes[i].id)
-				return false;
-			if (nodes[j].id == nodes[i].parent)
-				parent_found = true;
-		}
-		if (!parent_found)
+		bytes = strlen(nodes[i].name) + 1;
+		if (nodes[i].text)
+			bytes += strlen(nodes[i].text) + 1;
+		if (bytes > FORM_ACCESSIBILITY_STRINGS_MAX - *string_bytes)
+			return false;
+		*string_bytes += bytes;
+		index[i] = (node_index){nodes[i].id, (uint32_t)i};
+	}
+	qsort(index, count, sizeof(*index), node_index_compare);
+	for (size_t i = 0; i < count; i++)
+	{
+		if (i && index[i - 1].id == index[i].id)
+			return false;
+		if (i && node_index_find(index, count,
+		    nodes[i].parent) >= i)
 			return false;
 	}
 	return true;
+}
+
+bool form_accessibility_nodes(const form_accessibility_node *nodes,
+	size_t count)
+{
+	node_index *index;
+	size_t bytes;
+	bool valid;
+
+	if (count == 0)
+		return true;
+	if (count > FORM_ACCESSIBILITY_MAX || nodes == NULL)
+		return false;
+	index = calloc(count, sizeof(*index));
+	if (index == NULL)
+		return false;
+	valid = nodes_prepare(nodes, count, index, &bytes);
+	free(index);
+	return valid;
 }
 
 #ifdef FORM_ACCESSIBILITY_DBUS
@@ -191,9 +258,29 @@ typedef struct
 typedef struct
 {
 	form_accessibility_node node;
-	char name[FORM_ACCESSIBILITY_NAME_MAX + 1];
-	char text[FORM_ACCESSIBILITY_TEXT_MAX + 1];
+	uint32_t sibling, child_first, children;
 } owned_node;
+
+typedef struct
+{
+	owned_node *nodes;
+	node_index *index;
+	uint32_t *children;
+	char *strings;
+	size_t count;
+} owned_snapshot;
+
+enum event_phase
+{
+	EVENT_REMOVE, EVENT_CHANGE, EVENT_ADD, EVENT_SELECTION, EVENT_DONE
+};
+
+typedef struct
+{
+	enum event_phase phase;
+	size_t position;
+	unsigned int step;
+} event_cursor;
 
 struct form_accessibility
 {
@@ -201,8 +288,19 @@ struct form_accessibility
 	DBusConnection *connection;
 	form_accessibility_action action;
 	void *context;
+	/* current owns all method/action lookup data. from/to retain an immutable
+	 * notification transition; current may additionally be one waiting tree. */
+	owned_snapshot *current, *from, *to;
 	owned_node *nodes;
 	size_t count;
+	event_cursor cursor;
+	/* Native-order positions for only the nodes with pending notifications. */
+	uint32_t *changes;
+	size_t change_first[EVENT_DONE], change_count[EVENT_DONE];
+	DBusMessage *pending_message;
+	size_t pending_bytes, queued_charge;
+	bool pending_embed;
+	unsigned int turn_sent;
 	enum form_accessibility_status status;
 	dbus_uint32_t embed_serial;
 	int application_id;
@@ -210,6 +308,100 @@ struct form_accessibility
 	char parent_bus[256], parent_path[256];
 	bool buffered;
 };
+
+static void snapshot_free(owned_snapshot *snapshot)
+{
+	if (snapshot != NULL)
+	{
+		free(snapshot->nodes);
+		free(snapshot->index);
+		free(snapshot->children);
+		free(snapshot->strings);
+		free(snapshot);
+	}
+}
+
+static void snapshots_clear(form_accessibility *a)
+{
+	if (a->current != a->from && a->current != a->to)
+		snapshot_free(a->current);
+	if (a->from != a->to)
+		snapshot_free(a->from);
+	snapshot_free(a->to);
+	a->current = a->from = a->to = NULL;
+	a->nodes = NULL;
+	a->count = 0;
+	free(a->changes);
+	a->changes = NULL;
+	a->cursor = (event_cursor){.phase = EVENT_DONE};
+}
+
+static owned_snapshot *snapshot_new(const form_accessibility_node *nodes,
+	size_t count)
+{
+	owned_snapshot *snapshot;
+	size_t bytes, used = 0, child_first = 0;
+
+	snapshot = fxcalloc(1, sizeof(*snapshot));
+	snapshot->index = fxcalloc(count, sizeof(*snapshot->index));
+	if (!nodes_prepare(nodes, count, snapshot->index, &bytes))
+	{
+		snapshot_free(snapshot);
+		return NULL;
+	}
+	snapshot->count = count;
+	snapshot->nodes = fxcalloc(count, sizeof(*snapshot->nodes));
+	snapshot->children = fxcalloc(count, sizeof(*snapshot->children));
+	snapshot->strings = fxmalloc(bytes);
+	for (size_t i = 0; i < count; i++)
+	{
+		owned_node *owned = &snapshot->nodes[i];
+		size_t length = strlen(nodes[i].name) + 1;
+
+		owned->node = nodes[i];
+		memcpy(snapshot->strings + used, nodes[i].name, length);
+		owned->node.name = snapshot->strings + used;
+		used += length;
+		if (nodes[i].text)
+		{
+			length = strlen(nodes[i].text) + 1;
+			memcpy(snapshot->strings + used, nodes[i].text, length);
+			owned->node.text = snapshot->strings + used;
+			used += length;
+		}
+		if (i)
+		{
+			size_t parent = node_index_find(snapshot->index, count,
+				nodes[i].parent);
+
+			owned->sibling = snapshot->nodes[parent].children++;
+		}
+	}
+	for (size_t i = 0; i < count; i++)
+	{
+		snapshot->nodes[i].child_first = (uint32_t)child_first;
+		child_first += snapshot->nodes[i].children;
+	}
+	for (size_t i = 1; i < count; i++)
+	{
+		size_t parent = node_index_find(snapshot->index, count,
+			nodes[i].parent);
+
+		snapshot->children[snapshot->nodes[parent].child_first +
+			snapshot->nodes[i].sibling] = (uint32_t)i;
+	}
+	return snapshot;
+}
+
+static owned_node *snapshot_find(const owned_snapshot *snapshot, uint32_t id)
+{
+	size_t position;
+
+	if (snapshot == NULL)
+		return NULL;
+	position = node_index_find(snapshot->index, snapshot->count, id);
+	return position == SIZE_MAX ? NULL : &snapshot->nodes[position];
+}
 
 static pthread_once_t threads_once = PTHREAD_ONCE_INIT;
 static bool threads_ready;
@@ -398,14 +590,16 @@ static void unavailable(form_accessibility *a)
 	a->connection = NULL;
 	a->status = FORM_A11Y_UNAVAILABLE;
 	a->buffered = false;
+	if (a->pending_message)
+		dbus_message_unref(a->pending_message);
+	a->pending_message = NULL;
+	a->pending_bytes = a->queued_charge = 0;
+	snapshots_clear(a);
 }
 
 static owned_node *find_node(form_accessibility *a, uint32_t id)
 {
-	for (size_t i = 0; i < a->count; i++)
-		if (a->nodes[i].node.id == id)
-			return &a->nodes[i];
-	return NULL;
+	return snapshot_find(a->current, id);
 }
 
 static void object_path(uint32_t id, char path[64])
@@ -435,17 +629,66 @@ static bool append_node_reference(form_accessibility *a, DBusMessageIter *iter,
 	return append_reference(iter, dbus_bus_get_unique_name(a->connection), path);
 }
 
+/* Charge complete serialized messages until libdbus reports its queue empty.
+ * Its nonzero queue size is approximate; do not subtract it as exact credit. */
+static bool queue_message(form_accessibility *a, DBusMessage *message,
+	size_t bytes, bool embed)
+{
+	if (!a->connection || a->pending_message)
+		goto failed;
+	if (dbus_connection_get_outgoing_size(a->connection) == 0)
+		a->queued_charge = 0;
+	if (bytes > QUEUE_MAX - a->queued_charge)
+	{
+		a->pending_message = message;
+		a->pending_bytes = bytes;
+		a->pending_embed = embed;
+		return true;
+	}
+	if (!dbus_connection_send(a->connection, message,
+	    embed ? &a->embed_serial : NULL))
+		goto failed;
+	a->queued_charge += bytes;
+	dbus_message_unref(message);
+	return true;
+failed:
+	dbus_message_unref(message);
+	unavailable(a);
+	return false;
+}
+
 static bool send_message(form_accessibility *a, DBusMessage *message,
 	dbus_uint32_t *serial)
 {
-	bool sent = message && a->connection &&
-	    dbus_connection_get_outgoing_size(a->connection) < QUEUE_MAX &&
-	    dbus_connection_send(a->connection, message, serial);
-	if (message)
-		dbus_message_unref(message);
-	if (!sent)
+	char *wire = NULL;
+	int bytes = 0;
+	bool valid = message && dbus_message_marshal(message, &wire, &bytes) &&
+		bytes > 0 && bytes <= WIRE_MAX;
+
+	dbus_free(wire);
+	if (!valid)
+	{
+		if (message)
+			dbus_message_unref(message);
 		unavailable(a);
-	return sent;
+		return false;
+	}
+	a->turn_sent++;
+	return queue_message(a, message, (size_t)bytes, serial != NULL);
+}
+
+static void pending_flush(form_accessibility *a)
+{
+	DBusMessage *message = a->pending_message;
+	size_t bytes = a->pending_bytes;
+	bool embed = a->pending_embed;
+
+	if (message == NULL || !a->connection)
+		return;
+	a->pending_message = NULL;
+	a->pending_bytes = 0;
+	a->turn_sent++;
+	queue_message(a, message, bytes, embed);
 }
 
 static void error_reply(form_accessibility *a, DBusMessage *call,
@@ -461,11 +704,20 @@ static bool append_string(DBusMessageIter *iter, const char *text)
 
 static size_t child_count(const form_accessibility *a, uint32_t id)
 {
-	size_t count = 0;
-	for (size_t i = 1; i < a->count; i++)
-		if (a->nodes[i].node.parent == id)
-			count++;
-	return count;
+	owned_node *node = snapshot_find(a->current, id);
+
+	return node ? node->children : 0;
+}
+
+/* A bounded bulk reply is optional in AT-SPI. Account conservatively for each
+ * aligned (bus,path) reference before constructing its array. Indexed traversal
+ * remains complete when a prohibitively large bulk request is refused. */
+static bool bulk_children_fit(form_accessibility *a, uint32_t id)
+{
+	const char *bus = dbus_bus_get_unique_name(a->connection);
+	size_t reference = 32 + strlen(bus ? bus : "") + 64;
+
+	return child_count(a, id) <= (WIRE_MAX - 1024U) / reference;
 }
 
 static bool append_interfaces(DBusMessageIter *iter,
@@ -561,9 +813,11 @@ static bool append_property(form_accessibility *a, DBusMessageIter *iter,
 			value = 1;
 		else if (!strcmp(property, "NSelectedChildren"))
 		{
-			for (size_t i = 1; i < a->count; i++)
-				if (a->nodes[i].node.parent == node->id &&
-				    (a->nodes[i].node.states & FORM_A11Y_STATE(23)))
+			owned_node *parent = find_node(a, node->id);
+
+			for (size_t i = 0; parent && i < parent->children; i++)
+				if (a->nodes[a->current->children[parent->child_first + i]].
+				    node.states & FORM_A11Y_STATE(23))
 					value++;
 		}
 		else if (!strcmp(property, "CaretOffset"))
@@ -668,22 +922,29 @@ static bool accessible(form_accessibility *a, DBusMessage *call,
 		if (!dbus_message_get_args(call, NULL, DBUS_TYPE_INT32, &index,
 		    DBUS_TYPE_INVALID) || index < 0)
 			return false;
-		for (size_t i = 1; i < a->count; i++)
-			if (a->nodes[i].node.parent == node->id && !index--)
-				return append_node_reference(a, out, a->nodes[i].node.id);
-		return false;
+		owned_node *parent = find_node(a, node->id);
+
+		if (!parent || (unsigned)index >= parent->children)
+			return false;
+		return append_node_reference(a, out, a->nodes[a->current->children[
+			parent->child_first + (unsigned)index]].node.id);
 	}
 	if (!dbus_message_has_signature(call, ""))
 		return false;
 	if (!strcmp(member, "GetChildren"))
 	{
 		DBusMessageIter array;
+
+		if (!bulk_children_fit(a, node->id))
+			return false;
 		if (!dbus_message_iter_open_container(out, DBUS_TYPE_ARRAY, "(so)",
 		    &array))
 			return false;
-		for (size_t i = 1; i < a->count; i++)
-			if (a->nodes[i].node.parent == node->id &&
-			    !append_node_reference(a, &array, a->nodes[i].node.id))
+		owned_node *parent = find_node(a, node->id);
+
+		for (size_t i = 0; parent && i < parent->children; i++)
+			if (!append_node_reference(a, &array, a->nodes[
+			    a->current->children[parent->child_first + i]].node.id))
 				return false;
 		return dbus_message_iter_close_container(out, &array);
 	}
@@ -691,10 +952,9 @@ static bool accessible(form_accessibility *a, DBusMessage *call,
 		return dbus_message_iter_append_basic(out, DBUS_TYPE_UINT32, &node->role);
 	if (!strcmp(member, "GetIndexInParent"))
 	{
-		index = node->id ? 0 : -1;
-		for (size_t i = 1; i < a->count && a->nodes[i].node.id != node->id; i++)
-			if (a->nodes[i].node.parent == node->parent)
-				index++;
+		owned_node *owned = find_node(a, node->id);
+
+		index = node->id && owned ? (int)owned->sibling : -1;
 		return dbus_message_iter_append_basic(out, DBUS_TYPE_INT32, &index);
 	}
 	if (!strcmp(member, "GetApplication"))
@@ -784,12 +1044,15 @@ static bool selection_method(form_accessibility *a, DBusMessage *call,
 		if (!dbus_message_get_args(call, NULL, DBUS_TYPE_INT32, &index,
 		    DBUS_TYPE_INVALID))
 			return false;
-		for (size_t i = 1; index >= 0 && i < a->count; i++)
+		owned_node *parent = find_node(a, node->id);
+
+		for (size_t i = 0; parent && index >= 0 && i < parent->children; i++)
 		{
-			const form_accessibility_node *child = &a->nodes[i].node;
+			const form_accessibility_node *child = &a->nodes[
+				a->current->children[parent->child_first + i]].node;
 			bool selected = (child->states & FORM_A11Y_STATE(23)) != 0;
 
-			if (child->parent != node->id || (selected_only && !selected))
+			if (selected_only && !selected)
 				continue;
 			if (index-- == 0)
 			{
@@ -1104,14 +1367,6 @@ static void event(form_accessibility *a, uint32_t id, const char *member,
 	event_value(a, id, member, detail, value, 0, "s", "");
 }
 
-static int sibling_index(const owned_node *nodes, size_t position)
-{
-	int index = 0;
-	for (size_t i = 1; i < position; i++)
-		if (nodes[i].node.parent == nodes[position].node.parent)
-			index++;
-	return index;
-}
 
 form_accessibility *form_accessibility_new(const char *session_address,
 	form_accessibility_action action, void *context)
@@ -1160,7 +1415,9 @@ void form_accessibility_destroy(form_accessibility *a)
 	if (a->job)
 		bootstrap_release(a->job);
 	close_connection(a->connection);
-	free(a->nodes);
+	if (a->pending_message)
+		dbus_message_unref(a->pending_message);
+	snapshots_clear(a);
 	free(a);
 }
 
@@ -1177,129 +1434,278 @@ static bool node_equal(const form_accessibility_node *a,
 	    (!a->text || !strcmp(a->text, b->text));
 }
 
-static bool selected_children_equal(const owned_node *old, size_t old_count,
-	const owned_node *next, size_t next_count, uint32_t parent)
+static bool snapshot_matches(const owned_snapshot *snapshot,
+	const form_accessibility_node *nodes, size_t count)
 {
-	size_t old_index = 0, next_index = 0;
+	if (snapshot == NULL || snapshot->count != count)
+		return false;
+	for (size_t i = 0; i < count; i++)
+		if (!node_equal(&snapshot->nodes[i].node, &nodes[i]))
+			return false;
+	return true;
+}
+
+static bool selected_children_equal(const owned_snapshot *old,
+	const owned_snapshot *next, const owned_node *left,
+	const owned_node *right)
+{
+	size_t first = 0, second = 0;
 
 	for (;;)
 	{
-		while (old_index < old_count &&
-		    (old[old_index].node.parent != parent ||
-		     !(old[old_index].node.states & FORM_A11Y_STATE(23))))
-			old_index++;
-		while (next_index < next_count &&
-		    (next[next_index].node.parent != parent ||
-		     !(next[next_index].node.states & FORM_A11Y_STATE(23))))
-			next_index++;
-		if (old_index == old_count || next_index == next_count)
-			return old_index == old_count && next_index == next_count;
-		if (old[old_index++].node.id != next[next_index++].node.id)
+		const form_accessibility_node *a = NULL, *b = NULL;
+
+		while (left && first < left->children)
+		{
+			a = &old->nodes[old->children[left->child_first + first++]].node;
+			if (a->states & FORM_A11Y_STATE(23))
+				break;
+			a = NULL;
+		}
+		while (right && second < right->children)
+		{
+			b = &next->nodes[next->children[
+				right->child_first + second++]].node;
+			if (b->states & FORM_A11Y_STATE(23))
+				break;
+			b = NULL;
+		}
+		if (a == NULL || b == NULL)
+			return a == b;
+		if (a->id != b->id)
 			return false;
+	}
+}
+
+static void transition_begin(form_accessibility *a)
+{
+	const owned_snapshot *old = a->from, *next = a->to;
+	unsigned char *flags = fxcalloc(old->count + next->count, 1);
+	unsigned char *added = flags + old->count;
+	size_t left = 0, right = 0, total = 0;
+	size_t used[EVENT_DONE] = {0};
+
+	free(a->changes);
+	memset(a->change_count, 0, sizeof(a->change_count));
+	/* Merge the existing sorted indexes once. Every child sequence is compared
+	 * at most once, so unchanged large trees incur no per-turn cursor scans. */
+	while (left < old->count || right < next->count)
+	{
+		const node_index *a_index = left < old->count ? &old->index[left] : NULL;
+		const node_index *b_index = right < next->count ? &next->index[right] : NULL;
+		const owned_node *before = a_index ? &old->nodes[a_index->position] : NULL;
+		const owned_node *after = b_index ? &next->nodes[b_index->position] : NULL;
+
+		if (a_index && (!b_index || a_index->id < b_index->id))
+		{
+			flags[a_index->position] |= 1U << EVENT_REMOVE;
+			a->change_count[EVENT_REMOVE]++;
+			left++;
+			continue;
+		}
+		if (!a_index || a_index->id > b_index->id)
+		{
+			if (b_index->position != 0)
+			{
+				added[b_index->position] |= 1U << EVENT_ADD;
+				a->change_count[EVENT_ADD]++;
+			}
+			before = NULL;
+		}
+		else
+		{
+			if (!node_equal(&before->node, &after->node))
+			{
+				flags[a_index->position] |= 1U << EVENT_CHANGE;
+				a->change_count[EVENT_CHANGE]++;
+			}
+			left++;
+		}
+		if (after->node.selection &&
+		    !selected_children_equal(old, next, before, after))
+		{
+			added[b_index->position] |= 1U << EVENT_SELECTION;
+			a->change_count[EVENT_SELECTION]++;
+		}
+		right++;
+	}
+	/* Counts are bounded by admitted snapshots: remove+change <= old count,
+	 * add+selection <= twice next count. Preserve source/sibling order. */
+	for (unsigned int phase = EVENT_REMOVE; phase < EVENT_DONE; phase++)
+	{
+		a->change_first[phase] = total;
+		total += a->change_count[phase];
+	}
+	a->changes = total ? fxcalloc(total, sizeof(*a->changes)) : NULL;
+	for (size_t i = 0; i < old->count; i++)
+		for (unsigned int phase = EVENT_REMOVE; phase <= EVENT_CHANGE; phase++)
+			if (flags[i] & (1U << phase))
+				a->changes[a->change_first[phase] + used[phase]++] = (uint32_t)i;
+	for (size_t i = 0; i < next->count; i++)
+		for (unsigned int phase = EVENT_ADD; phase <= EVENT_SELECTION; phase++)
+			if (added[i] & (1U << phase))
+				a->changes[a->change_first[phase] + used[phase]++] = (uint32_t)i;
+	free(flags);
+	a->cursor = (event_cursor){.phase = EVENT_REMOVE,
+		.position = a->change_count[EVENT_REMOVE]};
+}
+
+/* One inspection or one event per step. Removed siblings run backwards and
+ * children precede their retired parents; additions run parent-first forwards.
+ * Cursor snapshots survive callbacks and newer complete current publications. */
+static void transition_step(form_accessibility *a)
+{
+	event_cursor *cursor = &a->cursor;
+	const form_accessibility_node *old, *next;
+	owned_node *match;
+	size_t position;
+
+	if (a->from == NULL || a->to == NULL)
+		return;
+	switch (cursor->phase)
+	{
+	case EVENT_REMOVE:
+		if (cursor->position == 0)
+		{
+			cursor->phase = EVENT_CHANGE;
+			cursor->step = 0;
+			return;
+		}
+		position = a->changes[a->change_first[EVENT_REMOVE] +
+			cursor->position - 1];
+		old = &a->from->nodes[position].node;
+		if (cursor->step++ == 0)
+		{
+			event(a, old->id, "StateChanged", "defunct", 1);
+			return;
+		}
+		cursor->position--;
+		cursor->step = 0;
+		if (old->id)
+			event_value(a, old->parent, "ChildrenChanged", "remove",
+				a->from->nodes[position].sibling,
+				0, "(so)", &old->id);
+		return;
+	case EVENT_CHANGE:
+		if (cursor->position == a->change_count[EVENT_CHANGE])
+		{
+			cursor->phase = EVENT_ADD;
+			cursor->position = 0;
+			cursor->step = 0;
+			return;
+		}
+		position = a->changes[a->change_first[EVENT_CHANGE] + cursor->position];
+		old = &a->from->nodes[position].node;
+		match = snapshot_find(a->to, old->id);
+		next = &match->node;
+		if (cursor->step < 6)
+		{
+			const struct { unsigned int bit; const char *name; } states[] = {
+				{4, "checked"}, {8, "enabled"}, {12, "focused"},
+				{23, "selected"}, {25, "showing"}, {30, "visible"}};
+			unsigned int step = cursor->step++;
+
+			if ((old->states ^ next->states) & FORM_A11Y_STATE(states[step].bit))
+				event(a, old->id, "StateChanged", states[step].name,
+					!!(next->states & FORM_A11Y_STATE(states[step].bit)));
+			return;
+		}
+		switch (cursor->step++)
+		{
+		case 6:
+			if (old->caret != next->caret && next->text)
+				event(a, old->id, "TextCaretMoved", "", next->caret);
+			return;
+		case 7:
+			if (strcmp(old->name, next->name))
+				event_value(a, old->id, "PropertyChange", "accessible-name",
+					0, 0, "s", next->name);
+			return;
+		case 8:
+		case 9:
+			if (old->text && next->text && strcmp(old->text, next->text))
+			{
+				bool insertion = cursor->step == 10;
+				const char *text = insertion ? next->text : old->text;
+				int length;
+
+				form_accessibility_text(text, FORM_ACCESSIBILITY_TEXT_MAX,
+					&length);
+				event_value(a, old->id, "TextChanged",
+					insertion ? "insert" : "delete", 0, length, "s", text);
+			}
+			return;
+		case 10:
+			if (old->x != next->x || old->y != next->y ||
+			    old->width != next->width || old->height != next->height)
+			{
+				int bounds[] = {next->x, next->y, next->width, next->height};
+
+				event_value(a, old->id, "BoundsChanged", "", 0, 0,
+					"(iiii)", bounds);
+			}
+			return;
+		default:
+			cursor->position++;
+			cursor->step = 0;
+			return;
+		}
+	case EVENT_ADD:
+		if (cursor->position == a->change_count[EVENT_ADD])
+		{
+			cursor->phase = EVENT_SELECTION;
+			cursor->position = 0;
+			return;
+		}
+		position = a->changes[a->change_first[EVENT_ADD] + cursor->position++];
+		match = &a->to->nodes[position];
+		next = &match->node;
+		event_value(a, next->parent, "ChildrenChanged", "add",
+			match->sibling, 0, "(so)", &next->id);
+		return;
+	case EVENT_SELECTION:
+		if (cursor->position < a->change_count[EVENT_SELECTION])
+		{
+			position = a->changes[a->change_first[EVENT_SELECTION] +
+				cursor->position++];
+			next = &a->to->nodes[position].node;
+			event(a, next->id, "SelectionChanged", "", 0);
+			return;
+		}
+		snapshot_free(a->from);
+		a->from = NULL;
+		if (a->current == a->to)
+		{
+			a->to = NULL;
+			free(a->changes);
+			a->changes = NULL;
+			cursor->phase = EVENT_DONE;
+		}
+		else
+		{
+			a->from = a->to;
+			a->to = a->current;
+			transition_begin(a);
+		}
+		return;
+	case EVENT_DONE:
+		return;
 	}
 }
 
 bool form_accessibility_publish(form_accessibility *a,
 	const form_accessibility_node *nodes, size_t count)
 {
-	owned_node *copy;
-	if (!a || !form_accessibility_nodes(nodes, count))
+	owned_snapshot *copy;
+
+	if (a == NULL)
+		return false;
+	if (!form_accessibility_nodes(nodes, count))
 	{
-		if (a)
-		{
-			a->count = 0;
-			if (a->job)
-			{
-				bootstrap_release(a->job);
-				a->job = NULL;
-			}
-			unavailable(a);
-		}
+		unavailable(a);
 		return false;
 	}
-	if (a->status == FORM_A11Y_DISABLED || a->status == FORM_A11Y_UNAVAILABLE)
-		return true;
-	if (count && count == a->count)
-	{
-		size_t i;
-		for (i = 0; i < count; i++)
-			if (!node_equal(&a->nodes[i].node, &nodes[i]))
-				break;
-		if (i == count)
-			return true;
-	}
-	copy = count ? fxcalloc(count, sizeof(*copy)) : NULL;
-	for (size_t i = 0; i < count; i++)
-	{
-		copy[i].node = nodes[i];
-		memcpy(copy[i].name, nodes[i].name, strlen(nodes[i].name) + 1);
-		copy[i].node.name = copy[i].name;
-		if (nodes[i].text)
-		{
-			memcpy(copy[i].text, nodes[i].text, strlen(nodes[i].text) + 1);
-			copy[i].node.text = copy[i].text;
-		}
-	}
-	for (size_t i = 0; i < a->count; i++)
-	{
-		const form_accessibility_node *old = &a->nodes[i].node, *next = NULL;
-		for (size_t j = 0; j < count; j++)
-			if (copy[j].node.id == old->id)
-				next = &copy[j].node;
-		if (!next)
-		{
-			event(a, old->id, "StateChanged", "defunct", 1);
-			if (old->id)
-				event_value(a, old->parent, "ChildrenChanged", "remove",
-					sibling_index(a->nodes, i), 0, "(so)", &old->id);
-		}
-		else
-		{
-			const struct { unsigned int bit; const char *name; } states[] = {
-				{4, "checked"}, {8, "enabled"}, {12, "focused"},
-				{23, "selected"}, {25, "showing"}, {30, "visible"}};
-			for (size_t j = 0; j < sizeof(states) / sizeof(states[0]); j++)
-				if ((old->states ^ next->states) & FORM_A11Y_STATE(states[j].bit))
-					event(a, old->id, "StateChanged", states[j].name,
-						!!(next->states & FORM_A11Y_STATE(states[j].bit)));
-			if (old->caret != next->caret && next->text)
-				event(a, old->id, "TextCaretMoved", "", next->caret);
-			if (strcmp(old->name, next->name))
-				event_value(a, old->id, "PropertyChange", "accessible-name",
-					0, 0, "s", next->name);
-			if (old->text && next->text && strcmp(old->text, next->text))
-			{
-				int length;
-				form_accessibility_text(old->text,
-					FORM_ACCESSIBILITY_TEXT_MAX, &length);
-				event_value(a, old->id, "TextChanged", "delete", 0,
-					length, "s", old->text);
-				form_accessibility_text(next->text,
-					FORM_ACCESSIBILITY_TEXT_MAX, &length);
-				event_value(a, old->id, "TextChanged", "insert", 0,
-					length, "s", next->text);
-			}
-			if (old->x != next->x || old->y != next->y ||
-			    old->width != next->width || old->height != next->height)
-			{
-				int bounds[] = {next->x, next->y, next->width, next->height};
-				event_value(a, old->id, "BoundsChanged", "", 0, 0,
-					"(iiii)", bounds);
-			}
-		}
-	}
-	for (size_t i = 1; i < count; i++)
-		if (!find_node(a, copy[i].node.id))
-			event_value(a, copy[i].node.parent, "ChildrenChanged", "add",
-				sibling_index(copy, i), 0, "(so)", &copy[i].node.id);
-	for (size_t i = 1; i < count; i++)
-		if (copy[i].node.selection && !selected_children_equal(a->nodes,
-		    a->count, copy, count, copy[i].node.id))
-			event(a, copy[i].node.id, "SelectionChanged", "", 0);
-	free(a->nodes);
-	a->nodes = copy;
-	a->count = count;
-	if (!count)
+	if (count == 0)
 	{
 		if (a->job)
 		{
@@ -1308,9 +1714,48 @@ bool form_accessibility_publish(form_accessibility *a,
 		}
 		close_connection(a->connection);
 		a->connection = NULL;
-		a->status = FORM_A11Y_DISABLED;
+		if (a->pending_message)
+			dbus_message_unref(a->pending_message);
+		a->pending_message = NULL;
+		a->pending_bytes = a->queued_charge = 0;
+		snapshots_clear(a);
+		if (a->status != FORM_A11Y_UNAVAILABLE)
+			a->status = FORM_A11Y_DISABLED;
 		a->buffered = false;
+		return true;
 	}
+	if (a->status == FORM_A11Y_DISABLED || a->status == FORM_A11Y_UNAVAILABLE)
+		return true;
+	if (snapshot_matches(a->current, nodes, count))
+		return true;
+	/* Retire rather than silently discard a publication while a complete
+	 * ordered transition and its one waiting successor already occupy slots. */
+	if (a->to && a->current != a->to)
+	{
+		unavailable(a);
+		return false;
+	}
+	copy = snapshot_new(nodes, count);
+	if (copy == NULL)
+	{
+		unavailable(a);
+		return false;
+	}
+	if (a->status != FORM_A11Y_READY || a->current == NULL)
+	{
+		snapshot_free(a->current);
+		a->current = copy;
+	}
+	else if (a->to == NULL)
+	{
+		a->from = a->current;
+		a->to = a->current = copy;
+		transition_begin(a);
+	}
+	else
+		a->current = copy;
+	a->nodes = copy->nodes;
+	a->count = copy->count;
 	return true;
 }
 
@@ -1318,6 +1763,7 @@ void form_accessibility_service(form_accessibility *a)
 {
 	if (!a)
 		return;
+	a->turn_sent = 0;
 	if (a->job && atomic_load_explicit(&a->job->finished, memory_order_acquire))
 	{
 		a->connection = a->job->connection;
@@ -1355,11 +1801,30 @@ void form_accessibility_service(form_accessibility *a)
 		unavailable(a);
 		return;
 	}
-	for (unsigned int i = 0; i < TURN_MAX && a->connection; i++)
+	pending_flush(a);
+	double started = monotonic_time();
+	for (unsigned int inspected = 0; inspected < 128 && a->connection &&
+	    !a->pending_message && a->turn_sent < TURN_MAX &&
+	    monotonic_time() - started < 0.005; inspected++)
 	{
-		DBusMessage *message = dbus_connection_pop_message(a->connection);
-		if (!message)
+		DBusMessage *message;
+
+		if (a->status == FORM_A11Y_READY && a->to)
+			transition_step(a);
+		if (!a->connection || a->pending_message || a->turn_sent >= TURN_MAX)
 			break;
+		/* A waiting publication occupies the last snapshot slot. Drain the
+		 * older transition before executing another call that may publish;
+		 * queued calls remain owned by libdbus and are never replayed. */
+		if (a->to && a->current != a->to)
+			continue;
+		message = dbus_connection_pop_message(a->connection);
+		if (!message)
+		{
+			if (a->to)
+				continue;
+			break;
+		}
 		if (a->embed_serial && dbus_message_get_reply_serial(message) ==
 		    a->embed_serial)
 		{
@@ -1419,7 +1884,10 @@ int form_accessibility_timeout(const form_accessibility *a)
 {
 	if (!a)
 		return -1;
-	if (a->buffered)
+	if (!a->pending_message && (a->buffered || a->to))
+		return 0;
+	if (a->pending_message && a->connection &&
+	    dbus_connection_get_outgoing_size(a->connection) == 0)
 		return 0;
 	return a->status == FORM_A11Y_STARTING || a->status == FORM_A11Y_EMBEDDING ?
 		100 : -1;

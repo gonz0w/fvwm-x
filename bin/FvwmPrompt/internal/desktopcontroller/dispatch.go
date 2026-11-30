@@ -270,6 +270,13 @@ func (d *Controller) handle(command, argument string) error {
 			return errors.New("reload-settings takes no arguments")
 		}
 		return d.reloadSettings()
+	case "clipboard-history":
+		if argument != "" {
+			return errors.New("clipboard-history takes no arguments")
+		}
+		return d.openClipboardHistory()
+	case "clipboard-control":
+		return d.clipboardControl(argument)
 	case "settings":
 		if argument == "" {
 			argument = "all"

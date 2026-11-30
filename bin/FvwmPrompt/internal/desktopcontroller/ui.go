@@ -64,7 +64,29 @@ func (d *Controller) menu(menu desktopsettings.Menu) {
 		}
 	}
 }
+
+// Adopt the existing core focus policy once for these owned keyboard views.
+// A later user Style override remains effective; notification Forms stay out.
+func (d *Controller) formFocusPolicy(alias string) {
+	switch alias {
+	case "SlateSettingsForm", "SlateScheduleForm", "SlateConfigCheckForm", "SlateSessionForm":
+	default:
+		if alias != "SlatePreview-"+d.instance {
+			return
+		}
+	}
+	if d.formFocusConfigured[alias] {
+		return
+	}
+	if d.formFocusConfigured == nil {
+		d.formFocusConfigured = make(map[string]bool)
+	}
+	d.emit("Style " + alias + " FPGrabFocus, FPReleaseFocus")
+	d.formFocusConfigured[alias] = true
+}
+
 func (d *Controller) form(alias string, lines []string, retire bool) {
+	d.formFocusPolicy(alias)
 	if strings.HasPrefix(alias, "Slate") && d.lastDesktop != nil {
 		// Use the submitted tuple, never newer intent waiting for recovery.
 		lines = append(desktopFormMetrics(*d.lastDesktop), lines...)
@@ -359,6 +381,7 @@ func (d *Controller) systemMenu() {
 	system.Rows = append(system.Rows, desktopsettings.Row{"Network: " + network, "SendToModule FvwmDesktop network"})
 	system.AddMessage(desktopsettings.MenuMessage("Sound"), "Popup SlateSound")
 	system.Rows = append(system.Rows, desktopsettings.Row{"Battery: " + battery, "Nop"})
+	system.AddMessage(desktopsettings.MenuMessage("Clipboard metadata..."), "SendToModule FvwmDesktop clipboard-history")
 	system.AddMessage(desktopsettings.MenuMessage("Calendar"), "SendToModule FvwmDesktop calendar")
 	system.AddMessage(desktopsettings.MenuMessage("Display information"), "SendToModule FvwmDesktop displays")
 	system.AddMessage(desktopsettings.MenuMessage("Docking profiles..."), "SendToModule FvwmDesktop dock")

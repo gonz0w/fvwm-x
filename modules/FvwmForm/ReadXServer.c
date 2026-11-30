@@ -122,6 +122,7 @@ static void form_input_method_unfocus(void)
  * Later pointer-focus notifications cannot reactivate a withdrawn frame. */
 void form_input_method_withdraw(void)
 {
+	CF.keyboard_focus = False;
 	form_input_context_mapped = False;
 	form_input_method_unfocus();
 }
@@ -131,6 +132,21 @@ void form_input_method_withdraw(void)
 void form_input_method_rebind(void)
 {
 	form_input_context_owner = CF.cur_input;
+	/* Restart also chooses its first native owner directly. Keep a first
+	 * Choice outside text composition, without a second synchronous reset. */
+	if (CF.cur_choice != NULL && form_input_context != NULL &&
+	    form_input_context_focused)
+	{
+		form_input_context_focused = False;
+		XUnsetICFocus(form_input_context);
+	}
+	else if (CF.cur_input != NULL && form_input_context != NULL &&
+	    form_input_context_mapped && CF.keyboard_focus &&
+	    !form_input_context_focused)
+	{
+		XSetICFocus(form_input_context);
+		form_input_context_focused = True;
+	}
 }
 
 static void form_input_method_close(void)
@@ -217,8 +233,12 @@ long form_input_method_initialize(void)
  * first-key cancel-and-act policy for navigation and configured shortcuts. */
 static Bool form_input_method_event(XEvent *event)
 {
-	/* Preserve lifecycle reset/focus ordering. Only key/protocol dispatch
-	 * needs IM-first ownership before native key cancellation. */
+	/* Preserve lifecycle reset/focus ordering and service provider protocol
+	 * messages. Choices do not own text composition: their native activation
+	 * keys must not be offered to the input method. */
+	if (CF.cur_choice != NULL &&
+	    (event->type == KeyPress || event->type == KeyRelease))
+		return False;
 	Bool filtered_first = !form_input_context_local &&
 		(event->type == KeyPress || event->type == KeyRelease ||
 		 event->type == ClientMessage);
@@ -247,7 +267,7 @@ static Bool form_input_method_event(XEvent *event)
 		else if (event->type == FocusOut)
 			form_input_method_unfocus();
 		else if (event->type == FocusIn && form_input_context_mapped &&
-		    !form_input_context_focused)
+		    CF.cur_choice == NULL && !form_input_context_focused)
 		{
 			XSetICFocus(form_input_context);
 			form_input_context_focused = True;
@@ -281,7 +301,7 @@ static int form_input_key(XKeyEvent *event, unsigned char *text,
 	int bytes;
 
 	*key = NoSymbol;
-	if (form_input_context == NULL)
+	if (form_input_context == NULL || CF.cur_choice != NULL)
 		return XLookupString(event, (char *)text, capacity, key, NULL);
 	bytes = Xutf8LookupString(form_input_context, event, (char *)text,
 		capacity, key, &status);
@@ -469,18 +489,42 @@ static void form_grapheme_delete(bool backward)
 		CF.rel_cursor = (int)positions.ceiling.scalar;
 }
 
-static void form_focus_input(Item *item)
+/* One logical owner keeps native and assistive focus transitions identical.
+ * Startup-owned Items remain alive until process teardown; no XID is retained. */
+static bool form_focus_control_with_reset(Item *item, bool pointer)
 {
-	Item *old = CF.cur_input;
+	Item *old = CF.cur_choice != NULL ? CF.cur_choice :
+		(CF.cur_list != NULL ? CF.cur_list : CF.cur_input);
 
-	form_input_method_reset();
-
-	CF.cur_input = item;
+	if (item == NULL || (item->type != I_INPUT && item->type != I_LIST &&
+	    item->type != I_CHOICE))
+		return false;
+	if (!pointer)
+		form_input_method_reset();
+	CF.cur_input = item->type == I_INPUT ? item : NULL;
+	CF.cur_list = item->type == I_LIST ? item : NULL;
+	CF.cur_choice = item->type == I_CHOICE ? item : NULL;
 	form_input_method_rebind();
 	CF.rel_cursor = CF.abs_cursor = 0;
-	item->input.left = 0;
-	form_sync_input_cursor();
-	RedrawItem(old, 1, NULL);
+	if (CF.cur_input != NULL && !pointer)
+		CF.cur_input->input.left = 0;
+	/* A pointer hit must use the already painted input viewport. Redrawing
+	 * that target here would reflow it around the temporary cursor zero. */
+	if (!pointer || item->type != I_INPUT || old != item)
+		RedrawItem(old, 1, NULL);
+	if (!pointer || item->type != I_INPUT)
+		RedrawItem(item, 0, NULL);
+	return true;
+}
+
+bool form_focus_control(Item *item)
+{
+	return form_focus_control_with_reset(item, false);
+}
+
+static void form_focus_input(Item *item)
+{
+	(void)form_focus_control(item);
 }
 
 /* read an X event */
@@ -488,7 +532,7 @@ void ReadXServer (void)
 {
   static XEvent event;
   int keypress, cn, ln;
-  Item *item, *old_item;
+  Item *item;
   KeySym ks;
   char *sp, *dp;
   static unsigned char buf[FORM_INPUT_COMMIT_MAX + 1];         /* unsigned for international */
@@ -506,6 +550,16 @@ void ReadXServer (void)
     FNextEvent(dpy, &event);
     serviced++;
     form_accessibility_ui_event(&event);
+    if (event.xany.window == CF.frame) {
+      if (event.type == FocusIn || event.type == FocusOut) {
+        CF.keyboard_focus = event.type == FocusIn;
+        RedrawItem(CF.cur_choice, 0, NULL);
+      } else if (event.type == UnmapNotify || event.type == DestroyNotify) {
+        CF.keyboard_focus = False;
+        if (event.type == DestroyNotify)
+          CF.cur_choice = NULL;
+      }
+    }
     if (form_input_method_event(&event))
       continue;
     form_eval_event(&event);
@@ -703,6 +757,15 @@ void ReadXServer (void)
 	  }
 	  break;
 	}
+	if (CF.cur_choice != NULL) {
+	  /* Existing configured button keys keep their first-defined authority. */
+	  if (form_activate_button_key(keypress))
+	    goto no_redraw;
+	  if (ks == XK_space && !(event.xkey.state &
+	      (ControlMask | Mod1Mask | Mod4Mask)))
+	    ToggleChoice(CF.cur_choice);
+	  goto no_redraw;
+	}
 	if (!CF.cur_input) {  /* no text input fields */
 	  if (form_activate_button_key(keypress))
 	    goto no_redraw;
@@ -879,14 +942,8 @@ void ReadXServer (void)
 	  if (item->type == I_LIST)
 	    form_list_click(item, &event.xbutton);
 	  if (item->type == I_INPUT) {
-	    Item *old_list = CF.cur_list;
-	    CF.cur_list = NULL;
-	    if (old_list != NULL)
-	      RedrawItem(old_list, 0, NULL);
-	    old_item = CF.cur_input;
-	    CF.cur_input = item;
-	    form_input_method_rebind();
-	    RedrawItem(old_item, 1, NULL);
+	    /* ButtonPress cancelled composition before IM filtering. */
+	    (void)form_focus_control_with_reset(item, true);
 	    form_input_click(item, event.xbutton.x);
 	    form_sync_input_cursor();
 	    if (event.xbutton.button == Button2) { /* if paste request */
@@ -894,8 +951,10 @@ void ReadXServer (void)
 	    }
 	    RedrawItem(CF.cur_input, 0, NULL);
 	  }
-	  if (item->type == I_CHOICE)
+	  if (item->type == I_CHOICE) {
+	    (void)form_focus_control_with_reset(item, true);
 	    ToggleChoice(item);
+	  }
 	  if (item->type == I_BUTTON) {
 	    if (!CF.activate_on_press && form_armed_button != NULL)
 	      break;
@@ -1209,31 +1268,21 @@ bool form_accessibility_control(Item *item,
 		}
 		return false;
 	}
-	if (item->type != I_INPUT && item->type != I_LIST)
+	if (item->type != I_INPUT && item->type != I_LIST &&
+	    item->type != I_CHOICE)
 		return false;
 	if (operation == FORM_A11Y_CARET &&
 	    (item->type != I_INPUT || argument < 0 || argument > item->input.n))
 		return false;
 	if (operation != FORM_A11Y_FOCUS && operation != FORM_A11Y_CARET)
 		return false;
-	Item *old_list = CF.cur_list;
-	if (item->type == I_INPUT)
+	if (!form_focus_control(item))
+		return false;
+	if (operation == FORM_A11Y_CARET)
 	{
-		CF.cur_list = NULL;
-		form_focus_input(item);
-		if (operation == FORM_A11Y_CARET)
-		{
-			CF.rel_cursor = argument;
-			form_sync_input_cursor();
-		}
+		CF.rel_cursor = argument;
+		form_sync_input_cursor();
 	}
-	else
-	{
-		form_input_method_reset();
-		CF.cur_list = item;
-	}
-	if (old_list != NULL && old_list != item)
-		RedrawItem(old_list, 0, NULL);
 	XSetInputFocus(dpy, CF.frame, RevertToParent, CurrentTime);
 	RedrawItem(item, 0, NULL);
 	return true;

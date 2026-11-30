@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static void row_identities(void)
@@ -43,7 +44,7 @@ static void row_identities(void)
 	assert(!form_accessibility_row_prepare(&rows, &next, 0, 4, 0));
 	assert(!form_accessibility_row_prepare(&rows, &next, 3, -1, 0));
 	assert(!form_accessibility_row_prepare(&rows, &next, 3, 4,
-		FORM_ACCESSIBILITY_MAX + 1));
+		FORM_ACCESSIBILITY_ROWS_MAX + 1));
 }
 
 static void text_ranges(void)
@@ -168,8 +169,72 @@ static void selection_trees(void)
 	assert(!form_accessibility_nodes(tree, 4));
 }
 
+static void capacity_trees(void)
+{
+	form_accessibility_node *nodes = calloc(FORM_ACCESSIBILITY_MAX,
+		sizeof(*nodes));
+	const size_t rows = FORM_ACCESSIBILITY_ROWS_MAX;
+	const size_t first_control = rows + 2;
+
+	assert(nodes != NULL);
+	nodes[0] = (form_accessibility_node){.role = FORM_A11Y_APPLICATION,
+		.name = "Form"};
+	nodes[1] = (form_accessibility_node){.id = 1, .role = FORM_A11Y_LIST,
+		.name = "Files", .selection = true};
+	for (size_t i = 0; i < rows; i++)
+		nodes[i + 2] = (form_accessibility_node){.id = (uint32_t)(2 + i * 2),
+			.parent = 1, .role = FORM_A11Y_LIST_ITEM, .name = "entry"};
+	for (size_t i = first_control; i < FORM_ACCESSIBILITY_MAX; i++)
+		nodes[i] = (form_accessibility_node){.id = UINT32_MAX - (uint32_t)i,
+			.role = FORM_A11Y_LABEL, .name = "control"};
+	/* Parent order, not ID order, owns the native tree. */
+	assert(form_accessibility_nodes(nodes, FORM_ACCESSIBILITY_MAX));
+	nodes[2].role = FORM_A11Y_LABEL;
+	assert(!form_accessibility_nodes(nodes, FORM_ACCESSIBILITY_MAX));
+	nodes[2].role = FORM_A11Y_LIST_ITEM;
+	nodes[first_control].role = FORM_A11Y_LIST_ITEM;
+	assert(!form_accessibility_nodes(nodes, FORM_ACCESSIBILITY_MAX));
+	nodes[first_control].role = FORM_A11Y_LABEL;
+	nodes[2].parent = nodes[first_control].id;
+	assert(!form_accessibility_nodes(nodes, FORM_ACCESSIBILITY_MAX));
+	nodes[2].parent = 1;
+	nodes[first_control].id = nodes[2].id;
+	assert(!form_accessibility_nodes(nodes, FORM_ACCESSIBILITY_MAX));
+	free(nodes);
+}
+
+static void aggregate_strings(void)
+{
+	const size_t count = 2048;
+	form_accessibility_node *nodes = calloc(count, sizeof(*nodes));
+	char full[FORM_ACCESSIBILITY_NAME_MAX + 1];
+	char last[FORM_ACCESSIBILITY_NAME_MAX + 1];
+
+	assert(nodes != NULL);
+	memset(full, 'a', sizeof(full) - 1);
+	full[sizeof(full) - 1] = '\0';
+	memset(last, 'b', sizeof(last) - 1);
+	last[1022] = '\0';
+	nodes[0] = (form_accessibility_node){.role = FORM_A11Y_APPLICATION,
+		.name = "r"};
+	nodes[1] = (form_accessibility_node){.id = 1, .role = FORM_A11Y_LIST,
+		.name = "l", .selection = true};
+	for (size_t i = 2; i < count; i++)
+		nodes[i] = (form_accessibility_node){.id = (uint32_t)i,
+			.parent = 1, .role = FORM_A11Y_LIST_ITEM, .name = full};
+	nodes[count - 1].name = last;
+	/* 4 + 2045 * 1025 + 1023 bytes, including every copied terminator. */
+	assert(form_accessibility_nodes(nodes, count));
+	last[1022] = 'b';
+	last[1023] = '\0';
+	assert(!form_accessibility_nodes(nodes, count));
+	free(nodes);
+}
+
 int main(void)
 {
+	capacity_trees();
+	aggregate_strings();
 	row_identities();
 	selection_trees();
 	text_ranges();

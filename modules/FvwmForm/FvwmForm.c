@@ -2070,17 +2070,18 @@ static void Restart(void)
   form_transfer_reset();
   CF.cur_input = NULL;
   CF.cur_list = NULL;
+  CF.cur_choice = NULL;
   CF.abs_cursor = CF.rel_cursor = 0;
   for (item = root_item_ptr; item != 0;
        item = item->header.next) {/* all items */
     switch (item->type) {
     case I_LIST:
       *item->list.state = *item->list.initial;
-      if (!CF.cur_input && !CF.cur_list)
+      if (!CF.cur_input && !CF.cur_list && !CF.cur_choice)
         CF.cur_list = item;
       break;
     case I_INPUT:
-      if (!CF.cur_input && !CF.cur_list)
+      if (!CF.cur_input && !CF.cur_list && !CF.cur_choice)
 	CF.cur_input = item;
 
       /* save old input values in a recall ring. */
@@ -2132,6 +2133,8 @@ static void Restart(void)
       form_set_input_value(item, item->input.init_value);
       break;
     case I_CHOICE:
+      if (!CF.cur_input && !CF.cur_list && !CF.cur_choice)
+        CF.cur_choice = item;
       item->choice.on = item->choice.init_on;
       break;
     }
@@ -2547,6 +2550,29 @@ static void form_input_view(Item *item, char **begin, char **end)
 	}
 }
 
+/* The ring stays inside the existing choice square and shares its colors.
+ * Filled strokes do not mutate line attributes on the shared draw-table GC. */
+static void form_draw_choice_focus(Item *item)
+{
+	int edge = item->header.size_y - 4;
+	int stroke;
+	GC gc;
+
+	if (item != CF.cur_choice || !CF.keyboard_focus || edge < 4)
+		return;
+	stroke = form_focus_stroke(CF.ui_metrics.stroke, edge, edge);
+	if (stroke > 2)
+		stroke = 2;
+	gc = item->header.dt_ptr->dt_item_GC;
+	XSetForeground(dpy, gc, item->header.dt_ptr->dt_colors[c_item_fg]);
+	XFillRectangle(dpy, item->header.win, gc, 2, 2, edge, stroke);
+	XFillRectangle(dpy, item->header.win, gc, 2, 2 + edge - stroke,
+		edge, stroke);
+	XFillRectangle(dpy, item->header.win, gc, 2, 2, stroke, edge);
+	XFillRectangle(dpy, item->header.win, gc, 2 + edge - stroke, 2,
+		stroke, edge);
+}
+
 /* redraw an item */
 void RedrawItem (Item *item, int click, XEvent *pev)
 {
@@ -2719,9 +2745,8 @@ void RedrawItem (Item *item, int click, XEvent *pev)
     myfprintf((stderr,"Just drew input field. click %d\n",(int)click));
     break;
   case I_CHOICE:
-#ifdef FVWM_GRAPHICS_EVAL
+    /* Erase the previous keyboard ring even when the choice stays checked. */
     XClearWindow(dpy, item->header.win);
-#endif
     dx = dy = item->header.size_y - 1;
     if (item->choice.on) {
 	XSetForeground(dpy, item->header.dt_ptr->dt_item_GC,
@@ -2737,12 +2762,12 @@ void RedrawItem (Item *item, int click, XEvent *pev)
 	XDrawArc(dpy, item->header.win, item->header.dt_ptr->dt_item_GC,
 		 5, 5, dx - 10, dy - 10, 0, 360 * 64);
       }
-    } else
-      XClearWindow(dpy, item->header.win);
+    }
     form_eval_draw_begin(choice_scope, GRAPHICS_OPERATION_FORM_CHOICE);
     if (form_eval_choice_outline(item))
     {
       form_eval_draw_end(choice_scope, False);
+      form_draw_choice_focus(item);
       break;
     }
     if (item->choice.on)
@@ -2778,6 +2803,7 @@ void RedrawItem (Item *item, int click, XEvent *pev)
     XDrawSegments(dpy, item->header.win, item->header.dt_ptr->dt_item_GC,
 		  xsegs, 4);
     form_eval_draw_end(choice_scope, True);
+    form_draw_choice_focus(item);
     break;
   case I_BUTTON:
     if (!text_inter)

@@ -1,0 +1,965 @@
+{
+  "base": "6b96eaee0f0bdb5ece4ac02cb8ea96b03202f969",
+  "branch": "codex/r1-native-control-continuity",
+  "disposition": "source implementation checkpoint; full #57/#54 open",
+  "sources_sha256": {
+    "bin/FvwmPrompt/cmd/fvwmfilebrowser/details.go": "70cd7745b5d266bb9e580ad03628ffbb64710ff9dcf9b9902666acb373f416fb",
+    "bin/FvwmPrompt/cmd/fvwmfilebrowser/main.go": "8a7ff2d9e7d487929f49f2c71fcb8bc8caae46a786478e91c589d363afc65735",
+    "bin/FvwmPrompt/cmd/fvwmfilebrowser/view.go": "80a532d59c8992b79a8cb6d6fe979fa0c0770e68e3df538cbf305a7ab11c3d8d",
+    "bin/FvwmPrompt/internal/desktopcontroller/controller.go": "aefc9d2265dfa8ee072ef64c506df6e942a2902c7594b316fe6e2173edcbb0c4",
+    "bin/FvwmPrompt/internal/desktopcontroller/dispatch.go": "a0edbb8ae5f210f0182b7b9a818a16bbb79efd6284eb9cf6543e54cba386b2f0",
+    "bin/FvwmPrompt/internal/desktopcontroller/palette_native.go": "453b09209d077b3a79278fa26c39ac7f3894b37864ab1f9f38abf8f75aeaaa09",
+    "bin/FvwmPrompt/internal/desktopcontroller/services.go": "ae639d682bc656716a6adef2940703247b013190b5b390f86e651feedebf2794",
+    "bin/FvwmPrompt/internal/desktopcontroller/ui.go": "2260963c977d134770cb662b2c0df4b5fd7979f14f640f3339e21ee54c163054",
+    "bin/FvwmPrompt/meson.build": "47c2df609e96369b14a7044836ffacab490ff76d2905a61fd452cb04d7c2c50a",
+    "default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39",
+    "libs/module_accessibility.c": "45bb617567a6c97604ffcc1b0d7b6342ddaefebc5720348278689c77dcf4431c",
+    "libs/module_accessibility.h": "83d3ba85e0959ec8acd47a6959ed6c9c1535d9eec1405856e01f809e1b733135",
+    "modules/FvwmButtons/buttons_accessibility.c": "6f1545593b19a27fe121c8b04ebca1bf385406331b87ffe2f9da3f5c2e4081b9",
+    "modules/FvwmForm/FvwmForm.c": "8f4df4c9ab7be45747b639be22a1adb99a8ed446110a8cc3752b65310e7c0ab8",
+    "modules/FvwmForm/FvwmForm.h": "f91ff0ce4af869d517ce317fb8f37dde1326fdf79cf058871e07f4e1721dc010",
+    "modules/FvwmForm/ReadXServer.c": "9990d5a03c4fc687cb586132b455f77a1a1c29942a9631decba89fc84c4ef8b2",
+    "modules/FvwmForm/form_accessibility_ui.c": "bb7dc4c41716c6a9a95b31b20c6d62f26c1147d3984c901967bbc6168a06ea25",
+    "modules/FvwmForm/list_widget.c": "99fd420bdbc972f9482870329660eea5ad3c0918505f28173620a259daad1f7d",
+    "tests/live_x/form_atspi_live.py": "55335d9870a8fbe490f60c1c148c246fcb47d6f540185ec1da92a7587fd1ff66",
+    "tests/test_form_accessibility.c": "3498325e58e0d924b409d41145dcfd7198e53656d4b4205fbf24bf97eea524b6",
+    "bin/FvwmPrompt/internal/clipboard/native_view_fixture_test.go": "7a87e343825f00bc0444e8ebd39b0fc200ed9d0d64d6017307fc564352e46034",
+    "bin/FvwmPrompt/internal/desktopcontroller/clipboard_view.go": "a62fb751609ca8ae19e1950e0734da77de7b7efca0ba99b7a2d79bac9feebfaa",
+    "bin/FvwmPrompt/internal/desktopcontroller/clipboard_view_test.go": "b4c43a5c2f5003b2e620ec4ef958582076c5da71592f40a482a91cbe9752dbbc",
+    "tests/live_x/native_control_continuity_live.py": "a599e23b3e7783b5f59703837d424c5980b4e9fe8830e5e825d90929d17faba2",
+    "tests/run_form_accessibility_backend.sh": "2b6c934069221650b8eb729156a4d8dc485cf6bafa3b0869e520ae56dbcf7a33",
+    "tests/test_form_accessibility_backend.c": "1638f05292dca99b279746712b2b26c9fa14795ed077d1c96e79a84e40d1c5e5"
+  },
+  "environment": {
+    "os": "Ubuntu24.04 ARM64",
+    "execution": "ARM64 Linux ELF in Docker/Linuxkit on macOS ARM64; real Xvfb",
+    "container": "fvwm-x-ime-isolation-20261129",
+    "profile": "session-dbus enabled; text-graphemes disabled",
+    "release_native_sanitizer": false
+  },
+  "raw_root": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/native-control-continuity/guest",
+  "inventory_sha256": "efb83e03bc2092b71b30a919c7994a25f1a44cf241043dbe1790f9c20d4517ec",
+  "inventory_files": 1224,
+  "inventory_bytes": 10904303,
+  "export_verification": "all retained file sizes and SHA256 match",
+  "passing_receipts": {
+    "choice-keyboard-final": {
+      "module_sha256": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+      "profile": "choice-keyboard",
+      "status": "passed",
+      "checks": [
+        "native forward/reverse Input/Choice traversal",
+        "radio and checkbox Space activation without text edits",
+        "assistive focus joins native Choice activation"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "scrolled-pointer-corrected": {
+      "module_sha256": "5986cd78d451aede84abf696df335316d279bffa7443c579ec3ba474ce9265fd",
+      "profile": "scrolled-pointer",
+      "status": "passed",
+      "checks": [
+        "End scrolls long native field",
+        "pointer insertion preserves the already painted viewport"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "large-corrected": {
+      "module_sha256": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+      "profile": "large-collection",
+      "status": "passed",
+      "checks": [
+        "complete4096 indexed names/roles/indices",
+        "typed bounded bulk refusal without disconnect",
+        "normal consecutive select/focus actions",
+        "complete replacement with immediate stale-action refusal",
+        "descending removals/ascending additions",
+        "native command remains usable"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      },
+      "large_collection": {
+        "count": 4096,
+        "paths": {
+          "count": 4096,
+          "sha256_json": "196b744264879fe2b44ecd09e9d4cf542dbfcc67fd89f3f2c643548f3beb940f",
+          "first": "/org/a11y/atspi/accessible/n7",
+          "last": "/org/a11y/atspi/accessible/n4102",
+          "full_values": "retained raw large-corrected/evidence.json"
+        },
+        "names_sha256": "9da2246b5f323c51803b00301c63cd973d1e8f298c14d72cca28c77c6bbbbe7c",
+        "bulk_error": "org.freedesktop.DBus.Error.NotSupported",
+        "stale_errors": [
+          "org.freedesktop.DBus.Error.UnknownObject",
+          "org.freedesktop.DBus.Error.UnknownObject"
+        ],
+        "normal_consecutive_actions": "passed",
+        "replacement_first": [
+          ":1.2",
+          "/org/a11y/atspi/accessible/n4103"
+        ],
+        "event_counts": {
+          "remove": 4096,
+          "add": 4096
+        }
+      }
+    },
+    "form-ordinary": {
+      "module_sha256": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+      "profile": "libatspi",
+      "status": "passed",
+      "checks": [
+        "names and roles",
+        "UTF-8 text and caret",
+        "actual X child pixel rectangle",
+        "choice action and state event",
+        "button through Form command engine",
+        "hidden action refusal",
+        "queued withdrawal action revoked before UnmapNotify",
+        "stale process action refusal"
+      ]
+    },
+    "form-export-limit": {
+      "module_sha256": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+      "profile": "export-limit",
+      "status": "passed",
+      "checks": [
+        "exact 256-object tree complete",
+        "all 250 list children present including final UTF-8 label",
+        "selection remains usable at exact cap"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "form-export-over-limit": {
+      "module_sha256": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+      "profile": "export-over-limit",
+      "status": "passed",
+      "checks": [
+        "enabled assistive service",
+        "257-object export refused: no Form application or partial export over 3s",
+        "native keyboard command remains usable"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "form-rows": {
+      "module_sha256": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+      "profile": "row-boundaries",
+      "status": "passed",
+      "checks": [
+        "offscreen row states and zero bounds",
+        "row focus reveals without selecting",
+        "two-column visible cells inside actual native list pixels",
+        "100/200/100 module scale acknowledged",
+        "same generation row IDs/selection/focus preserved"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "buttons-ordinary": {
+      "status": "passed",
+      "profile": "named-controls",
+      "checks": [
+        "native Tab publishes focus event without an assistive query waking the server",
+        "assistive focus agrees with native status and Return",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ]
+    },
+    "clipboard-confirmation-discovery-corrected/slate-dark": {
+      "status": "passed",
+      "profile": "slate-dark",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "a599e23b3e7783b5f59703837d424c5980b4e9fe8830e5e825d90929d17faba2",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "0271ac3bed481c2b15f99fe46aac915ac05628deaa9a36e0fb0170a3daea7ef3",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "real native clipboard metadata captured and named",
+        "configured-slot next/previous page with empty page",
+        "exact-reference pin/unpin/remove and stale-reference refusal",
+        "clear confirmation cancellation/commit",
+        "locked/unavailable controls and keyboard caller return"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "clipboard-fixture": 0,
+        "selection-source": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      },
+      "held_f9": {
+        "presses": 8,
+        "history_unchanged": true,
+        "mutation_requests_unchanged": true,
+        "confirmation_key": "F10"
+      }
+    },
+    "clipboard-confirmation-discovery-corrected/dune-light": {
+      "status": "passed",
+      "profile": "dune-light",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "a599e23b3e7783b5f59703837d424c5980b4e9fe8830e5e825d90929d17faba2",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "0271ac3bed481c2b15f99fe46aac915ac05628deaa9a36e0fb0170a3daea7ef3",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "real native clipboard metadata captured and named",
+        "configured-slot next/previous page with empty page",
+        "exact-reference pin/unpin/remove and stale-reference refusal",
+        "clear confirmation cancellation/commit",
+        "locked/unavailable controls and keyboard caller return"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "clipboard-fixture": 0,
+        "selection-source": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      },
+      "held_f9": {
+        "presses": 8,
+        "history_unchanged": true,
+        "mutation_requests_unchanged": true,
+        "confirmation_key": "F10"
+      }
+    },
+    "clipboard-confirmation-discovery-corrected/classic-large": {
+      "status": "passed",
+      "profile": "classic-large",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "a599e23b3e7783b5f59703837d424c5980b4e9fe8830e5e825d90929d17faba2",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "0271ac3bed481c2b15f99fe46aac915ac05628deaa9a36e0fb0170a3daea7ef3",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "real native clipboard metadata captured and named",
+        "configured-slot next/previous page with empty page",
+        "exact-reference pin/unpin/remove and stale-reference refusal",
+        "clear confirmation cancellation/commit",
+        "locked/unavailable controls and keyboard caller return"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "clipboard-fixture": 0,
+        "selection-source": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      },
+      "held_f9": {
+        "presses": 8,
+        "history_unchanged": true,
+        "mutation_requests_unchanged": true,
+        "confirmation_key": "F10"
+      }
+    },
+    "browser-final/slate-dark": {
+      "status": "passed",
+      "profile": "slate-dark",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "508c2c77c261e305a9b7a29c5f3e46a7a43335fcabb76f729ef281aa5313e7eb",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "7904c8ef749be32119b76df8a2c3cc7ab599e040fbe96ad4b1f8bb80e5db776d",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "browser receives keyboard focus without test focus repair",
+        "Details/Jobs/file-role/folder-role native keyboard entry and parent return",
+        "browser Escape returns to original caller and process exits cleanly",
+        "parent Close retires focused child without stale caller focus"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0,
+        "file-browser": 0,
+        "browser-parent-retirement": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      }
+    },
+    "browser-final/dune-light": {
+      "status": "passed",
+      "profile": "dune-light",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "508c2c77c261e305a9b7a29c5f3e46a7a43335fcabb76f729ef281aa5313e7eb",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "7904c8ef749be32119b76df8a2c3cc7ab599e040fbe96ad4b1f8bb80e5db776d",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "browser receives keyboard focus without test focus repair",
+        "Details/Jobs/file-role/folder-role native keyboard entry and parent return",
+        "browser Escape returns to original caller and process exits cleanly",
+        "parent Close retires focused child without stale caller focus"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0,
+        "file-browser": 0,
+        "browser-parent-retirement": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      }
+    },
+    "browser-final/classic-large": {
+      "status": "passed",
+      "profile": "classic-large",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "508c2c77c261e305a9b7a29c5f3e46a7a43335fcabb76f729ef281aa5313e7eb",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "7904c8ef749be32119b76df8a2c3cc7ab599e040fbe96ad4b1f8bb80e5db776d",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "browser receives keyboard focus without test focus repair",
+        "Details/Jobs/file-role/folder-role native keyboard entry and parent return",
+        "browser Escape returns to original caller and process exits cleanly",
+        "parent Close retires focused child without stale caller focus"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0,
+        "file-browser": 0,
+        "browser-parent-retirement": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      }
+    },
+    "panel-observer-corrected/slate-dark": {
+      "status": "passed",
+      "profile": "slate-dark",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "c75e85587bab64fdfe245e2717b7cde5156be7c9c2c6e2955bfd16b75c3f1053",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "7904c8ef749be32119b76df8a2c3cc7ab599e040fbe96ad4b1f8bb80e5db776d",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "shipped panel Super+F6/Tab keyboard access",
+        "panel Return activates native Applications menu",
+        "menu/panel Escape restores predictable caller focus"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      }
+    },
+    "panel-observer-corrected/dune-light": {
+      "status": "passed",
+      "profile": "dune-light",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "c75e85587bab64fdfe245e2717b7cde5156be7c9c2c6e2955bfd16b75c3f1053",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "7904c8ef749be32119b76df8a2c3cc7ab599e040fbe96ad4b1f8bb80e5db776d",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "shipped panel Super+F6/Tab keyboard access",
+        "panel Return activates native Applications menu",
+        "menu/panel Escape restores predictable caller focus"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      }
+    },
+    "panel-observer-corrected/classic-large": {
+      "status": "passed",
+      "profile": "classic-large",
+      "inputs": {
+        "/tmp/docking-source/tests/live_x/native_control_continuity_live.py": "c75e85587bab64fdfe245e2717b7cde5156be7c9c2c6e2955bfd16b75c3f1053",
+        "/tmp/docking-source/default-config/config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+        "/tmp/docking-source/default-config/desktop.fvwm": "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+      },
+      "binaries": {
+        "/tmp/docking-source/builddir-bsd/docking-product/fvwm3": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/FvwmDesktop": "7904c8ef749be32119b76df8a2c3cc7ab599e040fbe96ad4b1f8bb80e5db776d",
+        "/tmp/docking-source/builddir-bsd/docking-product/bin/FvwmPrompt/fvwm-desktop-worker": "dfefb7a3af37db005b0d1af41800a50492a5c7d789007b9b1652115ddde9e207",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "checks": [
+        "shipped panel Super+F6/Tab keyboard access",
+        "panel Return activates native Applications menu",
+        "menu/panel Escape restores predictable caller focus"
+      ],
+      "observer_unexpected_x_errors": [],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "privacy": {
+        "payload_pattern_in_transcripts": false
+      }
+    }
+  },
+  "campaign": [
+    {
+      "name": "policy-form-accessibility",
+      "exit_code": 0,
+      "elapsed": 0.008,
+      "argv": [
+        "builddir-bsd/docking-product/tests/test-form-accessibility"
+      ]
+    },
+    {
+      "name": "policy-form-input",
+      "exit_code": 0,
+      "elapsed": 0.002,
+      "argv": [
+        "builddir-bsd/docking-product/tests/test-form-input"
+      ]
+    },
+    {
+      "name": "policy-buttons-navigation",
+      "exit_code": 0,
+      "elapsed": 0.003,
+      "argv": [
+        "builddir-bsd/docking-product/tests/test-buttons-navigation"
+      ]
+    },
+    {
+      "name": "form-ordinary",
+      "exit_code": 0,
+      "elapsed": 1.4,
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--artifacts-dir",
+        "/tmp/native-control-continuity/form-ordinary"
+      ]
+    },
+    {
+      "name": "form-export-limit",
+      "exit_code": 0,
+      "elapsed": 4.094,
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--artifacts-dir",
+        "/tmp/native-control-continuity/form-export-limit",
+        "--export-limit"
+      ]
+    },
+    {
+      "name": "form-export-over-limit",
+      "exit_code": 0,
+      "elapsed": 3.249,
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--artifacts-dir",
+        "/tmp/native-control-continuity/form-export-over-limit",
+        "--export-over-limit"
+      ]
+    },
+    {
+      "name": "form-rows",
+      "exit_code": 0,
+      "elapsed": 0.302,
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--artifacts-dir",
+        "/tmp/native-control-continuity/form-rows",
+        "--row-boundaries"
+      ]
+    },
+    {
+      "name": "browser-final",
+      "exit_code": 0,
+      "elapsed": 4.975,
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/native_control_continuity_live.py",
+        "--build",
+        "builddir-bsd/docking-product",
+        "--artifacts-dir",
+        "/tmp/native-control-continuity/browser-final",
+        "--profiles",
+        "slate-dark",
+        "dune-light",
+        "classic-large",
+        "--atspi",
+        "--browser-only",
+        "--capture",
+        "builddir-bsd/docking-product/bin/fvwm-desktop-capture"
+      ]
+    },
+    {
+      "name": "panel-final",
+      "exit_code": 1,
+      "elapsed": 3.548,
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/native_control_continuity_live.py",
+        "--build",
+        "builddir-bsd/docking-product",
+        "--artifacts-dir",
+        "/tmp/native-control-continuity/panel-final",
+        "--profiles",
+        "slate-dark",
+        "dune-light",
+        "classic-large",
+        "--atspi",
+        "--panel-only",
+        "--capture",
+        "builddir-bsd/docking-product/bin/fvwm-desktop-capture"
+      ]
+    },
+    {
+      "name": "buttons-ordinary",
+      "exit_code": 0,
+      "elapsed": 1.256,
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--artifacts-dir",
+        "/tmp/native-control-continuity/buttons-ordinary"
+      ]
+    },
+    {
+      "name": "ime-final",
+      "exit_code": 1,
+      "elapsed": 4.237,
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_ime_isolation_live.py",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--acceptance",
+        "--artifacts-dir",
+        "/tmp/native-control-continuity/ime-final"
+      ]
+    }
+  ],
+  "additional_logs": {
+    "go-race-cwd-corrected.out": {
+      "sha256": "7e91964e69584d06c3b083161bc52b662b979ec9e7983da1c43b21d9cdcde96c",
+      "tail": "er dereference [recovered, repanicked]\n[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x2ffd90]\n\ngoroutine 139 [running]:\ntesting.tRunner.func1.2({0x770758, 0x7cff80})\n\t/tmp/docking-source/builddir/go-sdk/go/src/testing/testing.go:2125 +0x2b8\ntesting.tRunner.func1()\n\t/tmp/docking-source/builddir/go-sdk/go/src/testing/testing.go:2128 +0x438\npanic({0x770758?, 0x7cff80?})\n\t/tmp/docking-source/builddir/go-sdk/go/src/runtime/panic.go:859 +0x120\ngithub.com/fvwmorg/FvwmPrompt/internal/desktopcontroller.(*Controller).closeClipboardView(0xc000565508)\n\t/tmp/docking-source/bin/FvwmPrompt/internal/desktopcontroller/clipboard_view.go:166 +0x130\ngithub.com/fvwmorg/FvwmPrompt/internal/desktopcontroller.(*Controller).Close(0xc000565508)\n\t/tmp/docking-source/bin/FvwmPrompt/internal/desktopcontroller/controller.go:139 +0x68\ntesting.(*common).Cleanup.func1()\n\t/tmp/docking-source/builddir/go-sdk/go/src/testing/testing.go:1462 +0x128\ntesting.(*common).runCleanup(0xc0003ccfc8, 0x0)\n\t/tmp/docking-source/builddir/go-sdk/go/src/testing/testing.go:1822 +0x170\ntesting.tRunner.func2()\n\t/tmp/docking-source/builddir/go-sdk/go/src/testing/testing.go:2189 +0x4c\ntesting.tRunner(0xc0003ccfc8, 0xc0002f1180)\n\t/tmp/docking-source/builddir/go-sdk/go/src/testing/testing.go:2201 +0x190\ncreated by testing.(*T).Run in goroutine 136\n\t/tmp/docking-source/builddir/go-sdk/go/src/testing/testing.go:2260 +0x7c0\nFAIL\tgithub.com/fvwmorg/FvwmPrompt/internal/desktopcontroller\t0.553s\nok  \tgithub.com/fvwmorg/FvwmPrompt/cmd/fvwmfilebrowser\t83.496s\nok  \tgithub.com/fvwmorg/FvwmPrompt/internal/clipboard\t12.800s\nFAIL\n"
+    },
+    "go-race-controller-corrected.out": {
+      "sha256": "59b13c7e82656ce42188d83f69cdade2293322e12d6f3ad6b73606e23327931f",
+      "tail": "ok  \tgithub.com/fvwmorg/FvwmPrompt/internal/desktopcontroller\t10.783s\n"
+    },
+    "go-race-confirmation-corrected.out": {
+      "sha256": "210847e9521323a5bc0eb491846a0f3ac45416a4a542848fa836b6bfd76af7fc",
+      "tail": "ok  \tgithub.com/fvwmorg/FvwmPrompt/internal/desktopcontroller\t10.791s\n"
+    },
+    "backend-sanitizer-initial/run.log": {
+      "sha256": "ad105ebdda29fdbe649f43c36269dba79c9f6630c4eb450751b7151676ec9d54",
+      "tail": "PASS blocked256KiB charge, one pending,32-per-turn, exact once replies/actions\nPASS blocked event continuation without duplicates/reordering, pending-event teardown\nPASS callback replacement/empty revoke, explicit fourth-distinct refusal, retained teardown\nPASS owned4096-byte text, per-name1025/per-text4097 refusal\nPASS actual copied2MiB arena, byte+1 refusal,4352 nodes, independent row/control/total limits\n"
+    },
+    "backend-sanitizer-initial/exit-status.txt": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "tail": "0\n"
+    }
+  },
+  "stopped_paths": {
+    "ime-final": {
+      "status": "failed",
+      "keys": [],
+      "observations": [],
+      "target_sha256": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+      "driver_sha256": "ec1557aae94afc1acbf7c4b8ad3b4a4c1155e882cfab2ad84dd58186e922b33f",
+      "error": "RuntimeError: Form transport deadline expired",
+      "module_exit": {
+        "returncode": -9,
+        "forced_kill": true,
+        "observed_process": "Form",
+        "clean": false,
+        "target_exit": "directly observed",
+        "intentional_proxy_sigterm": false
+      }
+    },
+    "ime-unchanged-executable-control": {
+      "status": "failed",
+      "keys": [],
+      "observations": [],
+      "target_sha256": "96743e042414d3da409b6dd61503bc95724cb8a8b81d0c22f42cb15370d92b43",
+      "driver_sha256": "ec1557aae94afc1acbf7c4b8ad3b4a4c1155e882cfab2ad84dd58186e922b33f",
+      "error": "RuntimeError: Form transport deadline expired",
+      "module_exit": {
+        "returncode": -9,
+        "forced_kill": true,
+        "observed_process": "Form",
+        "clean": false,
+        "target_exit": "directly observed",
+        "intentional_proxy_sigterm": false
+      }
+    },
+    "settings-menu-continuation-corrected/slate-dark": {
+      "status": "failed",
+      "failures": [
+        {
+          "type": "HarnessError",
+          "message": "deadline expired while waiting for native Desktop settings"
+        }
+      ],
+      "settings_menu": {
+        "rows": [
+          {
+            "label": "palette: slate",
+            "action": "Popup SlateSetting_palette"
+          },
+          {
+            "label": "appearance: dark",
+            "action": "Popup SlateSetting_appearance"
+          },
+          {
+            "label": "day: 07:00",
+            "action": "Popup SlateSetting_day"
+          },
+          {
+            "label": "night: 19:00",
+            "action": "Popup SlateSetting_night"
+          },
+          {
+            "label": "transparency: false",
+            "action": "Popup SlateSetting_transparency"
+          },
+          {
+            "label": "motion: false",
+            "action": "Popup SlateSetting_motion"
+          },
+          {
+            "label": "keep_wallpaper: false",
+            "action": "Popup SlateSetting_keep_wallpaper"
+          },
+          {
+            "label": "launcher_opacity: 94",
+            "action": "Popup SlateSetting_launcher_opacity"
+          },
+          {
+            "label": "wallpaper_palette: follow",
+            "action": "Popup SlateSetting_wallpaper_palette"
+          },
+          {
+            "label": "wallpaper_appearance: follow",
+            "action": "Popup SlateSetting_wallpaper_appearance"
+          },
+          {
+            "label": "contrast: normal",
+            "action": "Popup SlateSetting_contrast"
+          },
+          {
+            "label": "session_bus: off",
+            "action": "Popup SlateSetting_session_bus"
+          },
+          {
+            "label": "session_notifications: off",
+            "action": "Popup SlateSetting_session_notifications"
+          },
+          {
+            "label": "notification_dnd: false",
+            "action": "Popup SlateSetting_notification_dnd"
+          },
+          {
+            "label": "session_power: portable",
+            "action": "Popup SlateSetting_session_power"
+          },
+          {
+            "label": "tray_enabled: false",
+            "action": "Popup SlateSetting_tray_enabled"
+          },
+          {
+            "label": "tray_gap: 4",
+            "action": "Popup SlateSetting_tray_gap"
+          },
+          {
+            "label": "tray_padding: 4",
+            "action": "Popup SlateSetting_tray_padding"
+          },
+          {
+            "label": "tray_orientation: horizontal",
+            "action": "Popup SlateSetting_tray_orientation"
+          },
+          {
+            "label": "tray_modern: false",
+            "action": "Popup SlateSetting_tray_modern"
+          },
+          {
+            "label": "tray_icon_size: 24",
+            "action": "Popup SlateSetting_tray_icon_size"
+          },
+          {
+            "label": "native_settings_enabled: false",
+            "action": "Popup SlateSetting_native_settings_enabled"
+          },
+          {
+            "label": "application_font:",
+            "action": "Popup SlateSetting_application_font"
+          },
+          {
+            "label": "icon_theme:",
+            "action": "Popup SlateSetting_icon_theme"
+          },
+          {
+            "label": "cursor_theme:",
+            "action": "Popup SlateSetting_cursor_theme"
+          },
+          {
+            "label": "cursor_size: 0",
+            "action": "Popup SlateSetting_cursor_size"
+          },
+          {
+            "label": "desktop_font:",
+            "action": "Popup SlateSetting_desktop_font"
+          },
+          {
+            "label": "desktop_density: inherit",
+            "action": "Popup SlateSetting_desktop_density"
+          },
+          {
+            "label": "desktop_border: inherit",
+            "action": "Popup SlateSetting_desktop_border"
+          },
+          {
+            "label": "desktop_icon_theme:",
+            "action": "Popup SlateSetting_desktop_icon_theme"
+          },
+          {
+            "label": "desktop_style: inherit",
+            "action": "Popup SlateSetting_desktop_style"
+          },
+          {
+            "label": "launcher_font:",
+            "action": "Popup SlateSetting_launcher_font"
+          },
+          {
+            "label": "launcher_title_font:",
+            "action": "Popup SlateSetting_launcher_title_font"
+          },
+          {
+            "label": "form_font:",
+            "action": "Popup SlateSetting_form_font"
+          },
+          {
+            "label": "form_input_font:",
+            "action": "Popup SlateSetting_form_input_font"
+          },
+          {
+            "label": "form_button_font:",
+            "action": "Popup SlateSetting_form_button_font"
+          },
+          {
+            "label": "launcher_density: inherit",
+            "action": "Popup SlateSetting_launcher_density"
+          },
+          {
+            "label": "form_density: inherit",
+            "action": "Popup SlateSetting_form_density"
+          },
+          {
+            "label": "Preview high contrast...",
+            "action": "SendToModule FvwmDesktop preview-contrast 1da0e7bdaffeec6335af2e0f163a7900"
+          },
+          {
+            "label": "Desktop components...",
+            "action": "SendToModule FvwmDesktop edit-settings group:desktop"
+          },
+          {
+            "label": "Application preferences...",
+            "action": "SendToModule FvwmDesktop edit-settings group:application"
+          },
+          {
+            "label": "Retry native publication",
+            "action": "SendToModule FvwmDesktop retry-native-settings"
+          },
+          {
+            "label": "Preview launcher opacity...",
+            "action": "Popup SlateOpacityPreview"
+          },
+          {
+            "label": "Edit saved preferences...",
+            "action": "SendToModule FvwmDesktop edit-settings all"
+          },
+          {
+            "label": "Reset all",
+            "action": "SendToModule FvwmDesktop reset all"
+          },
+          {
+            "label": "Reload theme colors",
+            "action": "SendToModule FvwmDesktop reload-theme"
+          },
+          {
+            "label": "Reload saved settings",
+            "action": "SendToModule FvwmDesktop reload-settings"
+          },
+          {
+            "label": "Check local.config...",
+            "action": "SendToModule FvwmDesktop check-config"
+          },
+          {
+            "label": "Configuration inspector...",
+            "action": "SendToModule FvwmDesktop inspect all"
+          }
+        ],
+        "selected_index": 43,
+        "trailing_selectable_rows": 5,
+        "mapped_menu_windows": [
+          4194550
+        ],
+        "continuations": [
+          [
+            4194627
+          ]
+        ],
+        "keys": [
+          "Super+F11",
+          "End",
+          "Insert",
+          "End",
+          "Insert",
+          "End",
+          "Up",
+          "Up",
+          "Up",
+          "Up",
+          "Up",
+          "Return"
+        ],
+        "last_page_probe": "no additional mapped continuation"
+      }
+    }
+  },
+  "remaining": [
+    "Diagnose full settings menu navigation and unchanged-control IME startup before renewed affected qualification",
+    "Actual nested appearance keyboard Choice and Save/Cancel task",
+    "Palette/overview/inspector actual consumer assistive observations",
+    "Explicit selected bar named-command profile mapping",
+    "Full release/support/hardware gates retain their separate owner and scope"
+  ],
+  "reuse": "Prior helper/library six-target, default/optional builds, generic stale/scale/absence and selected keyboard/layout results retained at original source/profile scope, not current IME or missing actual consumer assistive passes"
+}

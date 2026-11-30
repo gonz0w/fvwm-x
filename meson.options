@@ -50,7 +50,7 @@ option(
     'session-dbus',
     type: 'feature',
     value: 'disabled',
-    description: 'Enable optional session bus services and native Form accessibility',
+    description: 'Enable optional session bus services and native module accessibility',
 )
 option(
     'settings-portal',

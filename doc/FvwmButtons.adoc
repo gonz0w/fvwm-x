@@ -80,6 +80,36 @@ AddToFunc StartFunction Module FvwmButtons MyButtonBox
 FvwmButtons will then use only the lines starting with "*MyButtonBox",
 instead of the default "*FvwmButtons".
 
+== OPTIONAL ACCESSIBILITY
+
+Build with `-Dsession-dbus=enabled` to include the optional native AT-SPI
+adapter. It exports controls only when an existing session accessibility
+launcher reports enabled. Start that service before opening the module.
+The module does not start a missing launcher or reconnect after losing it;
+close and reopen the module after restoring the service. Ordinary input
+continues without it.
+
+This profile exposes named command buttons, including disabled buttons, with
+roles, availability, focus and actual screen-pixel bounds. The accessible name
+is the primary Title, including committed ChangeButton Title updates. Hover
+and press titles do not replace that name. Give supported controls nonempty
+valid UTF-8 Titles of at most 1024 bytes. Action text is never used as a name.
+Panel buttons, Tray slots, swallowed application controls and unnamed icon-only
+controls are outside this profile.
+
+Assistive activation uses the current native mouse-button-1/default command.
+Disabled and hidden buttons refuse activation. Assistive focus requires
+`KeyboardNavigation 1`; its default remains 0. Native transient exit and
+withdrawal behavior still applies after activation. Clients must obtain current
+availability when the module is remapped or replaced.
+
+The optional tree includes at most 256 objects and admits at most 254 native
+startup slots/records, including sparse slots and containers. Oversized or
+invalid trees decline export for
+that module instance while native input remains available. This profile adds
+no mandatory GUI toolkit. See `FvwmForm(1)` for the separate editable-control
+and collection profile.
+
 == CONFIGURATION OPTIONS
 
 The following commands are understood by FvwmButtons:

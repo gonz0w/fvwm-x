@@ -1,7 +1,7 @@
 /* This program is free software; you can redistribute it and/or modify it
  * under the GNU General Public License, version 2 or any later version. */
 #include "config.h"
-#include "modules/FvwmForm/form_accessibility.h"
+#include "libs/module_accessibility.h"
 #include <assert.h>
 #include <limits.h>
 #include <stdio.h>

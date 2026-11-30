@@ -1,0 +1,2204 @@
+{
+  "schema": 1,
+  "owner": 57,
+  "base": "a48427a7a4a2c1f87339d16d780ce2d6cee9611d",
+  "scope": "shared private adapter plus named Buttons command leaves; full owners open",
+  "artifact_root": "builddir/codex-2026-11-29/r1-ime-isolation/buttons-assistive/guest",
+  "sources_sha256": {
+    "libs/module_accessibility.c": "e590b4132ab48a89e0c1e8d10a35d6e729d2418280416cdc3689c428ce3728ca",
+    "libs/module_accessibility.h": "93423d103a7aaeb89b2476cae2346653f7e2e952a08d13badb82a6185d156762",
+    "meson.build": "572034cd25f1f277f752ba2e105fce3d53079024f59bc5a8613973f76b2b22c6",
+    "meson.options": "625fc93ec20fadc6fe91946bde70367ab1a149b93723f16d44c0dae84fe79dac",
+    "modules/FvwmButtons/FvwmButtons.c": "aeb5fdd9c99ce49758d6b9286de74f92f2b53b7940feace2a278c676b36e7fd4",
+    "modules/FvwmButtons/FvwmButtons.h": "7e403d6ee66c2d34262a073193c3a94022afe4a362a097fd2b2492439ced4426",
+    "modules/FvwmButtons/button.c": "ea041343f777b4f4cca4f7e2afb7f63032d2954c7b03be59431090de1c562605",
+    "modules/FvwmButtons/button.h": "98eb7b8d6eb68e0f17ee16877e88055bd5a84177a9d5e1e1ae5539709289a921",
+    "modules/FvwmButtons/buttons_accessibility.c": "284d1687ff11b156b8753ea6f7be302af05ae4f7d285235c40024cc577e5dd5e",
+    "modules/FvwmButtons/buttons_accessibility.h": "781e70527121cccb0f6aa297ffb5b4ebfdee78a7a7c1313bbc8980f99000e211",
+    "modules/FvwmButtons/buttons_graphics_eval.c": "4512190977a7200259023de33f9fbe9c2db4e9ee2b722a0f0a9d6b3d5458937e",
+    "modules/FvwmButtons/buttons_graphics_eval.h": "054d020bf85f0fdef731c721b3b33ab58800dee039c487fbb1eb218c462f951e",
+    "modules/FvwmButtons/buttons_layout_eval.c": "54ff33750b2c92ccb132e1bdf5953829097ba5c1e1338250673708f263a0c429",
+    "modules/FvwmButtons/buttons_layout_eval.h": "fe3e030e61a86a4c58dc90850abfb4ece9d4ac2ed3e7926df9a1aa8a4ec0e7e1",
+    "modules/FvwmButtons/buttons_navigation.c": "55906d76ec3b6b05916c4833bccc886549ca78fe23bcca1a80026e73b7997389",
+    "modules/FvwmButtons/buttons_navigation.h": "121bc1e665f95cda4ab4369161814391e79d37ac3ffe4d827316d03c09654bbc",
+    "modules/FvwmButtons/buttons_packet.c": "bcc40a4678ab28d4a1a045b24dc09f9a6dbfe1b479b16a29b9e1daca949e8caf",
+    "modules/FvwmButtons/buttons_packet.h": "e620e22a13392d36bd92933a153a94cdb577e4dcb1c1565170ae6a538e934da3",
+    "modules/FvwmButtons/buttons_startup.c": "d1bf2f478d2801c4afdfcd435c1668328e58ff1581e3dff999f60e17724ea9ad",
+    "modules/FvwmButtons/buttons_startup.h": "80c964db184301f0994c467f428863b29bd8fb0bc88bd8e17bb0a9e970f3639b",
+    "modules/FvwmButtons/buttons_updates.c": "d2f12a721adaa0fc6c22883c7487ca26b1bfacfd724f89c4a8118c0d33cf2515",
+    "modules/FvwmButtons/buttons_updates.h": "4d06f2c93d36852a51c89be3e18d5e51e580dcbca5665aa14dc5a596cf1f2d52",
+    "modules/FvwmButtons/draw.c": "d82773288586710f475513ae79d9b7a3af1410b39cfd78b72a6cf8d77831edd7",
+    "modules/FvwmButtons/draw.h": "26d5455f7b1facf4322a6b78f7401bbdddf8709e5487ce8775b66c65966ef5f3",
+    "modules/FvwmButtons/dynamic.c": "22301993c1a632793031dcbe27c4cb92e51ddb8a93ab3f6221301797787fdc25",
+    "modules/FvwmButtons/dynamic.h": "137101aa348328cc27fc0999303c0345dd93469b89e1efef9d593806b92655ee",
+    "modules/FvwmButtons/icons.c": "eb00082a18753dbfab84b11d9c9a211173208c0b8dcbfbf9f361547b3ab8dc77",
+    "modules/FvwmButtons/icons.h": "51f87919dba0ac8e1c54a50e63a6b9e3bc4c0bc7f45a965f037a55546c61a60b",
+    "modules/FvwmButtons/keyboard.c": "44b1725e4d1c008f56e6c8ad8fb2611e3d6e3d9f272cd11893c81c8804c379eb",
+    "modules/FvwmButtons/keyboard.h": "97838051c2b7680a298c69bd4dee417f16aefd883118f9d2722a7d0623b13629",
+    "modules/FvwmButtons/meson.build": "156a1bc4d4f2a34ce7c64754e7e2458e2ad5dd59afd42118b97d561ef2ba4268",
+    "modules/FvwmButtons/misc.c": "e444aab429be5647a227f24d28b9d532f761011405973a3f838c3db09e902728",
+    "modules/FvwmButtons/misc.h": "6ad846dc3900be82a5802f659bd649594da09f788b7921e292bc8e1cc190a8a8",
+    "modules/FvwmButtons/output.c": "f85356c9be8b31c24bbf6f880d7418acc0a4e50065da8ae0806bbe9c7d46f2f5",
+    "modules/FvwmButtons/parse.c": "a892d5c5d3a501d8ef7cd32cf5519281b8ae3444421a4210927ed9766c3eb5ec",
+    "modules/FvwmButtons/parse.h": "89738e1f3f84b25c065434e01a19392ab91a2ccbc241d1ff60115d79aba43577",
+    "modules/FvwmButtons/tray_container.c": "baf12cdff2d97dea7b10748bb4f2d46a1f1d30f7c7db6ec4684b7bbe3037072a",
+    "modules/FvwmButtons/tray_container.h": "3478b5fdd9b7a83ce5b44f0944d005e7690a541051a53c1cd3c07b73065bc207",
+    "modules/FvwmForm/form_accessibility_ui.h": "fc72a7d8018bbc4b9d48d06b6435745c85d1860300154e611631590afe966b8e",
+    "modules/FvwmForm/meson.build": "2c8ed74bbefc89e12b5bc1ccb378971b7c449c6fe43cbfa61e437f636a005d4c",
+    "tests/meson.build": "8ee39060cb8b83d9977481918a818ffeb43477bad1dfc566028e5bb8422db375",
+    "tests/test_form_accessibility.c": "e050de99bc742be27df02d82d0f4c55db55de3d2235c8c74fc99e0ea1a9207bf",
+    "tests/live_x/buttons_atspi_live.py": "308b091bc8a1774e014443494f92b5366863d430e6b0b334cd7e081415566bfc",
+    "tests/live_x/log_echo.py": "66eef1a2350f071a13a7d5c377054e850fd6b4b18e78719b058de7ed5bc819ce",
+    "tests/live_x/buttons_keyboard_live.py": "d2fd07fd92cbf17f690803f783567b7295e831b61a34f5de87fda556fcfd0fba"
+  },
+  "results": {
+    "baseline-client": {
+      "status": "failed",
+      "checks": [],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true,
+        "cleanup_observation": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "ea477cc76c2c64a9e534351c068ddef437d02664b53b8a2d8f0c9f41982b71b0",
+        "module": "7370a5fc055cdc144d4bd051c959f0cbc0f88edea4a5beff1fc0a0c6f4c7b449",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "setup parser failure, not product qualification"
+    },
+    "baseline-corrected": {
+      "status": "failed",
+      "checks": [],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true,
+        "cleanup_observation": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "e338a5b123bbfa5aebaa48bef65c43e9535294c6eaba606f3264574d80920a42",
+        "module": "7370a5fc055cdc144d4bd051c959f0cbc0f88edea4a5beff1fc0a0c6f4c7b449",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "expected no-export baseline failure"
+    },
+    "slate": {
+      "status": "passed",
+      "checks": [
+        "native Tab publishes focus event without an assistive query waking the server",
+        "assistive focus agrees with native status and Return",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "308b091bc8a1774e014443494f92b5366863d430e6b0b334cd7e081415566bfc",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "receipt": "strict-slate/evidence.json",
+      "scope": "strict typed-False live refusal qualification"
+    },
+    "dune": {
+      "status": "passed",
+      "checks": [
+        "native Tab publishes focus event without an assistive query waking the server",
+        "assistive focus agrees with native status and Return",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "308b091bc8a1774e014443494f92b5366863d430e6b0b334cd7e081415566bfc",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "receipt": "strict-dune/evidence.json",
+      "scope": "strict typed-False live refusal qualification"
+    },
+    "classic": {
+      "status": "passed",
+      "checks": [
+        "native Tab publishes focus event without an assistive query waking the server",
+        "assistive focus agrees with native status and Return",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "308b091bc8a1774e014443494f92b5366863d430e6b0b334cd7e081415566bfc",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "receipt": "strict-classic/evidence.json",
+      "scope": "strict typed-False live refusal qualification"
+    },
+    "keyboard-off": {
+      "status": "passed",
+      "checks": [
+        "navigation off refuses assistive focus",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "308b091bc8a1774e014443494f92b5366863d430e6b0b334cd7e081415566bfc",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "receipt": "strict-keyboard-off/evidence.json",
+      "scope": "strict typed-False live refusal qualification"
+    },
+    "absent": {
+      "status": "passed",
+      "checks": [
+        "native mouse/keyboard usable; disabled mouse refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "e338a5b123bbfa5aebaa48bef65c43e9535294c6eaba606f3264574d80920a42",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "scoped pass"
+    },
+    "disabled-client": {
+      "status": "passed",
+      "checks": [
+        "enabled service; no optional export over 3s",
+        "native mouse/keyboard usable; disabled mouse refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "e338a5b123bbfa5aebaa48bef65c43e9535294c6eaba606f3264574d80920a42",
+        "module": "0d18d3077e30fd042e99cbf701fdf330ebf359983b39c2d33b77226d0e5ad81e",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "scoped pass"
+    },
+    "transient": {
+      "status": "passed",
+      "checks": [
+        "queued native transient withdrawal accepts first and refuses second action",
+        "one native command per mapped activation",
+        "same identities and geometry recover after remap",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "308b091bc8a1774e014443494f92b5366863d430e6b0b334cd7e081415566bfc",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "receipt": "strict-transient/evidence.json",
+      "scope": "strict typed-False live refusal qualification"
+    },
+    "form-client": {
+      "status": "passed",
+      "checks": [
+        "names and roles",
+        "UTF-8 text and caret",
+        "actual X child pixel rectangle",
+        "choice action and state event",
+        "button through Form command engine",
+        "hidden action refusal",
+        "queued withdrawal action revoked before UnmapNotify",
+        "stale process action refusal"
+      ],
+      "core_exit": null,
+      "module_exit": null,
+      "sha256": {
+        "module": "aad611685ea88696e55820f0ee5b68434c78245ff4f60ebfffb2a639ea5f4ffc"
+      },
+      "scope": "scoped pass"
+    },
+    "native-keyboard": {
+      "status": "passed",
+      "checks": [],
+      "core_exit": null,
+      "module_exit": null,
+      "sha256": {
+        "module": null
+      },
+      "scope": "scoped pass"
+    }
+  },
+  "native_key_groups": {
+    "status": "passed",
+    "tab-wrap-reverse-arrows-nested-grid-and-label-skip": "passed",
+    "focus-hover-pressed-palettes-and-single-autorepeat-action": "passed",
+    "disabled-all-entry-points-cancel-reenable-and-selected-state": "passed",
+    "atomic-invalid-first-middle-last-and-duplicates-rollback": "passed",
+    "atomic-icons-titles-all-palettes-owned-prepare-and-commit": "passed",
+    "atomic-held-key-cancel-final-focus-recovery-stable-window-action": "passed",
+    "legacy-incremental-changebutton-preserved": "passed",
+    "live-titles-stable-action-and-focus-loss-cancellation": "passed",
+    "unrelated-client-200-rapid-keys-no-grab-or-focus-theft": "passed",
+    "legacy-return-under-pointer-and-opt-in-only-traversal": "passed"
+  },
+  "native_focus_event": {
+    "target_path": "/org/a11y/atspi/accessible/n3",
+    "events_from": 13,
+    "ordering": "XTest Tab then GLib pumping only; no assistive query or module barrier before event",
+    "event": {
+      "type": "object:state-changed:focused",
+      "detail1": 1,
+      "detail2": 0,
+      "path": "/org/a11y/atspi/accessible/n3"
+    }
+  },
+  "transient_queue": {
+    "submitted": [
+      {
+        "ordinal": 0,
+        "path": "/org/a11y/atspi/accessible/n2",
+        "interface": "org.a11y.atspi.Action",
+        "method": "DoAction",
+        "index": 0,
+        "monotonic": 158325.725414068
+      },
+      {
+        "ordinal": 1,
+        "path": "/org/a11y/atspi/accessible/n2",
+        "interface": "org.a11y.atspi.Action",
+        "method": "DoAction",
+        "index": 0,
+        "monotonic": 158325.72567261
+      }
+    ],
+    "replies": [
+      {
+        "ordinal": 0,
+        "monotonic": 158325.726243818,
+        "accepted": true
+      },
+      {
+        "ordinal": 1,
+        "monotonic": 158325.726281277,
+        "accepted": false
+      }
+    ],
+    "ordering": "same connection; both submitted before client pumping; server UnmapNotify interleaving is not directly observed"
+  },
+  "linkage": {
+    "docking-product/FvwmForm": {
+      "libdbus_loaded": true,
+      "bytes": 2047656
+    },
+    "docking-product/FvwmButtons": {
+      "libdbus_loaded": true,
+      "bytes": 1960120
+    },
+    "assistive-disabled/FvwmForm": {
+      "libdbus_loaded": false,
+      "bytes": 1466824
+    },
+    "assistive-disabled/FvwmButtons": {
+      "libdbus_loaded": false,
+      "bytes": 1411480
+    },
+    "core": {
+      "libdbus_loaded": false,
+      "bytes": 6100704
+    }
+  },
+  "environment": {
+    "uname": {
+      "system": "Linux",
+      "node": "9cfcd66ede98",
+      "release": "6.12.76-linuxkit",
+      "version": "#1 SMP Wed May 13 14:27:18 UTC 2026",
+      "machine": "aarch64",
+      "processor": "aarch64"
+    },
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "binaries": {
+      "enabled-Buttons": {
+        "bytes": 1960120,
+        "sha256": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c"
+      },
+      "disabled-Buttons": {
+        "bytes": 1411480,
+        "sha256": "0d18d3077e30fd042e99cbf701fdf330ebf359983b39c2d33b77226d0e5ad81e"
+      },
+      "enabled-Form": {
+        "bytes": 2047656,
+        "sha256": "aad611685ea88696e55820f0ee5b68434c78245ff4f60ebfffb2a639ea5f4ffc"
+      },
+      "disabled-Form": {
+        "bytes": 1466824,
+        "sha256": "1169d5d8252d91e05bd8fbfc2ddecbd0afc2edcf3a6b222d4095995ed22cf501"
+      },
+      "core": {
+        "bytes": 6100704,
+        "sha256": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39"
+      },
+      "mfl": {
+        "bytes": 464400,
+        "sha256": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      }
+    },
+    "scope": "native architecture Linux VM; not physical or native sanitizer qualification"
+  },
+  "build_target_sources": {
+    "docking-product": [
+      {
+        "name": "fvwm3",
+        "sources": [
+          "/tmp/docking-source/libs/BidiJoin.c",
+          "/tmp/docking-source/libs/Bindings.c",
+          "/tmp/docking-source/libs/ClientMsg.c",
+          "/tmp/docking-source/libs/ColorUtils.c",
+          "/tmp/docking-source/libs/Colorset.c",
+          "/tmp/docking-source/libs/colorset_store.c",
+          "/tmp/docking-source/libs/CombineChars.c",
+          "/tmp/docking-source/libs/Cursor.c",
+          "/tmp/docking-source/libs/Event.c",
+          "/tmp/docking-source/libs/FBidi.c",
+          "/tmp/docking-source/libs/FEvent.c",
+          "/tmp/docking-source/libs/FGettext.c",
+          "/tmp/docking-source/libs/FImage.c",
+          "/tmp/docking-source/libs/FProperty.c",
+          "/tmp/docking-source/libs/FRender.c",
+          "/tmp/docking-source/libs/FRenderInit.c",
+          "/tmp/docking-source/libs/FScreen.c",
+          "/tmp/docking-source/libs/FSelection.c",
+          "/tmp/docking-source/libs/file_transfer_protocol.c",
+          "/tmp/docking-source/libs/FShape.c",
+          "/tmp/docking-source/libs/FTips.c",
+          "/tmp/docking-source/libs/Fft.c",
+          "/tmp/docking-source/libs/Ficonv.c",
+          "/tmp/docking-source/libs/Flocale.c",
+          "/tmp/docking-source/libs/font_shadow.c",
+          "/tmp/docking-source/libs/FlocaleCharset.c",
+          "/tmp/docking-source/libs/Grab.c",
+          "/tmp/docking-source/libs/Graphics.c",
+          "/tmp/docking-source/libs/ImageSafety.c",
+          "/tmp/docking-source/libs/image_input.c",
+          "/tmp/docking-source/libs/image_decompress.c",
+          "/tmp/docking-source/libs/image_process.c",
+          "/tmp/docking-source/libs/image_xbm.c",
+          "/tmp/docking-source/libs/image_svg_client.c",
+          "/tmp/docking-source/libs/image_svg_protocol.c",
+          "/tmp/docking-source/libs/image_effect.c",
+          "/tmp/docking-source/libs/image_effect_protocol.c",
+          "/tmp/docking-source/libs/image_effect_client.c",
+          "/tmp/docking-source/libs/geometry_transition.c",
+          "/tmp/docking-source/libs/icccm_size_hints.c",
+          "/tmp/docking-source/libs/Module.c",
+          "/tmp/docking-source/libs/module_packet_reader.c",
+          "/tmp/docking-source/libs/module_startup.c",
+          "/tmp/docking-source/libs/module_monitor.c",
+          "/tmp/docking-source/libs/module_ui_scale.c",
+          "/tmp/docking-source/libs/module_workarea.c",
+          "/tmp/docking-source/libs/module_x_service.c",
+          "/tmp/docking-source/libs/Parse.c",
+          "/tmp/docking-source/libs/Picture.c",
+          "/tmp/docking-source/libs/picture_argb.c",
+          "/tmp/docking-source/libs/picture_average.c",
+          "/tmp/docking-source/libs/picture_color.c",
+          "/tmp/docking-source/libs/picture_view.c",
+          "/tmp/docking-source/libs/picture_async.c",
+          "/tmp/docking-source/libs/background_plan.c",
+          "/tmp/docking-source/libs/image_background.c",
+          "/tmp/docking-source/libs/image_background_client.c",
+          "/tmp/docking-source/libs/image_png.c",
+          "/tmp/docking-source/libs/PictureBase.c",
+          "/tmp/docking-source/libs/PictureGraphics.c",
+          "/tmp/docking-source/libs/PictureImageLoader.c",
+          "/tmp/docking-source/libs/PictureUtils.c",
+          "/tmp/docking-source/libs/Rectangles.c",
+          "/tmp/docking-source/libs/Strings.c",
+          "/tmp/docking-source/libs/config_line.c",
+          "/tmp/docking-source/libs/config_origin.c",
+          "/tmp/docking-source/libs/policy_origin.c",
+          "/tmp/docking-source/libs/theme_origin.c",
+          "/tmp/docking-source/libs/startup_notification_policy.c",
+          "/tmp/docking-source/libs/startup_group_policy.c",
+          "/tmp/docking-source/libs/System.c",
+          "/tmp/docking-source/libs/Target.c",
+          "/tmp/docking-source/libs/WinMagic.c",
+          "/tmp/docking-source/libs/XError.c",
+          "/tmp/docking-source/libs/XResource.c",
+          "/tmp/docking-source/libs/atom_batch.c",
+          "/tmp/docking-source/libs/cJSON.c",
+          "/tmp/docking-source/libs/charmap.c",
+          "/tmp/docking-source/libs/envvar.c",
+          "/tmp/docking-source/libs/fio.c",
+          "/tmp/docking-source/libs/fd_safety.c",
+          "/tmp/docking-source/libs/flist.c",
+          "/tmp/docking-source/libs/fqueue.c",
+          "/tmp/docking-source/libs/fsm.c",
+          "/tmp/docking-source/libs/fvwmlib3.c",
+          "/tmp/docking-source/libs/fvwmrect.c",
+          "/tmp/docking-source/libs/fvwmsignal.c",
+          "/tmp/docking-source/libs/getpwuid.c",
+          "/tmp/docking-source/libs/gravity.c",
+          "/tmp/docking-source/libs/log.c",
+          "/tmp/docking-source/libs/modifiers.c",
+          "/tmp/docking-source/libs/monitor_ownership.c",
+          "/tmp/docking-source/libs/monitor_scale.c",
+          "/tmp/docking-source/libs/monitor_topology.c",
+          "/tmp/docking-source/libs/wm_ui_metrics.c",
+          "/tmp/docking-source/libs/ui_layout.c",
+          "/tmp/docking-source/libs/safemalloc.c",
+          "/tmp/docking-source/libs/setpgrp.c",
+          "/tmp/docking-source/libs/strtonum.c",
+          "/tmp/docking-source/libs/wcontext.c",
+          "/tmp/docking-source/libs/wild.c",
+          "/tmp/docking-source/libs/strlcat.c",
+          "/tmp/docking-source/libs/strlcpy.c"
+        ]
+      },
+      {
+        "name": "fvwm3",
+        "sources": [
+          "/tmp/docking-source/fvwm/add_window.c",
+          "/tmp/docking-source/fvwm/bindings.c",
+          "/tmp/docking-source/fvwm/borders.c",
+          "/tmp/docking-source/fvwm/builtins.c",
+          "/tmp/docking-source/fvwm/cmdparser_old.c",
+          "/tmp/docking-source/fvwm/colormaps.c",
+          "/tmp/docking-source/fvwm/colorset.c",
+          "/tmp/docking-source/fvwm/conditional.c",
+          "/tmp/docking-source/fvwm/condrc.c",
+          "/tmp/docking-source/fvwm/cursor.c",
+          "/tmp/docking-source/fvwm/decorations.c",
+          "/tmp/docking-source/fvwm/events.c",
+          "/tmp/docking-source/fvwm/eventmask.c",
+          "/tmp/docking-source/fvwm/ewmh.c",
+          "/tmp/docking-source/fvwm/ewmh_atom_index.c",
+          "/tmp/docking-source/fvwm/ewmh_client_list.c",
+          "/tmp/docking-source/fvwm/ewmh_conf.c",
+          "/tmp/docking-source/fvwm/ewmh_events.c",
+          "/tmp/docking-source/fvwm/ewmh_icons.c",
+          "/tmp/docking-source/fvwm/ewmh_names.c",
+          "/tmp/docking-source/fvwm/event_loop_policy.c",
+          "/tmp/docking-source/fvwm/monitor_scale_config.c",
+          "/tmp/docking-source/fvwm/topology_refresh_policy.c",
+          "/tmp/docking-source/fvwm/topology_event_adapter.c",
+          "/tmp/docking-source/fvwm/execcontext.c",
+          "/tmp/docking-source/fvwm/expand.c",
+          "/tmp/docking-source/fvwm/focus.c",
+          "/tmp/docking-source/fvwm/focus_policy.c",
+          "/tmp/docking-source/fvwm/frame.c",
+          "/tmp/docking-source/fvwm/functable.c",
+          "/tmp/docking-source/fvwm/functable_complex.c",
+          "/tmp/docking-source/fvwm/functions.c",
+          "/tmp/docking-source/fvwm/fvwm3.c",
+          "/tmp/docking-source/fvwm/session_ready.c",
+          "/tmp/docking-source/fvwm/session_clients.c",
+          "/tmp/docking-source/fvwm/session_clients_policy.c",
+          "/tmp/docking-source/fvwm/geometry.c",
+          "/tmp/docking-source/fvwm/icccm2.c",
+          "/tmp/docking-source/fvwm/manager_selection.c",
+          "/tmp/docking-source/fvwm/manager_selection_queue.c",
+          "/tmp/docking-source/fvwm/icons.c",
+          "/tmp/docking-source/fvwm/image_async.c",
+          "/tmp/docking-source/fvwm/root_background.c",
+          "/tmp/docking-source/fvwm/image_async_wait.c",
+          "/tmp/docking-source/fvwm/interaction.c",
+          "/tmp/docking-source/fvwm/interaction_policy.c",
+          "/tmp/docking-source/fvwm/infostore.c",
+          "/tmp/docking-source/fvwm/menubindings.c",
+          "/tmp/docking-source/fvwm/menucmd.c",
+          "/tmp/docking-source/fvwm/menudim.c",
+          "/tmp/docking-source/fvwm/menugeometry.c",
+          "/tmp/docking-source/fvwm/menu_image.c",
+          "/tmp/docking-source/fvwm/menuitem.c",
+          "/tmp/docking-source/fvwm/menus.c",
+          "/tmp/docking-source/fvwm/menu_delay.c",
+          "/tmp/docking-source/fvwm/menustyle.c",
+          "/tmp/docking-source/fvwm/misc.c",
+          "/tmp/docking-source/fvwm/modconf.c",
+          "/tmp/docking-source/fvwm/module_interface.c",
+          "/tmp/docking-source/fvwm/module_list.c",
+          "/tmp/docking-source/fvwm/module_runtime.c",
+          "/tmp/docking-source/fvwm/module_queue.c",
+          "/tmp/docking-source/fvwm/move_resize.c",
+          "/tmp/docking-source/fvwm/placement.c",
+          "/tmp/docking-source/fvwm/read.c",
+          "/tmp/docking-source/fvwm/query_json.c",
+          "/tmp/docking-source/fvwm/preview_policy.c",
+          "/tmp/docking-source/fvwm/appearance_preview.c",
+          "/tmp/docking-source/fvwm/palette_policy.c",
+          "/tmp/docking-source/fvwm/action_palette.c",
+          "/tmp/docking-source/fvwm/workspace_tools_policy.c",
+          "/tmp/docking-source/fvwm/workspace_tools.c",
+          "/tmp/docking-source/fvwm/workspace_placement.c",
+          "/tmp/docking-source/fvwm/workspace_layout.c",
+          "/tmp/docking-source/fvwm/workspace_layout_policy.c",
+          "/tmp/docking-source/fvwm/workspace_dock.c",
+          "/tmp/docking-source/fvwm/workspace_docking_policy.c",
+          "/tmp/docking-source/fvwm/schedule.c",
+          "/tmp/docking-source/fvwm/session.c",
+          "/tmp/docking-source/fvwm/stack.c",
+          "/tmp/docking-source/fvwm/stack_sort.c",
+          "/tmp/docking-source/fvwm/stack_parent.c",
+          "/tmp/docking-source/fvwm/stack_restack.c",
+          "/tmp/docking-source/fvwm/stack_window_buffer.c",
+          "/tmp/docking-source/fvwm/stack_subtree.c",
+          "/tmp/docking-source/fvwm/style.c",
+          "/tmp/docking-source/fvwm/style_id_filter.c",
+          "/tmp/docking-source/fvwm/style_match.c",
+          "/tmp/docking-source/fvwm/startup_notification.c",
+          "/tmp/docking-source/fvwm/status_json.c",
+          "/tmp/docking-source/fvwm/status_pipe.c",
+          "/tmp/docking-source/fvwm/update.c",
+          "/tmp/docking-source/fvwm/virtual.c",
+          "/tmp/docking-source/fvwm/windowlist.c",
+          "/tmp/docking-source/fvwm/windowshade.c"
+        ]
+      },
+      {
+        "name": "module-accessibility",
+        "sources": [
+          "/tmp/docking-source/libs/module_accessibility.c"
+        ]
+      },
+      {
+        "name": "FvwmButtons",
+        "sources": [
+          "/tmp/docking-source/modules/FvwmButtons/FvwmButtons.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_packet.c",
+          "/tmp/docking-source/modules/FvwmButtons/tray_container.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_startup.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_navigation.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_updates.c",
+          "/tmp/docking-source/modules/FvwmButtons/keyboard.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_accessibility.c",
+          "/tmp/docking-source/modules/FvwmButtons/button.c",
+          "/tmp/docking-source/modules/FvwmButtons/draw.c",
+          "/tmp/docking-source/modules/FvwmButtons/dynamic.c",
+          "/tmp/docking-source/modules/FvwmButtons/icons.c",
+          "/tmp/docking-source/modules/FvwmButtons/misc.c",
+          "/tmp/docking-source/modules/FvwmButtons/output.c",
+          "/tmp/docking-source/modules/FvwmButtons/parse.c"
+        ]
+      },
+      {
+        "name": "FvwmForm",
+        "sources": [
+          "/tmp/docking-source/modules/FvwmForm/FvwmForm.c",
+          "/tmp/docking-source/modules/FvwmForm/form_input.c",
+          "/tmp/docking-source/modules/FvwmForm/form_accessibility_ui.c",
+          "/tmp/docking-source/modules/FvwmForm/file_transfer_form.c",
+          "/tmp/docking-source/modules/FvwmForm/form_list.c",
+          "/tmp/docking-source/modules/FvwmForm/form_scale.c",
+          "/tmp/docking-source/modules/FvwmForm/form_scale_policy.c",
+          "/tmp/docking-source/modules/FvwmForm/list_widget.c",
+          "/tmp/docking-source/modules/FvwmForm/ReadXServer.c",
+          "/tmp/docking-source/modules/FvwmForm/ParseCommand.c"
+        ]
+      }
+    ],
+    "assistive-disabled": [
+      {
+        "name": "fvwm3",
+        "sources": [
+          "/tmp/docking-source/libs/BidiJoin.c",
+          "/tmp/docking-source/libs/Bindings.c",
+          "/tmp/docking-source/libs/ClientMsg.c",
+          "/tmp/docking-source/libs/ColorUtils.c",
+          "/tmp/docking-source/libs/Colorset.c",
+          "/tmp/docking-source/libs/colorset_store.c",
+          "/tmp/docking-source/libs/CombineChars.c",
+          "/tmp/docking-source/libs/Cursor.c",
+          "/tmp/docking-source/libs/Event.c",
+          "/tmp/docking-source/libs/FBidi.c",
+          "/tmp/docking-source/libs/FEvent.c",
+          "/tmp/docking-source/libs/FGettext.c",
+          "/tmp/docking-source/libs/FImage.c",
+          "/tmp/docking-source/libs/FProperty.c",
+          "/tmp/docking-source/libs/FRender.c",
+          "/tmp/docking-source/libs/FRenderInit.c",
+          "/tmp/docking-source/libs/FScreen.c",
+          "/tmp/docking-source/libs/FSelection.c",
+          "/tmp/docking-source/libs/file_transfer_protocol.c",
+          "/tmp/docking-source/libs/FShape.c",
+          "/tmp/docking-source/libs/FTips.c",
+          "/tmp/docking-source/libs/Fft.c",
+          "/tmp/docking-source/libs/Ficonv.c",
+          "/tmp/docking-source/libs/Flocale.c",
+          "/tmp/docking-source/libs/font_shadow.c",
+          "/tmp/docking-source/libs/FlocaleCharset.c",
+          "/tmp/docking-source/libs/Grab.c",
+          "/tmp/docking-source/libs/Graphics.c",
+          "/tmp/docking-source/libs/ImageSafety.c",
+          "/tmp/docking-source/libs/image_input.c",
+          "/tmp/docking-source/libs/image_decompress.c",
+          "/tmp/docking-source/libs/image_process.c",
+          "/tmp/docking-source/libs/image_xbm.c",
+          "/tmp/docking-source/libs/image_svg_client.c",
+          "/tmp/docking-source/libs/image_svg_protocol.c",
+          "/tmp/docking-source/libs/image_effect.c",
+          "/tmp/docking-source/libs/image_effect_protocol.c",
+          "/tmp/docking-source/libs/image_effect_client.c",
+          "/tmp/docking-source/libs/geometry_transition.c",
+          "/tmp/docking-source/libs/icccm_size_hints.c",
+          "/tmp/docking-source/libs/Module.c",
+          "/tmp/docking-source/libs/module_packet_reader.c",
+          "/tmp/docking-source/libs/module_startup.c",
+          "/tmp/docking-source/libs/module_monitor.c",
+          "/tmp/docking-source/libs/module_ui_scale.c",
+          "/tmp/docking-source/libs/module_workarea.c",
+          "/tmp/docking-source/libs/module_x_service.c",
+          "/tmp/docking-source/libs/Parse.c",
+          "/tmp/docking-source/libs/Picture.c",
+          "/tmp/docking-source/libs/picture_argb.c",
+          "/tmp/docking-source/libs/picture_average.c",
+          "/tmp/docking-source/libs/picture_color.c",
+          "/tmp/docking-source/libs/picture_view.c",
+          "/tmp/docking-source/libs/picture_async.c",
+          "/tmp/docking-source/libs/background_plan.c",
+          "/tmp/docking-source/libs/image_background.c",
+          "/tmp/docking-source/libs/image_background_client.c",
+          "/tmp/docking-source/libs/image_png.c",
+          "/tmp/docking-source/libs/PictureBase.c",
+          "/tmp/docking-source/libs/PictureGraphics.c",
+          "/tmp/docking-source/libs/PictureImageLoader.c",
+          "/tmp/docking-source/libs/PictureUtils.c",
+          "/tmp/docking-source/libs/Rectangles.c",
+          "/tmp/docking-source/libs/Strings.c",
+          "/tmp/docking-source/libs/config_line.c",
+          "/tmp/docking-source/libs/config_origin.c",
+          "/tmp/docking-source/libs/policy_origin.c",
+          "/tmp/docking-source/libs/theme_origin.c",
+          "/tmp/docking-source/libs/startup_notification_policy.c",
+          "/tmp/docking-source/libs/startup_group_policy.c",
+          "/tmp/docking-source/libs/System.c",
+          "/tmp/docking-source/libs/Target.c",
+          "/tmp/docking-source/libs/WinMagic.c",
+          "/tmp/docking-source/libs/XError.c",
+          "/tmp/docking-source/libs/XResource.c",
+          "/tmp/docking-source/libs/atom_batch.c",
+          "/tmp/docking-source/libs/cJSON.c",
+          "/tmp/docking-source/libs/charmap.c",
+          "/tmp/docking-source/libs/envvar.c",
+          "/tmp/docking-source/libs/fio.c",
+          "/tmp/docking-source/libs/fd_safety.c",
+          "/tmp/docking-source/libs/flist.c",
+          "/tmp/docking-source/libs/fqueue.c",
+          "/tmp/docking-source/libs/fsm.c",
+          "/tmp/docking-source/libs/fvwmlib3.c",
+          "/tmp/docking-source/libs/fvwmrect.c",
+          "/tmp/docking-source/libs/fvwmsignal.c",
+          "/tmp/docking-source/libs/getpwuid.c",
+          "/tmp/docking-source/libs/gravity.c",
+          "/tmp/docking-source/libs/log.c",
+          "/tmp/docking-source/libs/modifiers.c",
+          "/tmp/docking-source/libs/monitor_ownership.c",
+          "/tmp/docking-source/libs/monitor_scale.c",
+          "/tmp/docking-source/libs/monitor_topology.c",
+          "/tmp/docking-source/libs/wm_ui_metrics.c",
+          "/tmp/docking-source/libs/ui_layout.c",
+          "/tmp/docking-source/libs/safemalloc.c",
+          "/tmp/docking-source/libs/setpgrp.c",
+          "/tmp/docking-source/libs/strtonum.c",
+          "/tmp/docking-source/libs/wcontext.c",
+          "/tmp/docking-source/libs/wild.c",
+          "/tmp/docking-source/libs/strlcat.c",
+          "/tmp/docking-source/libs/strlcpy.c"
+        ]
+      },
+      {
+        "name": "fvwm3",
+        "sources": [
+          "/tmp/docking-source/fvwm/add_window.c",
+          "/tmp/docking-source/fvwm/bindings.c",
+          "/tmp/docking-source/fvwm/borders.c",
+          "/tmp/docking-source/fvwm/builtins.c",
+          "/tmp/docking-source/fvwm/cmdparser_old.c",
+          "/tmp/docking-source/fvwm/colormaps.c",
+          "/tmp/docking-source/fvwm/colorset.c",
+          "/tmp/docking-source/fvwm/conditional.c",
+          "/tmp/docking-source/fvwm/condrc.c",
+          "/tmp/docking-source/fvwm/cursor.c",
+          "/tmp/docking-source/fvwm/decorations.c",
+          "/tmp/docking-source/fvwm/events.c",
+          "/tmp/docking-source/fvwm/eventmask.c",
+          "/tmp/docking-source/fvwm/ewmh.c",
+          "/tmp/docking-source/fvwm/ewmh_atom_index.c",
+          "/tmp/docking-source/fvwm/ewmh_client_list.c",
+          "/tmp/docking-source/fvwm/ewmh_conf.c",
+          "/tmp/docking-source/fvwm/ewmh_events.c",
+          "/tmp/docking-source/fvwm/ewmh_icons.c",
+          "/tmp/docking-source/fvwm/ewmh_names.c",
+          "/tmp/docking-source/fvwm/event_loop_policy.c",
+          "/tmp/docking-source/fvwm/monitor_scale_config.c",
+          "/tmp/docking-source/fvwm/topology_refresh_policy.c",
+          "/tmp/docking-source/fvwm/topology_event_adapter.c",
+          "/tmp/docking-source/fvwm/execcontext.c",
+          "/tmp/docking-source/fvwm/expand.c",
+          "/tmp/docking-source/fvwm/focus.c",
+          "/tmp/docking-source/fvwm/focus_policy.c",
+          "/tmp/docking-source/fvwm/frame.c",
+          "/tmp/docking-source/fvwm/functable.c",
+          "/tmp/docking-source/fvwm/functable_complex.c",
+          "/tmp/docking-source/fvwm/functions.c",
+          "/tmp/docking-source/fvwm/fvwm3.c",
+          "/tmp/docking-source/fvwm/session_ready.c",
+          "/tmp/docking-source/fvwm/session_clients.c",
+          "/tmp/docking-source/fvwm/session_clients_policy.c",
+          "/tmp/docking-source/fvwm/geometry.c",
+          "/tmp/docking-source/fvwm/icccm2.c",
+          "/tmp/docking-source/fvwm/manager_selection.c",
+          "/tmp/docking-source/fvwm/manager_selection_queue.c",
+          "/tmp/docking-source/fvwm/icons.c",
+          "/tmp/docking-source/fvwm/image_async.c",
+          "/tmp/docking-source/fvwm/root_background.c",
+          "/tmp/docking-source/fvwm/image_async_wait.c",
+          "/tmp/docking-source/fvwm/interaction.c",
+          "/tmp/docking-source/fvwm/interaction_policy.c",
+          "/tmp/docking-source/fvwm/infostore.c",
+          "/tmp/docking-source/fvwm/menubindings.c",
+          "/tmp/docking-source/fvwm/menucmd.c",
+          "/tmp/docking-source/fvwm/menudim.c",
+          "/tmp/docking-source/fvwm/menugeometry.c",
+          "/tmp/docking-source/fvwm/menu_image.c",
+          "/tmp/docking-source/fvwm/menuitem.c",
+          "/tmp/docking-source/fvwm/menus.c",
+          "/tmp/docking-source/fvwm/menu_delay.c",
+          "/tmp/docking-source/fvwm/menustyle.c",
+          "/tmp/docking-source/fvwm/misc.c",
+          "/tmp/docking-source/fvwm/modconf.c",
+          "/tmp/docking-source/fvwm/module_interface.c",
+          "/tmp/docking-source/fvwm/module_list.c",
+          "/tmp/docking-source/fvwm/module_runtime.c",
+          "/tmp/docking-source/fvwm/module_queue.c",
+          "/tmp/docking-source/fvwm/move_resize.c",
+          "/tmp/docking-source/fvwm/placement.c",
+          "/tmp/docking-source/fvwm/read.c",
+          "/tmp/docking-source/fvwm/query_json.c",
+          "/tmp/docking-source/fvwm/preview_policy.c",
+          "/tmp/docking-source/fvwm/appearance_preview.c",
+          "/tmp/docking-source/fvwm/palette_policy.c",
+          "/tmp/docking-source/fvwm/action_palette.c",
+          "/tmp/docking-source/fvwm/workspace_tools_policy.c",
+          "/tmp/docking-source/fvwm/workspace_tools.c",
+          "/tmp/docking-source/fvwm/workspace_placement.c",
+          "/tmp/docking-source/fvwm/workspace_layout.c",
+          "/tmp/docking-source/fvwm/workspace_layout_policy.c",
+          "/tmp/docking-source/fvwm/workspace_dock.c",
+          "/tmp/docking-source/fvwm/workspace_docking_policy.c",
+          "/tmp/docking-source/fvwm/schedule.c",
+          "/tmp/docking-source/fvwm/session.c",
+          "/tmp/docking-source/fvwm/stack.c",
+          "/tmp/docking-source/fvwm/stack_sort.c",
+          "/tmp/docking-source/fvwm/stack_parent.c",
+          "/tmp/docking-source/fvwm/stack_restack.c",
+          "/tmp/docking-source/fvwm/stack_window_buffer.c",
+          "/tmp/docking-source/fvwm/stack_subtree.c",
+          "/tmp/docking-source/fvwm/style.c",
+          "/tmp/docking-source/fvwm/style_id_filter.c",
+          "/tmp/docking-source/fvwm/style_match.c",
+          "/tmp/docking-source/fvwm/startup_notification.c",
+          "/tmp/docking-source/fvwm/status_json.c",
+          "/tmp/docking-source/fvwm/status_pipe.c",
+          "/tmp/docking-source/fvwm/update.c",
+          "/tmp/docking-source/fvwm/virtual.c",
+          "/tmp/docking-source/fvwm/windowlist.c",
+          "/tmp/docking-source/fvwm/windowshade.c"
+        ]
+      },
+      {
+        "name": "module-accessibility",
+        "sources": [
+          "/tmp/docking-source/libs/module_accessibility.c"
+        ]
+      },
+      {
+        "name": "FvwmButtons",
+        "sources": [
+          "/tmp/docking-source/modules/FvwmButtons/FvwmButtons.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_packet.c",
+          "/tmp/docking-source/modules/FvwmButtons/tray_container.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_startup.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_navigation.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_updates.c",
+          "/tmp/docking-source/modules/FvwmButtons/keyboard.c",
+          "/tmp/docking-source/modules/FvwmButtons/buttons_accessibility.c",
+          "/tmp/docking-source/modules/FvwmButtons/button.c",
+          "/tmp/docking-source/modules/FvwmButtons/draw.c",
+          "/tmp/docking-source/modules/FvwmButtons/dynamic.c",
+          "/tmp/docking-source/modules/FvwmButtons/icons.c",
+          "/tmp/docking-source/modules/FvwmButtons/misc.c",
+          "/tmp/docking-source/modules/FvwmButtons/output.c",
+          "/tmp/docking-source/modules/FvwmButtons/parse.c"
+        ]
+      },
+      {
+        "name": "FvwmForm",
+        "sources": [
+          "/tmp/docking-source/modules/FvwmForm/FvwmForm.c",
+          "/tmp/docking-source/modules/FvwmForm/form_input.c",
+          "/tmp/docking-source/modules/FvwmForm/form_accessibility_ui.c",
+          "/tmp/docking-source/modules/FvwmForm/file_transfer_form.c",
+          "/tmp/docking-source/modules/FvwmForm/form_list.c",
+          "/tmp/docking-source/modules/FvwmForm/form_scale.c",
+          "/tmp/docking-source/modules/FvwmForm/form_scale_policy.c",
+          "/tmp/docking-source/modules/FvwmForm/list_widget.c",
+          "/tmp/docking-source/modules/FvwmForm/ReadXServer.c",
+          "/tmp/docking-source/modules/FvwmForm/ParseCommand.c"
+        ]
+      }
+    ]
+  },
+  "batch_commands": [
+    {
+      "name": "enabled-form-accessibility",
+      "argv": [
+        "builddir-bsd/docking-product/tests/test-form-accessibility"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "enabled-buttons-navigation",
+      "argv": [
+        "builddir-bsd/docking-product/tests/test-buttons-navigation"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "enabled-buttons-updates",
+      "argv": [
+        "builddir-bsd/docking-product/tests/test-buttons-updates"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "disabled-form-accessibility",
+      "argv": [
+        "builddir-bsd/assistive-disabled/tests/test-form-accessibility"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "disabled-buttons-navigation",
+      "argv": [
+        "builddir-bsd/assistive-disabled/tests/test-buttons-navigation"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "disabled-buttons-updates",
+      "argv": [
+        "builddir-bsd/assistive-disabled/tests/test-buttons-updates"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "dune",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/dune",
+        "--font",
+        "xft:DejaVu Serif:size=12",
+        "--foreground",
+        "#322a20",
+        "--background",
+        "#eee4cb",
+        "--capture",
+        "builddir-bsd/docking-product/bin/fvwm-desktop-capture"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "classic",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/classic",
+        "--font",
+        "xft:DejaVu Sans Mono:size=18",
+        "--foreground",
+        "#ffffe0",
+        "--background",
+        "#252550",
+        "--capture",
+        "builddir-bsd/docking-product/bin/fvwm-desktop-capture"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "keyboard-off",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/keyboard-off",
+        "--keyboard-off"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "absent",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/absent",
+        "--absent"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "disabled-client",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/assistive-disabled/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/disabled-client",
+        "--adapter-disabled"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "transient",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/transient",
+        "--transient-panel"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "form-client",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/form_atspi_live.py",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/form-client"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    },
+    {
+      "name": "native-keyboard",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_keyboard_live.py",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/native-keyboard"
+      ],
+      "cwd": "/tmp/docking-source",
+      "exit": 0
+    }
+  ],
+  "artifact_files": {
+    "FvwmButtons.1": {
+      "bytes": 63742,
+      "sha256": "f65e777b14278a868f7323abd22fe88d4ee3faf93d80291f021dfb3b1b51b686"
+    },
+    "FvwmButtons.adoc": {
+      "bytes": 60372,
+      "sha256": "44f1132f63f3989a43b34da3ecc35f6683b863cbebdd8f1d7b7b0ee56f44a418"
+    },
+    "absent/config": {
+      "bytes": 328,
+      "sha256": "23404d43db4999801aa05216f2d93f9bf03431ac64f202e3df600eae95f8510f"
+    },
+    "absent/core-debug.log": {
+      "bytes": 4234,
+      "sha256": "b89c6a0fd022a6133fbd528220ca192b7b1251f4ef3053e9d2846a0399155e9a"
+    },
+    "absent/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "absent/evidence.json": {
+      "bytes": 3395,
+      "sha256": "d607fa564ba7bb067db6a2842655789ddb9497c56b7cb7a3a0591d786bc624b1"
+    },
+    "absent/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "absent/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "absent.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assistive-disabled-FvwmButtons-ldd.log": {
+      "bytes": 2222,
+      "sha256": "e0707da8c07cce5be249b0183cd8392342043be9ad999e8c8185cc39db08391d"
+    },
+    "assistive-disabled-FvwmButtons-readelf.log": {
+      "bytes": 2670,
+      "sha256": "9f93004fd4d730d91508c64d5cc28fcda2611c3ce6b63ad4bdde3de1410d3a6e"
+    },
+    "assistive-disabled-FvwmForm-ldd.log": {
+      "bytes": 2087,
+      "sha256": "adc2a11c2c154a27a549d02eac3c0789a2531594a61067c8e83cae5a0b04b456"
+    },
+    "assistive-disabled-FvwmForm-readelf.log": {
+      "bytes": 2532,
+      "sha256": "a2b7a05462734f15ac35f4b9430557d5e46ba4d941531cdca91a4c9681df6dc6"
+    },
+    "baseline/FvwmButtons": {
+      "bytes": 1860960,
+      "sha256": "7370a5fc055cdc144d4bd051c959f0cbc0f88edea4a5beff1fc0a0c6f4c7b449"
+    },
+    "baseline-client/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "39132ca2c2b4dfd8e15b0d194082b628e447589085ca329fafff4d80d7d6021b"
+    },
+    "baseline-client/config": {
+      "bytes": 291,
+      "sha256": "e5c4cec93e9ca4e45e1a6928795ef2e2df672bbe3decdc82b33680fdde69c972"
+    },
+    "baseline-client/core-debug.log": {
+      "bytes": 1514,
+      "sha256": "b2085b6c4d0e9a8328f1af40ad25abf75cea3b9b836c2ad1c87c22675a65bc13"
+    },
+    "baseline-client/core.log": {
+      "bytes": 26,
+      "sha256": "3fd4d27e1259a89fea301b3eed38d178a8be4beb09ed8e45acba839f36b90f02"
+    },
+    "baseline-client/evidence.json": {
+      "bytes": 2269,
+      "sha256": "afa8ac3b42cce0f2f6a7a79ae30a414fa142c57c61b66557d27a64d7a1438376"
+    },
+    "baseline-client/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-client/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "baseline-client.log": {
+      "bytes": 652,
+      "sha256": "ce79474dd78e975d792c75ee4966e9155cae5eafa3b45bfa50f5316fb163ceff"
+    },
+    "baseline-corrected/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "3e4ec373d44c85116a29ac2afb963ddd4b2917d18430ab7e1815d15554e6677f"
+    },
+    "baseline-corrected/config": {
+      "bytes": 291,
+      "sha256": "e5c4cec93e9ca4e45e1a6928795ef2e2df672bbe3decdc82b33680fdde69c972"
+    },
+    "baseline-corrected/core-debug.log": {
+      "bytes": 1514,
+      "sha256": "bdf93d3aaf361c4ff39f2f843d0a044283f62712684cae507f653264ed60a3f9"
+    },
+    "baseline-corrected/core.log": {
+      "bytes": 26,
+      "sha256": "3fd4d27e1259a89fea301b3eed38d178a8be4beb09ed8e45acba839f36b90f02"
+    },
+    "baseline-corrected/evidence.json": {
+      "bytes": 2342,
+      "sha256": "0a48d98ff4ef5a75ef69a2f8f98be952cd58dae420ce851db601da940d147317"
+    },
+    "baseline-corrected/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-corrected/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "baseline-corrected.log": {
+      "bytes": 637,
+      "sha256": "4b1fe4987b9da3320a6a30c91f23926179fcadf0faf43637067a700a94354fe5"
+    },
+    "binaries/core": {
+      "bytes": 6100704,
+      "sha256": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39"
+    },
+    "binaries/disabled-Buttons": {
+      "bytes": 1411480,
+      "sha256": "0d18d3077e30fd042e99cbf701fdf330ebf359983b39c2d33b77226d0e5ad81e"
+    },
+    "binaries/disabled-Form": {
+      "bytes": 1466824,
+      "sha256": "1169d5d8252d91e05bd8fbfc2ddecbd0afc2edcf3a6b222d4095995ed22cf501"
+    },
+    "binaries/enabled-Buttons": {
+      "bytes": 1960120,
+      "sha256": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c"
+    },
+    "binaries/enabled-Form": {
+      "bytes": 2047656,
+      "sha256": "aad611685ea88696e55820f0ee5b68434c78245ff4f60ebfffb2a639ea5f4ffc"
+    },
+    "binaries/mfl": {
+      "bytes": 464400,
+      "sha256": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+    },
+    "checkpoint-results.json": {
+      "bytes": 5232,
+      "sha256": "6e68cf8de71a75088744d56c260e445c16136ddc58e9cdb83cda03e2438da42e"
+    },
+    "classic/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "87cfa10eac8f20c120ea1d4d40f0492b455bad58b813b6a02208c7a28b451be2"
+    },
+    "classic/config": {
+      "bytes": 330,
+      "sha256": "6dac78144f070886a71e83b3f2f88a51f5bda43512f86063f08f57cea9adf2fe"
+    },
+    "classic/core-debug.log": {
+      "bytes": 7764,
+      "sha256": "9dd4f20fec6492e08b3b3ce200402c29b410816ee85a8aa571e63479bcd453ed"
+    },
+    "classic/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "classic/evidence.json": {
+      "bytes": 14421,
+      "sha256": "7c06350a7c52aed1dff7833516f232c00e98f571e5d564b9140b1558d8749e1f"
+    },
+    "classic/named-buttons/FVWM-X-20261130-002604-uN1mgZ.png": {
+      "bytes": 9090,
+      "sha256": "191d09fbd956c86abb4207828596ddb442e9e5f526d88488a6fd36b7de063805"
+    },
+    "classic/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "classic/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "classic.log": {
+      "bytes": 151,
+      "sha256": "bf3220eb4bf75301de90b6deecce8386ffd0d335a1953383298dd7e607c16113"
+    },
+    "client-corrected.tar": {
+      "bytes": 72704,
+      "sha256": "53e643c247f2e3677f8f783a03c9482cb6c7ee4a0925940b1c9c19898f4fbcc5"
+    },
+    "client-fixture.tar": {
+      "bytes": 38912,
+      "sha256": "50bcd7375b6271399303cb8ac8abb7c89cda61119239c0d76408a979fbf035b7"
+    },
+    "client-strict.tar": {
+      "bytes": 39936,
+      "sha256": "3efb15228607c8139a3e33b30db71cf9612eb859085a5def347013766ca920f9"
+    },
+    "core-ldd.log": {
+      "bytes": 2193,
+      "sha256": "9e57eebbfe0c054dd1bd90eda328ee3242affa73c58e1b166804994c137f9b45"
+    },
+    "disabled-build.log": {
+      "bytes": 11009,
+      "sha256": "6f0f6eea4441dd5ade3629ab224153dab32aacef5fe61bb21de57d99d0d6f28f"
+    },
+    "disabled-buttons-navigation.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disabled-buttons-updates.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disabled-client/atspi-launcher.log": {
+      "bytes": 317,
+      "sha256": "6e74cbcacac909591e311132eb7378bf7ca13f3b192394609663108500ca4422"
+    },
+    "disabled-client/config": {
+      "bytes": 331,
+      "sha256": "8a547c0bc6aaefcbd48b7ca209ccebd1b5e0d1d103204e50b15550ac7faa8a7c"
+    },
+    "disabled-client/core-debug.log": {
+      "bytes": 4234,
+      "sha256": "863451e95898e3a97841c8ea2237088e9babf146a277cde4c9eb1db7be4122bf"
+    },
+    "disabled-client/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disabled-client/evidence.json": {
+      "bytes": 8160,
+      "sha256": "e42d35ced73d3607f553329036bed39d7f208550e01abe8b8fde2ae698cdf4e4"
+    },
+    "disabled-client/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disabled-client/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "disabled-client.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disabled-form-accessibility.log": {
+      "bytes": 37,
+      "sha256": "bd8124883f8db98681ee509f356c23bb87c831212ccda8f8011fb7ff9bdbc00e"
+    },
+    "docking-product-FvwmButtons-ldd.log": {
+      "bytes": 2833,
+      "sha256": "6c878afd7c78b41f2522b134ca96582089f53c73bf14aabd01b6061db886df95"
+    },
+    "docking-product-FvwmButtons-readelf.log": {
+      "bytes": 2746,
+      "sha256": "404d4b0c0ef9422f090b7f57712763acca43252a2bfd80f87cba00b2b08e97bf"
+    },
+    "docking-product-FvwmForm-ldd.log": {
+      "bytes": 2698,
+      "sha256": "df089f73b50257fa7dacfc9751fe476fdbde59250d633e984b1bc0624882e512"
+    },
+    "docking-product-FvwmForm-readelf.log": {
+      "bytes": 2609,
+      "sha256": "59d8a7ba136da58a5acc68cba85f3309055ba3015adc6b576e0777c7c0de8ed4"
+    },
+    "dune/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "4acd942eea22f0d5cb3488ad2f5a127d117e95ad3594b37128fecc512eff6697"
+    },
+    "dune/config": {
+      "bytes": 330,
+      "sha256": "d798e1f176d1fc29f23644c6890c99e47a636d66446cc9bc3bd2374b07d7f0d1"
+    },
+    "dune/core-debug.log": {
+      "bytes": 7764,
+      "sha256": "961e638ab497e38a279f4211dd229f6094a1e5a290d01d52465e8005e0613b60"
+    },
+    "dune/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dune/evidence.json": {
+      "bytes": 14406,
+      "sha256": "f68b0154166d69442763d6ca84875e1d437a4ae465c03c55fabbc7585663ba36"
+    },
+    "dune/named-buttons/FVWM-X-20261130-002603-2jm1k6.png": {
+      "bytes": 6725,
+      "sha256": "0a49bdf6e5671fd742f79cddef7a06bffba86479b1e41349388a2e704d0b2845"
+    },
+    "dune/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dune/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "dune.log": {
+      "bytes": 151,
+      "sha256": "926728d6002d8d249cbbdd33137d2e5891c21698aeda2254f4b5246bbef57146"
+    },
+    "enabled-build.log": {
+      "bytes": 22843,
+      "sha256": "340140272b301d70f27c0664ed1cda7e3a647f0c2eef531cb44348260502b6e9"
+    },
+    "enabled-buttons-navigation.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "enabled-buttons-updates.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "enabled-form-accessibility.log": {
+      "bytes": 37,
+      "sha256": "bd8124883f8db98681ee509f356c23bb87c831212ccda8f8011fb7ff9bdbc00e"
+    },
+    "environment.json": {
+      "bytes": 1187,
+      "sha256": "cf44d14144cc1a3135fb4373fd1f65c3fde52832f9a4df43fae724e7acf25b90"
+    },
+    "executed-source-before-strict.json": {
+      "bytes": 4759,
+      "sha256": "81aa97baf7a04a3e71b4662773a2f16fdcf88ea3c114934238a6e069ecc3acc4"
+    },
+    "executed-source.json": {
+      "bytes": 4759,
+      "sha256": "57ccd648b1cfe0ff92e0748eb5a36f4c328e695d9ba49537716f041421675aea"
+    },
+    "form-client/atspi-launcher.log": {
+      "bytes": 317,
+      "sha256": "cb85cd70d3291eb4903b4a103f8636dffb5ed66cc8557acd2a84e365276f406e"
+    },
+    "form-client/evidence.json": {
+      "bytes": 4931,
+      "sha256": "23faeabb5e50a6053e60662dc37b03042ea4e6a7aafae293eaeb35b3958fbbfc"
+    },
+    "form-client/form.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "form-client.log": {
+      "bytes": 152,
+      "sha256": "2c4723b233fcc5744e56db2b940d5a56998633c1380db3125195cf1f0cc6c704"
+    },
+    "inventory-before-strict.json": {
+      "bytes": 16319,
+      "sha256": "fb70c552992f5be242121bbdd0ac4279ba9045ed1958c8e146dc618b10349906"
+    },
+    "keyboard-off/atspi-launcher.log": {
+      "bytes": 317,
+      "sha256": "0bf63a955130380d93210938831640d0c2a5c885de87c298bf03e0293c5edfd3"
+    },
+    "keyboard-off/config": {
+      "bytes": 328,
+      "sha256": "23404d43db4999801aa05216f2d93f9bf03431ac64f202e3df600eae95f8510f"
+    },
+    "keyboard-off/core-debug.log": {
+      "bytes": 6433,
+      "sha256": "db9f247f3ee7ea3ca3dfaffbe547aa783d85f28bff2a55fbf763fd6f43496019"
+    },
+    "keyboard-off/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "keyboard-off/evidence.json": {
+      "bytes": 11721,
+      "sha256": "213c87712b1c66297962fcd6d646aa7a7241aefec3a49b1147b322afc18fa85c"
+    },
+    "keyboard-off/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "keyboard-off/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "keyboard-off.log": {
+      "bytes": 152,
+      "sha256": "61f3b75dfa91e93e127a6c2a323602d4c116eb7c56f5fddde50d35ff25a98d04"
+    },
+    "linkage.json": {
+      "bytes": 428,
+      "sha256": "032019492db3eb50410055a4baac10296d2493f806a5dfcbab060f5e4c22f4ad"
+    },
+    "manual.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-keyboard/config": {
+      "bytes": 384,
+      "sha256": "7c9394fab2d3720b658a6eb3eaa8955731c92c646f3d147a84d66c815e126374"
+    },
+    "native-keyboard/core-debug.log": {
+      "bytes": 48132,
+      "sha256": "4a1a493224462e37db809a0cdadc22424c1b5ae7d7b422ad19801624d6d1404c"
+    },
+    "native-keyboard/core.log": {
+      "bytes": 1532,
+      "sha256": "7545291d8c7ac5d1a725343a4b0e70b5684c6bf00e12de5b3d5b0e4499d5f75b"
+    },
+    "native-keyboard/evidence.json": {
+      "bytes": 730,
+      "sha256": "b3ebb0d4e91a5f19480f470ccdc93809bae1aee1b7700420a904d0f489b4fb9e"
+    },
+    "native-keyboard/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "native-keyboard.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "production-corrected.tar": {
+      "bytes": 686080,
+      "sha256": "b54fb6bd587e3ecb12bb10fe27cc9321c0567a1fdb267bb7b90a9717deba88c4"
+    },
+    "run-checkpoint.py": {
+      "bytes": 2254,
+      "sha256": "74ca1033b068640090e001ab18709140ac62c53e028b0ca69505a6271d122125"
+    },
+    "run-strict.py": {
+      "bytes": 1655,
+      "sha256": "4b3806195b3a7efcca81b04133a2b9c5f921a82c4a470dd6edf8997c319a2f0c"
+    },
+    "slate/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "1a5001f603e32b097c54ae4699747db0ba636f937e4e3ef95f137c76a9bfa37c"
+    },
+    "slate/config": {
+      "bytes": 328,
+      "sha256": "23404d43db4999801aa05216f2d93f9bf03431ac64f202e3df600eae95f8510f"
+    },
+    "slate/core-debug.log": {
+      "bytes": 7764,
+      "sha256": "9c8770a9999e774da67f7e6bde3b628a6529642fa9e25ad1ea1cb8764f9a3517"
+    },
+    "slate/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slate/evidence.json": {
+      "bytes": 14402,
+      "sha256": "10a26909f637a50548782747683e81509f01dff20a6d6846c1e9670d998ed303"
+    },
+    "slate/named-buttons/FVWM-X-20261130-002409-XvwfNo.png": {
+      "bytes": 6731,
+      "sha256": "6c1ba7da2ab206a1439a470e9084313b6d50aba5dbc4f4fd9b4f6e395f6c930f"
+    },
+    "slate/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slate/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "slate.log": {
+      "bytes": 151,
+      "sha256": "9545949fd23c9e34d2dcdc4f14b03672e85582df2a55392938a386c7ceedaac3"
+    },
+    "strict-classic/atspi-launcher.log": {
+      "bytes": 311,
+      "sha256": "a9803ea0e93630849fab5649e88952a6b7691313788a564d4364ddb94787060d"
+    },
+    "strict-classic/config": {
+      "bytes": 330,
+      "sha256": "6dac78144f070886a71e83b3f2f88a51f5bda43512f86063f08f57cea9adf2fe"
+    },
+    "strict-classic/core-debug.log": {
+      "bytes": 7764,
+      "sha256": "3ed0804d830481c09bf1e5956d5ce6a4ac38ea56f3bbfdf26905d0b21f22cbd6"
+    },
+    "strict-classic/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-classic/evidence.json": {
+      "bytes": 14890,
+      "sha256": "a85bb64d44da31bbadd10257bc4d5bd9af46405fddfd50e343ff1c53abbb2fe7"
+    },
+    "strict-classic/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-classic/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "strict-classic.log": {
+      "bytes": 150,
+      "sha256": "3c823dbfce5e6fedc5658a5b6fdaa0e89903a00f88996d6052503d814cb19138"
+    },
+    "strict-dune/atspi-launcher.log": {
+      "bytes": 311,
+      "sha256": "b532e08a436dbdae6d6240c5161f42ec13c6ae7556767465f2ceba655344492f"
+    },
+    "strict-dune/config": {
+      "bytes": 330,
+      "sha256": "d798e1f176d1fc29f23644c6890c99e47a636d66446cc9bc3bd2374b07d7f0d1"
+    },
+    "strict-dune/core-debug.log": {
+      "bytes": 7764,
+      "sha256": "f40e1f895c454260f9bdd8726304660122227fd1605072ac3cafa11e7f164067"
+    },
+    "strict-dune/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-dune/evidence.json": {
+      "bytes": 14878,
+      "sha256": "2060495bb3094706d65fe9817351aaeca9d3208d7431d2ae19337424929f3767"
+    },
+    "strict-dune/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-dune/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "strict-dune.log": {
+      "bytes": 150,
+      "sha256": "466a070335a8349336f63a0b6e3ba34f01565e3f57bb07eca5735b99f441b97f"
+    },
+    "strict-keyboard-off/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "08097dd24a8de7cf632ed9acb7762d6a3f65c896602a41b65da2882e8471e18c"
+    },
+    "strict-keyboard-off/config": {
+      "bytes": 328,
+      "sha256": "23404d43db4999801aa05216f2d93f9bf03431ac64f202e3df600eae95f8510f"
+    },
+    "strict-keyboard-off/core-debug.log": {
+      "bytes": 6433,
+      "sha256": "b5e5cbed7618f6de80eae1aef6423948138ef4522d173852bc6d2d6b38e531ac"
+    },
+    "strict-keyboard-off/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-keyboard-off/evidence.json": {
+      "bytes": 12398,
+      "sha256": "634c38ea781eec1aaef5e9b8835b6daf791f632ceff3b8dba17e124633ae3e1f"
+    },
+    "strict-keyboard-off/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-keyboard-off/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "strict-keyboard-off.log": {
+      "bytes": 151,
+      "sha256": "2a86cc87efce6c9887d8bf4dda3c908c8bf7cf7a6afee673b35184c7cc0222ff"
+    },
+    "strict-results.json": {
+      "bytes": 3213,
+      "sha256": "ba150d16678cddb29c8abcf3ae792f2ab52901c351b93f1988c493be5e861e12"
+    },
+    "strict-slate/atspi-launcher.log": {
+      "bytes": 311,
+      "sha256": "90a6fcae5a017a6685c5274c580fa5ae30ee09f3603de30fd4f8205120aabac8"
+    },
+    "strict-slate/config": {
+      "bytes": 328,
+      "sha256": "23404d43db4999801aa05216f2d93f9bf03431ac64f202e3df600eae95f8510f"
+    },
+    "strict-slate/core-debug.log": {
+      "bytes": 7764,
+      "sha256": "ea0f16b8ca67d8260640fe8dcd5bbc95e1a791397277c38713d9851544b6742e"
+    },
+    "strict-slate/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-slate/evidence.json": {
+      "bytes": 14873,
+      "sha256": "f7f7fe3df8a085a7bbdd8ca96c006d9333575641b808533d2593b29d6bae05fc"
+    },
+    "strict-slate/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-slate/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "strict-slate.log": {
+      "bytes": 150,
+      "sha256": "20e017b0bf459634f7aca12d931eebce3cdaaa48494daa4236377cb347dfb39d"
+    },
+    "strict-transient/atspi-launcher.log": {
+      "bytes": 314,
+      "sha256": "680d4bcb1b44546a77fd463b196394b74527b2e8bf96f2eef20c0899d2dccded"
+    },
+    "strict-transient/config": {
+      "bytes": 328,
+      "sha256": "23404d43db4999801aa05216f2d93f9bf03431ac64f202e3df600eae95f8510f"
+    },
+    "strict-transient/core-debug.log": {
+      "bytes": 3373,
+      "sha256": "68cd9ed6fd40be570f41e6039a1adfbc535550b21e02e5e713a01e18463bbb4c"
+    },
+    "strict-transient/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-transient/evidence.json": {
+      "bytes": 12355,
+      "sha256": "7a129259baaa601302d2c3166ff957152775fee76261d9d6badf804c376a84a2"
+    },
+    "strict-transient/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict-transient/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "strict-transient.log": {
+      "bytes": 151,
+      "sha256": "cbed4bb918c126572d4aaffbaf1bd7ce4b678fa2bf31754ff89d4395eb0a5274"
+    },
+    "target-sources.json": {
+      "bytes": 23866,
+      "sha256": "ff4f87ea237f284ae981524946ed0a486dd8e04cbffcc54b778bbdf652f699f8"
+    },
+    "transient/atspi-launcher.log": {
+      "bytes": 317,
+      "sha256": "fbf60a207ff6add46773fcafaac60e060519042104591582cf56cac5d1dcec41"
+    },
+    "transient/config": {
+      "bytes": 328,
+      "sha256": "23404d43db4999801aa05216f2d93f9bf03431ac64f202e3df600eae95f8510f"
+    },
+    "transient/core-debug.log": {
+      "bytes": 3373,
+      "sha256": "a087fac6d2f40228a72a4e30ec5c419e0d1ef1b5bfae268f7ee9acabe0306758"
+    },
+    "transient/core.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "transient/evidence.json": {
+      "bytes": 12055,
+      "sha256": "908e2a90bce328e41c5795ca308603dea764fe6732f895cd3209ddb9c2edf69d"
+    },
+    "transient/session-bus.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "transient/xserver.log": {
+      "bytes": 1174,
+      "sha256": "f172a1b0f5cf2a0d462c51dfc335af1a1dfc8e873cb66f61d018c8b1b35fe416"
+    },
+    "transient.log": {
+      "bytes": 152,
+      "sha256": "fb8b32d5aa0c3e1e12c71c34a42796ab68a006c465603f1825a7bcc8ecff80d5"
+    }
+  },
+  "retention": {
+    "verified_guest_files": 165,
+    "verified_maintained_sources": 45,
+    "captured_bytes_with_host_artifacts": 18292618,
+    "cap_bytes": 31457280,
+    "lab_state": "stopped; layer/builds/assets preserved"
+  },
+  "limits": [
+    "core-owned module exit code unavailable to fixture parent",
+    "queued client order observed, server UnmapNotify interleaving unobserved",
+    "Panel/Tray/Swallow/unnamed controls and pressed/toggle semantics excluded",
+    "other five targets/install/native sanitizer/physical gates not run",
+    "no Unicode/shaping adoption or full owner closure"
+  ],
+  "superseded_live_refusal_results": {
+    "slate": {
+      "status": "passed",
+      "checks": [
+        "native Tab publishes focus event without an assistive query waking the server",
+        "assistive focus agrees with native status and Return",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "e338a5b123bbfa5aebaa48bef65c43e9535294c6eaba606f3264574d80920a42",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "initial live refusal helper accepted arbitrary GLib errors; not final refusal qualification"
+    },
+    "dune": {
+      "status": "passed",
+      "checks": [
+        "native Tab publishes focus event without an assistive query waking the server",
+        "assistive focus agrees with native status and Return",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "e338a5b123bbfa5aebaa48bef65c43e9535294c6eaba606f3264574d80920a42",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "initial live refusal helper accepted arbitrary GLib errors; not final refusal qualification"
+    },
+    "classic": {
+      "status": "passed",
+      "checks": [
+        "native Tab publishes focus event without an assistive query waking the server",
+        "assistive focus agrees with native status and Return",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "e338a5b123bbfa5aebaa48bef65c43e9535294c6eaba606f3264574d80920a42",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "initial live refusal helper accepted arbitrary GLib errors; not final refusal qualification"
+    },
+    "keyboard-off": {
+      "status": "passed",
+      "checks": [
+        "navigation off refuses assistive focus",
+        "actual names/roles/configured cell pixels",
+        "disabled assistive action/focus refusal",
+        "exactly-once native command dispatch",
+        "committed title/availability preserve identities and native action",
+        "hidden refusal and same-identity remap recovery",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "e338a5b123bbfa5aebaa48bef65c43e9535294c6eaba606f3264574d80920a42",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "initial live refusal helper accepted arbitrary GLib errors; not final refusal qualification"
+    },
+    "transient": {
+      "status": "passed",
+      "checks": [
+        "queued native transient withdrawal accepts first and refuses second action",
+        "one native command per mapped activation",
+        "same identities and geometry recover after remap",
+        "retired raw D-Bus query/action refused"
+      ],
+      "core_exit": {
+        "returncode": 0,
+        "clean": true
+      },
+      "module_exit": {
+        "returncode": null,
+        "reason": "core-owned process; fixture is not its waitpid parent"
+      },
+      "sha256": {
+        "fixture": "e338a5b123bbfa5aebaa48bef65c43e9535294c6eaba606f3264574d80920a42",
+        "module": "03b15dfb2613da963aa579454cd30462a4e8c4fddff711bb129939cc6646682c",
+        "core": "ef78be15a8ab32df6b1da252cd6d3f0f4e822035c05d3f32b44070c91ce8ed39",
+        "mfl": "dcd2415e93914a8d938bdceb3c87d970cb4e40746caa4e1891a9ef91482ed4ea"
+      },
+      "scope": "initial live refusal helper accepted arbitrary GLib errors; not final refusal qualification"
+    }
+  },
+  "live_refusals": {
+    "slate": [
+      {
+        "label": "disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "dynamically disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "dynamically disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "hidden action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "hidden focus",
+        "value": false,
+        "type": "bool"
+      }
+    ],
+    "dune": [
+      {
+        "label": "disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "dynamically disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "dynamically disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "hidden action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "hidden focus",
+        "value": false,
+        "type": "bool"
+      }
+    ],
+    "classic": [
+      {
+        "label": "disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "dynamically disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "dynamically disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "hidden action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "hidden focus",
+        "value": false,
+        "type": "bool"
+      }
+    ],
+    "keyboard-off": [
+      {
+        "label": "disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "navigation-off focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "dynamically disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "dynamically disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "hidden action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "hidden focus",
+        "value": false,
+        "type": "bool"
+      }
+    ],
+    "transient": [
+      {
+        "label": "disabled action",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "disabled focus",
+        "value": false,
+        "type": "bool"
+      },
+      {
+        "label": "transient hidden focus",
+        "value": false,
+        "type": "bool"
+      }
+    ]
+  },
+  "live_refusal_count": 28,
+  "strict_commands": [
+    {
+      "name": "strict-slate",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/strict-slate"
+      ],
+      "cwd": "/tmp/docking-source",
+      "reused_capture": "original same-product/same-theme capture; refusal helper cannot affect painting",
+      "exit": 0
+    },
+    {
+      "name": "strict-dune",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/strict-dune",
+        "--font",
+        "xft:DejaVu Serif:size=12",
+        "--foreground",
+        "#322a20",
+        "--background",
+        "#eee4cb"
+      ],
+      "cwd": "/tmp/docking-source",
+      "reused_capture": "original same-product/same-theme capture; refusal helper cannot affect painting",
+      "exit": 0
+    },
+    {
+      "name": "strict-classic",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/strict-classic",
+        "--font",
+        "xft:DejaVu Sans Mono:size=18",
+        "--foreground",
+        "#ffffe0",
+        "--background",
+        "#252550"
+      ],
+      "cwd": "/tmp/docking-source",
+      "reused_capture": "original same-product/same-theme capture; refusal helper cannot affect painting",
+      "exit": 0
+    },
+    {
+      "name": "strict-keyboard-off",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/strict-keyboard-off",
+        "--keyboard-off"
+      ],
+      "cwd": "/tmp/docking-source",
+      "reused_capture": "original same-product/same-theme capture; refusal helper cannot affect painting",
+      "exit": 0
+    },
+    {
+      "name": "strict-transient",
+      "argv": [
+        "/usr/bin/python3",
+        "tests/live_x/buttons_atspi_live.py",
+        "--fvwm",
+        "builddir-bsd/docking-product/fvwm3",
+        "--mfl",
+        "builddir-bsd/docking-product/modules/FvwmMFL/FvwmMFL",
+        "--module",
+        "builddir-bsd/docking-product/modules/FvwmButtons/FvwmButtons",
+        "--artifacts-dir",
+        "/tmp/buttons-assistive/strict-transient",
+        "--transient-panel"
+      ],
+      "cwd": "/tmp/docking-source",
+      "reused_capture": "original same-product/same-theme capture; refusal helper cannot affect painting",
+      "exit": 0
+    }
+  ],
+  "reuse_after_strict_correction": "production unchanged; two no-export modes, Form8, native keyboard10, six policies, linkage/builds/manual and same-theme captures unaffected"
+}

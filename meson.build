@@ -764,6 +764,28 @@ fvwm3 = executable(
 session_dbus = dependency('dbus-1', version: '>=1.14',
     required: get_option('session-dbus'))
 
+# Shared optional native-module adapter; its bus/thread linkage stays private
+# to consumers and never enters libfvwm3 or the core executable.
+module_accessibility_deps = []
+module_accessibility_args = []
+if session_dbus.found()
+    module_accessibility_deps = [session_dbus, dependency('threads')]
+    module_accessibility_args = ['-DFORM_ACCESSIBILITY_DBUS=1']
+endif
+module_accessibility_library = static_library(
+    'module-accessibility',
+    'libs/module_accessibility.c',
+    dependencies: all_compile_deps + module_accessibility_deps,
+    include_directories: includedirs,
+    c_args: module_accessibility_args,
+    link_with: libfvwm3,
+    install: false,
+)
+module_accessibility_dep = declare_dependency(
+    link_with: module_accessibility_library,
+    dependencies: module_accessibility_deps,
+)
+
 # Core modules
 modules = {
     'FvwmAnimate': {'subdir': 'modules/FvwmAnimate'},

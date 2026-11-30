@@ -14,6 +14,7 @@ import time
 from geometry_transition_live import Client, Pointer, XEvent
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_stream_live import Connection
+from log_echo import echo_messages
 
 
 def run(args):
@@ -155,13 +156,14 @@ def run(args):
                 tag = f'BUTTON-BARRIER-{sequence}'
                 connection.send(f'SendToModule {module_name} '
                     f'ExpandButtonVars alpha Echo {tag}\n'.encode())
-                wait_for_predicate(tag, lambda: f'CMD_Echo: {tag}' in log.read_text(),
+                wait_for_predicate(tag, lambda: tag in echo_messages(log.read_text()),
                     time.monotonic() + 5, process=core)
                 x.XSync(d, 0)
 
             def actions():
                 barrier()
-                return re.findall(r'CMD_Echo: ACT-(\w+)', log.read_text())
+                return [match.group(1) for payload in echo_messages(log.read_text())
+                    if (match := re.fullmatch(r'ACT-(\w+)', payload))]
 
             def focus(window):
                 x.XSetInputFocus(d, window, 1, 0)

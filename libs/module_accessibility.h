@@ -1,5 +1,5 @@
-#ifndef FVWMFORM_FORM_ACCESSIBILITY_H
-#define FVWMFORM_FORM_ACCESSIBILITY_H
+#ifndef FVWM_MODULE_ACCESSIBILITY_H
+#define FVWM_MODULE_ACCESSIBILITY_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -15,6 +15,7 @@
 enum form_accessibility_role
 {
 	FORM_A11Y_CHECK_BOX = 7, FORM_A11Y_DIALOG = 16,
+	FORM_A11Y_FRAME = 23,
 	FORM_A11Y_LABEL = 29, FORM_A11Y_LIST = 31,
 	FORM_A11Y_LIST_ITEM = 32, FORM_A11Y_BUTTON = 43,
 	FORM_A11Y_RADIO_BUTTON = 44, FORM_A11Y_TEXT = 61,
@@ -72,8 +73,9 @@ bool form_accessibility_path(const char *path, uint32_t *id);
 bool form_accessibility_nodes(const form_accessibility_node *nodes,
 	size_t count);
 
-/* One bootstrap only. The worker borrows no Form/X data and owns its lifetime
- * if abandoned. Destruction never joins it or waits for optional services.
+/* One bootstrap only. The worker borrows no native UI/X data and owns its
+ * lifetime if abandoned. Destruction never joins it or waits for optional
+ * services.
  * All other calls and action callbacks belong exclusively to the UI thread.
  * Callbacks may publish a new snapshot, but must not destroy this adapter. */
 form_accessibility *form_accessibility_new(const char *session_address,

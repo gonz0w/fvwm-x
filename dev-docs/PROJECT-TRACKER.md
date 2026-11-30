@@ -29,7 +29,74 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 named Buttons assistive controls — #57
+
+Owner Cam; lead current text/input chat. Base merged PR418 `a48427a7a`,
+branch `codex/r1-buttons-assistive-controls`. Selected production batch:
+1. Share the existing bounded optional transport/snapshot backend in a private
+   archive for Form and Buttons; retain exported function prefixes, avoid a broad
+   API rename and keep D-Bus/pthreads out of common libfvwm3 and default linkage.
+2. Export owned named command-button leaves with truthful name/role/bounds,
+   availability and focus, using existing native keyboard/action dispatch.
+3. Integrate bounded poll/deadline, committed dynamic updates, hide/remap/teardown
+   and actual-client refusal/current-state qualification in one checkpoint.
+
+User task: discover a named native command button, identify availability/focus
+and invoke the same current command as native keyboard/mouse activation.
+Names use the primary configured Title, including committed runtime Title updates;
+transient hover/press decorations do not rename the semantic control. Never use
+an action string as a name. First profile excludes Panel, Tray, swallowed-client
+subtrees and unnamed/icon-only controls; their existing input paths remain intact.
+Honor KeyboardNavigation's default-off contract for focus. No new dependency,
+mandatory toolkit, text-engine adoption, configuration migration, caller-focus-
+return repair or unrelated desktop feature. #54's adoption gates stay unchanged;
+full #54/#57 remain open. Hardware #79/#222 flagged; #43/#80 parked.
+
+Acceptance: named/disabled controls and current actions via actual libatspi;
+independent native commands/status, focus followed by keyboard activation,
+committed dynamic title/availability changes and current native action resolution,
+hidden/stale refusal and
+geometry/identity continuity. Core-owned module exit code is unavailable to the test parent; verify actual
+window/bus retirement and record core exit separately. Existing native mouse/
+keyboard regression and shared
+Form client/policy checks must pass. Reuse PR417/418 unchanged row/scale/theme and
+PR416 text/cost evidence within scope. Build affected optional and disabled
+profiles incrementally; one combined Linux campaign plus at most one diagnosed
+correction per failed profile, then stop/replan repeated unexplained failures.
+Separate final review/static, signed actual-author DCO and canonical tree checks
+gate ready merge; full support/install/sanitizer/physical coverage stays open.
+
+Build choice: define a dedicated archive after root optional dependency discovery
+rather than moving discovery or changing libfvwm3. Preserve one backend, private
+headers and existing bounded bootstrap/queue/ownership invariants. Stable Buttons
+records permit nonreused traversal identities; callbacks resolve current records,
+never stored action strings. Refresh snapshots without recursive bus dispatch.
+
+Artifact owner current chat: existing isolated source and owned stopped Linux lab;
+new `r1-ime-isolation/buttons-assistive` compact evidence cap30MiB, incremental
+lab8GiB, CPU2/RAM8GiB/pids512, host reserve200GiB. Preflight before generation;
+no new downloads/VM/cleanup. Preserve prior assets and failed/final binaries;
+stop owned lab after capture. Implementer owns bounded production/build changes,
+second implementer new client fixture; lead owns native execution/docs/tracker/
+integration, separate reviewer final. No nested agents; requested existing role
+settings, backend attestation unavailable.
+
+Checkpoint: shared backend and named Buttons controls implemented; enabled/
+disabled affected builds, six policy executions, three theme client scenes,
+navigation-off/service-absent/disabled/transient modes, shared Form8 and native
+Buttons10 groups pass. Pre-run poll-publication finding is corrected and native
+Tab signals qualify without a query. Initial log-prefix fixture failure and
+corrected no-export baseline are preserved. Final review tightened live refusals
+to typed False; five exported scenes repeat once and record28 valid refusals.
+Earlier weak refusal receipts are retained; unaffected no-export/regression/
+build/visual passes are reused. [Report](verification/VERIFICATION-2026-11-29-BUTTONS-ASSISTIVE.md)
+records precise profile exclusions, unavailable module exit codes, reuse and
+remaining acceptance. Separate final review and signed canonical checks gate the
+ready component merge. Full #54/#57 stay open.
+
 ## R1 assistive row boundaries and disabled build — #57
+
+Merged in [PR418](https://github.com/gonz0w/fvwm-x/pull/418).
 
 Owner Cam; lead current text/input chat. Base merged PR417 `30074d89c`,
 branch `codex/r1-form-assistive-boundaries`. Select three related qualification

@@ -255,3 +255,5 @@ separate; the former public-helper output decision is still deferred.
 - [Current text index and matching policy](TEXT-INDEX-POLICY-2026-11-29.md): byte/scalar/assistive boundaries and outstanding grapheme/run adoption.
 
 - [Native Form assistive rows and selection](FORM-ASSISTIVE-SELECTION-2026-11-29.md): snapshot-owned row identities, Selection indices and bounded export.
+
+- [Named Buttons assistive controls](BUTTONS-ASSISTIVE-CONTROLS-2026-11-29.md): shared optional bridge, stable primary names and native dispatch.

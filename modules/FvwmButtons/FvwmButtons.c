@@ -72,6 +72,7 @@
 #include "draw.h"
 #include "dynamic.h"
 #include "keyboard.h"
+#include "buttons_accessibility.h"
 #include "buttons_graphics_eval.h"
 #include "libs/flocale_font_types.h"
 #include "libs/picture_types.h"
@@ -328,6 +329,7 @@ static void DeadPipeCleanup(void)
 	Window swin;
 
 	signal(SIGPIPE, SIG_IGN);/* Xsync may cause SIGPIPE */
+	buttons_accessibility_finish();
 	buttons_tray_cleanup();
 	buttons_keyboard_cleanup();
 
@@ -607,6 +609,8 @@ void SetTransparentBackground(button_info *ub, int w, int h)
 XErrorHandler oldErrorHandler = NULL;
 int myErrorHandler(Display *dpy, XErrorEvent *event)
 {
+	if (buttons_accessibility_xerror(event))
+		return 0;
 	/* some errors are acceptable, mostly they're caused by
 	 * trying to update a lost  window */
 	if ((event->error_code == BadAccess) && do_allow_bad_access)
@@ -883,6 +887,7 @@ int main(int argc, char **argv)
 	fvwm_debug(MyName, "OK\n%s: Mapping windows...", __func__);
 #endif
 
+	buttons_accessibility_initialize();
 	XMapSubwindows(Dpy, MyWindow);
 	XMapWindow(Dpy, MyWindow);
 
@@ -1007,6 +1012,7 @@ void ButtonPressProcess (button_info *b, char **act)
 	    		}
 	    		else if (is_transient_panel)
 	    		{
+				buttons_accessibility_hide();
 	      			XWithdrawWindow(Dpy, MyWindow, screen);
 	    		}
 	  	}
@@ -1064,6 +1070,7 @@ void ButtonPressProcess (button_info *b, char **act)
 				}
 				if (is_transient_panel)
 				{
+					buttons_accessibility_hide();
 					XWithdrawWindow(Dpy, MyWindow, screen);
 				}
 				free(tmp.name);
@@ -1082,6 +1089,7 @@ void ButtonPressProcess (button_info *b, char **act)
 				}
 				if (is_transient_panel)
 				{
+					buttons_accessibility_hide();
 					XWithdrawWindow(Dpy, MyWindow, screen);
 				}
 			}
@@ -1113,6 +1121,7 @@ void Loop(void)
 		if (My_FNextEvent(Dpy, &Event))
 		{
 			buttons_eval_event(&Event);
+			buttons_accessibility_event(&Event);
 			if (buttons_tray_normalize_focus(&Event))
 				continue;
 			if (buttons_tray_event(&Event))
@@ -1566,6 +1575,7 @@ void Loop(void)
 	      RedrawButton(b, DRAW_CLEAN, NULL); /* ? */
 	      if (is_transient_panel)
 	      {
+		buttons_accessibility_hide();
 		XWithdrawWindow(Dpy, MyWindow, screen);
 	      }
 	    }
@@ -1581,6 +1591,7 @@ void Loop(void)
 	      RedrawButton(b, DRAW_CLEAN, NULL);
 	      if (is_transient_panel)
 	      {
+		buttons_accessibility_hide();
 		XWithdrawWindow(Dpy, MyWindow, screen);
 	      }
 	    }
@@ -2435,7 +2446,7 @@ void DebugEvents(XEvent *event)
 **/
 int My_FNextEvent(Display *Dpy, XEvent *event)
 {
-	struct pollfd ready[FD_SETSIZE + 2];
+	struct pollfd ready[FD_SETSIZE + 3];
 	static int miss_counter = 0;
 	static Bool fsm_pending = False;
 	size_t session_count;
@@ -2455,10 +2466,16 @@ int My_FNextEvent(Display *Dpy, XEvent *event)
 		return 1;
 	}
 
+	/* Publish completed X work before a possibly indefinite poll. Request
+	 * dispatch still follows native packet/session commits below. */
+	buttons_accessibility_refresh();
+
 	ready[0] = (struct pollfd){ x_fd, POLLIN, 0 };
 	ready[1] = (struct pollfd){ fd[1], POLLIN, 0 };
+	ready[2] = (struct pollfd){ buttons_accessibility_fd(),
+		buttons_accessibility_events(), 0 };
 	/* Session descriptors remain borrowed and range-admitted by fsm. */
-	session_count = fsm_pollfds(ready + 2, FD_SETSIZE);
+	session_count = fsm_pollfds(ready + 3, FD_SETSIZE);
 	buttons_tray_service();
 	buttons_eval_service();
 	int wait_ms = FPending(Dpy) ? 0 : (fsm_pending ? 10 : -1);
@@ -2468,7 +2485,11 @@ int My_FNextEvent(Display *Dpy, XEvent *event)
 	int tray_wait = buttons_tray_timeout();
 	if (tray_wait >= 0 && (wait_ms < 0 || tray_wait < wait_ms))
 		wait_ms = tray_wait;
-	result = fvwmPoll(ready, session_count + 2, wait_ms);
+	int accessibility_wait = buttons_accessibility_timeout();
+	if (accessibility_wait >= 0 &&
+	    (wait_ms < 0 || accessibility_wait < wait_ms))
+		wait_ms = accessibility_wait;
+	result = fvwmPoll(ready, session_count + 3, wait_ms);
 	if (result < 0)
 	{
 		if (errno != EINTR)
@@ -2482,9 +2503,9 @@ int My_FNextEvent(Display *Dpy, XEvent *event)
 	{
 		return 0;
 	}
-	for (size_t i = 0; i < session_count + 2; i++)
+	for (size_t i = 0; i < session_count + 3; i++)
 	{
-		if (ready[i].revents & POLLNVAL)
+		if (i != 2 && (ready[i].revents & POLLNVAL))
 		{
 			fvwmSetTerminate(0);
 			return 0;
@@ -2541,8 +2562,12 @@ int My_FNextEvent(Display *Dpy, XEvent *event)
 	}
 	if (!isTerminated && (result > 0 || fsm_pending))
 	{
-		fsm_pending = fsm_process_pollfds(ready + 2, session_count);
+		fsm_pending = fsm_process_pollfds(ready + 3, session_count);
 	}
+
+	/* Native packets and session work commit before optional callbacks. */
+	if (!isTerminated)
+		buttons_accessibility_service();
 
 	if (!isTerminated)
 	{

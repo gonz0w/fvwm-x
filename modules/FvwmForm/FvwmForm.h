@@ -213,6 +213,8 @@ typedef struct _form {
   bool ui_scale_enabled, ui_scale_resize_all;
   unsigned long screen_background;
   Item *cur_list;
+  Item *cur_choice;                    /* runtime keyboard choice, if any */
+  Bool keyboard_focus;                 /* frame focus controls visible ring */
   Item *cur_input;                      /* current input during parse and run */
   Item *first_input;                    /* forms first input item during parse*/
   Item *last_error;                     /* fvwm error message display area */
@@ -316,7 +318,9 @@ Bool form_set_input_value(Item *item, const char *value);
 
 RETSIGTYPE DeadPipe(int nonsense);            /* FvwmForm.c */
 
-/* Native collection input; legacy forms keep their existing input ring. */
+/* Native controls share one logical focus owner and IME transition. */
+bool form_focus_control(Item *item);
+/* Native collection input; legacy input-only forms keep their input ring. */
 Bool form_list_key(KeySym key, unsigned int modifiers);
 void form_list_click(Item *item, XButtonEvent *event);
 bool form_list_drag_select(Item *item, int index);

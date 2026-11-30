@@ -995,6 +995,40 @@ power off and reboot require confirmation; denied requests are reported.
 Log out requests cooperative application shutdown as described below. Restart FVWM reloads it without closing
 application windows or repeating login autostart.
 
+== CLIPBOARD HISTORY METADATA
+
+Open the native metadata manager with:
+
+....
+SendToModule FvwmDesktop clipboard-history
+....
+
+The window lists at most sixteen configured history slots per page. Each row
+shows an opaque item number, representation number, encoded byte count and pin
+state. It does not show clipboard text, images, previews, source titles or
+content-derived search labels. This manager does not enable capture, start a
+history owner, restore an item to CLIPBOARD or change protection and lock policy.
+The ordinary installed session still reports capture as disabled until its
+separate integration is qualified.
+
+Use the arrow keys to focus a metadata row. F1 and F2 move to the previous and
+next pages when available. F3 pins the focused item; F4 unpins it; F8 removes
+it. These actions use the exact displayed owner epoch, item and generation,
+not the slot position or an item from a newer page. Pinning does not extend
+expiry or bypass retention budgets. F9 opens a separate clear confirmation;
+press F10 to confirm that owner's history, or Escape to return without
+clearing. Escape in the main window closes the manager. F5 refreshes metadata.
+
+Unavailable actions are omitted from the window. Disabled, locked,
+unknown-lock and unavailable owners remain explicit; Refresh and Close still
+work. A page can be empty even when later configured slots contain items.
+Metadata is a point-in-time observation. A stale reference or changed owner is
+refused and requires Refresh. Closing or replacing a page retires its callbacks;
+no failed or uncertain mutation is retried automatically. A submitted mutation
+may finish after the window closes. An unconfirmed outcome must be inspected
+with Refresh before another action. No protected payload enters the Form or the
+desktop controller. See *fvwm-clipboard*(1) for the underlying metadata contract.
+
 == SESSION AND SERVICES
 
 Open *Session and services...* in the Session menu, or send:
@@ -1184,6 +1218,7 @@ terminal
 files
 calendar
 screenshot
+clipboard-history
 session-panel
 session-power-probe
 ....
@@ -1451,3 +1486,12 @@ where their size permits. Restoring a profile does not start programs.
 
 The desktop controller stores profiles as private data files under
 `docking-profiles` in the FVWM user directory.
+
+=== Native panel keyboard access
+
+The shipped desktop enables keyboard navigation for SlateBar. Press Super+F6
+from a desktop window to focus the panel. Tab and Shift+Tab traverse its named
+command buttons; arrows move directionally, and Return or Space activates the
+focused button. Escape closes an open menu; Escape on the panel returns focus
+to the previous eligible window on the current desktop. Custom configurations
+can retain their own bindings and panel focus policy.

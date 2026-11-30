@@ -613,6 +613,11 @@ func run(o options) error {
 	}
 	b := browser{session: session, executable: executable, instance: hex.EncodeToString(nonce), home: home,
 		opener: o.opener, terminal: o.terminal, actions: o.actions, view: o.view, hidden: o.hidden, acks: make(chan string, 1), native: make(chan string, 1), nativeChanges: make(chan nativeChange, 1), nativeWatchReplies: &nativeWatchReplyGate{}, results: make(chan completedWork, 1), detailEvents: make(chan detailCallback, 16), detailAckReplies: &nativeWatchReplyGate{}, jobEvents: make(chan jobNotice, 16), jobProgress: make(chan jobNotice, 1), jobCallbacks: make(chan jobCallback, 16), jobAckReplies: &nativeWatchReplyGate{}, jobListReplies: &nativeWatchReplyGate{}, roleEvents: make(chan directoryRoleCallback, 16), roleAckReplies: &nativeWatchReplyGate{}}
+	// One private instance pattern covers the browser and its child Forms.
+	// The core owns caller history and destruction/focus ordering.
+	if err := session.Send("Style FvwmFiles-" + b.instance + "-* FPGrabFocus, FPReleaseFocus"); err != nil {
+		return err
+	}
 	b.watch = &directoryWatch{enabled: o.watch == "auto", events: make(chan watchEvent, 1)}
 	defer func() {
 		b.shutdownTransfer()

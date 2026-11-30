@@ -89,6 +89,7 @@ AddToFunc SlatePanel
 + I *SlateBar: Rows 1
 + I *SlateBar: Layout content
 + I *SlateBar: Columns 100
++ I *SlateBar: KeyboardNavigation 1
 + I *SlateBar: Frame 0
 + I *SlateBar: Padding 6 0
 + I *SlateBar: Font "$[infostore.slate_font]"
@@ -107,7 +108,8 @@ AddToFunc SlatePanel
 + I *SlateBar: (9x1, Title "$$$$[gt.Session]", Action Menu SlateSession Monitor c c)
 + I Module FvwmButtons SlateBar
 Style SlateBar !Title, !Borders, !Handles, Sticky, WindowListSkip, \
-    NeverFocus, Layer 6, FixedPosition, FixedSize
+    ClickToFocus, ClickToFocusPassesClick, !FPGrabFocus, \
+    Layer 6, FixedPosition, FixedSize
 Style Slate*Form PositionPlacement Center, WindowListSkip, Layer 6
 Style SlateNoticeForm !Title, WindowListSkip, Layer 6, NeverFocus, UsePPosition
 Style FvwmPager WindowListSkip, Layer 6
@@ -189,6 +191,8 @@ AddToMenu SlateWindow "$[gt.Window]" Title
 Silent Key Space A 4 SlateLauncher
 Silent Key a A 4 SlatePalette
 Silent Key o A 4 SendToModule FvwmDesktop overview
+Silent Key F6 A 4 All (SlateBar) Focus
+Silent Key (SlateBar) Escape W A Prev (!SlateBar, AcceptsFocus, CurrentDesk) Focus
 Silent Key Return A 4 SendToModule FvwmDesktop terminal
 Silent Key d A 4 SendToModule FvwmDesktop files
 Silent Key p A 4 Module FvwmForm SlateRunForm

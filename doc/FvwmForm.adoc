@@ -87,6 +87,16 @@ executes shell commands. The shell commands can contain the content of
 the input fields on the form and reflect the setting of choices on the
 form.
 
+In forms with choices or collections, Tab and Shift-Tab traverse inputs,
+choices and collections in definition order. Space toggles the focused choice;
+selecting a radio choice turns off the other choice in its group. The focused
+choice has an outline inside its square. Clicking a choice also gives it native
+keyboard focus. Input-only forms keep their existing input/history traversal.
+A configured forward-Tab button shortcut remains reachable after the last
+control; without one, traversal wraps. Return, function-key and Alt button
+shortcuts retain their configured action paths. Pasted tabs still navigate text
+input fields according to the existing paste rules.
+
 The action buttons can be activated thru keyboard or mouse.
 
 == OPTIONAL ACCESSIBILITY
@@ -106,7 +116,10 @@ its configured input name is used. Buttons and choices use their displayed
 labels. Assistive activation uses the same configured commands as ordinary
 activation. Hidden or withdrawn controls refuse actions.
 
-The adapter exports at most 256 objects with names up to 1024 UTF-8 bytes.
+The adapter exports at most 4352 objects: up to 4096 collection rows and
+256 other objects, including the application and dialog. Names are limited to
+1024 UTF-8 bytes; copied names and text together are limited to 2 MiB per
+snapshot.
 Input values up to 4096 valid UTF-8 bytes expose text and character-based
 caret movement. Larger or invalid values keep their ordinary form behavior
 but omit the Text interface. Give interactive controls nonempty valid UTF-8
@@ -120,9 +133,14 @@ the displayed labels; selection does not activate a configured command. Hidden
 collections refuse changes. A replaced collection retires its previous row
 objects; clients must obtain the current children again.
 
-The 256-object limit includes every row, even rows outside the viewport. If the
+These limits include every row, even rows outside the viewport. If the
 complete form exceeds this bound, optional export is disabled rather than
 publishing a partial collection. Ordinary form input continues to work.
+Large collections remain available through indexed AT-SPI child requests;
+a prohibitively large bulk child request returns an explicit unsupported error.
+If rapid changes exceed the bounded notification backlog, optional export stops
+instead of dropping or reordering notifications. Ordinary form input remains
+available; close and reopen the form after activity settles to restore export.
 Text replacement, word/sentence navigation and character geometry are not
 exported. The optional bulk Cache interface is unavailable; clients can query
 Accessible objects directly. Other FVWM modules have separate support.
@@ -628,7 +646,7 @@ Meta(Mod1)-">" retrieves the next value of an input field.
   refuses the list's encoded substitution rather than publishing partial data.
   Only viewport rows are drawn in one child window.
 +
-Tab/Shift-Tab traverse inputs and lists in definition order. Arrows, Home/End
+Tab/Shift-Tab traverse inputs, choices and lists in definition order. Arrows, Home/End
 and Page Up/Page Down move list focus; Space and left click toggle selection.
 Shift-navigation or Shift-click adds the inclusive range from the last ordinary
 focus position. An extension exceeding 256 selected rows is refused atomically,

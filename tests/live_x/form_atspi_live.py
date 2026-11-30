@@ -94,13 +94,17 @@ def run(args):
             assert desktop is not None
 
             def record_event(event, *unused):
-                events.append({'type': event.type, 'detail1': event.detail1})
+                events.append({'type': event.type, 'detail1': event.detail1,
+                    'source_path': getattr(event.source, 'path', None),
+                    'child_path': getattr(event.any_data, 'path', None)})
 
             listener = Atspi.EventListener.new(record_event, None)
             listener.register('object:state-changed')
             listener.register('object:text-caret-moved')
-            if args.list_selection or args.row_boundaries or args.export_limit:
+            if args.list_selection or args.row_boundaries or args.export_limit or args.large_collection:
                 listener.register('object:selection-changed')
+            if args.large_collection:
+                listener.register('object:children-changed')
 
         x = C.CDLL(ctypes.util.find_library('X11'))
         P, W = C.c_void_p, C.c_ulong
@@ -179,6 +183,39 @@ def run(args):
                 'Choice enabled yes off "Enabled"', 'Line left',
                 'Button continue "Apply" F12', 'Command Nop a11y-activated',
                 'Button quit "Quit" F11', 'Command Nop a11y-quit']
+            if args.large_collection:
+                config = ['Position 20 20', 'Fore ' + args.foreground,
+                    'Back ' + args.background, 'ItemFore ' + args.foreground,
+                    'ItemBack ' + args.background, 'Font ' + args.font,
+                    'InputFont ' + args.font, 'Line left', 'Text "Query"',
+                    'Input query 16 "seed"', 'Line left', 'Text "Files"',
+                    'Line left', 'List picks 32 4', 'ListViewport 18 1',
+                    'ListVersioned', 'ListWatch large-watch']
+                config += ['ListItem off "Entry %04d" file' % i for i in range(4096)]
+                config += ['Line left', 'Button continue "Apply" F12',
+                    'Command Nop a11y-activated']
+            if args.scroll_pointer:
+                pointer_text = ''.join(chr(33 + i) for i in range(80))
+                config = ['Position 20 20', 'Fore ' + args.foreground,
+                    'Back ' + args.background, 'ItemFore ' + args.foreground,
+                    'ItemBack ' + args.background, 'Font ' + args.font,
+                    'InputFont ' + args.font, 'Line left', 'Text "Query"',
+                    'InputHex query 8 x' + pointer_text.encode().hex(),
+                    'Line left', 'Button continue "Apply" F12',
+                    'Command Nop a11y-activated']
+            if args.choice_keyboard:
+                config = ['Position 20 20', 'Fore ' + args.foreground,
+                    'Back ' + args.background, 'ItemFore ' + args.foreground,
+                    'ItemBack ' + args.background, 'Font ' + args.font,
+                    'ButtonFont ' + args.font, 'InputFont ' + args.font,
+                    'Line left', 'Text "Query"', 'Input query 16 "seed"',
+                    'Line left', 'Selection mode single',
+                    'Choice red red on "Red"', 'Choice blue blue off "Blue"',
+                    'Line left', 'Selection options multiple',
+                    'Choice enabled yes off "Enabled"',
+                    'Line left', 'Text "Tail"', 'Input tail 16 "tail"',
+                    'Line left', 'Button continue "Apply" F12',
+                    'Command Nop a11y-activated']
             if args.unicode_scale:
                 config = ['Position 20 20', 'UIScale monitor',
                     'Fore ' + args.foreground, 'Back ' + args.background,
@@ -223,8 +260,8 @@ def run(args):
                     'Button continue "Apply" F12',
                     'Command Nop a11y-activated']
             if row_profile and not args.adapter_disabled:
-                row_count = (6 if args.row_boundaries else
-                             250 if args.export_limit else 251)
+                row_count = 6 if args.row_boundaries else 4096
+                extra_controls = 250 if args.export_limit else 251 if args.export_over_limit else 0
                 labels = [f'Entry {i + 1:03d} Café' for i in range(row_count)]
                 config = ['Position 20 20', 'Fore ' + args.foreground,
                     'Back ' + args.background, 'ItemFore ' + args.foreground,
@@ -232,6 +269,10 @@ def run(args):
                     'ButtonFont ' + args.font, 'InputFont ' + args.font,
                     'Line left', 'Text "Query"', 'Input query 16 "seed"',
                     'Line left', 'List picks 64 2']
+                if extra_controls:
+                    query_index = config.index('Text "Query"')
+                    config[query_index:query_index] = ['Text "Aux %03d"' % i
+                        for i in range(extra_controls)] + ['Line left']
                 if args.row_boundaries:
                     config += ['ListViewport 12 2', 'UIScale monitor']
                 config += ['ListVersioned', 'ListWatch boundary-watch']
@@ -241,8 +282,8 @@ def run(args):
                            'Command Nop a11y-activated']
                 evidence['row_config'] = {'rows': row_count,
                     'non_row_objects': {'application': 1, 'dialog': 1,
-                        'label': 1, 'input': 1, 'list': 1, 'button': 1},
-                    'expected_objects': row_count + 6, 'labels': labels}
+                        'label': 1 + extra_controls, 'input': 1, 'list': 1, 'button': 1},
+                    'expected_objects': row_count + 6 + extra_controls, 'labels': labels}
             if args.adapter_disabled:
                 config = ['Position 20 20', 'Fore ' + args.foreground,
                     'Back ' + args.background, 'ItemFore ' + args.foreground,
@@ -373,6 +414,249 @@ def run(args):
                 assert any(c.get_role() == Atspi.Role.LABEL and c.get_name() == 'Query'
                            for c in controls)
                 field = next(c for c in controls if c.get_role() == Atspi.Role.TEXT)
+                if args.large_collection:
+                    evidence['profile'] = 'large-collection'
+                    listing = next(c for c in controls if c.get_role() == Atspi.Role.LIST)
+                    assert listing.get_name() == 'Files'
+                    assert listing.get_child_count() == 4096
+                    address_reply = session.call_sync('org.a11y.Bus',
+                        '/org/a11y/bus', 'org.a11y.Bus', 'GetAddress', None, None,
+                        Gio.DBusCallFlags.NO_AUTO_START, 1000, None)
+                    caller = Gio.DBusConnection.new_for_address_sync(address_reply.unpack()[0],
+                        Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
+                        Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None)
+                    result = {'count': 4096, 'paths': [], 'names_sha256': None,
+                        'bulk_error': None, 'stale_errors': [], 'event_indices': {}}
+                    evidence['large_collection'] = result
+                    def raw(path, interface, member, arguments=None):
+                        return caller.call_sync(listing.app.bus_name, path,
+                            interface, member, arguments, None,
+                            Gio.DBusCallFlags.NO_AUTO_START, 3000, None).unpack()
+                    try:
+                        try:
+                            raw(listing.path, 'org.a11y.atspi.Accessible', 'GetChildren')
+                        except GLib.Error as error:
+                            result['bulk_error'] = Gio.DBusError.get_remote_error(error)
+                            assert result['bulk_error'] == 'org.freedesktop.DBus.Error.NotSupported'
+                        else:
+                            raise AssertionError('oversized bulk reply was not explicitly refused')
+                        names = hashlib.sha256()
+                        for index in range(4096):
+                            child = listing.get_child_at_index(index)
+                            assert child is not None
+                            name = child.get_name()
+                            assert name == 'Entry %04d' % index, (index, name)
+                            assert child.get_index_in_parent() == index
+                            assert child.get_role() == Atspi.Role.LIST_ITEM
+                            result['paths'].append(child.path)
+                            names.update(name.encode() + b'\0')
+                            if index % 64 == 0:
+                                pump()
+                        assert len(set(result['paths'])) == 4096
+                        result['names_sha256'] = names.hexdigest()
+                        # Normal consecutive actions must retain current authority,
+                        # independently of any deliberately overloaded profile.
+                        assert Atspi.Selection.select_child(listing, 0)
+                        last = listing.get_child_at_index(4095)
+                        assert Atspi.Component.grab_focus(last)
+                        assert Atspi.Selection.select_child(listing, 4095)
+                        assert Atspi.Selection.is_child_selected(listing, 0)
+                        assert Atspi.Selection.is_child_selected(listing, 4095)
+                        result['normal_consecutive_actions'] = 'passed'
+                        def update(text):
+                            os.write(producer, packet(1 << 18, (0, 0, 0), '*FormAtspi' + text))
+                        # Observe the complete replacement, not a partially
+                        # populated tree. Original IDs must retire immediately.
+                        update('ListBegin picks 1 2')
+                        for index in range(4096):
+                            update('ListEntry picks 2 0 "New %04d" file' % index)
+                        update('ListCommit picks 2')
+                        original = set(result['paths'])
+                        def replacement_visible():
+                            reference = raw(listing.path, 'org.a11y.atspi.Accessible',
+                                'GetChildAtIndex', GLib.Variant('(i)', (0,)))[0]
+                            if reference[1] in original:
+                                return None
+                            return reference
+                        reference = wait_for_predicate('complete replacement query tree',
+                            replacement_visible, time.monotonic() + 10, process=process)
+                        result['replacement_first'] = reference
+                        for old_path in (result['paths'][0], result['paths'][-1]):
+                            try:
+                                raw(old_path, 'org.a11y.atspi.Component', 'GrabFocus')
+                            except GLib.Error as error:
+                                name = Gio.DBusError.get_remote_error(error)
+                                result['stale_errors'].append(name)
+                                assert name == 'org.freedesktop.DBus.Error.UnknownObject'
+                            else:
+                                raise AssertionError('stale row action still exported')
+                        def complete_events():
+                            pump()
+                            for operation in ('remove', 'add'):
+                                result['event_indices'][operation] = [e['detail1'] for e in events
+                                    if e['source_path'] == listing.path and
+                                    e['type'] == 'object:children-changed:' + operation]
+                            return all(len(v) >= 4096 for v in result['event_indices'].values())
+                        wait_for_predicate('ordered complete replacement events', complete_events,
+                            time.monotonic() + 30, process=process)
+                        assert result['event_indices']['remove'] == list(range(4095, -1, -1))
+                        assert result['event_indices']['add'] == list(range(4096))
+                        # The bounded bulk error and replacement do not disconnect
+                        # ordinary methods or native command servicing.
+                        assert raw(listing.path, 'org.a11y.atspi.Accessible', 'GetChildAtIndex',
+                            GLib.Variant('(i)', (4095,)))[0][1] not in original
+                        event = Event()
+                        event.key.type, event.key.display = 2, connection
+                        event.key.window, event.key.root = shown, root
+                        event.key.same_screen = 1
+                        event.key.keycode = x.XKeysymToKeycode(connection, 0xffc9)
+                        assert x.XSendEvent(connection, shown, 0, 1, C.byref(event))
+                        x.XSync(connection, 0)
+                        receive(lambda: 'Nop a11y-activated' in commands)
+                        evidence['checks'].extend(['complete4096 indexed names/roles/indices',
+                            'typed bounded bulk refusal without disconnect',
+                            'normal consecutive select/focus actions',
+                            'complete replacement with immediate stale-action refusal',
+                            'descending removals/ascending additions',
+                            'native command remains usable'])
+                        evidence['status'] = 'passed'
+                    finally:
+                        caller.close_sync(None)
+                    return
+                if args.scroll_pointer:
+                    evidence['profile'] = 'scrolled-pointer'
+                    xt = C.CDLL(ctypes.util.find_library('Xtst'))
+                    xt.XTestFakeKeyEvent.argtypes = [P, C.c_uint, C.c_int, W]
+                    xt.XTestFakeKeyEvent.restype = C.c_int
+                    xt.XTestFakeMotionEvent.argtypes = [P, C.c_int, C.c_int, C.c_int, W]
+                    xt.XTestFakeMotionEvent.restype = C.c_int
+                    xt.XTestFakeButtonEvent.argtypes = [P, C.c_uint, C.c_int, W]
+                    xt.XTestFakeButtonEvent.restype = C.c_int
+                    def key(symbol):
+                        code = x.XKeysymToKeycode(connection, symbol)
+                        assert code
+                        for down in (1, 0):
+                            assert xt.XTestFakeKeyEvent(connection, code, down, 0)
+                        x.XSync(connection, 0)
+                    def barrier():
+                        before = commands.count('Nop a11y-activated')
+                        key(0xffc9)
+                        receive(lambda: commands.count('Nop a11y-activated') > before)
+                    assert Atspi.Component.grab_focus(field)
+                    key(0xff57)
+                    barrier()
+                    pump()
+                    assert Atspi.Text.get_caret_offset(field) == 80
+                    assert Atspi.Text.get_text(field, 0, -1) == pointer_text
+                    rect = Atspi.Component.get_extents(field, Atspi.CoordType.SCREEN)
+                    result = {'original_hex': pointer_text.encode().hex(),
+                        'end_caret': 80, 'bounds': [rect.x, rect.y, rect.width, rect.height],
+                        'pointer_column': 10}
+                    evidence['scrolled_pointer'] = result
+                    assert rect.width < 160
+                    if args.capture:
+                        capture = subprocess.run([str(args.capture.resolve()),
+                            str(args.artifacts_dir.resolve() / 'scrolled-before-click')],
+                            env=environment, capture_output=True, text=True, timeout=10)
+                        assert capture.returncode == 0, capture.stderr
+                        result['capture'] = capture.stdout.strip()
+                    assert xt.XTestFakeMotionEvent(connection, 0, rect.x + 10,
+                                                  rect.y + rect.height // 2, 0)
+                    for down in (1, 0):
+                        assert xt.XTestFakeButtonEvent(connection, 1, down, 0)
+                    x.XSync(connection, 0)
+                    barrier()
+                    pump()
+                    caret = Atspi.Text.get_caret_offset(field)
+                    result['clicked_caret'] = caret
+                    # An eight-column ASCII field showing its end cannot place
+                    # a near-left click back in the first64 characters.
+                    assert 64 <= caret < 80, result
+                    key(ord('x'))
+                    barrier()
+                    result['edited_hex'] = Atspi.Text.get_text(field, 0, -1).encode().hex()
+                    assert Atspi.Text.get_text(field, 0, -1) == pointer_text[:caret] + 'x' + pointer_text[caret:]
+                    evidence['checks'].extend(['End scrolls long native field',
+                        'pointer insertion preserves the already painted viewport'])
+                    evidence['status'] = 'passed'
+                    return
+                if args.choice_keyboard:
+                    evidence['profile'] = 'choice-keyboard'
+                    xt = C.CDLL(ctypes.util.find_library('Xtst'))
+                    xt.XTestFakeKeyEvent.argtypes = [P, C.c_uint, C.c_int, W]
+                    xt.XTestFakeKeyEvent.restype = C.c_int
+                    choices = {c.get_name(): c for c in controls if c.get_role() in
+                               (Atspi.Role.RADIO_BUTTON, Atspi.Role.CHECK_BOX)}
+                    inputs = {c.get_name(): c for c in controls if
+                              c.get_role() == Atspi.Role.TEXT}
+                    result = {'samples': [], 'paths': {n: c.path for n, c in choices.items()}}
+                    evidence['choice_keyboard'] = result
+                    assert set(choices) == {'Red', 'Blue', 'Enabled'}
+                    assert set(inputs) == {'Query', 'Tail'}
+
+                    def key(symbol, shifted=False):
+                        codes = [x.XKeysymToKeycode(connection, symbol)]
+                        if shifted:
+                            codes.insert(0, x.XKeysymToKeycode(connection, 0xffe1))
+                        assert all(codes)
+                        for code in codes:
+                            assert xt.XTestFakeKeyEvent(connection, code, 1, 0)
+                        for code in reversed(codes):
+                            assert xt.XTestFakeKeyEvent(connection, code, 0, 0)
+                        x.XSync(connection, 0)
+
+                    def barrier():
+                        before = sum(c == 'Nop a11y-activated' for c in commands)
+                        key(0xffc9)
+                        receive(lambda: sum(c == 'Nop a11y-activated' for c in commands) > before)
+
+                    def focus(name):
+                        node = choices.get(name, inputs.get(name))
+                        def has_focus():
+                            pump()
+                            return node.get_state_set().contains(Atspi.StateType.FOCUSED)
+                        result['samples'].append({'expected_focus': name,
+                            'before_wait': bool(has_focus()),
+                            'input': Atspi.Text.get_text(inputs['Query'], 0, -1)})
+                        wait_for_predicate('native focus on ' + name, has_focus,
+                            time.monotonic() + 3, process=process)
+                        assert Atspi.Text.get_text(inputs['Query'], 0, -1) == 'seed'
+                        assert Atspi.Text.get_text(inputs['Tail'], 0, -1) == 'tail'
+
+                    assert Atspi.Component.grab_focus(inputs['Query'])
+                    focus('Query')
+                    for name in ['Red', 'Blue', 'Enabled', 'Tail', 'Query']:
+                        key(0xff09)
+                        barrier()
+                        focus(name)
+                        if name in ('Blue', 'Enabled'):
+                            key(0x20)
+                            barrier()
+                            pump()
+                            assert choices[name].get_state_set().contains(Atspi.StateType.CHECKED)
+                            if name == 'Blue':
+                                assert not choices['Red'].get_state_set().contains(Atspi.StateType.CHECKED)
+                    for name in ['Tail', 'Enabled', 'Blue', 'Red', 'Query']:
+                        key(0xff09, True)
+                        barrier()
+                        focus(name)
+                    assert Atspi.Component.grab_focus(choices['Enabled'])
+                    focus('Enabled')
+                    key(0x20)
+                    barrier()
+                    pump()
+                    assert not choices['Enabled'].get_state_set().contains(Atspi.StateType.CHECKED)
+                    if args.capture:
+                        capture = subprocess.run([str(args.capture.resolve()),
+                            str(args.artifacts_dir.resolve() / 'choice-keyboard')],
+                            env=environment, capture_output=True, text=True, timeout=10)
+                        assert capture.returncode == 0, capture.stderr
+                        result['capture'] = capture.stdout.strip()
+                    evidence['checks'].extend(['native forward/reverse Input/Choice traversal',
+                        'radio and checkbox Space activation without text edits',
+                        'assistive focus joins native Choice activation'])
+                    evidence['status'] = 'passed'
+                    return
                 if args.graphemes:
                     xt = C.CDLL(ctypes.util.find_library('Xtst'))
                     xt.XTestFakeKeyEvent.argtypes = [P, C.c_uint, C.c_int, W]
@@ -628,20 +912,20 @@ def run(args):
                         assert identity not in visited, identity
                         visited.append(identity)
                         roles.append(str(node.get_role()))
-                        assert len(visited) <= 256
+                        assert len(visited) <= evidence['row_config']['expected_objects']
                         pending += [node.get_child_at_index(i)
                                     for i in range(node.get_child_count())]
                         assert all(n is not None for n in pending)
                     assert len(visited) == evidence['row_config']['expected_objects']
-                    assert len(visited) == 256
+                    assert len(visited) == 4352
                     listing = next(c for c in controls
                                    if c.get_role() == Atspi.Role.LIST)
-                    assert listing.get_child_count() == 250
-                    last = listing.get_child_at_index(249)
-                    assert last.get_name() == labels[249]
+                    assert listing.get_child_count() == 4096
+                    last = listing.get_child_at_index(4095)
+                    assert last.get_name() == labels[4095]
                     assert last.get_role() == Atspi.Role.LIST_ITEM
-                    assert Atspi.Selection.select_child(listing, 249)
-                    assert Atspi.Selection.is_child_selected(listing, 249)
+                    assert Atspi.Selection.select_child(listing, 4095)
+                    assert Atspi.Selection.is_child_selected(listing, 4095)
                     assert Atspi.Selection.get_n_selected_children(listing) == 1
                     assert Atspi.Selection.get_selected_child(listing, 0).path == last.path
                     evidence['exact_limit'] = {'objects': visited, 'roles': roles,
@@ -1555,7 +1839,7 @@ def run(args):
             if process is not None:
                 process.close(time.monotonic() + 3)
                 (args.artifacts_dir / 'form.log').write_bytes(process.log_path.read_bytes())
-                if args.list_selection or row_profile or args.graphemes:
+                if args.list_selection or row_profile or args.graphemes or args.choice_keyboard or args.scroll_pointer or args.large_collection:
                     code = process.poll()
                     evidence['form_exit'] = {'returncode': code,
                         'forced_kill': code == -9, 'clean': code == 0}
@@ -1587,6 +1871,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--module', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--large-collection', action='store_true',
+        help='check full4096 indexed rows and ordered replacement events')
+    parser.add_argument('--scroll-pointer', action='store_true',
+        help='check clicking an already scrolled long input')
+    parser.add_argument('--choice-keyboard', action='store_true',
+        help='check native Choice traversal/Space and assistive focus')
     parser.add_argument('--launcher', type=Path,
                         default=Path('/usr/libexec/at-spi-bus-launcher'))
     parser.add_argument('--font', default='xft:DejaVu Sans:size=12')
@@ -1611,12 +1901,24 @@ if __name__ == '__main__':
     parser.add_argument('--row-screen-width', type=int, choices=(1600, 2400),
         help='bounded row-boundaries screen width (default: 1600)')
     parser.add_argument('--export-limit', action='store_true',
-        help='check complete optional export at exactly 256 objects')
+        help='check complete optional export at exactly 4352 objects')
     parser.add_argument('--export-over-limit', action='store_true',
-        help='check 257-object optional refusal with native keyboard usable')
+        help='check 4353-object/257-control optional refusal with native keyboard usable')
     parser.add_argument('--adapter-disabled', action='store_true',
         help='check disabled adapter with enabled service and native keyboard')
     options = parser.parse_args()
+    if (options.large_collection or options.scroll_pointer) and (
+        options.large_collection + options.scroll_pointer != 1 or
+        options.choice_keyboard or options.absent or options.whole_frame_destroy or
+        options.graphemes or options.grapheme_regressions_only or
+        options.list_selection or options.queued_timeout or options.unicode_scale or
+        options.row_boundaries or options.export_limit or options.export_over_limit or
+        options.adapter_disabled):
+        parser.error('large-collection and scroll-pointer are separate profiles')
+    if options.choice_keyboard and (options.absent or options.graphemes or options.list_selection or
+        options.queued_timeout or options.unicode_scale or options.row_boundaries or
+        options.export_limit or options.export_over_limit or options.adapter_disabled):
+        parser.error('--choice-keyboard is a separate live assistive profile')
     if options.grapheme_regressions_only:
         options.graphemes = True
     if options.graphemes and (options.absent or options.whole_frame_destroy or

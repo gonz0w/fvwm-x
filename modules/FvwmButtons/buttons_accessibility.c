@@ -11,13 +11,16 @@
 
 extern int Width, Height;
 
+/* The Form row profile does not enlarge Buttons startup traversal. */
+#define BUTTONS_ACCESSIBILITY_MAX 256U
+
 /* Native records live until module teardown. Keep startup traversal identities
  * even for excluded records, so later Title/Enabled changes cannot recycle an
  * accessible path. No bus callback retains an action or title string. */
 static struct
 {
 	form_accessibility *bridge;
-	button_info *records[FORM_ACCESSIBILITY_MAX - 2];
+	button_info *records[BUTTONS_ACCESSIBILITY_MAX - 2];
 	size_t count;
 	Bool mapped, retired, declined, querying, query_failed;
 	unsigned long query_serial;
@@ -83,7 +86,7 @@ static Bool collect_records(void)
 	{
 		button_info *container;
 		int index;
-	} stack[FORM_ACCESSIBILITY_MAX];
+	} stack[BUTTONS_ACCESSIBILITY_MAX];
 	size_t depth = 1, slots = 0;
 
 	stack[0].container = UberButton;
@@ -101,7 +104,7 @@ static Bool collect_records(void)
 			if (!c || c->num_buttons < 0 ||
 			    c->num_buttons > c->allocated_buttons ||
 			    (size_t)c->num_buttons >
-			    FORM_ACCESSIBILITY_MAX - 2 - slots ||
+			    BUTTONS_ACCESSIBILITY_MAX - 2 - slots ||
 			    (c->num_buttons && !c->buttons))
 				return False;
 			slots += (size_t)c->num_buttons;
@@ -115,13 +118,13 @@ static Bool collect_records(void)
 		if (!b)
 			continue;
 		if (b->parent != container || buttons_accessibility.count >=
-		    FORM_ACCESSIBILITY_MAX - 2)
+		    BUTTONS_ACCESSIBILITY_MAX - 2)
 			return False;
 		buttons_accessibility.records[buttons_accessibility.count] = b;
 		buttons_accessibility.count++;
 		if (b->flags.b_Container)
 		{
-			if (depth >= FORM_ACCESSIBILITY_MAX)
+			if (depth >= BUTTONS_ACCESSIBILITY_MAX)
 				return False;
 			stack[depth].container = b;
 			stack[depth++].index = 0;
@@ -213,7 +216,7 @@ void buttons_accessibility_event(const XEvent *event)
 
 static Bool publish(void)
 {
-	form_accessibility_node nodes[FORM_ACCESSIBILITY_MAX];
+	form_accessibility_node nodes[BUTTONS_ACCESSIBILITY_MAX];
 	size_t count = 2;
 	uint64_t visible = buttons_accessibility.mapped ?
 		FORM_A11Y_STATE(25) | FORM_A11Y_STATE(30) : 0;

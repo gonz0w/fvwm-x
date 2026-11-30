@@ -54,6 +54,8 @@ type Controller struct {
 	native                                   nativeControl
 	preview                                  preview
 	session                                  sessionControl
+	clipboardView                            clipboardViewControl
+	formFocusConfigured                      map[string]bool
 	palette                                  *paletteView
 	scratchpads                              scratchpadService
 	docking                                  dockingControl
@@ -134,6 +136,7 @@ func (d *Controller) Close() {
 	d.closePalette()
 	d.closeScratchpads()
 	d.closeStartupActivity()
+	d.closeClipboardView()
 	d.closed = true
 	d.browser.menuToken = ""
 	d.settingsBinding.policy.Close()
@@ -241,6 +244,7 @@ func (d *Controller) finishConfiguration() error {
 	d.emit("KillModule FvwmForm SlateConfigCheckForm")
 	d.closeInspection()
 	d.closeStartupActivity()
+	d.closeClipboardView()
 	d.closePalette()
 	var err error
 	d.effective, err = desktopsettings.Checked(merged(d.saved, d.overrides))

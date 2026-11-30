@@ -199,17 +199,7 @@ void form_list_draw(Item *item)
 
 static void list_focus_item(Item *next)
 {
-	Item *old = CF.cur_list != NULL ? CF.cur_list : CF.cur_input;
-
-	form_input_method_reset();
-	CF.cur_list = next->type == I_LIST ? next : NULL;
-	CF.cur_input = next->type == I_INPUT ? next : NULL;
-	form_input_method_rebind();
-	CF.abs_cursor = CF.rel_cursor = 0;
-	if (CF.cur_input != NULL)
-		CF.cur_input->input.left = 0;
-	RedrawItem(old, 1, NULL);
-	RedrawItem(next, 0, NULL);
+	(void)form_focus_control(next);
 }
 
 static void list_watch_change(Item *list, const form_list_state *before)
@@ -297,20 +287,22 @@ Bool form_list_key(KeySym key, unsigned int modifiers)
 	form_list_state *s;
 	form_list_state before;
 	int target, columns;
-	bool has_list = false;
+	bool extended_focus = false;
 
-	/* Keep the established input/history ring untouched in legacy forms. */
+	/* Keep the input/history ring untouched in input-only legacy forms. */
 	if (key == XK_Tab || key == XK_ISO_Left_Tab)
 	{
 		Item *first = NULL, *last = NULL, *previous = NULL, *next = NULL;
-		Item *current = list != NULL ? list : CF.cur_input;
+		Item *current = CF.cur_choice != NULL ? CF.cur_choice :
+			(list != NULL ? list : CF.cur_input);
 		bool after = false;
 
 		for (Item *p = root_item_ptr; p != NULL; p = p->header.next)
 		{
-			if (p->type == I_LIST)
-				has_list = true;
-			if (p->type != I_LIST && p->type != I_INPUT)
+			if (p->type == I_LIST || p->type == I_CHOICE)
+				extended_focus = true;
+			if (p->type != I_LIST && p->type != I_INPUT &&
+			    p->type != I_CHOICE)
 				continue;
 			if (first == NULL)
 				first = p;
@@ -323,8 +315,15 @@ Bool form_list_key(KeySym key, unsigned int modifiers)
 			}
 			last = p;
 		}
-		if (!has_list)
+		if (!extended_focus)
 			return False;
+		/* A configured forward-Tab command remains reachable after the last
+		 * native control. Otherwise the complete visual ring wraps. */
+		if (!(modifiers & ShiftMask) && key != XK_ISO_Left_Tab &&
+		    next == NULL)
+			for (Item *p = root_item_ptr; p != NULL; p = p->header.next)
+				if (p->type == I_BUTTON && p->button.keypress == '\t')
+					return False;
 		if ((modifiers & ShiftMask) || key == XK_ISO_Left_Tab)
 			list_focus_item(previous != NULL ? previous : last);
 		else

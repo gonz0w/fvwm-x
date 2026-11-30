@@ -312,6 +312,8 @@ func (b *browser) renderDetails() error {
 	line("Line left")
 	line(`Text "` + d.captured + `"`)
 	line("Line left")
+	line(`Text "Sections"`)
+	line("Line left")
 	line("List sections 40 4")
 	line("ListViewport 18 1")
 	line("ListVersioned")

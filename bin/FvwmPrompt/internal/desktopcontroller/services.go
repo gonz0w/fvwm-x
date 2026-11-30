@@ -465,6 +465,10 @@ func (d *Controller) pollJobs() {
 				continue
 			}
 			delete(d.jobs, result.key)
+			if result.key == clipboardViewJob {
+				d.finishClipboardView(result)
+				continue
+			}
 			if result.key == "session-services" {
 				d.finishSessionRequest(result)
 				continue

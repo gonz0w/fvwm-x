@@ -69,6 +69,7 @@ func (b *browser) render() error {
 	line(`Line left`)
 	label("path-label", path)
 	line("Line left")
+	line(`Text "Filter"`)
 	line(`Input filter 24 ""`)
 	button("Filter (Alt-F)", "Alt-F", "filter", "x$(filter:Base64)")
 	button("Clear (Alt-C)", "Alt-C", "unfilter", "-")
@@ -76,6 +77,8 @@ func (b *browser) render() error {
 	button("Sort (Alt-S)", "Alt-S", "sort", "-")
 	button("Reverse (Alt-R)", "Alt-R", "reverse", "-")
 	button("View (F7)", "F7", "view", "-")
+	line("Line left")
+	line(`Text "Files"`)
 	line("Line left")
 	if mode == "grid" {
 		line("List picks 56 3")

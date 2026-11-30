@@ -4,6 +4,7 @@
 #include "FvwmForm.h"
 #include "form_accessibility_ui.h"
 #include "libs/log.h"
+#include "libs/safemalloc.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -25,7 +26,8 @@ static struct
 	unsigned long query_serial;
 	uint64_t next_row_id;
 	unsigned int lists;
-	form_accessibility_ui_rows rows[FORM_ACCESSIBILITY_MAX];
+	form_accessibility_ui_rows rows[FORM_ACCESSIBILITY_CONTROLS_MAX];
+	form_accessibility_node *scratch;
 } form_accessibility_ui;
 
 static bool form_accessibility_ui_publish(void);
@@ -124,6 +126,8 @@ void form_accessibility_ui_finish(void)
 {
 	form_accessibility_destroy(form_accessibility_ui.bridge);
 	form_accessibility_ui.bridge = NULL;
+	free(form_accessibility_ui.scratch);
+	form_accessibility_ui.scratch = NULL;
 }
 
 void form_accessibility_ui_hide(void)
@@ -214,9 +218,9 @@ static bool form_accessibility_ui_decline(const char *reason)
 
 static bool form_accessibility_ui_publish(void)
 {
-	form_accessibility_node nodes[FORM_ACCESSIBILITY_MAX];
+	form_accessibility_node *nodes;
 	form_accessibility *bridge = form_accessibility_ui.bridge;
-	size_t count = 2;
+	size_t count = 2, controls = 2, total_rows = 0;
 	uint32_t ordinal = 2;
 	unsigned int list_index = 0;
 	uint64_t visible = form_accessibility_ui.mapped ?
@@ -232,6 +236,10 @@ static bool form_accessibility_ui_publish(void)
 	{
 		return false;
 	}
+	if (form_accessibility_ui.scratch == NULL)
+		form_accessibility_ui.scratch = fxcalloc(FORM_ACCESSIBILITY_MAX,
+			sizeof(*form_accessibility_ui.scratch));
+	nodes = form_accessibility_ui.scratch;
 	nodes[0] = (form_accessibility_node){.id = 0, .parent = 0,
 		.role = FORM_A11Y_APPLICATION,
 		.name = form_accessibility_ui_name(form_accessibility_ui.name)};
@@ -279,7 +287,7 @@ static bool form_accessibility_ui_publish(void)
 				node.set_caret = true;
 			}
 			if (form_accessibility_ui.focused && CF.cur_list == NULL &&
-			    p == CF.cur_input)
+			    CF.cur_choice == NULL && p == CF.cur_input)
 				node.states |= FORM_A11Y_STATE(12);
 			break;
 		case I_BUTTON:
@@ -293,27 +301,33 @@ static bool form_accessibility_ui_publish(void)
 			node.role = p->choice.sel->selection.key == IS_SINGLE ?
 				FORM_A11Y_RADIO_BUTTON : FORM_A11Y_CHECK_BOX;
 			node.name = form_accessibility_ui_name(p->choice.text);
-			node.activate = true;
+			node.activate = node.focus = true;
+			node.states |= FORM_A11Y_STATE(11);
+			if (form_accessibility_ui.focused && p == CF.cur_choice)
+				node.states |= FORM_A11Y_STATE(12);
 			node.states |= FORM_A11Y_STATE(41);
 			if (p->choice.on)
 				node.states |= FORM_A11Y_STATE(4);
 			break;
 		case I_LIST:
 			node.role = FORM_A11Y_LIST;
-			node.name = form_accessibility_ui_name(p->header.name);
+			node.name = label != NULL && *label != '\0' ? label :
+				form_accessibility_ui_name(p->header.name);
+			label = NULL;
 			node.focus = true;
 			node.selection = true;
 			node.states |= FORM_A11Y_STATE(11) | FORM_A11Y_STATE(18);
-			if (form_accessibility_ui.focused && p == CF.cur_list)
+			if (form_accessibility_ui.focused && CF.cur_choice == NULL &&
+			    p == CF.cur_list)
 				node.states |= FORM_A11Y_STATE(12);
 			break;
 		default:
 			continue;
 		}
-		if (count == FORM_ACCESSIBILITY_MAX)
-		{
-			return form_accessibility_ui_decline("node limit");
-		}
+		if (controls == FORM_ACCESSIBILITY_CONTROLS_MAX ||
+		    count == FORM_ACCESSIBILITY_MAX)
+			return form_accessibility_ui_decline("control/node limit");
+		controls++;
 		nodes[count++] = node;
 		if (p->type == I_LIST)
 		{
@@ -324,9 +338,11 @@ static bool form_accessibility_ui_publish(void)
 			form_accessibility_ui_rows *rows;
 
 			if (state->count < 0 || (size_t)state->count >
-			    FORM_ACCESSIBILITY_MAX - count || cell_width < 1 ||
-			    p->list.row_height < 1 || list_index == FORM_ACCESSIBILITY_MAX)
+			    FORM_ACCESSIBILITY_ROWS_MAX - total_rows || cell_width < 1 ||
+			    p->list.row_height < 1 ||
+			    list_index == FORM_ACCESSIBILITY_CONTROLS_MAX)
 				return form_accessibility_ui_decline("list row limit/geometry");
+			total_rows += (size_t)state->count;
 			rows = &form_accessibility_ui.rows[list_index++];
 			rows->item = p;
 			if (!form_accessibility_row_prepare(&rows->ids,
@@ -350,7 +366,8 @@ static bool form_accessibility_ui_publish(void)
 					row.states |= FORM_A11Y_STATE(11);
 				if (state->bits[index / 8] & (1u << (index % 8)))
 					row.states |= FORM_A11Y_STATE(23);
-				if (form_accessibility_ui.focused && p == CF.cur_list &&
+				if (form_accessibility_ui.focused && CF.cur_choice == NULL &&
+				    p == CF.cur_list &&
 				    index == state->focus)
 					row.states |= FORM_A11Y_STATE(12);
 				if (cell >= 0 && cell / columns < state->rows)

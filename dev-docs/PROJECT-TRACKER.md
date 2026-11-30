@@ -29,7 +29,107 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 native control continuity and clipboard metadata view — #57
+
+Owner Cam; lead current text/input chat. Base merged PR420 `6b96eaee0`,
+branch `codex/r1-native-control-continuity`. Owner continuation requests related
+work bundled through actual issue/PR closure. Select one coherent remaining
+native-control checkpoint, targeting #57's frozen inventory and acceptance:
+1. Characterize keyboard-only settings/menu entry and caller focus return across
+   settings, browser child views and appearance. Fix only proven missing owned
+   focus policy using existing core command/focus mechanisms; preserve explicit
+   activation targets and user configuration format.
+2. Add a native clipboard **metadata management** collection over the existing
+   bounded status/page/exact-reference pin/unpin/remove/clear API. Show only
+   numeric/type/status metadata, never protected bytes/previews. Keep capture
+   defaults and #62 payload/restore/image/persistence work unchanged.
+3. Qualify actual keyboard and accepted Form/Buttons assistive profile across
+   the selected consumer inventory, including unavailable/blocked/empty/stale,
+   destroyed views, scale and focus return. Reuse accepted primitives and keep
+   the optional export boundary truthful; no universal third-party accessibility.
+4. Consolidate applicable support/install/consumer evidence at this combined
+   checkpoint, review and merge. Close #57 only if every frozen criterion maps
+   to sufficient linked evidence; otherwise name the exact remaining blocker.
+
+Scope refinement before implementation/qualification: the closure audit found
+large selected consumer lists (up to4096rows) exceed the256-object bridge, and
+the shipped bar lacks its optional keyboard mode. These are genuine selected-
+control blockers, not unrelated discoveries. Add story5: bounded4352-object Form
+export (4096rows+256controls), compact per-snapshot2MiB string arenas/indexes,
+ordered budgeted event continuation, explicit bounded bulk-child refusal with
+complete indexed traversal, and unchanged separate256-object Buttons profile.
+At most three immutable snapshot states; further distinct backlog explicitly
+retires optional export rather than dropping/reordering events. Native UI stays
+usable; qualify overload separately. Preserve32-turn/5ms service budgets and
+64KiB message/256KiB queued-byte bounds. Do not invent blanket invalidation events.
+Shipped panel keyboard entry/exit and name semantics join story1/3. Required
+large-list/blocked-output/overflow/memory evidence joins the combined gate.
+Bounded capacity implementer owns shared backend/Form adapter and its C policy
+coverage; metadata implementer owns Controller integration; fixture implementer
+owns new real-control driver. Lead owns default-config/browser producers and
+integration. No broad API rename, dependency or mandatory toolkit is selected.
+
+Story1 acceptance refinement: source tracing confirmed Form Choice controls
+have no native Tab/Space path, despite their current mouse/assistive activation.
+Repair this selected appearance/settings keyboard contract with explicit Choice
+focus/traversal/activation and visible focus, preserving configured button keys,
+Input/List ordering and pointer behavior. This is current inventory acceptance,
+not a new control family or substitute mouse-driven keyboard claim. A bounded
+Form-input implementer owns FvwmForm.c/h, ReadXServer.c and focused input policy
+coverage; coordinate only the accessibility focus hook with capacity owner.
+
+User task: open an owned control from the keyboard, identify the focused item,
+perform its supported action or cancel, and return predictably. Clipboard task
+is inspect nonsecret metadata and manage exact history references. No content
+restore/export, protected-payload presentation, lock-provider/default change,
+normalization/shaping adoption, unrelated desktop feature or artificial closure
+subticket. #54 shared shaping remains separate; hardware #79/#222 flagged,
+#43/#80 parked. An incomplete issue stays open rather than weakening acceptance.
+
+Acceptance: actual native caller/view focus and observable action/state outcomes,
+truthful names/roles/actions and no protected bytes in Form/IPC/logs; bounded
+asynchronous acquisition, stale/refused actions and teardown; grouped three-theme
+captures with enlarged text; affected Go policy/race/build and real-X/assistive
+checks once on the assembled candidate, plus specifically required target/install
+coverage. Reuse unchanged primitive and six-target evidence at its true scope.
+One initial campaign per profile plus at most one diagnosed correction, then
+checkpoint/replan repeated unexplained failures. Separate review, signed actual-
+author DCO and canonical tree checks gate integration under standing R1 authority.
+
+Lead owns tracker/execution/qualification/integration. Bounded implementer owns
+metadata view/async integration; another implementer owns actual client/flow
+fixtures; separate read-only reviewer owns final integrated examination. Existing
+role settings requested; runtime model attestation unavailable. No nested agents.
+Before dispatch, assign nonoverlapping paths; current analyst is read-only.
+
+Artifacts: reuse isolated source and stopped Linux lab; new
+`r1-ime-isolation/native-control-continuity` evidence <=60MiB and lab increment
+<=24GiB, host reserve200GiB. At most two owned environments, combined RAM8GiB,
+CPU2 per environment; preserve other threads and inherited VM chains. Inspect
+current ownership/pins/locks before native use. No download or cleanup initially
+selected; record any required target preparation before generation. Retain
+baseline/failures/final inputs and evidence; stop only owned labs after capture.
+
+Checkpoint disposition: related implementation is prepared for one source PR;
+[the current report](verification/VERIFICATION-2026-11-30-NATIVE-CONTROL-CONTINUITY.md)
+records passing actual clipboard/browser/bar three-theme flows, Choice/pointer,
+4352/4353 boundaries,4096 ordered replacement, C policy and Go race coverage,
+plus scoped actual-backend ASan/UBSan with injected output pressure. Reuse the
+unchanged earlier primitives at their recorded scope. Source integration follows
+WORKFLOW's implementation gate; full #57 closure is not yet earned.
+
+Bounded stop/replan: candidate and unchanged retained Form both stall before
+IME startup completes, with zero key observations; current IME qualification is
+pending. The corrected full-menu continuation driver still fails to open the
+expected settings Form, despite direct settings keyboard focus/return passing.
+No further unexplained retries are selected. Next owner acceptance must diagnose
+these exact paths, complete a real nested appearance Choice-to-Save/Cancel task,
+and observe palette/overview/inspector through the real assistive client. These
+are existing #57 rows, not new closure subtickets. Full #54 shaping stays open;
+#79/#222 remain flagged and #43/#80 parked. Retain failures and stopped lab inputs.
+
 ## R1 grapheme-safe editing and assistive caret interoperability — #54/#57
+Merged in [PR420](https://github.com/gonz0w/fvwm-x/pull/420).
 
 Owner Cam; lead current text/input chat. Base merged PR419 `2f6f24129`,
 branch `codex/r1-grapheme-editing`. The owner requested related work bundled

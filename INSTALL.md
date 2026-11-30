@@ -135,6 +135,12 @@ The enabled profile also installs the opt-in native `FvwmNotify` module; it
 shares this dependency decision and starts only through explicit module
 configuration. See `FvwmNotify(1)` for the initial protocol limits and controls.
 Native Form and named Buttons controls share the optional accessibility adapter.
+Form admits up to 4096 rows and 256 other objects, with a 2 MiB copied-string
+budget per snapshot; Buttons retains its separate 256-object profile. Large
+Form collections use indexed access when a bulk child reply exceeds the bound.
+Optional export stops on excessive notification backlog; reopen the settled
+view to recover. Native keyboard/mouse operation remains available.
+
 They use an already enabled session assistive service without starting a missing
 launcher. See `FvwmForm(1)` and `FvwmButtons(1)` for supported controls and limits.
 

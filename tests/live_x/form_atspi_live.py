@@ -31,7 +31,8 @@ def run(args):
     args.module = args.module.resolve()
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     evidence = {'module_sha256': hashlib.sha256(args.module.read_bytes()).hexdigest(),
-                'profile': 'list-selection' if args.list_selection else
+                'profile': 'grapheme-interoperability' if args.graphemes else
+                           'list-selection' if args.list_selection else
                            'queued-timeout' if args.queued_timeout else
                            'unicode-scale' if args.unicode_scale else
                            'absent-service' if args.absent else 'libatspi',
@@ -189,6 +190,26 @@ def run(args):
                     'ListVersioned', 'ListItem off "scale fixture" file',
                     'Line left', 'Button continue "Apply" F12',
                     'Command Nop a11y-activated']
+            if args.graphemes:
+                config = ['Position 20 20', 'Fore ' + args.foreground,
+                    'Back ' + args.background, 'ItemFore ' + args.foreground,
+                    'ItemBack ' + args.background, 'Font ' + args.font,
+                    'ButtonFont ' + args.font, 'InputFont ' + args.font,
+                    'Line left', 'Text "Query"', 'InputHex query 16 x' +
+                    UNICODE_TEXT.encode().hex(), 'Line left', 'Text "Read only"',
+                    'InputHex locked 16 x' + UNICODE_TEXT.encode().hex(),
+                    'InputReadonly locked', 'Line left',
+                    'Button continue "Observe" F12',
+                    'Command Nop grapheme-values x$(query:Base64) x$(locked:Base64)',
+                    'Button restart "Reset" F10']
+                if args.grapheme_regressions_only:
+                    config += ['Line left', 'Text "Paste target"',
+                        'InputHex paste 16 x' + '👩💻'.encode().hex(),
+                        'Line left', 'Text "Merge target"',
+                        'InputHex merge 16 x' + '🇦x🇧'.encode().hex(),
+                        'Line left', 'Button continue "Regression values" F9',
+                        'Command Nop grapheme-regressions '
+                        'x$(paste:Base64) x$(merge:Base64)']
             if args.list_selection:
                 config = ['Position 20 20', 'Fore ' + args.foreground,
                     'Back ' + args.background, 'ItemFore ' + args.foreground,
@@ -352,6 +373,253 @@ def run(args):
                 assert any(c.get_role() == Atspi.Role.LABEL and c.get_name() == 'Query'
                            for c in controls)
                 field = next(c for c in controls if c.get_role() == Atspi.Role.TEXT)
+                if args.graphemes:
+                    xt = C.CDLL(ctypes.util.find_library('Xtst'))
+                    xt.XTestFakeKeyEvent.argtypes = [P, C.c_uint, C.c_int, W]
+                    xt.XTestFakeKeyEvent.restype = C.c_int
+                    xt.XTestFakeMotionEvent.argtypes = [P, C.c_int, C.c_int,
+                                                       C.c_int, W]
+                    xt.XTestFakeMotionEvent.restype = C.c_int
+                    xt.XTestFakeButtonEvent.argtypes = [P, C.c_uint, C.c_int, W]
+                    xt.XTestFakeButtonEvent.restype = C.c_int
+                    locked = next(c for c in controls if
+                        c.get_role() == Atspi.Role.TEXT and c.get_name() == 'Read only')
+                    assert field.get_name() == 'Query'
+                    paths = [field.path, locked.path]
+                    result = {'index_units': 'Unicode code points',
+                        'grapheme_scalar_boundaries': [0, 2, 5, 7, 8],
+                        'paths': paths, 'samples': [], 'refusals': [],
+                        'pointer_samples': []}
+                    evidence['graphemes'] = result
+
+                    def key(symbol):
+                        code = x.XKeysymToKeycode(connection, symbol)
+                        assert code
+                        for down in (1, 0):
+                            assert xt.XTestFakeKeyEvent(connection, code, down, 0)
+                        x.XSync(connection, 0)
+
+                    def fresh_caret(node, offset):
+                        def matches():
+                            pump()
+                            return Atspi.Text.get_caret_offset(node) == offset
+                        wait_for_predicate('grapheme caret ' + str(offset), matches,
+                            time.monotonic() + 3, process=process)
+
+                    def set_caret(offset):
+                        assert Atspi.Component.grab_focus(field)
+                        value = Atspi.Text.set_caret_offset(field, offset)
+                        assert type(value) is bool and value is True
+                        fresh_caret(field, offset)
+
+                    def native(label, text=UNICODE_TEXT, caret=None):
+                        prefix = 'Nop grapheme-values '
+                        before = sum(c.startswith(prefix) for c in commands)
+                        key(0xffc9)  # F12: independent Form value substitution.
+                        receive(lambda: sum(c.startswith(prefix) for c in commands)
+                                > before)
+                        raw = [c for c in commands if c.startswith(prefix)][-1]
+                        values = [base64.urlsafe_b64decode(v[1:] + '===').decode()
+                                  for v in raw[len(prefix):].split()]
+                        value = {'label': label, 'native_command': raw,
+                            'expected_hex': text.encode().hex(),
+                            'actual_hex': values[0].encode().hex(),
+                            'readonly_hex': values[1].encode().hex()}
+                        result['samples'].append(value)
+                        assert values == [text, UNICODE_TEXT], value
+                        assert Atspi.Text.get_text(field, 0, -1) == text
+                        assert Atspi.Text.get_character_count(field) == len(text)
+                        if caret is not None:
+                            fresh_caret(field, caret)
+                            value['caret'] = Atspi.Text.get_caret_offset(field)
+                        assert [field.path, locked.path] == paths
+
+                    def reset():
+                        key(0xffc7)  # F10 restores original bytes and first input.
+                        native('reset', caret=0)
+
+                    def refused(label, operation):
+                        value = operation()
+                        result['refusals'].append({'label': label,
+                            'value': value, 'type': type(value).__name__})
+                        assert type(value) is bool and value is False, label
+
+                    if args.grapheme_regressions_only:
+                        targets = {c.get_name(): c for c in controls
+                                   if c.get_role() == Atspi.Role.TEXT}
+                        paste_target = targets['Paste target']
+                        merge_target = targets['Merge target']
+                        regressions = {'samples': [], 'placement_samples': [],
+                            'paste_bytes_hex': '\u200dx'.encode().hex()}
+                        evidence['grapheme_regressions'] = regressions
+
+                        def regression_values(label, expected_paste,
+                                              expected_merge, node, caret):
+                            prefix = 'Nop grapheme-regressions '
+                            before = sum(c.startswith(prefix) for c in commands)
+                            key(0xffc6)  # F9: independent native field values.
+                            receive(lambda: sum(c.startswith(prefix) for c in commands)
+                                    > before)
+                            raw = [c for c in commands if c.startswith(prefix)][-1]
+                            values = [base64.urlsafe_b64decode(v[1:] + '===').decode()
+                                      for v in raw[len(prefix):].split()]
+                            sample = {'label': label, 'native_command': raw,
+                                'expected_hex': [s.encode().hex() for s in
+                                    (expected_paste, expected_merge)],
+                                'actual_hex': [s.encode().hex() for s in values]}
+                            regressions['samples'].append(sample)
+                            assert values == [expected_paste, expected_merge], sample
+                            assert Atspi.Text.get_text(paste_target, 0, -1) == expected_paste
+                            assert Atspi.Text.get_text(merge_target, 0, -1) == expected_merge
+                            fresh_caret(node, caret)
+                            sample['caret'] = Atspi.Text.get_caret_offset(node)
+
+                        def pointer(column, button):
+                            assert xt.XTestFakeMotionEvent(connection, 0,
+                                rectangle.x + column,
+                                rectangle.y + rectangle.height // 2, 0)
+                            for down in (1, 0):
+                                assert xt.XTestFakeButtonEvent(connection, button, down, 0)
+                            x.XSync(connection, 0)
+
+                        # Middle-click first hit-tests the pointer. Discover a
+                        # real pixel yielding scalar1 rather than assuming emoji
+                        # advance or bypassing the native paste request path.
+                        assert Atspi.Component.grab_focus(paste_target)
+                        rectangle = Atspi.Component.get_extents(paste_target,
+                                                               Atspi.CoordType.SCREEN)
+                        insertion_column = None
+                        for column in range(1, rectangle.width - 1):
+                            pointer(column, 1)
+                            native('paste pointer barrier')
+                            caret = Atspi.Text.get_caret_offset(paste_target)
+                            regressions['placement_samples'].append(
+                                {'column': column, 'caret': caret})
+                            if caret == 1:
+                                insertion_column = column
+                                break
+                        assert insertion_column is not None, regressions
+                        regressions['paste_pointer_column'] = insertion_column
+                        x.XStoreBuffer.argtypes = [P, C.c_char_p, C.c_int, C.c_int]
+                        x.XStoreBuffer.restype = C.c_int
+                        payload = '\u200dx'.encode()
+                        x.XStoreBuffer(connection, payload, len(payload), 0)
+                        x.XSync(connection, 0)
+                        assert Atspi.Text.set_caret_offset(paste_target, 1)
+                        fresh_caret(paste_target, 1)
+                        pointer(insertion_column, 2)
+                        regression_values('contiguous ZWJ+x cut-buffer paste',
+                            '👩\u200dx💻', '🇦x🇧', paste_target, 3)
+
+                        for symbol, offset in ((0xffff, 1), (0xff08, 2)):
+                            reset()
+                            assert Atspi.Component.grab_focus(merge_target)
+                            assert Atspi.Text.set_caret_offset(merge_target, offset)
+                            fresh_caret(merge_target, offset)
+                            key(symbol)
+                            regression_values('RI merge deletion ' + str(symbol),
+                                '👩💻', '🇦🇧', merge_target, 2)
+                        evidence['checks'].extend([
+                            'contiguous multi-scalar cut-buffer paste preserves byte order',
+                            'Delete and Backspace merge RI neighbors with boundary caret'])
+                        evidence['status'] = 'passed'
+                        return
+
+                    assert Atspi.Component.grab_focus(field)
+                    native('initial', caret=0)
+                    for offset in range(9):
+                        set_caret(offset)
+                        native('scalar caret ' + str(offset), caret=offset)
+                    for offset in (-1, 9):
+                        refused('invalid scalar caret ' + str(offset), lambda:
+                            Atspi.Text.set_caret_offset(field, offset))
+                    for offset, left, right in ((1, 0, 2), (3, 2, 5),
+                                                 (4, 2, 5), (6, 5, 7)):
+                        for symbol, wanted in ((0xff51, left), (0xff53, right)):
+                            set_caret(offset)
+                            key(symbol)
+                            native(f'interior {offset} movement {symbol:x}',
+                                   caret=wanted)
+                    for offset, begin, end in ((1, 0, 2), (3, 2, 5), (6, 5, 7)):
+                        wanted = UNICODE_TEXT[:begin] + UNICODE_TEXT[end:]
+                        for symbol in (0xff08, 0xffff):
+                            reset()
+                            set_caret(offset)
+                            key(symbol)
+                            native(f'interior {offset} deletion {symbol:x}',
+                                   wanted, begin)
+                    for offset, end in ((1, 2), (3, 5), (6, 7)):
+                        reset()
+                        set_caret(offset)
+                        key(ord('x'))
+                        native('interior insertion after cluster ' + str(offset),
+                            UNICODE_TEXT[:end] + 'x' + UNICODE_TEXT[end:], end + 1)
+                    reset()
+                    set_caret(2)
+                    key(ord('x'))
+                    native('boundary ASCII insertion',
+                           UNICODE_TEXT[:2] + 'x' + UNICODE_TEXT[2:], 3)
+                    key(0xff08)
+                    native('delete inserted ASCII without splitting neighbor',
+                           caret=2)
+                    assert Atspi.Component.grab_focus(locked)
+                    assert Atspi.Text.set_caret_offset(locked, 3)
+                    fresh_caret(locked, 3)
+                    assert not locked.get_state_set().contains(Atspi.StateType.EDITABLE)
+                    for symbol in (ord('x'), 0xff08, 0xffff):
+                        key(symbol)
+                        native('readonly refuses native ' + str(symbol))
+                        assert Atspi.Text.get_text(locked, 0, -1) == UNICODE_TEXT
+                    reset()
+                    assert Atspi.Component.grab_focus(field)
+                    rect = Atspi.Component.get_extents(field, Atspi.CoordType.SCREEN)
+                    # Real pointer placement must never expose an interior native
+                    # caret. Sample across the actual input pixels; no glyph or
+                    # equal-width assumption supplies the expected boundary.
+                    for column in sorted({1, rect.width // 8, rect.width // 4,
+                                          rect.width // 2, rect.width - 2}):
+                        assert xt.XTestFakeMotionEvent(connection, 0,
+                            rect.x + column, rect.y + rect.height // 2, 0)
+                        for down in (1, 0):
+                            assert xt.XTestFakeButtonEvent(connection, 1, down, 0)
+                        x.XSync(connection, 0)
+                        native('pointer placement ' + str(column))
+                        caret = Atspi.Text.get_caret_offset(field)
+                        result['pointer_samples'].append({'column': column,
+                            'caret': caret, 'bounds': [rect.x, rect.y,
+                                                       rect.width, rect.height]})
+                        assert caret in result['grapheme_scalar_boundaries']
+                    if args.capture:
+                        capture = subprocess.run([str(args.capture.resolve()),
+                            str(args.artifacts_dir.resolve() / 'grapheme-editing')],
+                            env=environment, capture_output=True, text=True, timeout=10)
+                        assert capture.returncode == 0, capture.stderr
+                        result['capture'] = capture.stdout.strip()
+                    os.write(producer, packet(1 << 18, (0, 0, 0), '*FormAtspiUnMap'))
+                    wait_for_predicate('hidden grapheme Form', lambda:
+                        x.XGetWindowAttributes(connection, shown, C.byref(attributes))
+                        and attributes.map_state == 0, time.monotonic() + 3,
+                        process=process)
+                    refused('hidden focus', lambda: Atspi.Component.grab_focus(field))
+                    refused('hidden scalar caret', lambda:
+                            Atspi.Text.set_caret_offset(field, 3))
+                    assert Atspi.Text.get_text(field, 0, -1) == UNICODE_TEXT
+                    os.write(producer, packet(1 << 18, (0, 0, 0), '*FormAtspiMap'))
+                    wait_for_predicate('remapped grapheme focus', lambda:
+                        Atspi.Component.grab_focus(field), time.monotonic() + 3,
+                        process=process)
+                    set_caret(3)
+                    key(0xff53)
+                    native('remapped interior movement', caret=5)
+                    evidence['checks'].extend(['all code-point caret offsets unchanged',
+                        'interior-cluster native movement and deletion',
+                        'interior insertion follows enclosing cluster',
+                        'boundary insertion preserves neighboring clusters',
+                        'readonly native edit refusal',
+                        'actual pointer carets remain on cluster boundaries',
+                        'typed-False invalid/hidden refusals and remap recovery'])
+                    evidence['status'] = 'passed'
+                    return
                 if args.export_limit:
                     pending, visited, roles = [app], [], []
                     while pending:
@@ -1287,7 +1555,7 @@ def run(args):
             if process is not None:
                 process.close(time.monotonic() + 3)
                 (args.artifacts_dir / 'form.log').write_bytes(process.log_path.read_bytes())
-                if args.list_selection or row_profile:
+                if args.list_selection or row_profile or args.graphemes:
                     code = process.poll()
                     evidence['form_exit'] = {'returncode': code,
                         'forced_kill': code == -9, 'clean': code == 0}
@@ -1334,6 +1602,10 @@ if __name__ == '__main__':
         help='query native list rows and mutate selection through libatspi')
     parser.add_argument('--unicode-scale', action='store_true',
         help='check Unicode code-point interfaces and protocol-driven module scaling')
+    parser.add_argument('--graphemes', action='store_true',
+        help='check grapheme editing after scalar assistive caret placement')
+    parser.add_argument('--grapheme-regressions-only', action='store_true',
+        help='check contiguous joining paste and post-deletion RI merge')
     parser.add_argument('--row-boundaries', action='store_true',
         help='check offscreen grid rows and acknowledged module scale')
     parser.add_argument('--row-screen-width', type=int, choices=(1600, 2400),
@@ -1345,6 +1617,13 @@ if __name__ == '__main__':
     parser.add_argument('--adapter-disabled', action='store_true',
         help='check disabled adapter with enabled service and native keyboard')
     options = parser.parse_args()
+    if options.grapheme_regressions_only:
+        options.graphemes = True
+    if options.graphemes and (options.absent or options.whole_frame_destroy or
+        options.queued_timeout or options.list_selection or options.unicode_scale or
+        options.row_boundaries or options.export_limit or options.export_over_limit or
+        options.adapter_disabled):
+        parser.error('--graphemes is a separate live assistive profile')
     if options.queued_timeout and (options.absent or options.whole_frame_destroy):
         parser.error('--queued-timeout requires the normal live assistive profile')
     if options.unicode_scale and (options.absent or options.whole_frame_destroy or

@@ -28,6 +28,9 @@
 #include <event2/event.h>
 #include <errno.h>
 #include <poll.h>
+#if HAVE_FORM_GRAPHEME_CODESET
+#include <langinfo.h>
+#endif
 
 #include "libs/ftime.h"
 #include <fcntl.h>
@@ -59,6 +62,7 @@
 #include "form_graphics_eval.h"
 #include "file_transfer_form.h"
 #include "libs/ui_layout.h"
+#include "libs/text_grapheme.h"
 #include "form_input.h"			/* common FvwmForm stuff */
 #include <limits.h>
 #include "form_accessibility_ui.h"
@@ -2389,6 +2393,20 @@ void RedrawTimeout(Item *item)
   return;
 }
 
+/* The optional UTF-8 editor must not change the legacy C/other-encoding path. */
+bool form_input_graphemes(void)
+{
+#if HAVE_FORM_GRAPHEME_CODESET
+	const char *codeset = nl_langinfo(CODESET);
+
+	return text_grapheme_available() && codeset != NULL &&
+		(strcasecmp(codeset, "UTF-8") == 0 ||
+		 strcasecmp(codeset, "UTF8") == 0);
+#else
+	return false;
+#endif
+}
+
 /* The caret and pointer share the complete interior's actual-pixel bounds. */
 static int form_input_available(Item *item)
 {
@@ -2429,12 +2447,40 @@ void form_input_click(Item *item, int x)
 		left = 0;
 	else if (left > item->input.n)
 		left = item->input.n;
+	if (form_input_graphemes())
+	{
+		text_grapheme_positions positions;
+
+		if (text_grapheme_locate(item->input.value, item->input.size,
+			left, &positions) == TEXT_GRAPHEME_OK)
+			left = (int)positions.floor.scalar;
+	}
 	item->input.left = left;
 	input.begin = find_nth_UTF8_char(item->input.value, NULL, &left, NULL);
 	CF.abs_cursor = form_input_hit(item->input.n - item->input.left,
 		x <= origin ? 0 : x - origin, form_input_available(item),
 		form_input_prefix_width, &input);
 	CF.rel_cursor = item->input.left + CF.abs_cursor;
+	if (form_input_graphemes())
+	{
+		text_grapheme_positions positions;
+
+		if (text_grapheme_locate(item->input.value, item->input.size,
+			CF.rel_cursor, &positions) == TEXT_GRAPHEME_OK)
+		{
+			int before = (int)positions.floor.scalar - item->input.left;
+			int after = (int)positions.ceiling.scalar - item->input.left;
+			int before_x = form_input_prefix_width(&input, before);
+			int after_x = form_input_prefix_width(&input, after);
+			int pointer = x <= origin ? 0 : x - origin;
+
+			/* Equal distances choose the right, except a clipped endpoint. */
+			CF.rel_cursor = (int)(after_x <= form_input_available(item) &&
+				pointer - before_x >= after_x - pointer ?
+				positions.ceiling.scalar : positions.floor.scalar);
+			CF.abs_cursor = CF.rel_cursor - item->input.left;
+		}
+	}
 }
 
 /* Character indices own navigation; actual font metrics keep the caret inside
@@ -2447,6 +2493,14 @@ static void form_input_view(Item *item, char **begin, char **end)
 
 	form_input_cursor(item->input.n, item->input.n, &cursor,
 		&item->input.left, &visible);
+	if (form_input_graphemes())
+	{
+		text_grapheme_positions positions;
+
+		if (text_grapheme_locate(item->input.value, item->input.size,
+			item->input.left, &positions) == TEXT_GRAPHEME_OK)
+			item->input.left = (int)positions.floor.scalar;
+	}
 	index = cursor;
 	*end = find_nth_UTF8_char(item->input.value, NULL, &index, NULL);
 	index = item->input.left;
@@ -2473,6 +2527,15 @@ static void form_input_view(Item *item, char **begin, char **end)
 					low = middle + 1;
 				else
 					high = middle;
+			}
+			if (form_input_graphemes())
+			{
+				text_grapheme_positions positions;
+
+				if (text_grapheme_locate(item->input.value,
+					item->input.size, low, &positions) == TEXT_GRAPHEME_OK)
+					low = (int)(positions.ceiling.scalar <= (size_t)cursor ?
+						positions.ceiling.scalar : positions.floor.scalar);
 			}
 			item->input.left = low;
 			index = low;

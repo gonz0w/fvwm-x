@@ -55,6 +55,24 @@ the form does not draw inline preedit text. Hiding or withdrawing the form
 cancels pending composition and releases input-method focus before the window
 is unmapped. Input-method focus returns when the mapped form receives focus.
 
+When built with `-Dtext-graphemes=enabled` and libgrapheme 3.0.0 (Unicode
+17.0.0), native editing in UTF-8 locales moves Left/Right and deletes Backspace/Delete by extended grapheme
+clusters. Combining accents, emoji sequences and flags stay together. Pointer
+placement and the horizontal viewport use the same boundaries. This optional
+build feature is disabled by default. Other library versions require a newly
+qualified build profile. Other locales and disabled builds retain the existing
+character editing. Stored values and command substitutions keep
+their original bytes, without normalization. This feature does not change
+shaping, bidirectional layout or font fallback.
+
+Assistive Text offsets still count Unicode code points. If an assistive client
+places the caret inside a cluster, the next native Left/Right moves to its
+beginning/end; Backspace or Delete removes that whole cluster. Native typing and
+ordinary paste segments insert after the enclosing cluster. After insertion or deletion joins neighboring
+clusters, the caret moves to the end of the complete resulting cluster. Paste
+keeps its existing tab/newline field-navigation rules. Control-k removes from
+the beginning of an enclosing cluster to the end of the field. Read-only fields retain navigation but refuse edits.
+
 A selection consists of several choices.
 
 The selection itself is a logical entity that doesn't have any display

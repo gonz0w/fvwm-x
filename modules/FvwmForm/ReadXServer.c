@@ -61,6 +61,7 @@
 #include "form_accessibility_ui.h"
 #include "libs/flocale_font_types.h"
 #include "libs/font_text.h"
+#include "libs/text_grapheme.h"
 /* The frame owns one context; pending composition belongs to one input field.
  * The fixed commit bound also limits work performed by one X key event. */
 #define FORM_INPUT_COMMIT_MAX 4096
@@ -417,6 +418,57 @@ static void form_sync_input_cursor(void)
 			&CF.cur_input->input.left, &CF.abs_cursor);
 }
 
+/* Assistive carets remain scalar offsets. Native movement leaves an interior
+ * offset at its enclosing boundary; either deletion removes the whole cluster. */
+static void form_grapheme_move(bool forward)
+{
+	text_grapheme_positions positions;
+
+	if (text_grapheme_locate(CF.cur_input->input.value,
+		CF.cur_input->input.size, CF.rel_cursor, &positions) !=
+		TEXT_GRAPHEME_OK)
+	{
+		fvwm_debug(__func__, "Cannot segment current UTF-8 input");
+		return;
+	}
+	CF.rel_cursor = (int)(forward ? positions.next.scalar :
+		positions.previous.scalar);
+}
+
+static void form_grapheme_delete(bool backward)
+{
+	text_grapheme_positions positions;
+	text_grapheme_point first, last;
+	Item *item = CF.cur_input;
+
+	if (text_grapheme_locate(item->input.value, item->input.size,
+		CF.rel_cursor, &positions) != TEXT_GRAPHEME_OK)
+	{
+		fvwm_debug(__func__, "Cannot segment current UTF-8 input");
+		return;
+	}
+	if (positions.floor.scalar != positions.ceiling.scalar)
+	{
+		first = positions.floor;
+		last = positions.ceiling;
+	}
+	else
+	{
+		first = backward ? positions.previous : positions.floor;
+		last = backward ? positions.ceiling : positions.next;
+	}
+	memmove(item->input.value + first.byte, item->input.value + last.byte,
+		(size_t)item->input.size - last.byte + 1);
+	item->input.size -= (int)(last.byte - first.byte);
+	item->input.n -= (int)(last.scalar - first.scalar);
+	CF.rel_cursor = (int)first.scalar;
+	/* Removing a separator can join its neighbors, e.g. two regional
+	 * indicators. Native editing must leave the caret outside that result. */
+	if (text_grapheme_locate(item->input.value, item->input.size,
+		CF.rel_cursor, &positions) == TEXT_GRAPHEME_OK)
+		CF.rel_cursor = (int)positions.ceiling.scalar;
+}
+
 static void form_focus_input(Item *item)
 {
 	Item *old = CF.cur_input;
@@ -681,11 +733,19 @@ void ReadXServer (void)
 	  goto redraw_newcursor;
 	  break;
 	case '\002':  /* ^B */
+	  if (form_input_graphemes()) {
+	    form_grapheme_move(false);
+	    goto redraw_newcursor;
+	  }
 	  if (CF.rel_cursor > 0)
 	    CF.rel_cursor--;
 	  goto redraw_newcursor;
 	  break;
 	case '\006':  /* ^F */
+	  if (form_input_graphemes()) {
+	    form_grapheme_move(true);
+	    goto redraw_newcursor;
+	  }
 	  if (CF.rel_cursor < CF.cur_input->input.n)
 	    CF.rel_cursor++;
 	  goto redraw_newcursor;
@@ -693,6 +753,10 @@ void ReadXServer (void)
 	case '\010':  /* ^H */
 	  if (CF.cur_input->input.read_only)
 	    goto no_redraw;
+	  if (form_input_graphemes()) {
+	    form_grapheme_delete(true);
+	    goto redraw_newcursor;
+	  }
 	  if (CF.rel_cursor > 0) {
 	    cn = CF.rel_cursor - 1;
 	    dp = find_nth_UTF8_char(CF.cur_input->input.value, NULL, &cn, NULL);
@@ -709,6 +773,10 @@ void ReadXServer (void)
 	case '\004':  /* ^D */
 	  if (CF.cur_input->input.read_only)
 	    goto no_redraw;
+	  if (form_input_graphemes()) {
+	    form_grapheme_delete(false);
+	    goto redraw_newcursor;
+	  }
 	  if (CF.rel_cursor < CF.cur_input->input.n) {
 	    cn = CF.rel_cursor;
 	    dp = find_nth_UTF8_char(CF.cur_input->input.value, NULL, &cn, NULL);
@@ -725,6 +793,14 @@ void ReadXServer (void)
 	    goto no_redraw;
 	  if (CF.rel_cursor >= CF.cur_input->input.n)
 	    goto redraw_newcursor;
+	  if (form_input_graphemes()) {
+	    text_grapheme_positions positions;
+	    if (text_grapheme_locate(CF.cur_input->input.value,
+	        CF.cur_input->input.size, CF.rel_cursor, &positions) !=
+	        TEXT_GRAPHEME_OK)
+	      goto no_redraw;
+	    CF.rel_cursor = (int)positions.floor.scalar;
+	  }
 	  cn = CF.rel_cursor;
 	  dp = find_nth_UTF8_char(CF.cur_input->input.value, NULL, &cn, NULL);
 	  *dp = '\0';
@@ -939,11 +1015,24 @@ static int process_tabtypes(unsigned char * buf) {
 
 static void process_regular_char_input(unsigned char *buf, int num, size_t len) {
   char *sp, *dp, *ep;
-  int n, capacity, bytes, characters;
+  int n, capacity, bytes, characters, insertion_cursor;
   /* Recheck the current destination, including fields reached during paste. */
   if (CF.cur_input == NULL || CF.cur_input->input.read_only)
     return;
   form_sync_input_cursor();
+  insertion_cursor = CF.rel_cursor;
+  if (form_input_graphemes()) {
+    text_grapheme_positions positions;
+    if (text_grapheme_locate(CF.cur_input->input.value,
+        CF.cur_input->input.size, insertion_cursor, &positions) !=
+        TEXT_GRAPHEME_OK) {
+      fvwm_debug(__func__, "Cannot segment current UTF-8 input");
+      return;
+    }
+    /* A native insertion after an assistive interior caret follows the whole
+     * enclosing cluster. It never inserts between that cluster's scalars. */
+    insertion_cursor = (int)positions.ceiling.scalar;
+  }
   /* size is the space actually used
      buf is the size of the buffer in bytes
      width is the size of the field on the screen */
@@ -961,12 +1050,20 @@ static void process_regular_char_input(unsigned char *buf, int num, size_t len) 
   CF.cur_input->input.size = bytes;
   CF.cur_input->input.n = characters;
   dp = CF.cur_input->input.value + CF.cur_input->input.size;
-  sp = dp - len; n = CF.rel_cursor;
+  sp = dp - len; n = insertion_cursor;
   ep = find_nth_UTF8_char(CF.cur_input->input.value, NULL, &n, NULL);
   for (; *dp = *sp, sp != ep; sp--, dp--);
   sp = (char*) buf + len - 1; dp--;
   for (; *dp = *sp, dp != ep; sp--, dp--);
-  CF.rel_cursor += num;
+  CF.rel_cursor = insertion_cursor + num;
+  if (form_input_graphemes()) {
+    text_grapheme_positions positions;
+    /* Insertion can join adjacent clusters. Land beyond the complete result. */
+    if (text_grapheme_locate(CF.cur_input->input.value,
+        CF.cur_input->input.size, CF.rel_cursor, &positions) ==
+        TEXT_GRAPHEME_OK)
+      CF.rel_cursor = (int)positions.ceiling.scalar;
+  }
   form_sync_input_cursor();
 }
 /* Read one complete bounded cut buffer before changing any input fields. */
@@ -1006,11 +1103,25 @@ static void process_paste_request (XEvent *event, Item *item) {
 	process_tabtypes((unsigned char *)"\r");
 	break;
     default:
+	if (form_input_graphemes()) {
+	  int characters;
+	  size_t length = form_input_paste_prefix(c,
+	      (size_t)((char *)data + bytes - c), &characters);
+
+	  /* Keep an ordinary paste run contiguous. Snapping after each scalar
+	   * would move later bytes beyond a cluster joined by an earlier one. */
+	  if (length == 0)
+	    goto paste_done;
+	  process_regular_char_input((unsigned char *)c, characters, length);
+	  c += length;
+	  continue;
+	}
 	process_regular_char_input((unsigned char *)c, 1, len);
 	break;
     } /* end switch on char type */
     c += len;
   } /* end each char */
+paste_done:
   free(data);
 }
 

@@ -29,7 +29,68 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 grapheme-safe editing and assistive caret interoperability — #54/#57
+
+Owner Cam; lead current text/input chat. Base merged PR419 `2f6f24129`,
+branch `codex/r1-grapheme-editing`. The owner requested related work bundled
+through ready issue/PR closure. Select one coherent production boundary batch:
+1. Resolve the narrow Unicode segmentation prerequisite using retained candidate
+   comparisons and pinned libgrapheme3 source; establish its six-profile build,
+   version, dependency and install costs before production adoption. Normalization/
+   matching and shaping alternatives retain their separate decisions.
+2. Add one bounded shared boundary/index adapter, preserving original bytes and
+   code-point versus grapheme domains, with explicit malformed-input behavior.
+3. Convert Form movement, deletion, insertion adjustment, pointer and viewport
+   boundaries together. The user can move/delete a whole displayed character.
+4. Preserve AT-SPI code-point offsets and define/test native editing after a
+   client places the caret inside a cluster. Keep readonly/hidden authority.
+5. Run one combined real-control checkpoint, reuse unchanged passing IME,
+   transport and Buttons evidence, review and integrate the ready component.
+
+The library choice is provisional until its prerequisite evidence is sufficient;
+no mandatory toolkit, silent platform reduction or incomplete hand-written
+combining/ZWJ engine. No full shaping renderer, normalization of identity bytes,
+clipboard payload UI, hardware, #43 or #80 work. Full #54/#57 closure still needs
+all their frozen criteria; do not create artificial issues solely to close them.
+Separate implementation and qualification status. Lead owns the dependency
+acceptance decision within the approved evaluation, execution, tracker and
+integration; bounded implementer owns adapter/Form code, fixture implementer owns
+live coverage, separate reviewer final. Requested existing role settings; runtime
+model attestation unavailable; no nested helpers.
+
+Acceptance: source-bound all-target narrow-library provenance/cost and policy
+results, eight retained grapheme failures turned green in actual Form; movement/
+delete/insert/interior-caret cases, malformed/long/readonly/C-locale behavior,
+scale and three existing themes. Preserve original bytes, default configuration
+syntax and existing legacy encoding path. At most one diagnosed correction per
+failed target/profile, then checkpoint/replan repeated unexplained failures.
+Review/static/signature/DCO/canonical-tree gates apply before ready merge.
+Other support/install/native sanitizer/release gaps remain explicit.
+
+Artifacts owned by this chat: reuse isolated source and stopped Linux lab;
+new `r1-ime-isolation/grapheme-editing` compact evidence cap60MiB and aggregate
+lab increment16GiB, CPU2/RAM8GiB Linux, at most two owned guests at once with
+RAM8GiB combined; host reserve200GiB (preflight ~698GiB free). Inspect inherited
+VM chains, locks and firmware before any child launch; preserve other owners.
+Reuse pinned inputs, no new download selected. Retain failed/baseline/final
+source and receipts, stop owned labs after capture; no cleanup selected.
+
+Checkpoint: opt-in libgrapheme3/Unicode17 Form editing implemented. All six
+narrow-library offline build/install/conformance profiles pass; full default/
+shared adoption costs remain pending. Actual final Form16+80, three assistive
+editing themes, paste/RI correction, C locale, disabled feature, enabled/no-iconv,
+scale, ordinary assistive and external IME10 pass. Reproduced initial paste
+ordering failure and baseline scalar failure are retained. Independent locale
+query preserves legacy Flocale/IME guards. Scoped adapter ASan/UBSan and static
+checks pass; separate final review/signed canonical verification gate integration.
+[Report](verification/VERIFICATION-2026-11-29-FORM-GRAPHEME.md) records precise
+source/binary/profile limits and reuse. All owned labs stopped;106 artifacts and
+18 changed source pins verified. Full #54/#57 remain open; #13/#216 closure audit
+found genuine missing acceptance and neither was absorbed or falsely closed.
+
 ## R1 named Buttons assistive controls — #57
+
+Merged in [PR419](https://github.com/gonz0w/fvwm-x/pull/419).
 
 Owner Cam; lead current text/input chat. Base merged PR418 `a48427a7a`,
 branch `codex/r1-buttons-assistive-controls`. Selected production batch:

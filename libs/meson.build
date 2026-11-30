@@ -146,3 +146,15 @@ if layout_eval_enabled
         install: false,
     )
 endif
+
+# Keep optional segmentation out of libfvwm3 and unrelated module linkage.
+text_grapheme_library = static_library(
+    'text-grapheme', 'text_grapheme.c',
+    include_directories: includedirs,
+    dependencies: text_graphemes.found() ? [text_graphemes] : [],
+    install: false,
+)
+text_grapheme_dep = declare_dependency(
+    link_with: text_grapheme_library,
+    dependencies: text_graphemes.found() ? [text_graphemes] : [],
+)

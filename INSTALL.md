@@ -86,7 +86,7 @@ fixed checksum-verified SDKs; configure/build never performs that fetch.
 * libxpm-dev
 * libxrender-dev
 
-### Optional session and power bus client
+### Optional session bus services and accessibility
 
 D-Bus session/notification and login1 power integration are disabled by default.
 Every profile installs the private `fvwm-session-bus` helper under the configured
@@ -103,8 +103,9 @@ configure explicitly:
 ```
 
 Use distributor-supported patched packages; the API minimum is not a security
-baseline. Configure/build never installs a daemon or fetches dependencies. Only
-the optional native helper links libdbus and the project's existing JSON code.
+baseline. Configure/build never installs a daemon or fetches dependencies.
+Native helpers and participating optional modules link libdbus; the core and Go
+owner do not. The client helper also uses the project's existing JSON code.
 Client calls are transient; a fixed native guardian stays resident only when
 `session_bus=start` actually creates an owned daemon. It shares that daemon
 lifetime with the parent/core and makes no D-Bus calls of its own. Borrowed/off
@@ -113,6 +114,9 @@ The default `-Dsession-dbus=disabled` profile remains independent of libdbus.
 The enabled profile also installs the opt-in native `FvwmNotify` module; it
 shares this dependency decision and starts only through explicit module
 configuration. See `FvwmNotify(1)` for the initial protocol limits and controls.
+Native Form and named Buttons controls share the optional accessibility adapter.
+They use an already enabled session assistive service without starting a missing
+launcher. See `FvwmForm(1)` and `FvwmButtons(1)` for supported controls and limits.
 
 Compiled capability and service readiness differ. The enabled helper reports
 compiled support even without an address; an actual handshake is needed for bus

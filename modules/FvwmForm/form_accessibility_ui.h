@@ -1,7 +1,7 @@
 #ifndef FVWMFORM_FORM_ACCESSIBILITY_UI_H
 #define FVWMFORM_FORM_ACCESSIBILITY_UI_H
 
-#include "form_accessibility.h"
+#include "libs/module_accessibility.h"
 #include <X11/Xlib.h>
 
 union _item;

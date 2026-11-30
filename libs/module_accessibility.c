@@ -1,7 +1,7 @@
 /* This program is free software; you can redistribute it and/or modify it
  * under the GNU General Public License, version 2 or any later version. */
 #include "config.h"
-#include "form_accessibility.h"
+#include "module_accessibility.h"
 #include "libs/font_text.h"
 #include "libs/safemalloc.h"
 #include <limits.h>
@@ -584,7 +584,7 @@ static bool append_property(form_accessibility *a, DBusMessageIter *iter,
 		if (!strcmp(property, "Name"))
 			text = node->name;
 		else if (!strcmp(property, "ToolkitName"))
-			text = "FVWM-X native Form";
+			text = "FVWM-X native modules";
 		else if (!strcmp(property, "ToolkitVersion") || !strcmp(property, "Version"))
 			text = VERSION;
 		else if (!strcmp(property, "AtspiVersion"))
@@ -874,7 +874,8 @@ static bool component(form_accessibility *a, DBusMessage *call,
 	}
 	if (!strcmp(member, "GetLayer"))
 	{
-		unsigned int layer = node->role == FORM_A11Y_DIALOG ? 7 : 3;
+		unsigned int layer = node->role == FORM_A11Y_DIALOG ||
+		    node->role == FORM_A11Y_FRAME ? 7 : 3;
 		return dbus_message_iter_append_basic(out, DBUS_TYPE_UINT32, &layer);
 	}
 	if (!strcmp(member, "GetMDIZOrder"))

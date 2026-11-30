@@ -6,6 +6,7 @@ module_sources = [
     'buttons_navigation.c',
     'buttons_updates.c',
     'keyboard.c',
+    'buttons_accessibility.c',
     'button.c',
     'draw.c',
     'dynamic.c',
@@ -15,7 +16,9 @@ module_sources = [
     'parse.c',
 ]
 
-buttons_dependencies = all_compile_deps + text_runtime_deps + module_session_deps
+buttons_dependencies = all_compile_deps + text_runtime_deps + module_session_deps + [
+    module_accessibility_dep,
+]
 if xfixes.found()
     buttons_dependencies += [xfixes]
 endif

@@ -276,6 +276,38 @@ static void activate(button_info *b)
 	CurrentButton = saved;
 }
 
+Bool buttons_command_button(const button_info *b)
+{
+	return b && !b->flags.b_Container && !b->flags.b_Swallow &&
+		!b->flags.b_Panel && !b->flags.b_Tray && b->flags.b_Action &&
+		b->action && (b->action[0] || b->action[1]);
+}
+
+Bool buttons_keyboard_enabled(void)
+{
+	return navigation_enabled;
+}
+
+Bool buttons_keyboard_activate(button_info *b)
+{
+	if (!buttons_command_button(b) || b->flags.b_Disabled)
+		return False;
+	cancel_press();
+	activate(b);
+	return True;
+}
+
+Bool buttons_keyboard_focus(button_info *b)
+{
+	if (!navigation_enabled || !buttons_command_button(b) ||
+	    b->flags.b_Disabled)
+		return False;
+	set_focus_button(b);
+	XSetInputFocus(Dpy, buttons_keyboard_focus_window(), RevertToParent,
+		CurrentTime);
+	return True;
+}
+
 void buttons_keyboard_status(void)
 {
 	char command[256];

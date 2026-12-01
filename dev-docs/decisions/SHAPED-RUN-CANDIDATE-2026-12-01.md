@@ -80,3 +80,10 @@ optional label pilot; production adoption remains deferred. Font coverage gaps,
 five unexecuted target profiles and complete cost/consumer acceptance prevent
 that pass from selecting a shipped shared text engine. No additional candidate
 or production migration joins this completed batch automatically.
+
+The later [platform/cost checkpoint](../verification/VERIFICATION-2026-12-01-SHAPING-PLATFORM-COST.md)
+adds FreeBSD ARM64 ordinary/enlarged qualification and repeated same-candidate
+Linux/FreeBSD ARM64 observations with specified package/ELF costs. Four target
+profiles, full consumer/font/input and complete adoption costs remain open;
+production adoption is still deferred. Package-root differences are not new
+OS installation or resident-memory estimates.

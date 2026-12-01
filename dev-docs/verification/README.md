@@ -781,3 +781,5 @@ diagnostic and execution gates remain separate.
 - [2026-12-01 native control acceptance completion](VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) — menu/preview repairs, consumer assistive qualification and #57 closure mapping.
 
 - [2026-12-01 retained shaping-run candidate](VERIFICATION-2026-12-01-SHAPED-RUN-CANDIDATE.md) — actual PangoXft drawing, positive cursor/hit/bidi and literal edits; production adoption remains deferred.
+
+- [2026-12-01 shaping platform and cost checkpoint](VERIFICATION-2026-12-01-SHAPING-PLATFORM-COST.md) — FreeBSD ARM64 qualification, five same-candidate samples per ARM64 environment and scoped installed-cost closures.

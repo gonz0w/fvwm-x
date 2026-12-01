@@ -393,7 +393,7 @@ static void edits(struct scene *scene)
 		struct shaped_run *run = shaped_run_new(scene->context, scene->font,
 			scene->size, (const unsigned char *)before[i], strlen(before[i]));
 		PangoLayout *retained;
-		struct shaped_position position, next;
+		struct shaped_position position = {0}, next = {0};
 		PangoRectangle strong, weak;
 		int line, line_x;
 		size_t byte = i == 3 ? 3 : i == 6 ? 0 : i == 7 ? 5 :

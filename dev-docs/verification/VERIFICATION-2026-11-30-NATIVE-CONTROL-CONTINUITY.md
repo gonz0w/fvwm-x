@@ -131,3 +131,9 @@ Builds/test executables and recovery inputs remain within the24GiB lab budget. P
 archives and guest inputs; no cleanup or external artifact upload is selected.
 Separate final source/evidence review and actual-author signed DCO/canonical-tree
 checks gate source integration. Runtime gaps prevent full owner closure.
+
+## Later completion — 2026-12-01
+
+The [native control acceptance completion](VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) resolves the stopped
+menu/provider paths and adds actual nested appearance and consumer assistive
+observations. The outcomes above remain the original checkpoint record.

@@ -777,3 +777,5 @@ diagnostic and execution gates remain separate.
 - [Accumulated browser action cycle](VERIFICATION-2026-10-23-BROWSER-ACTIONS-CYCLE.md): merged PR176–178 close six-target integration before the next feature; source-bound retention and one UI-only completion remain explicit.
 
 - [M2 configuration checker](VERIFICATION-2026-10-24-M2-CONFIGURATION-CHECKER.md): bounded read-only Go source walker, retained native report and focused Linux/theme/cross-build evidence.
+
+- [2026-12-01 native control acceptance completion](VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) — menu/preview repairs, consumer assistive qualification and #57 closure mapping.

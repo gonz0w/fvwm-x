@@ -75,6 +75,8 @@ func (p *preview) startResource(key string, value any, e *draft) error {
 	if err != nil {
 		return err
 	}
+	// Style changes advance appearance generation; publish before querying it.
+	p.desktop.formFocusPolicy("SlatePreview-" + p.desktop.instance)
 	p.control = &previewControl{view: newID(8), saved: snapshot, editor: e, resource: candidate}
 	return p.submit("inspect", "Send_Query {cookie} {serial} appearance 0 8 -")
 }

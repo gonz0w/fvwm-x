@@ -353,46 +353,85 @@ def settings_menu_flow(view, core, records, evidence, caller):
     target = [i for i, row in enumerate(menu)
               if row['action'] == 'SendToModule FvwmDesktop edit-settings all']
     assert len(target) == 1, menu
-    trailing = len(menu) - target[0] - 1
     observation = {'rows': menu, 'selected_index': target[0],
-        'trailing_selectable_rows': trailing, 'mapped_menu_windows': sorted(mapped),
-        'continuations': [], 'keys': ['Super+F11']}
+        'mapped_menu_windows': sorted(mapped), 'logical_index': 0,
+        'continuations': [], 'pages': [], 'warps': [], 'keys': ['Super+F11']}
     evidence['settings_menu'] = observation
-    # The full settings projection can exceed one screen. Insert uses the
-    # shipped MenuEnterContinuation binding; End first keeps the final-page
-    # probe on its last action rather than entering an ordinary setting popup.
-    for page in range(8):
-        view.key('End')
-        observation['keys'].append('End')
-        before = mapped_root_windows(view)
-        view.key('Insert')
-        observation['keys'].append('Insert')
-        label = 'settings continuation page ' + str(page + 1)
-        try:
-            continuation = wait_for_predicate(label,
+    view.x.XQueryPointer.argtypes = [C.c_void_p, C.c_ulong,
+        C.POINTER(C.c_ulong), C.POINTER(C.c_ulong), C.POINTER(C.c_int),
+        C.POINTER(C.c_int), C.POINTER(C.c_int), C.POINTER(C.c_int),
+        C.POINTER(C.c_uint)]
+    view.x.XQueryPointer.restype = C.c_int
+
+    def key(symbol):
+        # Reserve one of the 128 input records for focus_return's Escape.
+        assert len(observation['keys']) < 127, observation
+        observation['keys'].append(symbol)
+        view.key(symbol)
+
+    def warp(symbol, window):
+        previous = view.pointer.position()[:2]
+        key(symbol)
+
+        def moved():
+            point = view.pointer.position()[:2]
+            x, y, width, height = view.client.geometry(window)
+            if (point != previous and x <= point[0] < x + width
+                    and y <= point[1] < y + height):
+                return point
+            return None
+
+        point = wait_for_predicate('settings menu ' + symbol + ' pointer warp',
+            moved, time.monotonic() + 1, process=core)
+        observation['warps'].append({'key': symbol, 'window': window,
+            'point': list(point), 'logical_index': observation['logical_index']})
+        return point
+
+    def enter_page(window):
+        assert len(observation['pages']) < 8, observation
+        end = warp('End', window)
+        geometry = list(view.client.geometry(window))
+        first = warp('Home', window)
+        page = {'window': window, 'geometry': geometry,
+            'last_selectable_point': list(end), 'first_point': list(first),
+            'first_logical_index': observation['logical_index']}
+        observation['pages'].append(page)
+        return page, first
+
+    # Core continuations add More as the final physical row, with no trailing
+    # warning. The last real footer instead precedes a greyed warning row.
+    # Observe the End position and ordinary row pitch, rather than assuming
+    # that the target and the global footer fit on the same physical page.
+    page, point = enter_page(next(iter(mapped)))
+    row_pitch = None
+    while observation['logical_index'] < target[0]:
+        previous = point
+        point = warp('Down', page['window'])
+        pitch = point[1] - previous[1]
+        assert pitch > 0, (page, previous, point, observation)
+        row_pitch = pitch if row_pitch is None else min(row_pitch, pitch)
+        x, y, width, height = view.client.geometry(page['window'])
+        bottom_gap = y + height - point[1]
+        more = (list(point) == page['last_selectable_point']
+                and 0 < bottom_gap < row_pitch)
+        observation['warps'][-1].update(row_pitch=row_pitch,
+            bottom_gap=bottom_gap, continuation=more)
+        if more:
+            before = mapped_root_windows(view)
+            key('Insert')
+            continuation = wait_for_predicate('next actual settings continuation',
                 lambda: mapped_root_windows(view) - before,
                 time.monotonic() + 1, process=core)
-        except HarnessError as error:
-            if (str(error) != 'deadline expired while waiting for ' + label
-                    or core.poll() is not None
-                    or not (mapped_root_windows(view) & before)):
-                raise
-            observation['last_page_probe'] = 'no additional mapped continuation'
-            break
-        assert len(continuation) == 1, continuation
-        observation['continuations'].append(sorted(continuation))
-    else:
-        raise AssertionError('settings menu exceeds eight continuation probes')
-    view.key('End')
-    observation['keys'].append('End')
-    for _ in range(trailing):
-        view.key('Up')
-        observation['keys'].append('Up')
-    view.key('Return')
-    observation['keys'].append('Return')
+            assert len(continuation) == 1, continuation
+            observation['continuations'].append(sorted(continuation))
+            observation['logical_index'] += 1
+            page, point = enter_page(next(iter(continuation)))
+        else:
+            observation['logical_index'] += 1
+    key('Return')
     opened = focus_return(view, core, evidence, 'Desktop settings', caller)
     observation.update(settings_window=opened,
-        input='XTest End/Insert/End/Up/Return/Escape')
+        input='XTest End/Home/Down/Insert/Return/Escape with pointer warp acknowledgments')
     observation['keys'].append('Escape')
     evidence['checks'].append('native settings menu keyboard entry and caller return')
 
@@ -784,7 +823,7 @@ def panel_flow(view, core, probe, evidence, caller, capture):
         'menu/panel Escape restores predictable caller focus'])
 
 
-def run(args, profile):
+def run(args, profile, flow=None, prepare=None):
     source, build = Path(__file__).resolve().parents[2], args.build.resolve()
     out = args.artifacts_dir.resolve() / profile
     out.mkdir(parents=True, exist_ok=False)
@@ -833,6 +872,8 @@ def run(args, profile):
             (user / 'local.config').write_text('*FvwmDesktop: palette ' + palette +
                 '\n*FvwmDesktop: appearance ' + appearance +
                 '\n*FvwmDesktop: transparency Off\n*FvwmDesktop: motion Off\n')
+            if prepare is not None:
+                prepare(runtime, user, profile)
             body = (root / 'config').read_text().replace(
                 '$[FVWM_DATADIR]/default-config', str(root))
             if profile == 'classic-large':
@@ -891,7 +932,12 @@ def run(args, profile):
                 assert result.returncode == 0 and result.stdout.startswith('Screenshot saved: '), result.stderr
                 return result.stdout.strip().removeprefix('Screenshot saved: ')
 
-            if args.clipboard:
+            if flow is not None:
+                flow(args=args, profile=profile, runtime=runtime, view=view,
+                    core=core, probe=probe, records=records, assistive=assistive,
+                    environment=environment, evidence=evidence,
+                    caller=client.window, capture=capture)
+            elif args.clipboard:
                 clipboard_flow(args, view, core, probe, records, assistive,
                     environment, native, evidence, client.window, capture)
             elif args.browser_only:

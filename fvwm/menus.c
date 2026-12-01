@@ -4124,6 +4124,10 @@ static mloop_ret_code_t _mloop_get_event(
 		}
 	}
 
+	/* Timeout and propagated-event paths publish through the FEvent cache.
+	 * Classify the acquired event, not the local copy from before the wait:
+	 * coalescing a stale MotionNotify could replace a newly acquired key. */
+	e = *(*pmp->pexc)->x.elast;
 	in->mif.is_pointer_in_active_item_area = False;
 	if (e.type == MotionNotify)
 	{

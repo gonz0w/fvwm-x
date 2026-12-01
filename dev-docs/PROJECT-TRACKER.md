@@ -19,7 +19,8 @@ Daybreak work under its existing owners.
 
 PR405–407 cover the browser and close #69. PR408 closes #51 with the
 six-profile module checkpoint. The current shared work is #54 text/input
-and #57 accessibility. Keep #43 and #80 parked.
+and #57 accessibility, now qualified for closure by the native control acceptance
+checkpoint below. Keep #43 and #80 parked.
 
 Fix measured release-blocking speed, memory and reliability regressions as
 they arise. Run the #29 performance budgets and profile costs at the combined
@@ -28,6 +29,119 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+
+## R1 native control acceptance completion — #57/#54
+
+Owner Cam; lead current text/input chat. Resumed on 2026-12-01 from merged
+[PR421](https://github.com/gonz0w/fvwm-x/pull/421) `8d05dcf1d` on
+`codex/r1-control-acceptance`; prior source and1224-artifact evidence retained.
+One active batch, selected from the existing frozen #57 acceptance:
+1. Diagnose the stopped full settings-menu route and candidate/unchanged Form
+   IME startup using retained source/logs first. Choose at most one narrowly
+   discriminating fresh diagnostic per path only after stating its hypothesis;
+   do not blindly repeat acceptance or reset the old attempt count.
+2. Complete actual nested appearance keyboard Choice-to-Save/Cancel and
+   predictable return. Reuse prior save/cancel/color/theme results.
+3. Observe real palette/overview/inspector names, roles, focus/selection and a
+   supported action; map shipped bar command controls to the existing optional
+   profile and preserve its explicit Panel/Tray/swallowed/unnamed exclusions.
+4. Consolidate fresh focused evidence with still-valid PR410–421 checks, obtain
+   separate review, integrate the ready coherent checkpoint, and close #57 only
+   if all frozen criteria have sufficient linked results. Full #54 shaping and
+   matching/default adoption remain open; no artificial closure subtickets.
+
+Diagnosed story1 repair: the bounded native trace loses the final menu keys
+before menu_shortcuts. Source shows the timeout helper updates the authoritative
+FEvent cache while its caller classifies a stale local MotionNotify; motion
+coalescing can replace a newly acquired KeyPress. Lead selects one operation-local
+refresh from the existing cache before classification, preserving masks, dequeue
+order and barriers. Confirm with identical retained menu keys/counts/deadlines;
+no timing relaxation or direct-command substitute. Passive unchanged-Form XRecord
+separately locates IME startup at XOpenIM transport-selection response absence,
+before IC creation/Choice handling; provider internal cause remains unproven.
+No renewed IME acceptance is selected without a provider/provenance decision.
+
+Provider qualification decision after diagnosis: installed Fcitx5/modules/core
+are Ubuntu5.1.7-1build3 (2024 no-change rebuild); official upstream5a875292
+(2025-03-26) fixes a missed-XCB-event wakeup. The fresh trace establishes only
+transport-selection reply absence, not that exact internal cause. Lead selects
+one bounded private test-provider backport qualification under #54: pin official
+5.1.7 source plus that exact patch, inspect build prerequisites and package dry
+run before any install, build a private prefix without replacing system Fcitx,
+then one current Form acceptance profile if build succeeds. This is optional
+fixture dependency qualification, not product dependency/default adoption.
+New source download <=32MiB, unpack<=256MiB, build/prefix<=2GiB and development
+packages<=512MiB within the existing8GiB lab increment; no package removal or
+runtime-provider upgrade. Stop on new mandatory product choices, unavailable
+prerequisites or repeated unexplained failure. Retain vendor baseline hashes,
+source/patch/package manifests and failures. Reuse all unrelated current passes.
+
+Diagnosed story2 blocker: actual keyboard preview opens and Cancel returns its
+editor with saved preferences unchanged, but the next preview is blocked by
+unconfirmed/conflicted recovery. Retained commands show PR421's lazy private
+preview focus Style emitted after resource apply; Style advances the core
+appearance generation. Select the narrow repair: publish that once-per-owned-
+alias focus policy before appearance query/lease acquisition in both preview
+start paths. Preserve conflict/generation checks and barriers. Add ordering
+coverage and one affected native Save/Cancel confirmation, reusing all unrelated
+passes. The earlier unowned-root refusal was uninstalled fixture setup: build
+and select the existing enabled SVG helper and witness real core-owned root;
+no root/provider response is manufactured. A separate action-observer assertion
+was corrected from outbound to actual inbound menu command direction.
+
+If the pinned private provider builds and its mapped executable/modules/library
+closure is verified, qualify current Form with the unchanged ten-case IME
+profile, then one narrow Input→Choice→Input/reverse-Tab composition/Space
+ownership profile. This fills PR421's changed Choice/XIM coverage rather than
+multiplying unchanged provider-loss/withdrawal cases. Preserve vendor startup
+failure and actual private provider identities; neither a version string nor a
+successful provider build is an IME pass. Record map proof during each run.
+
+No broad rewrite, new toolkit/dependency, payload/restore or locker change,
+physical qualification, #43 or #80 work. Hardware #79/#222 remain flagged.
+Lead owns tracker, native execution, integration and acceptance decisions.
+Bounded source/fixture diagnosis may use selected implementer/analyst roles;
+separate reviewer authors none of the required final change. At most3 children,
+no nested helpers; requested roles/settings remain distinct from observed model
+attestation (unavailable). Preserve other threads and the dirty primary checkout.
+
+Stopping rule: preserve prior failures. A newly diagnosed concrete cause may get
+one affected correction/confirmation; repeated unexplained failure stops that
+path and returns a precise blocker while independent selected stories continue.
+No extra full matrix or package bootstrap for this feature checkpoint. Refresh
+only invalidated checks; broader support/native-release/hardware gates retain
+scope. Signed actual-author DCO, exact reviewed tree/signature and local static
+checks gate source integration under the existing standing owner authority.
+
+Artifacts: reuse the same isolated worktree and stopped owned Linux lab; new
+`r1-ime-isolation/control-acceptance` retained evidence <=60MiB, lab increment
+<=8GiB, host reserve200GiB. One owned container CPU2/RAM6GiB initially, at most
+two environments with totalRAM8GiB if a justified change is recorded first.
+No download or cleanup selected. Retain failed/final diagnostics and source
+inputs, verify exported receipts, then stop only the owned lab. Existing VM
+chains, other environments and previous evidence remain untouched.
+
+Completion, 2026-12-01: all selected native acceptance paths pass. Full settings
+menu passes in Slate/Dune and physically paged enlarged Classic. Actual native
+appearance Choice/nested chooser/Cancel/reopen/Save and caller return pass all3;
+palette/overview/inspector/bar actual assistive semantics/actions pass all3
+(Slate uses its passing prefix plus corrected inspector/bar subset). Controller
+race passes10.864s. Source fixes are the operation-local menu cache refresh and
+publishing preview focus Style before both lease starts. Current unchanged Form
+passes the full10-case external IME profile plus Input/Choice/reverse ownership
+with the mapped private pinned provider and clean exit0. Vendor startup failure,
+fixture expectation/focus errors and prior product failures remain retained.
+The reverse fixture now accounts for the provider's unconsumed Return invoking
+native Form's next-Input behavior; no product change or timing relaxation.
+
+[Completion report](verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md)
+and machine receipt map all five frozen #57 criteria using current and reusable
+PR410–421 evidence. Independent closure audit finds no additional scope blocker;
+separate final review, signed actual-author DCO and exact canonical tree remain
+integration gates. A11Y-01 is qualified for closure on integration. Full TEXT-01
+#54 remains active for shaping/matching/shared-run/default adoption and complete
+cost/profile qualification; hardware #79/#222 flagged, #43/#80 parked. No renewed
+full release matrix or cleanup is selected.
 
 ## R1 native control continuity and clipboard metadata view — #57
 
@@ -110,7 +224,7 @@ current ownership/pins/locks before native use. No download or cleanup initially
 selected; record any required target preparation before generation. Retain
 baseline/failures/final inputs and evidence; stop only owned labs after capture.
 
-Checkpoint disposition: related implementation is prepared for one source PR;
+Checkpoint disposition: related implementation merged in PR421 `8d05dcf1d`;
 [the current report](verification/VERIFICATION-2026-11-30-NATIVE-CONTROL-CONTINUITY.md)
 records passing actual clipboard/browser/bar three-theme flows, Choice/pointer,
 4352/4353 boundaries,4096 ordered replacement, C policy and Go race coverage,
@@ -10985,7 +11099,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | XDG-01 | Done / #56 closed by merged PR301; all four frozen criteria qualified | Exact adopted Desktop Entry Exec/field-code parsing, lookup/visibility/localization/actions, startup notification, base-directory rules, MIME application roles and inherited icon lookup. Reuse launcher/UTIL/PROC/parser contracts and existing providers; preserve legacy FVWM paths. Native independent fixtures, safe literal arguments, absent providers and installed-platform acceptance. Stage 5 after underlying parser/process work; autostart remains SESSION-01-owned. |
 | TEXT-01 | P2 / queued native text/input | Define Unicode data/version, grapheme editing, bidi/shaping/font fallback and XIM/IME composition for FVWM-owned controls. Audit existing locale/font helpers first; preserve legacy encodings and client pixels. Coordinate SCRIPT-01/I18N-01, review any dependency contract explicitly, and test real composed input plus pure boundaries. Stage 5 before dependent desktop primitives. |
 | SETTINGS-01 | P2 / complete; closed on merged PR319 | Publish supported CFG-01 preferences through native XSETTINGS/X resources and, when enabled, the selected settings portal path. Single ownership, typed bounded updates, serials, restart and actual toolkit/browser observations; do not claim every toolkit obeys every key. Native bridge in stage 6 after CFG/session contracts; optional bridge in stage 7 with SESSION-02. GTK/Qt theme creation remains deferred. |
-| A11Y-01 | P2 / queued native accessibility | Apply [native accessibility guidance](THEME-STANDARDS.md): complete keyboard paths and visible focus with BUTTON-01/02; define accessible names/roles/states/actions/events for selected FVWM UI and optional AT-SPI profiles. Real keyboard and assistive-client evidence, focus return, scaling and unavailable-service tests. Follow TEXT/button/CFG contracts in stage 6; qualify optional bus export in stage 7. No new mandatory GUI toolkit. |
+| A11Y-01 | Qualified / #57 closure on reviewed integration | Apply [native accessibility guidance](THEME-STANDARDS.md): complete keyboard paths and visible focus with BUTTON-01/02; define accessible names/roles/states/actions/events for selected FVWM UI and optional AT-SPI profiles. Real keyboard and assistive-client evidence, focus return, scaling and unavailable-service tests. The [completion checkpoint](verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) maps all five frozen criteria to selected native keyboard/assistive consumer evidence, supported profiles, stale/scale/absence checks and inspected themes. Optional profile exclusions and physical/release gates remain explicit. No new mandatory GUI toolkit. |
 | THEME-01 | P2 / SVG artwork adopted; focused native Linux review passed | Apply [THEME-STANDARDS.md](THEME-STANDARDS.md) to all shipped palettes/modes/states, bootstrap/assets, density/targets, opacity, enlarged text and keyboard paths. Keep Slate layout/local overrides; record numeric contrast separately from native visual/interaction evidence. Earlier focused text/disabled-role review is preserved in the [standards report](verification/VERIFICATION-2026-10-06-STANDARDS-THEME.md). The user-approved richer SVG artwork replaces 377 geometric PNG assets, with PNG retained for screenshots and existing raster inputs. Native Linux ARM64 passes 51 policy checks, the full desktop/two-monitor gate, 377 worker render/install comparisons, 12 scale renders and 48 meaningful-glyph contrast pairs; SVG/PNG-disabled Session fallback also passes. See the [SVG theme report](verification/VERIFICATION-2026-10-06-SLATE-SVG.md) and [decision](decisions/THEME-SVG-ARTWORK-2026-10-06.md). Six-target/enlarged-text/physical-display/assistive/native-CI qualification remains pending; asynchronous core image activation stays IMAGE-01-owned. Full theme acceptance before RELEASE-01. |
 | RELEASE-01 | P1 / final release gate, queued until coding is complete and user requests release preparation | Final public-launch review of the accepted release candidate: independent identity/attribution, real README/demo, public contributor/community/security files, owned reporting/support channels, tested install/trial/upgrade, source artifacts/checksums/provenance/licenses, excellent installed manuals with optional lightweight HTML, onboarding and quality gates. Reuse CI-01/REPRO-01/DOCS-01/MAINT-02/VERIFY-01/COMPAT-01 and related evidence. Record disposition of X11 walkthroughs, measured results, opt-in diagnostics, customization recipes and public roadmap. Any new code/defect returns to its owner before repeating release checks. No publication authorized. See [full gate](RELEASE-GATE.md). |
 

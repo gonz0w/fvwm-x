@@ -11,7 +11,7 @@ lite. Builds require Go. [Build/upgrade notes](INSTALL.md).
 - Session controls, services and scaling.
 - [Form IME](dev-docs/verification/VERIFICATION-2026-11-29-IME-PROTOCOL.md),
   [graphemes](INSTALL.md#optional-grapheme-editing),
-  [AT-SPI](dev-docs/verification/VERIFICATION-2026-11-30-NATIVE-CONTROL-CONTINUITY.md).
+  [AT-SPI](dev-docs/verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md).
 - Opt-in notifications, actions, keyboard center and bounded history;
   [scope and theme screenshots](doc/development-preview.md#native-notifications).
 - Atomic buttons, layout and [component editors](doc/development-preview.md#independent-component-settings-in-progress);

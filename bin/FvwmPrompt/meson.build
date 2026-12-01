@@ -8,6 +8,7 @@ fvwmprompt_files = r.stdout().strip().split()
 # Explicit service inputs make source additions visible to existing
 # incremental builds when this build definition changes.
 foreach filemanager_source : [
+    'internal/desktopcontroller/preview_focus_test.go',
     'internal/desktopcontroller/clipboard_view.go',
     'internal/desktopcontroller/clipboard_view_test.go',
     'internal/clipboard/native_view_fixture_test.go',

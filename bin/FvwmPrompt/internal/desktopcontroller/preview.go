@@ -222,6 +222,8 @@ func (p *preview) start(opacity int, saved bool, e *draft) error {
 			return err
 		}
 	}
+	// Style changes advance appearance generation; publish before querying it.
+	p.desktop.formFocusPolicy("SlatePreview-" + p.desktop.instance)
 	p.control = &previewControl{view: newID(8), opacity: opacity, retries: 1, saved: snapshot, editor: e}
 	return p.submit("inspect", "Send_Query {cookie} {serial} appearance 0 8 -")
 }

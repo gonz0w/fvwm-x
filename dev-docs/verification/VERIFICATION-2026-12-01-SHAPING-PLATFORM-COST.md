@@ -154,3 +154,5 @@ The retained candidate now has scoped Linux ARM64 and FreeBSD ARM64 evidence.
 Four target rows, real consumer integration, font-loss/mixed text/icon/input
 coverage and complete adoption costs remain #54 work. This checkpoint selects
 no production engine or optional consumer migration and closes no issue.
+
+Delivery and exact integration review/signature/merge record: [PR425](https://github.com/gonz0w/fvwm-x/pull/425).

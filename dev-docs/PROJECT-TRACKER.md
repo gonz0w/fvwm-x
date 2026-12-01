@@ -140,6 +140,9 @@ cleanup or production change. Nine pure tests/static/repository checks pass;
 separate final review and signed canonical tree remain integration gates.
 Four target profiles and full production/font/input/complete-cost adoption
 remain open. Reuse these passes at their exact scope in the next #54 batch.
+Delivery: [PR425](https://github.com/gonz0w/fvwm-x/pull/425). The bounded
+implementation/qualification batch is complete; review/signature/merge evidence
+is retained with that PR, while the full #54 contract remains open.
 
 ## R1 retained shaping-run candidate — #54
 

@@ -19,8 +19,8 @@ Daybreak work under its existing owners.
 
 PR405–407 cover the browser and close #69. PR408 closes #51 with the
 six-profile module checkpoint. The current shared work is #54 text/input
-and #57 accessibility, now qualified for closure by the native control acceptance
-checkpoint below. Keep #43 and #80 parked.
+and #57 accessibility, now closed by merged PR422. Continue #54 from its
+remaining shaping/adoption contract; reuse the native control checkpoint below. Keep #43 and #80 parked.
 
 Fix measured release-blocking speed, memory and reliability regressions as
 they arise. Run the #29 performance budgets and profile costs at the combined
@@ -136,12 +136,18 @@ native Form's next-Input behavior; no product change or timing relaxation.
 
 [Completion report](verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md)
 and machine receipt map all five frozen #57 criteria using current and reusable
-PR410–421 evidence. Independent closure audit finds no additional scope blocker;
-separate final review, signed actual-author DCO and exact canonical tree remain
-integration gates. A11Y-01 is qualified for closure on integration. Full TEXT-01
+PR410–421 evidence. Independent closure audit and separate final review passed. Merged
+[PR422](https://github.com/gonz0w/fvwm-x/pull/422), canonical
+`607c75620afdb8b840e3ccbf06067667256f81be`, retains exact reviewed tree
+`01e25c972dacf7677b3bc311ba95bbc0f3a62788`; GitHub signature valid, Cam author
+and DCO verified. #57 is closed, all five criteria checked and Project Done. Full TEXT-01
 #54 remains active for shaping/matching/shared-run/default adoption and complete
 cost/profile qualification; hardware #79/#222 flagged, #43/#80 parked. No renewed
 full release matrix or cleanup is selected.
+
+The owned container is stopped after704 raw artifacts (8,807,771 bytes) were
+exported and SHA256-verified. Source inputs/builds/failures remain retained; no
+cleanup or fresh runtime campaign was performed for closure metadata.
 
 ## R1 native control continuity and clipboard metadata view — #57
 
@@ -11099,7 +11105,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | XDG-01 | Done / #56 closed by merged PR301; all four frozen criteria qualified | Exact adopted Desktop Entry Exec/field-code parsing, lookup/visibility/localization/actions, startup notification, base-directory rules, MIME application roles and inherited icon lookup. Reuse launcher/UTIL/PROC/parser contracts and existing providers; preserve legacy FVWM paths. Native independent fixtures, safe literal arguments, absent providers and installed-platform acceptance. Stage 5 after underlying parser/process work; autostart remains SESSION-01-owned. |
 | TEXT-01 | P2 / queued native text/input | Define Unicode data/version, grapheme editing, bidi/shaping/font fallback and XIM/IME composition for FVWM-owned controls. Audit existing locale/font helpers first; preserve legacy encodings and client pixels. Coordinate SCRIPT-01/I18N-01, review any dependency contract explicitly, and test real composed input plus pure boundaries. Stage 5 before dependent desktop primitives. |
 | SETTINGS-01 | P2 / complete; closed on merged PR319 | Publish supported CFG-01 preferences through native XSETTINGS/X resources and, when enabled, the selected settings portal path. Single ownership, typed bounded updates, serials, restart and actual toolkit/browser observations; do not claim every toolkit obeys every key. Native bridge in stage 6 after CFG/session contracts; optional bridge in stage 7 with SESSION-02. GTK/Qt theme creation remains deferred. |
-| A11Y-01 | Qualified / #57 closure on reviewed integration | Apply [native accessibility guidance](THEME-STANDARDS.md): complete keyboard paths and visible focus with BUTTON-01/02; define accessible names/roles/states/actions/events for selected FVWM UI and optional AT-SPI profiles. Real keyboard and assistive-client evidence, focus return, scaling and unavailable-service tests. The [completion checkpoint](verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) maps all five frozen criteria to selected native keyboard/assistive consumer evidence, supported profiles, stale/scale/absence checks and inspected themes. Optional profile exclusions and physical/release gates remain explicit. No new mandatory GUI toolkit. |
+| A11Y-01 | Done / #57 closed by merged PR422 | Apply [native accessibility guidance](THEME-STANDARDS.md): complete keyboard paths and visible focus with BUTTON-01/02; define accessible names/roles/states/actions/events for selected FVWM UI and optional AT-SPI profiles. Real keyboard and assistive-client evidence, focus return, scaling and unavailable-service tests. The [completion checkpoint](verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) maps all five frozen criteria to selected native keyboard/assistive consumer evidence, supported profiles, stale/scale/absence checks and inspected themes. Optional profile exclusions and physical/release gates remain explicit. No new mandatory GUI toolkit. |
 | THEME-01 | P2 / SVG artwork adopted; focused native Linux review passed | Apply [THEME-STANDARDS.md](THEME-STANDARDS.md) to all shipped palettes/modes/states, bootstrap/assets, density/targets, opacity, enlarged text and keyboard paths. Keep Slate layout/local overrides; record numeric contrast separately from native visual/interaction evidence. Earlier focused text/disabled-role review is preserved in the [standards report](verification/VERIFICATION-2026-10-06-STANDARDS-THEME.md). The user-approved richer SVG artwork replaces 377 geometric PNG assets, with PNG retained for screenshots and existing raster inputs. Native Linux ARM64 passes 51 policy checks, the full desktop/two-monitor gate, 377 worker render/install comparisons, 12 scale renders and 48 meaningful-glyph contrast pairs; SVG/PNG-disabled Session fallback also passes. See the [SVG theme report](verification/VERIFICATION-2026-10-06-SLATE-SVG.md) and [decision](decisions/THEME-SVG-ARTWORK-2026-10-06.md). Six-target/enlarged-text/physical-display/assistive/native-CI qualification remains pending; asynchronous core image activation stays IMAGE-01-owned. Full theme acceptance before RELEASE-01. |
 | RELEASE-01 | P1 / final release gate, queued until coding is complete and user requests release preparation | Final public-launch review of the accepted release candidate: independent identity/attribution, real README/demo, public contributor/community/security files, owned reporting/support channels, tested install/trial/upgrade, source artifacts/checksums/provenance/licenses, excellent installed manuals with optional lightweight HTML, onboarding and quality gates. Reuse CI-01/REPRO-01/DOCS-01/MAINT-02/VERIFY-01/COMPAT-01 and related evidence. Record disposition of X11 walkthroughs, measured results, opt-in diagnostics, customization recipes and public roadmap. Any new code/defect returns to its owner before repeating release checks. No publication authorized. See [full gate](RELEASE-GATE.md). |
 

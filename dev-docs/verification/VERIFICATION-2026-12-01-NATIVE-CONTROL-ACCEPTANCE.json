@@ -3959,5 +3959,17 @@
     "retained_evidence_budget_MiB": 60,
     "lab_increment_budget_GiB": 8,
     "no_cleanup": true
+  },
+  "integration": {
+    "pr": 422,
+    "reviewed_head": "3e734ce6f2a73657490b8a34e9acfa82c6e4a4e2",
+    "reviewed_tree": "01e25c972dacf7677b3bc311ba95bbc0f3a62788",
+    "canonical_commit": "607c75620afdb8b840e3ccbf06067667256f81be",
+    "canonical_tree": "01e25c972dacf7677b3bc311ba95bbc0f3a62788",
+    "signature_verified": true,
+    "author_dco": "Cam <cam@fungalo.co>",
+    "separate_review": "passed",
+    "issue57": "closed; five frozen criteria checked; Project Done",
+    "issue54": "open; exact profile and remaining scope mirrored"
   }
 }

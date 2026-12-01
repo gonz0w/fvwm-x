@@ -30,6 +30,95 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 retained shaping-run candidate — #54
+
+Owner Cam; lead current text/input chat. User continuation on 2026-12-01 selects
+one bounded shaping/adoption-evidence batch from merged PR423 `927589ad2` on
+`codex/r1-text-run-adoption`. #57 is closed; do not reopen its accepted work.
+Outcome: resolve the missing rendered/editable PangoXft candidate evidence
+before any production shaping dependency/default decision. Existing Flocale
+re-encodes/reorders substrings and Form measures independent logical prefixes;
+wrapping those results as one shared shaped run would freeze that mismatch.
+
+Selected stories (one coherent integration/checkpoint):
+1. Add an eval-only retained PangoXft layout interface with explicit byte/scalar/
+   backend-cluster/pixel domains. Use the same layout for actual draw, cursor/
+   hit geometry, wrap/ellipsis and a bounded literal-byte edit workload.
+2. Add a real-X candidate probe and driver over the frozen18-case workload plus
+   named positive/negative edit and bidi cases. Preserve exact original bytes,
+   prove hit/cursor ownership and redraw after edits; reject malformed/NUL and
+   bound text/run/output. Candidate is not a replacement Form/XIM widget.
+3. Execute one combined owned Linux candidate checkpoint at ordinary/enlarged
+   sizes and representative dark/light/classic scenes. Inspect screenshots;
+   record font selection/missing coverage and scale/layout replacement/teardown.
+   Reuse existing Flocale, Unicode, IME and AT-SPI evidence at its exact scope.
+4. Publish source-bound results and a scoped shaping disposition/gap list for
+   adoption, with separate code/ownership/dependency costs. Separate final review,
+   local checks and signed actual-author DCO/canonical tree gate ready merge.
+
+Visual export diagnosis after the geometry/sanitizer passes: actual X pixmap
+ink is positive but all exported PPM pixels are black. The probe uses XImage
+color masks, which are empty for this Pixmap capture. Correct export to the
+validated matching default TrueColor visual's masks; add independent PPM
+background-RGB/nonblank checks. This invalidates capture acceptance, not the
+retained logical edit/geometry passes. Preserve black exports and initial/final
+source/binary identities; one affected three-scene capture confirmation. Raise
+this batch's retained evidence cap from60 to80MiB before generation to retain
+both outcomes without cleanup (under2GiB lab increment/reserve200GiB unchanged).
+Reuse the passing scoped lifetime sanitizer; mask-source/output checks add no
+allocation/lifetime ownership. Stop if corrected capture still fails unexplained.
+
+First combined build and three candidate scenes pass, with full18-case boundary
+and8-edit/protocol observations. Separate review identifies an evidence gap:
+non-ASCII hits at byte0 and a logged bidi walk do not positively challenge
+multi-scalar trailing conversion or visual order. Strengthen only the probe with
+an e+acute right-half hit (known byte3/trailing2) and RTL interior caret ordering
+plus a nonmonotonic logical-byte visual walk. Preserve initial pass receipts;
+confirm those changed geometry assertions at the same three sizes/scenes. No
+production path is rerun. Scoped candidate ASan/UBSan remains at this checkpoint.
+
+Separate source review found post-edit caret offsets could become interior
+positions when insertion or deletion joins neighboring clusters. Before runtime,
+repair both operations to advance to the resulting cursor boundary and add exact
+combining-insert/RI-delete byte+caret oracles. This is source-found candidate
+correctness work, not a claimed executed red/green or production defect.
+
+No production renderer, toolkit/dependency/default adoption, normalization of
+identity, new UI/configuration, provider change, hardware, #43 or #80 work.
+All six targets remain in #54; this Linux candidate does not silently narrow
+support or pass full costs. No native preedit, arbitrary client scaling or full
+editable-control acceptance follows. If rendered geometry exposes a defect,
+retain it, diagnose source/logs first, allow one specifically diagnosed affected
+correction/confirmation; stop repeated unexplained failure rather than broaden.
+
+Artifact authority: reuse isolated source and owned stopped container
+`fvwm-x-ime-isolation-20261129` (CPU2/RAM6GiB/pids512). New host/guest
+`r1-ime-isolation/shaping-run` and `/tmp/shaping-run`: compact evidence<=80MiB (diagnosed export retention above),
+rebuildable candidate<=256MiB, lab increment<=2GiB, host reserve200GiB. Retain
+failed/final receipts and source identities through integration/support review;
+no cleanup, new downloads, packages or VM launch selected. Check capacity before
+build/runtime; verify exports then stop only the owned lab. No new full matrix
+for an evaluation-only code checkpoint. Lead owns execution/tracker/integration;
+selected analyst/implementer roles may handle bounded nonoverlapping source,
+separate reviewer authors none of the required final change, at most3 children
+and no nested helpers. Runtime role/model attestation unavailable; requested
+settings do not prove observed routing.
+
+Disposition: retained-layout candidate implementation and selected Linux
+qualification are complete. Final ordinary/enlarged3scene captures pass after
+one diagnosed export correction; all18 corpus cases/8 edits, positive combining
+hit and bidi geometry, negative admission and actual paint/wrap/ellipsis pass.
+Scoped pre-mask-correction candidate ASan/UBSan/leak check passes and remains
+source-labeled; no lifetime code changed afterward. Lead inspected final renders;
+missing fonts and full supported-platform/cost/production-consumer gaps remain
+explicit. All37 raw artifacts (64,217,813bytes) exported and SHA256-verified;
+owned container stopped, no cleanup. [Report](verification/VERIFICATION-2026-12-01-SHAPED-RUN-CANDIDATE.md)
+and machine receipt retain initial black exports, original inputs and final
+proof. Separate final review and signed exact-tree integration gate delivery.
+Production shaping adoption stays deferred; no default/dependency was adopted.
+Next #54 work must resolve the named optional consumer/platform/cost boundary,
+not repeat these accepted candidate or unchanged Form/IME/AT-SPI checks.
+
 ## R1 native control acceptance completion — #57/#54
 
 Owner Cam; lead current text/input chat. Resumed on 2026-12-01 from merged
@@ -11103,7 +11192,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | EWMH-01 | P1 / bounded desktop publication qualified; broader geometry/roles open | Reconcile ICCCM 2.0/EWMH 1.5 implementation, advertised atoms and independent-client evidence. Classify required vs optional hints, then implement bounded agreed gaps such as partial struts/multi-monitor fullscreen and protocol responsiveness with MONITOR/INPUT/DRAW/DATA owners. No speculative defect claim or parallel geometry authority. The [stage3 audit](verification/RECONCILIATION-2026-10-12-STAGE3.md) independently checks63 advertised atoms, identity/client order/extents and records the reproduced initial empty-work-area gap. The [fixed requirement register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md), R01–R12/W01–W12, now separates exact historical checks from unqualified semantics and defines desktop/viewport/work-area acceptance. The bounded [desktop-publication checkpoint](verification/VERIFICATION-2026-10-21-DESKTOP-PUBLICATION.md) qualifies pager admission, count adoption/refusal and matching dependent arrays. Reserved-edge/dock geometry, multi-monitor root authority and broader clauses remain open; stage5 follows interaction/publication contracts. |
 | SELECTION-01 | P1 manager handoff locally qualified; broader roles/transfer open | Qualify adopted ICCCM clipboard/selection roles and define participating native XDND targets. Reuse bounded DATA-01 transport and INPUT/PROC ownership; test chunks, timestamps, cancellation, owner death, malformed/flood input and independent clients. CLIPBOARD-01 separately scopes a configurable manager consumer, asynchronous text/image roles and CLIPBOARD_MANAGER/SAVE_TARGETS adoption; this audit alone implies no daemon, generic WM drag interception or dropped-file autorun. The [stage3 role audit](verification/RECONCILIATION-2026-10-12-STAGE3.md) separates core WM_Sn, Script PRIMARY/private messages, Form cut buffers and future desktop roles. The [fixed requirement register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md), S01–S16, records owner/target/requestor checks and the source-found missing MANAGER owner-window field. Required Script owner targets, INCR and broader manager ownership/target coverage remain open; the startup handoff subset is locally qualified in [PR145](verification/VERIFICATION-2026-10-21-MANAGER-HANDOFF.md). Remaining bounded role/transfer adoption follows stage5; later desktop services retain their own stages. |
 | XDG-01 | Done / #56 closed by merged PR301; all four frozen criteria qualified | Exact adopted Desktop Entry Exec/field-code parsing, lookup/visibility/localization/actions, startup notification, base-directory rules, MIME application roles and inherited icon lookup. Reuse launcher/UTIL/PROC/parser contracts and existing providers; preserve legacy FVWM paths. Native independent fixtures, safe literal arguments, absent providers and installed-platform acceptance. Stage 5 after underlying parser/process work; autostart remains SESSION-01-owned. |
-| TEXT-01 | P2 / queued native text/input | Define Unicode data/version, grapheme editing, bidi/shaping/font fallback and XIM/IME composition for FVWM-owned controls. Audit existing locale/font helpers first; preserve legacy encodings and client pixels. Coordinate SCRIPT-01/I18N-01, review any dependency contract explicitly, and test real composed input plus pure boundaries. Stage 5 before dependent desktop primitives. |
+| TEXT-01 | In progress / grapheme and IME subsets qualified; retained shaping candidate qualified, production adoption open | Define Unicode data/version, grapheme editing, bidi/shaping/font fallback and XIM/IME composition for FVWM-owned controls. Audit existing locale/font helpers first; preserve legacy encodings and client pixels. Coordinate SCRIPT-01/I18N-01, review any dependency contract explicitly, and test real composed input plus pure boundaries. Stage 5 before dependent desktop primitives. |
 | SETTINGS-01 | P2 / complete; closed on merged PR319 | Publish supported CFG-01 preferences through native XSETTINGS/X resources and, when enabled, the selected settings portal path. Single ownership, typed bounded updates, serials, restart and actual toolkit/browser observations; do not claim every toolkit obeys every key. Native bridge in stage 6 after CFG/session contracts; optional bridge in stage 7 with SESSION-02. GTK/Qt theme creation remains deferred. |
 | A11Y-01 | Done / #57 closed by merged PR422 | Apply [native accessibility guidance](THEME-STANDARDS.md): complete keyboard paths and visible focus with BUTTON-01/02; define accessible names/roles/states/actions/events for selected FVWM UI and optional AT-SPI profiles. Real keyboard and assistive-client evidence, focus return, scaling and unavailable-service tests. The [completion checkpoint](verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) maps all five frozen criteria to selected native keyboard/assistive consumer evidence, supported profiles, stale/scale/absence checks and inspected themes. Optional profile exclusions and physical/release gates remain explicit. No new mandatory GUI toolkit. |
 | THEME-01 | P2 / SVG artwork adopted; focused native Linux review passed | Apply [THEME-STANDARDS.md](THEME-STANDARDS.md) to all shipped palettes/modes/states, bootstrap/assets, density/targets, opacity, enlarged text and keyboard paths. Keep Slate layout/local overrides; record numeric contrast separately from native visual/interaction evidence. Earlier focused text/disabled-role review is preserved in the [standards report](verification/VERIFICATION-2026-10-06-STANDARDS-THEME.md). The user-approved richer SVG artwork replaces 377 geometric PNG assets, with PNG retained for screenshots and existing raster inputs. Native Linux ARM64 passes 51 policy checks, the full desktop/two-monitor gate, 377 worker render/install comparisons, 12 scale renders and 48 meaningful-glyph contrast pairs; SVG/PNG-disabled Session fallback also passes. See the [SVG theme report](verification/VERIFICATION-2026-10-06-SLATE-SVG.md) and [decision](decisions/THEME-SVG-ARTWORK-2026-10-06.md). Six-target/enlarged-text/physical-display/assistive/native-CI qualification remains pending; asynchronous core image activation stays IMAGE-01-owned. Full theme acceptance before RELEASE-01. |

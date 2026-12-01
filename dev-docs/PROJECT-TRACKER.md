@@ -30,6 +30,120 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 shaping platform and cost checkpoint — #54
+
+Owner Cam; lead current text/input chat. User continuation on 2026-12-01 selects
+one bounded platform/cost batch from merged PR424 `09f75110f` on
+`codex/r1-shaping-platform-cost`. Prior candidate delivery merged as PR424;
+#57 remains closed. Outcome: add one justified BSD target and comparable
+same-candidate cost observations before any production shaping adoption.
+
+Selected stories, one coherent checkpoint/integration:
+1. Qualify the unchanged retained PangoXft candidate on FreeBSD15.1 ARM64,
+   ordinary and200% text. Use a new private child of the retained warm base;
+   verify full backing identities and no active writer before creation/boot.
+   Reuse Linux three-scene/edit/bidi/sanitizer results and all unchanged
+   production Flocale/grapheme/IME/AT-SPI checks. No full WM/support matrix.
+2. Reuse measure.c's small fork/exec launcher for five identical ordinary-scene
+   candidate processes per Linux ARM64 and FreeBSD ARM64, with /bin/true
+   controls. Record whole-child elapsed/user/system/RSS and per-operation
+   observations. The fixed workload includes actual paint/readback/PPM export;
+   no new probe mode or engine change. Do not call this startup-only, idle,
+   allocation, interactive latency or equivalent-backend ranking.
+3. Collect current specified runtime/build package-root closures, resolved ELF
+   files and full-versus-incremental installed sizes. Reuse Debian collector
+   policy and retained package data where valid; add bounded FreeBSD installed
+   metadata support. Explicitly reconcile baseline/native-private versus distro
+   libpng provenance, base-system/unowned files and incomplete toolchain costs.
+   Compare against the named Flocale/native baseline, not the scalar toy.
+4. Publish one source-bound two-profile cost/platform report and remaining
+   six-target ledger, review and merge ready tools/evidence. Adoption stays
+   deferred; no issue closure, optional consumer migration or default change.
+
+First FreeBSD build stops at Clang19 -Wsometimes-uninitialized in the probe's
+edit position: the compiler does not infer that require(run && lookup(...))
+exits before any use on failure. Initialize both operation-local position
+records explicitly; retain assertions and Werror. One affected recompilation,
+then the selected native checkpoint; preserve original source/archive/build log.
+The retained-run API/paint/edit algorithms and all production code are unchanged.
+
+Guest preflight confirms FreeBSD15.1-RELEASE-p4, PangoXft1.57.1, Xft2.3.8,
+Fontconfig2.17.1 and Clang19.1.7 already installed. Its packaged DejaVu hash
+differs from the retained Linux font; use one private Fontconfig configuration
+and the pinned Linux DejaVu bytes on both new measurement profiles. No system
+font/config/default changes; record this controlled-font scope and native-font
+identity separately. Actual VM uses the retained2GiB recipe, below4GiB cap.
+
+The first FreeBSD cost launch control fails with exit127 before any sample:
+/bin/true is not an external executable there. Metrics/logs establish ENOENT,
+not a measurement failure. Resolve the existing external true via the controlled
+PATH and record its exact path/hash; one affected cost confirmation in a new
+output directory. Preserve the failed control and original driver archive.
+Kernel-reported zero ru_maxrss remains an observation, never zero-memory proof.
+
+Linux five cost samples pass. Its specified runtime closures are complete,
+but the inherited Debian resolver deliberately leaves build dependencies that
+use installed virtual Provides unresolved. Raw metadata identifies each actual
+provider; this is a collector capability gap, not missing packages. Extend only
+the new collector with a subclass: retain existing direct resolution, admit a
+unique installed provider only with matching name/architecture and, where
+required, a proved provided version. Ambiguous/incompatible providers stay
+partial. Leave historical costs.py unchanged, add focused pure tests and run
+one affected Linux collection in a new directory. Reuse FreeBSD observations
+at their exact original collector hash; no target or measured workload rerun.
+
+Linux unmeasured preparation initially omitted a display and refused before
+painting. Retain that diagnostic; the existing owned-Xvfb driver supplied the
+one corrected preparation. Both profiles use warm file/font caches before
+sampling; no cache flush, cold-OS startup or host-load isolation is claimed.
+
+Only test/evaluation tooling and owning docs may change. No production renderer,
+new mandatory dependency/toolkit, package upgrade/removal, physical acceptance,
+#43 or #80 work. First query installed prerequisites; no package/download
+bootstrap selected. Unavailable prerequisites stop that target while independent
+cost/source work continues. Preserve every failed/unavailable receipt. Diagnose
+source/logs before at most one specifically justified affected correction;
+repeated unexplained failure stops/replans rather than widening the batch.
+
+Resource/artifact authority before generation: isolated worktree retained;
+new owner root `r1-ime-isolation/shaping-platform-cost`. Compact evidence<=128MiB,
+source/staging/build<=512MiB per guest; new FreeBSD child allocated growth<=2GiB,
+lab increment<=4GiB, host reserve200GiB. Reuse canonical media/source/font inputs;
+no new downloads or cleanup. Linux owned container CPU2/RAM6GiB/pids512 and one
+new FreeBSD ARM64 child CPU2/RAM4GiB, run sequentially (owned active RAM<=6GiB).
+Existing unrelated QEMU remains untouched. Record actual HVF/guest/kernel/package
+identities, distinguish hardware acceleration from physical/default-X/native
+release qualification. Preserve backing chains, private child, binaries and
+failure/final evidence through review/support; export and SHA256-verify compact
+receipts before stopping only owned environments. No deletion selected.
+
+Lead owns VM/container execution, tracker and integration. Selected analyst may
+inspect retained ownership read-only; bounded implementer may own test/cost
+helpers only; separate reviewer authors none of the final change. At most3
+children and no nested helpers; runtime model attestation remains unavailable.
+Local repository/static checks, affected tool compilation, selected platform/
+cost outcomes, separate review, signed actual-author DCO and exact canonical
+head/tree gate merge. Broader #54 font/consumer/platform/complete cost gaps stay
+open. Hardware #79/#222 flagged; #43/#80 parked.
+
+Checkpoint disposition: FreeBSD ARM64 ordinary/200% candidate checks pass after
+the diagnosed initialization-only build repair. All five same-workload samples
+pass per ARM64 environment; current specified runtime/build package sets resolve
+on both, with Linux virtual-provider correction limited to the new collector.
+Original failed build/control/preparation and partial collection remain retained.
+[Platform/cost report](verification/VERIFICATION-2026-12-01-SHAPING-PLATFORM-COST.md)
+and machine receipt record exact profiles, same source/workload/font proof,
+coarse base-package/private-PNG attribution and full-versus-incremental limits.
+All269 raw files (87,889,097bytes) exported/hash-verified; owned environments
+stopped sequentially, FreeBSD backing parents unchanged. No package/download/
+cleanup or production change. Nine pure tests/static/repository checks pass;
+separate final review and signed canonical tree remain integration gates.
+Four target profiles and full production/font/input/complete-cost adoption
+remain open. Reuse these passes at their exact scope in the next #54 batch.
+Delivery: [PR425](https://github.com/gonz0w/fvwm-x/pull/425). The bounded
+implementation/qualification batch is complete; review/signature/merge evidence
+is retained with that PR, while the full #54 contract remains open.
+
 ## R1 retained shaping-run candidate — #54
 
 Owner Cam; lead current text/input chat. User continuation on 2026-12-01 selects

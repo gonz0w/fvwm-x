@@ -1,0 +1,3263 @@
+{
+  "date": "2026-12-01",
+  "owner_issue": 54,
+  "base": "09f75110f97dab79f36526de9fd566565667766f",
+  "branch": "codex/r1-shaping-platform-cost",
+  "source_sha256": {
+    "tests/text_eval/sample_shaped_run.py": "13bd5138df19c5b328225a5097e47c896d9d67b00d0d8ac911b3c211f3852361",
+    "tests/text_eval/platform_costs.py": "1f99068cabc0ce5db0bd5f03f56251e5d6d9000046acc694c3fb83655242629e",
+    "tests/text_eval/platform_costs_test.py": "58d813db57cb3f9d97d10b472d072cde33f535ec9b6eae0f4136381397059f03",
+    "tests/text_eval/shaped_run_x.c": "b114607b65a3e771357331a40601c446b2542250bbeeec0a7874b83ca2bbd69c",
+    "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+    "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+    "tests/text_eval/measure.c": "d8d0ff555779fef8b22f358396475dad2ca595b0d0c2bc63466e5f531dac90e7",
+    "tests/text_eval/costs.py": "583447c7286fadb84553137aae968651babd6b07b252324769f0b1a4142efca9"
+  },
+  "profiles": {
+    "linux-arm64": {
+      "root": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost/linux-arm64/guest",
+      "sample_receipt_sha256": "44a89acfd52d8098eebb45089deea54aea687208386ec3df14c6660dfbfe0cf6",
+      "samples": {
+        "status": "passed observation",
+        "samples": [
+          {
+            "ordinal": 0,
+            "command": [
+              "/tmp/shaping-platform-cost/build/shaped-run-x",
+              "--workload",
+              "/tmp/shaping-platform-cost/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/shaping-platform-cost/results/samples/sample-0.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.036911458,
+              "user_s": 0.031819,
+              "system_s": 0.003291,
+              "peak_rss_bytes": 27082752,
+              "ru_maxrss_raw": 26448,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 18673664,
+              "parent_ru_maxrss_raw": 18236,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.52.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.000533416,
+              "hit_seconds": 2.2418e-05,
+              "edit_seconds": 7.2083e-05,
+              "draw_sync_seconds": 0.0013441689999999999
+            }
+          },
+          {
+            "ordinal": 1,
+            "command": [
+              "/tmp/shaping-platform-cost/build/shaped-run-x",
+              "--workload",
+              "/tmp/shaping-platform-cost/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/shaping-platform-cost/results/samples/sample-1.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.03690775,
+              "user_s": 0.031273,
+              "system_s": 0.003909,
+              "peak_rss_bytes": 27271168,
+              "ru_maxrss_raw": 26632,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 25030656,
+              "parent_ru_maxrss_raw": 24444,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.52.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.000497292,
+              "hit_seconds": 2.1333e-05,
+              "edit_seconds": 8.4584e-05,
+              "draw_sync_seconds": 0.001234459
+            }
+          },
+          {
+            "ordinal": 2,
+            "command": [
+              "/tmp/shaping-platform-cost/build/shaped-run-x",
+              "--workload",
+              "/tmp/shaping-platform-cost/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/shaping-platform-cost/results/samples/sample-2.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.036793292,
+              "user_s": 0.030483,
+              "system_s": 0.004204,
+              "peak_rss_bytes": 27254784,
+              "ru_maxrss_raw": 26616,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 25030656,
+              "parent_ru_maxrss_raw": 24444,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.52.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.000481874,
+              "hit_seconds": 2.0332e-05,
+              "edit_seconds": 7.0541e-05,
+              "draw_sync_seconds": 0.0011365
+            }
+          },
+          {
+            "ordinal": 3,
+            "command": [
+              "/tmp/shaping-platform-cost/build/shaped-run-x",
+              "--workload",
+              "/tmp/shaping-platform-cost/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/shaping-platform-cost/results/samples/sample-3.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.036295208,
+              "user_s": 0.028898,
+              "system_s": 0.005779,
+              "peak_rss_bytes": 27172864,
+              "ru_maxrss_raw": 26536,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 25030656,
+              "parent_ru_maxrss_raw": 24444,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.52.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.00047575,
+              "hit_seconds": 2.0668e-05,
+              "edit_seconds": 8.6709e-05,
+              "draw_sync_seconds": 0.001160793
+            }
+          },
+          {
+            "ordinal": 4,
+            "command": [
+              "/tmp/shaping-platform-cost/build/shaped-run-x",
+              "--workload",
+              "/tmp/shaping-platform-cost/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/shaping-platform-cost/results/samples/sample-4.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.035515666,
+              "user_s": 0.029916,
+              "system_s": 0.004126,
+              "peak_rss_bytes": 27172864,
+              "ru_maxrss_raw": 26536,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 25030656,
+              "parent_ru_maxrss_raw": 24444,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.52.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.000480458,
+              "hit_seconds": 2.0584e-05,
+              "edit_seconds": 9.8751e-05,
+              "draw_sync_seconds": 0.001178794
+            }
+          }
+        ],
+        "observed_platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.39",
+        "execution_profile": "Ubuntu24.04 ARM64 ELF under Docker/Linuxkit on macOS ARM64; controlled pinned font",
+        "source_sha256": {
+          "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+          "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+          "tests/text_eval/shaped_run_x.c": "b114607b65a3e771357331a40601c446b2542250bbeeec0a7874b83ca2bbd69c",
+          "tests/text_eval/measure.c": "d8d0ff555779fef8b22f358396475dad2ca595b0d0c2bc63466e5f531dac90e7",
+          "tests/text_eval/sample_shaped_run.py": "13bd5138df19c5b328225a5097e47c896d9d67b00d0d8ac911b3c211f3852361"
+        },
+        "probe_sha256": "328ca4a80f6ad3ce3a10a2f7642578a0ce2fd1f8ba0aa37fb0db7fefb6b9c1fc",
+        "launcher_sha256": "6c224da75bc0d9a07a7b4d405fa367d67b1728437a8f01b3fef2c20405dfa6be",
+        "workload_sha256": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e",
+        "true_control_command": [
+          "/usr/bin/true"
+        ],
+        "true_control_sha256": "a82c1b5fd392d72148d53992a860224ff3753cb2dc8909e9bdd1620e54ee1b88",
+        "limits": {
+          "rounds": 5,
+          "seconds_each": 35,
+          "log_bytes_each": 2097152,
+          "atlas_bytes_each": 8388608
+        },
+        "scope": "whole process including loader, fixed18 layouts/eight edits, Xft paint/sync/readback, PPM serialization/output and teardown; not startup-only, interactive latency, idle or allocation cost",
+        "fonts": {
+          "/tmp/shaping-platform-cost/fonts/DejaVuSans.ttf": {
+            "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+            "bytes": 759720
+          }
+        },
+        "true_control": {
+          "scope": "whole_child_process",
+          "measurement_complete": true,
+          "wall_s": 0.000178333,
+          "user_s": 0.000144,
+          "system_s": 0.0,
+          "peak_rss_bytes": 905216,
+          "ru_maxrss_raw": 884,
+          "ru_maxrss_unit": "KiB",
+          "child_usage_available": true,
+          "exit_status": 0,
+          "signal": null,
+          "wait_status_raw": 0,
+          "parent_current_rss_bytes": null,
+          "parent_peak_rss_bytes": 18673664,
+          "parent_ru_maxrss_raw": 18236,
+          "parent_usage_available": true,
+          "parent_peak_may_include_inherited_floor": true,
+          "startup_only_s": null,
+          "idle_wakeups": null,
+          "allocations": null
+        },
+        "distribution": {
+          "wall_s": {
+            "min": 0.035515666,
+            "median": 0.036793292,
+            "max": 0.036911458
+          },
+          "user_s": {
+            "min": 0.028898,
+            "median": 0.030483,
+            "max": 0.031819
+          },
+          "system_s": {
+            "min": 0.003291,
+            "median": 0.004126,
+            "max": 0.005779
+          },
+          "peak_rss_bytes": {
+            "min": 27082752,
+            "median": 27172864,
+            "max": 27271168
+          }
+        },
+        "rss_observation": "OS ru_maxrss; zero does not establish zero resident memory"
+      },
+      "cost_collector": {
+        "status": "collected with explicit package/ELF cost limits",
+        "platform": {
+          "system": "Linux",
+          "node": "9cfcd66ede98",
+          "release": "6.12.76-linuxkit",
+          "version": "#1 SMP Wed May 13 14:27:18 UTC 2026",
+          "machine": "aarch64",
+          "processor": "aarch64"
+        },
+        "collector_sha256": "1f99068cabc0ce5db0bd5f03f56251e5d6d9000046acc694c3fb83655242629e",
+        "shared_collector_sha256": "583447c7286fadb84553137aae968651babd6b07b252324769f0b1a4142efca9",
+        "limits": [
+          "specified package closures, not complete OS/install costs",
+          "base/private/unowned files retain actual ELF bytes separately",
+          "named build roots exclude unenumerated toolchain/SDK costs",
+          "package licenses are metadata/documents, not legal advice"
+        ],
+        "compiler": {
+          "path": "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "sha256": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+          "owner": {
+            "packages": [
+              "gcc-13-aarch64-linux-gnu"
+            ],
+            "queries": [
+              {
+                "argv": [
+                  "dpkg-query",
+                  "-S",
+                  "/usr/bin/aarch64-linux-gnu-gcc-13"
+                ],
+                "returncode": 0,
+                "stdout": "gcc-13-aarch64-linux-gnu: /usr/bin/aarch64-linux-gnu-gcc-13\n",
+                "stderr": ""
+              },
+              {
+                "argv": [
+                  "dpkg-query",
+                  "-S",
+                  "/usr/bin/cc"
+                ],
+                "returncode": 1,
+                "stdout": "",
+                "stderr": "dpkg-query: no path found matching pattern /usr/bin/cc\n"
+              }
+            ],
+            "status": "owned"
+          },
+          "version": {
+            "argv": [
+              "/usr/bin/cc",
+              "--version"
+            ],
+            "returncode": 0,
+            "stdout": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+            "stderr": ""
+          },
+          "scope": "one selected cc executable; not complete toolchain"
+        },
+        "accepted_specified_closures": true,
+        "queried_output_bytes": 120512
+      },
+      "cost_comparison": {
+        "package_roots_basis": "actual ELF/executable package owners",
+        "baseline_binary": "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "candidate_binary": "/tmp/shaping-platform-cost/build/shaped-run-x",
+        "full_candidate_package_bytes": 45867008,
+        "full_baseline_package_bytes": 40741888,
+        "incremental_packages": [
+          "fontconfig",
+          "libblkid1:arm64",
+          "libdatrie1:arm64",
+          "libffi8:arm64",
+          "libglib2.0-0t64:arm64",
+          "libgraphite2-3:arm64",
+          "libharfbuzz0b:arm64",
+          "libmount1:arm64",
+          "libpango-1.0-0:arm64",
+          "libpangoft2-1.0-0:arm64",
+          "libpangoxft-1.0-0:arm64",
+          "libpcre2-8-0:arm64",
+          "libselinux1:arm64",
+          "libthai-data",
+          "libthai0:arm64"
+        ],
+        "incremental_package_bytes": 10520576,
+        "incremental_runtime_files": [
+          "/usr/lib/aarch64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/aarch64-linux-gnu/libdatrie.so.1.4.0",
+          "/usr/lib/aarch64-linux-gnu/libffi.so.8.1.4",
+          "/usr/lib/aarch64-linux-gnu/libgio-2.0.so.0.8000.0",
+          "/usr/lib/aarch64-linux-gnu/libglib-2.0.so.0.8000.0",
+          "/usr/lib/aarch64-linux-gnu/libgmodule-2.0.so.0.8000.0",
+          "/usr/lib/aarch64-linux-gnu/libgobject-2.0.so.0.8000.0",
+          "/usr/lib/aarch64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/aarch64-linux-gnu/libharfbuzz.so.0.60830.0",
+          "/usr/lib/aarch64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/aarch64-linux-gnu/libpango-1.0.so.0.5200.1",
+          "/usr/lib/aarch64-linux-gnu/libpangoft2-1.0.so.0.5200.1",
+          "/usr/lib/aarch64-linux-gnu/libpangoxft-1.0.so.0.5200.1",
+          "/usr/lib/aarch64-linux-gnu/libpcre2-8.so.0.11.2",
+          "/usr/lib/aarch64-linux-gnu/libpng16.so.16.43.0",
+          "/usr/lib/aarch64-linux-gnu/libselinux.so.1",
+          "/usr/lib/aarch64-linux-gnu/libthai.so.0.3.1"
+        ],
+        "incremental_runtime_file_bytes": 7845496,
+        "binary_bytes_delta": -1913768,
+        "limits": "package and ELF byte costs are separate, not additive; unowned files and full OS/toolchain costs remain separate"
+      },
+      "build_roots": [
+        "libpango1.0-dev",
+        "libxft-dev",
+        "libfontconfig-dev",
+        "pkg-config",
+        "python3",
+        "gcc"
+      ],
+      "specified_build_package_bytes": 425852928,
+      "binary": {
+        "binary": "/tmp/shaping-platform-cost/build/shaped-run-x",
+        "binary_bytes": 158408,
+        "binary_sha256": "328ca4a80f6ad3ce3a10a2f7642578a0ce2fd1f8ba0aa37fb0db7fefb6b9c1fc",
+        "runtime_file_bytes": 14544592,
+        "unowned_files": [
+          {
+            "path": "/tmp/shaping-platform-cost/build/shaped-run-x",
+            "bytes": 158408,
+            "status": "unowned named executable"
+          }
+        ]
+      },
+      "baseline": {
+        "binary": "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+        "binary_bytes": 2072176,
+        "binary_sha256": "6ac6232b5581b59e973b33933f9106f98e212326e5f149539788ff2c7c1f2bda",
+        "runtime_file_bytes": 12158312,
+        "unowned_files": [
+          {
+            "path": "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "bytes": 951344,
+            "status": "unowned; base/private provenance not established"
+          },
+          {
+            "path": "/tmp/docking-source/builddir-bsd/docking-product/modules/FvwmForm/FvwmForm",
+            "bytes": 2072176,
+            "status": "unowned named executable"
+          }
+        ]
+      },
+      "raw_inventory": [
+        {
+          "path": "binaries/measure",
+          "bytes": 71128,
+          "sha256": "6c224da75bc0d9a07a7b4d405fa367d67b1728437a8f01b3fef2c20405dfa6be"
+        },
+        {
+          "path": "binaries/shaped-run-x",
+          "bytes": 158408,
+          "sha256": "328ca4a80f6ad3ce3a10a2f7642578a0ce2fd1f8ba0aa37fb0db7fefb6b9c1fc"
+        },
+        {
+          "path": "build.out",
+          "bytes": 1041,
+          "sha256": "87ba96caa79b073fc26c0e1b303f4bdd8859c8a0e2ae52e0ee6aea81aa82eb85"
+        },
+        {
+          "path": "collector-before-provides.py",
+          "bytes": 15920,
+          "sha256": "92184ab5e483f02c134903370a892a33fade5ae07f26e73420657a2e0a15fd73"
+        },
+        {
+          "path": "dependency-costs/baseline.json",
+          "bytes": 85251,
+          "sha256": "a5e20d833ad3c248f7df87ea056079c4ac9470452dd6c67716bca32a2bd28887"
+        },
+        {
+          "path": "dependency-costs/build.json",
+          "bytes": 148084,
+          "sha256": "5b3ebe2160e2018da167cf2ed0eef3b8f7f9484885edac583225df3f0c8e1301"
+        },
+        {
+          "path": "dependency-costs/candidate.json",
+          "bytes": 93016,
+          "sha256": "35d77d71c7521091a501acb86de1f6f3165c680cca5d56f4e32970340b0b3fd2"
+        },
+        {
+          "path": "dependency-costs/comparison.json",
+          "bytes": 1970,
+          "sha256": "a98e052d2165cc4468f61db439c21bbb60112effd52914ca85088460e40b9c02"
+        },
+        {
+          "path": "dependency-costs/evidence.json",
+          "bytes": 2115,
+          "sha256": "eb8ffa751a461e7c128cf0e255430a586b0a32b2a1196a496b57a50128cbf142"
+        },
+        {
+          "path": "dependency-costs/installed-packages.tsv",
+          "bytes": 95166,
+          "sha256": "3044474db90093b9af4626d0f8bb41841e6cb2cab59ab5c3a5910222b67f85da"
+        },
+        {
+          "path": "dependency-costs/licenses/binutils-aarch64-linux-gnu.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs/licenses/binutils-common_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs/licenses/binutils.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs/licenses/cpp-13-aarch64-linux-gnu.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs/licenses/cpp-13.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs/licenses/cpp-aarch64-linux-gnu.copyright",
+          "bytes": 2196,
+          "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+        },
+        {
+          "path": "dependency-costs/licenses/cpp.copyright",
+          "bytes": 2196,
+          "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+        },
+        {
+          "path": "dependency-costs/licenses/debconf.copyright",
+          "bytes": 2764,
+          "sha256": "57163c71bd8a5289660892827dd0dfaa7fef47f89deedc9dc6711ced7d0a28d7"
+        },
+        {
+          "path": "dependency-costs/licenses/dpkg.copyright",
+          "bytes": 5661,
+          "sha256": "6511e06b27f2297fde6ee8fb2e59807b7712dda61837ca00a0980da1e5df07ac"
+        },
+        {
+          "path": "dependency-costs/licenses/fontconfig-config.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs/licenses/fontconfig.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs/licenses/fonts-dejavu-core.copyright",
+          "bytes": 3859,
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+        },
+        {
+          "path": "dependency-costs/licenses/fonts-dejavu-mono.copyright",
+          "bytes": 3859,
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+        },
+        {
+          "path": "dependency-costs/licenses/gcc-13-aarch64-linux-gnu.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs/licenses/gcc-13-base_arm64.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs/licenses/gcc-13.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs/licenses/gcc-14-base_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs/licenses/gcc-aarch64-linux-gnu.copyright",
+          "bytes": 2196,
+          "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+        },
+        {
+          "path": "dependency-costs/licenses/gcc.copyright",
+          "bytes": 2196,
+          "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+        },
+        {
+          "path": "dependency-costs/licenses/gir1.2-harfbuzz-0.0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs/licenses/gir1.2-pango-1.0_arm64.copyright",
+          "bytes": 20042,
+          "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+        },
+        {
+          "path": "dependency-costs/licenses/icu-devtools.copyright",
+          "bytes": 2214,
+          "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+        },
+        {
+          "path": "dependency-costs/licenses/libacl1_arm64.copyright",
+          "bytes": 2048,
+          "sha256": "9a2dfb4a5abc7e84be2cc41f1089be665519c9409549296f6c19de57ab1d37c2"
+        },
+        {
+          "path": "dependency-costs/licenses/libasan8_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs/licenses/libatomic1_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs/licenses/libbinutils_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs/licenses/libblkid-dev_arm64.copyright",
+          "bytes": 23160,
+          "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "path": "dependency-costs/licenses/libblkid1_arm64.copyright",
+          "bytes": 23160,
+          "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "path": "dependency-costs/licenses/libbrotli-dev_arm64.copyright",
+          "bytes": 1354,
+          "sha256": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1"
+        },
+        {
+          "path": "dependency-costs/licenses/libbrotli1_arm64.copyright",
+          "bytes": 1354,
+          "sha256": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1"
+        },
+        {
+          "path": "dependency-costs/licenses/libbsd0_arm64.copyright",
+          "bytes": 22396,
+          "sha256": "978426553ab7b9cfb4503d98e578a77b8c3142c099100aa9791fd21be5a95f97"
+        },
+        {
+          "path": "dependency-costs/licenses/libbz2-1.0_arm64.copyright",
+          "bytes": 2228,
+          "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+        },
+        {
+          "path": "dependency-costs/licenses/libbz2-dev_arm64.copyright",
+          "bytes": 2228,
+          "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+        },
+        {
+          "path": "dependency-costs/licenses/libc-dev-bin.copyright",
+          "bytes": 26462,
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "path": "dependency-costs/licenses/libc6-dev_arm64.copyright",
+          "bytes": 26462,
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "path": "dependency-costs/licenses/libc6_arm64.copyright",
+          "bytes": 26462,
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "path": "dependency-costs/licenses/libcairo-gobject2_arm64.copyright",
+          "bytes": 28461,
+          "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+        },
+        {
+          "path": "dependency-costs/licenses/libcairo-script-interpreter2_arm64.copyright",
+          "bytes": 28461,
+          "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+        },
+        {
+          "path": "dependency-costs/licenses/libcairo2-dev_arm64.copyright",
+          "bytes": 28461,
+          "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+        },
+        {
+          "path": "dependency-costs/licenses/libcairo2_arm64.copyright",
+          "bytes": 28461,
+          "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+        },
+        {
+          "path": "dependency-costs/licenses/libcap2_arm64.copyright",
+          "bytes": 4631,
+          "sha256": "e60a5642e12e340060e4e519a65b2eb0330be2917854841c644e36268f607d54"
+        },
+        {
+          "path": "dependency-costs/licenses/libcc1-0_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs/licenses/libcrypt-dev_arm64.copyright",
+          "bytes": 6010,
+          "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+        },
+        {
+          "path": "dependency-costs/licenses/libcrypt1_arm64.copyright",
+          "bytes": 6010,
+          "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+        },
+        {
+          "path": "dependency-costs/licenses/libctf-nobfd0_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs/licenses/libctf0_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs/licenses/libdatrie-dev_arm64.copyright",
+          "bytes": 2129,
+          "sha256": "7c994f175cb0da0bbe158f729ca43bc6193bb99d3c8bc82b41c46d93904b584d"
+        },
+        {
+          "path": "dependency-costs/licenses/libdatrie1_arm64.copyright",
+          "bytes": 2129,
+          "sha256": "7c994f175cb0da0bbe158f729ca43bc6193bb99d3c8bc82b41c46d93904b584d"
+        },
+        {
+          "path": "dependency-costs/licenses/libdb5.3t64_arm64.copyright",
+          "bytes": 17177,
+          "sha256": "8b53da37d73289d9df7317b3a2dbe16491f1fa9fec8b77b86d69704b40ce2c26"
+        },
+        {
+          "path": "dependency-costs/licenses/libdbus-1-3_arm64.copyright",
+          "bytes": 21100,
+          "sha256": "20d4fee565b0a0910670b8202c15f040ed5dd488a685a3008eb04b65d987f89c"
+        },
+        {
+          "path": "dependency-costs/licenses/libelf1t64_arm64.copyright",
+          "bytes": 8725,
+          "sha256": "657e078ed1e718b57ca839cdc38bb93196a0009488bea43cd0f429e7531530fa"
+        },
+        {
+          "path": "dependency-costs/licenses/libevent-2.1-7t64_arm64.copyright",
+          "bytes": 13148,
+          "sha256": "d32d223a2f96bb222faa1f6d2b4573b512465b2b234f56e040a4d7daab060d69"
+        },
+        {
+          "path": "dependency-costs/licenses/libexpat1-dev_arm64.copyright",
+          "bytes": 1756,
+          "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+        },
+        {
+          "path": "dependency-costs/licenses/libexpat1_arm64.copyright",
+          "bytes": 1756,
+          "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+        },
+        {
+          "path": "dependency-costs/licenses/libffi-dev_arm64.copyright",
+          "bytes": 10165,
+          "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+        },
+        {
+          "path": "dependency-costs/licenses/libffi8_arm64.copyright",
+          "bytes": 10165,
+          "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+        },
+        {
+          "path": "dependency-costs/licenses/libfontconfig-dev_arm64.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs/licenses/libfontconfig1-dev_arm64.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs/licenses/libfontconfig1_arm64.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs/licenses/libfreetype-dev_arm64.copyright",
+          "bytes": 31209,
+          "sha256": "ce6d766883ea111e7f47acc09e9d49be8827daa6a03f2c2707243a425d41f0e9"
+        },
+        {
+          "path": "dependency-costs/licenses/libfreetype6_arm64.copyright",
+          "bytes": 31209,
+          "sha256": "ce6d766883ea111e7f47acc09e9d49be8827daa6a03f2c2707243a425d41f0e9"
+        },
+        {
+          "path": "dependency-costs/licenses/libfribidi-dev_arm64.copyright",
+          "bytes": 1450,
+          "sha256": "39000badbcd15a4a144cfa2d2f0d906d4d9183f42350e8193ac775baded86b7c"
+        },
+        {
+          "path": "dependency-costs/licenses/libfribidi0_arm64.copyright",
+          "bytes": 1450,
+          "sha256": "39000badbcd15a4a144cfa2d2f0d906d4d9183f42350e8193ac775baded86b7c"
+        },
+        {
+          "path": "dependency-costs/licenses/libgcc-13-dev_arm64.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs/licenses/libgcc-s1_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs/licenses/libgcrypt20_arm64.copyright",
+          "bytes": 24896,
+          "sha256": "40162167dff80843a4b24aa8d0a4ffc50be5338d004ebe38f86ae3397ba9de3e"
+        },
+        {
+          "path": "dependency-costs/licenses/libgirepository-2.0-0_arm64.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs/licenses/libglib2.0-0t64_arm64.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs/licenses/libglib2.0-bin.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs/licenses/libglib2.0-data.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs/licenses/libglib2.0-dev-bin.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs/licenses/libglib2.0-dev_arm64.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs/licenses/libgmp10_arm64.copyright",
+          "bytes": 4153,
+          "sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+        },
+        {
+          "path": "dependency-costs/licenses/libgomp1_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs/licenses/libgpg-error0_arm64.copyright",
+          "bytes": 4903,
+          "sha256": "0250e9e7cbf6c68c2bd05b6db1ea684988f91cd95da69f2936064cf302729fe5"
+        },
+        {
+          "path": "dependency-costs/licenses/libgprofng0_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs/licenses/libgraphite2-3_arm64.copyright",
+          "bytes": 9348,
+          "sha256": "a33017ba0308c41bdbde4751bff349ab7b26af45fadbb1e3e7ac67c372985572"
+        },
+        {
+          "path": "dependency-costs/licenses/libgraphite2-dev_arm64.copyright",
+          "bytes": 9348,
+          "sha256": "a33017ba0308c41bdbde4751bff349ab7b26af45fadbb1e3e7ac67c372985572"
+        },
+        {
+          "path": "dependency-costs/licenses/libharfbuzz-cairo0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs/licenses/libharfbuzz-dev_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs/licenses/libharfbuzz-gobject0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs/licenses/libharfbuzz-icu0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs/licenses/libharfbuzz-subset0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs/licenses/libharfbuzz0b_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs/licenses/libhwasan0_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs/licenses/libice-dev_arm64.copyright",
+          "bytes": 1256,
+          "sha256": "fc16500a74acc2d0a7bb2fa1005956a52551abdce2afe0642a9a8dc2b6af53c6"
+        },
+        {
+          "path": "dependency-costs/licenses/libice6_arm64.copyright",
+          "bytes": 1256,
+          "sha256": "fc16500a74acc2d0a7bb2fa1005956a52551abdce2afe0642a9a8dc2b6af53c6"
+        },
+        {
+          "path": "dependency-costs/licenses/libicu-dev_arm64.copyright",
+          "bytes": 2214,
+          "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+        },
+        {
+          "path": "dependency-costs/licenses/libicu74_arm64.copyright",
+          "bytes": 2214,
+          "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+        },
+        {
+          "path": "dependency-costs/licenses/libisl23_arm64.copyright",
+          "bytes": 7035,
+          "sha256": "fb1ea085945df53c756939eecf5d9bf4072316538bc3b314a5408350b679a637"
+        },
+        {
+          "path": "dependency-costs/licenses/libitm1_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs/licenses/libjansson4_arm64.copyright",
+          "bytes": 1805,
+          "sha256": "29347e2528ab31d20e8582b09aa89cd878d306c59a273541141c9aede1903cb8"
+        },
+        {
+          "path": "dependency-costs/licenses/liblzo2-2_arm64.copyright",
+          "bytes": 1280,
+          "sha256": "3c412f0f1b0e1aa51d1f7efed5c02f30811bd5d26ddccfcc6760669cd4bc8c93"
+        },
+        {
+          "path": "dependency-costs/licenses/libmpc3_arm64.copyright",
+          "bytes": 743,
+          "sha256": "80763e4cca3963670637b98abff467ee09b83d1737d683ad5ccfb1e919bea94b"
+        },
+        {
+          "path": "dependency-costs/licenses/media-types.copyright",
+          "bytes": 268,
+          "sha256": "5ded7c53199b6a1d089b0b7e231d77e5c84081c7156b372b3f11ad9c1c2c5cc7"
+        },
+        {
+          "path": "dependency-costs/licenses.json",
+          "bytes": 36393,
+          "sha256": "73f1356c7f93b1d8c3aa919310e5ab67647826985c96a362ccddd12fa46f9367"
+        },
+        {
+          "path": "dependency-costs/packages.json",
+          "bytes": 61725,
+          "sha256": "634dc755e830efce1388275bae4287cc05b48f74ada2112a59a08d731926fba1"
+        },
+        {
+          "path": "dependency-costs-provides/baseline.json",
+          "bytes": 85251,
+          "sha256": "662effc674539a125518ae0119bc3c2203c8ba9fcf52908c18b28f21fae0fa17"
+        },
+        {
+          "path": "dependency-costs-provides/build.json",
+          "bytes": 149044,
+          "sha256": "952070c898152ec3babe98eda703e85886cf7f791aac8d59d9d2970e7a337bfe"
+        },
+        {
+          "path": "dependency-costs-provides/candidate.json",
+          "bytes": 93016,
+          "sha256": "33e683eb81b1c50e401b7eb59ea5410b733c965635813930b27dbd9b99b33fff"
+        },
+        {
+          "path": "dependency-costs-provides/comparison.json",
+          "bytes": 1970,
+          "sha256": "a98e052d2165cc4468f61db439c21bbb60112effd52914ca85088460e40b9c02"
+        },
+        {
+          "path": "dependency-costs-provides/evidence.json",
+          "bytes": 2117,
+          "sha256": "406646e0969a73c5d42e6694b0401330d22be705c53403396b87aad14a49ddd3"
+        },
+        {
+          "path": "dependency-costs-provides/installed-packages.tsv",
+          "bytes": 95166,
+          "sha256": "3044474db90093b9af4626d0f8bb41841e6cb2cab59ab5c3a5910222b67f85da"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/binutils-aarch64-linux-gnu.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/binutils-common_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/binutils.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/cpp-13-aarch64-linux-gnu.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/cpp-13.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/cpp-aarch64-linux-gnu.copyright",
+          "bytes": 2196,
+          "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/cpp.copyright",
+          "bytes": 2196,
+          "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/debconf.copyright",
+          "bytes": 2764,
+          "sha256": "57163c71bd8a5289660892827dd0dfaa7fef47f89deedc9dc6711ced7d0a28d7"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/dpkg.copyright",
+          "bytes": 5661,
+          "sha256": "6511e06b27f2297fde6ee8fb2e59807b7712dda61837ca00a0980da1e5df07ac"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/fontconfig-config.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/fontconfig.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/fonts-dejavu-core.copyright",
+          "bytes": 3859,
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/fonts-dejavu-mono.copyright",
+          "bytes": 3859,
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gcc-13-aarch64-linux-gnu.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gcc-13-base_arm64.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gcc-13.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gcc-14-base_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gcc-aarch64-linux-gnu.copyright",
+          "bytes": 2196,
+          "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gcc.copyright",
+          "bytes": 2196,
+          "sha256": "156004744edbf17a975f0004ac4a9295b160ab403d646c445235711255ca9ff8"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gir1.2-freedesktop-dev_arm64.copyright",
+          "bytes": 50791,
+          "sha256": "aafd4d973c8dfc15ba0180953beba48d2d3b1264cce41fed84f328db76f778d9"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gir1.2-freedesktop_arm64.copyright",
+          "bytes": 50791,
+          "sha256": "aafd4d973c8dfc15ba0180953beba48d2d3b1264cce41fed84f328db76f778d9"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gir1.2-glib-2.0-dev_arm64.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gir1.2-glib-2.0_arm64.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gir1.2-harfbuzz-0.0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/gir1.2-pango-1.0_arm64.copyright",
+          "bytes": 20042,
+          "sha256": "10e2b3c2cd6c6ecd7c65ebb7319be463f514096a16e832441ee61dfef72a107f"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/icu-devtools.copyright",
+          "bytes": 2214,
+          "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libacl1_arm64.copyright",
+          "bytes": 2048,
+          "sha256": "9a2dfb4a5abc7e84be2cc41f1089be665519c9409549296f6c19de57ab1d37c2"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libasan8_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libatomic1_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libbinutils_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libblkid-dev_arm64.copyright",
+          "bytes": 23160,
+          "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libblkid1_arm64.copyright",
+          "bytes": 23160,
+          "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libbrotli-dev_arm64.copyright",
+          "bytes": 1354,
+          "sha256": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libbrotli1_arm64.copyright",
+          "bytes": 1354,
+          "sha256": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libbsd0_arm64.copyright",
+          "bytes": 22396,
+          "sha256": "978426553ab7b9cfb4503d98e578a77b8c3142c099100aa9791fd21be5a95f97"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libbz2-1.0_arm64.copyright",
+          "bytes": 2228,
+          "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libbz2-dev_arm64.copyright",
+          "bytes": 2228,
+          "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libc-dev-bin.copyright",
+          "bytes": 26462,
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libc6-dev_arm64.copyright",
+          "bytes": 26462,
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libc6_arm64.copyright",
+          "bytes": 26462,
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libcairo-gobject2_arm64.copyright",
+          "bytes": 28461,
+          "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libcairo-script-interpreter2_arm64.copyright",
+          "bytes": 28461,
+          "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libcairo2-dev_arm64.copyright",
+          "bytes": 28461,
+          "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libcairo2_arm64.copyright",
+          "bytes": 28461,
+          "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libcap2_arm64.copyright",
+          "bytes": 4631,
+          "sha256": "e60a5642e12e340060e4e519a65b2eb0330be2917854841c644e36268f607d54"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libcc1-0_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libcrypt-dev_arm64.copyright",
+          "bytes": 6010,
+          "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libcrypt1_arm64.copyright",
+          "bytes": 6010,
+          "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libctf-nobfd0_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libctf0_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libdatrie-dev_arm64.copyright",
+          "bytes": 2129,
+          "sha256": "7c994f175cb0da0bbe158f729ca43bc6193bb99d3c8bc82b41c46d93904b584d"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libdatrie1_arm64.copyright",
+          "bytes": 2129,
+          "sha256": "7c994f175cb0da0bbe158f729ca43bc6193bb99d3c8bc82b41c46d93904b584d"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libdb5.3t64_arm64.copyright",
+          "bytes": 17177,
+          "sha256": "8b53da37d73289d9df7317b3a2dbe16491f1fa9fec8b77b86d69704b40ce2c26"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libdbus-1-3_arm64.copyright",
+          "bytes": 21100,
+          "sha256": "20d4fee565b0a0910670b8202c15f040ed5dd488a685a3008eb04b65d987f89c"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libelf1t64_arm64.copyright",
+          "bytes": 8725,
+          "sha256": "657e078ed1e718b57ca839cdc38bb93196a0009488bea43cd0f429e7531530fa"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libevent-2.1-7t64_arm64.copyright",
+          "bytes": 13148,
+          "sha256": "d32d223a2f96bb222faa1f6d2b4573b512465b2b234f56e040a4d7daab060d69"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libexpat1-dev_arm64.copyright",
+          "bytes": 1756,
+          "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libexpat1_arm64.copyright",
+          "bytes": 1756,
+          "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libffi-dev_arm64.copyright",
+          "bytes": 10165,
+          "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libffi8_arm64.copyright",
+          "bytes": 10165,
+          "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libfontconfig-dev_arm64.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libfontconfig1-dev_arm64.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libfontconfig1_arm64.copyright",
+          "bytes": 1301,
+          "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libfreetype-dev_arm64.copyright",
+          "bytes": 31209,
+          "sha256": "ce6d766883ea111e7f47acc09e9d49be8827daa6a03f2c2707243a425d41f0e9"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libfreetype6_arm64.copyright",
+          "bytes": 31209,
+          "sha256": "ce6d766883ea111e7f47acc09e9d49be8827daa6a03f2c2707243a425d41f0e9"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libfribidi-dev_arm64.copyright",
+          "bytes": 1450,
+          "sha256": "39000badbcd15a4a144cfa2d2f0d906d4d9183f42350e8193ac775baded86b7c"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libfribidi0_arm64.copyright",
+          "bytes": 1450,
+          "sha256": "39000badbcd15a4a144cfa2d2f0d906d4d9183f42350e8193ac775baded86b7c"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgcc-13-dev_arm64.copyright",
+          "bytes": 69100,
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgcc-s1_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgcrypt20_arm64.copyright",
+          "bytes": 24896,
+          "sha256": "40162167dff80843a4b24aa8d0a4ffc50be5338d004ebe38f86ae3397ba9de3e"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgirepository-2.0-0_arm64.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libglib2.0-0t64_arm64.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libglib2.0-bin.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libglib2.0-data.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libglib2.0-dev-bin.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libglib2.0-dev_arm64.copyright",
+          "bytes": 54957,
+          "sha256": "b52574b109fb876dfa71dea7a98b8aee1bb583f6aa90c327d1e4dc0a1d59f211"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgmp10_arm64.copyright",
+          "bytes": 4153,
+          "sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgomp1_arm64.copyright",
+          "bytes": 69004,
+          "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgpg-error0_arm64.copyright",
+          "bytes": 4903,
+          "sha256": "0250e9e7cbf6c68c2bd05b6db1ea684988f91cd95da69f2936064cf302729fe5"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgprofng0_arm64.copyright",
+          "bytes": 1795,
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgraphite2-3_arm64.copyright",
+          "bytes": 9348,
+          "sha256": "a33017ba0308c41bdbde4751bff349ab7b26af45fadbb1e3e7ac67c372985572"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libgraphite2-dev_arm64.copyright",
+          "bytes": 9348,
+          "sha256": "a33017ba0308c41bdbde4751bff349ab7b26af45fadbb1e3e7ac67c372985572"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libharfbuzz-cairo0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libharfbuzz-dev_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libharfbuzz-gobject0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libharfbuzz-icu0_arm64.copyright",
+          "bytes": 31737,
+          "sha256": "6ffcef5a169fca847bc886b052bbe9a478754850621d8661ae4ea424b7eeb26e"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libice-dev_arm64.copyright",
+          "bytes": 1256,
+          "sha256": "fc16500a74acc2d0a7bb2fa1005956a52551abdce2afe0642a9a8dc2b6af53c6"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libice6_arm64.copyright",
+          "bytes": 1256,
+          "sha256": "fc16500a74acc2d0a7bb2fa1005956a52551abdce2afe0642a9a8dc2b6af53c6"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libicu-dev_arm64.copyright",
+          "bytes": 2214,
+          "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/libicu74_arm64.copyright",
+          "bytes": 2214,
+          "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+        },
+        {
+          "path": "dependency-costs-provides/licenses/liblzo2-2_arm64.copyright",
+          "bytes": 1280,
+          "sha256": "3c412f0f1b0e1aa51d1f7efed5c02f30811bd5d26ddccfcc6760669cd4bc8c93"
+        },
+        {
+          "path": "dependency-costs-provides/licenses.json",
+          "bytes": 36163,
+          "sha256": "b8fddbaf8d6b641fe6563815f4ac24ed4813f984e00ac346306690c2edac677a"
+        },
+        {
+          "path": "dependency-costs-provides/packages.json",
+          "bytes": 64518,
+          "sha256": "d15c2efe4122cb99d0a712ac018b2a18803d52b973212a37d9143190521b7650"
+        },
+        {
+          "path": "measure-build.out",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "preparation-xvfb/evidence.json",
+          "bytes": 34137,
+          "sha256": "2de2b91d97170a75772d2824fbb215d98ea32be48d602057e69ac5d601220b74"
+        },
+        {
+          "path": "preparation-xvfb/slate-dark.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "preparation.jsonl",
+          "bytes": 57,
+          "sha256": "fe480cc5ae59f747dfe8eb1d3981b13319c0a1bdfc68961a6e5349f955c22d5c"
+        },
+        {
+          "path": "provenance.json",
+          "bytes": 2253,
+          "sha256": "5ec44a5ed0b7a14aaaf2e4a4c094e2238c3b7bd025a0edac4e32db5d6b4bd5a8"
+        },
+        {
+          "path": "samples/evidence.json",
+          "bytes": 15293,
+          "sha256": "44a89acfd52d8098eebb45089deea54aea687208386ec3df14c6660dfbfe0cf6"
+        },
+        {
+          "path": "samples/sample-0.jsonl",
+          "bytes": 16427,
+          "sha256": "543cc5df61d704332c16c9284e739c89b5bde0338e9d8c065dc769ba0e0a5323"
+        },
+        {
+          "path": "samples/sample-0.metrics.json",
+          "bytes": 507,
+          "sha256": "e193678c89774dab4851f11434dcc1a97985d3399b89b0e80c4a24e55062eb30"
+        },
+        {
+          "path": "samples/sample-0.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples/sample-1.jsonl",
+          "bytes": 16427,
+          "sha256": "58efeded68face077cfba8db90459813c3129ff60830c1c99f903f0128c74c80"
+        },
+        {
+          "path": "samples/sample-1.metrics.json",
+          "bytes": 507,
+          "sha256": "3d044eafb4cbdba3a510627ad0745700ab23b76f801df7ce6ef686421a5089fc"
+        },
+        {
+          "path": "samples/sample-1.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples/sample-2.jsonl",
+          "bytes": 16427,
+          "sha256": "a7c49d3eb68904c7e19b6be9d03d995d749e8c3e8401a668bee6655b88ac57dc"
+        },
+        {
+          "path": "samples/sample-2.metrics.json",
+          "bytes": 507,
+          "sha256": "031e2b9daa91c7cee2e2e460302216d13149d265cd10e941996dabb3fb564393"
+        },
+        {
+          "path": "samples/sample-2.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples/sample-3.jsonl",
+          "bytes": 16427,
+          "sha256": "9b9115205b8a433ada6b8ea01d5d9d2088117f3c8ee47486fb8a217e7ec89aa3"
+        },
+        {
+          "path": "samples/sample-3.metrics.json",
+          "bytes": 507,
+          "sha256": "cfc29b33b82b07f6f337911bce81aba3d96c990fd89c3c5c4df0501835e140cc"
+        },
+        {
+          "path": "samples/sample-3.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples/sample-4.jsonl",
+          "bytes": 16427,
+          "sha256": "85bf4b241b73fdf73d2d4ba8d3ec1f5961f4e8ea35c4b97ab49304195fd0e721"
+        },
+        {
+          "path": "samples/sample-4.metrics.json",
+          "bytes": 507,
+          "sha256": "34dcd251041b84e6df85eaf6176df61af94c43376dd122d915faa53017a4fc32"
+        },
+        {
+          "path": "samples/sample-4.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples/true-control.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "samples/true-control.metrics.json",
+          "bytes": 503,
+          "sha256": "a0c4f75f82ce041b59b49df3280be37234c2c2f3aa022686b661c046b4efe984"
+        }
+      ],
+      "raw_files": 229,
+      "raw_bytes": 43377140,
+      "raw_inventory_sha256": "3b200cd893d8aa1a40873337155f5fec1d87e31f60173eca71b349c5732d41f5",
+      "cpu_total_s": {
+        "min": 0.034042,
+        "median": 0.034687,
+        "max": 0.035182000000000005
+      }
+    },
+    "freebsd-arm64": {
+      "root": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost/freebsd-arm64/guest/results",
+      "sample_receipt_sha256": "300ecd4f253b29a7d05984f8d63a41c1c4ea830a1348d1ac0a6d38868b8c46e0",
+      "samples": {
+        "status": "passed observation",
+        "samples": [
+          {
+            "ordinal": 0,
+            "command": [
+              "/tmp/fvwm-shaping-platform/build-initialized/shaped-run-x",
+              "--workload",
+              "/tmp/fvwm-shaping-platform/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/fvwm-shaping-platform/results/samples-control-corrected/sample-0.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.08030425,
+              "user_s": 0.060955,
+              "system_s": 0.013545,
+              "peak_rss_bytes": 30134272,
+              "ru_maxrss_raw": 29428,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 0,
+              "parent_ru_maxrss_raw": 0,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.57.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.001044916,
+              "hit_seconds": 2.7749e-05,
+              "edit_seconds": 0.000195581,
+              "draw_sync_seconds": 0.002461044
+            }
+          },
+          {
+            "ordinal": 1,
+            "command": [
+              "/tmp/fvwm-shaping-platform/build-initialized/shaped-run-x",
+              "--workload",
+              "/tmp/fvwm-shaping-platform/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/fvwm-shaping-platform/results/samples-control-corrected/sample-1.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.075093292,
+              "user_s": 0.062211,
+              "system_s": 0.008887,
+              "peak_rss_bytes": 30142464,
+              "ru_maxrss_raw": 29436,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 0,
+              "parent_ru_maxrss_raw": 0,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.57.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.000877335,
+              "hit_seconds": 3.1791999999999996e-05,
+              "edit_seconds": 0.000117417,
+              "draw_sync_seconds": 0.001542207
+            }
+          },
+          {
+            "ordinal": 2,
+            "command": [
+              "/tmp/fvwm-shaping-platform/build-initialized/shaped-run-x",
+              "--workload",
+              "/tmp/fvwm-shaping-platform/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/fvwm-shaping-platform/results/samples-control-corrected/sample-2.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.081497041,
+              "user_s": 0.067416,
+              "system_s": 0.008427,
+              "peak_rss_bytes": 30167040,
+              "ru_maxrss_raw": 29460,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 0,
+              "parent_ru_maxrss_raw": 0,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.57.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.001232041,
+              "hit_seconds": 3.4124e-05,
+              "edit_seconds": 0.000160417,
+              "draw_sync_seconds": 0.002513208
+            }
+          },
+          {
+            "ordinal": 3,
+            "command": [
+              "/tmp/fvwm-shaping-platform/build-initialized/shaped-run-x",
+              "--workload",
+              "/tmp/fvwm-shaping-platform/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/fvwm-shaping-platform/results/samples-control-corrected/sample-3.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.100845167,
+              "user_s": 0.073422,
+              "system_s": 0.0,
+              "peak_rss_bytes": 30130176,
+              "ru_maxrss_raw": 29424,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 0,
+              "parent_ru_maxrss_raw": 0,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.57.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.001535373,
+              "hit_seconds": 3.2792e-05,
+              "edit_seconds": 0.00028153900000000003,
+              "draw_sync_seconds": 0.004155919
+            }
+          },
+          {
+            "ordinal": 4,
+            "command": [
+              "/tmp/fvwm-shaping-platform/build-initialized/shaped-run-x",
+              "--workload",
+              "/tmp/fvwm-shaping-platform/source/tests/text_eval/workload.tsv",
+              "--out",
+              "/tmp/fvwm-shaping-platform/results/samples-control-corrected/sample-4.ppm",
+              "--font",
+              "DejaVu Sans",
+              "--size",
+              "16",
+              "--width",
+              "240",
+              "--theme",
+              "dark"
+            ],
+            "metrics": {
+              "scope": "whole_child_process",
+              "measurement_complete": true,
+              "wall_s": 0.071228708,
+              "user_s": 0.066121,
+              "system_s": 0.0,
+              "peak_rss_bytes": 30130176,
+              "ru_maxrss_raw": 29424,
+              "ru_maxrss_unit": "KiB",
+              "child_usage_available": true,
+              "exit_status": 0,
+              "signal": null,
+              "wait_status_raw": 0,
+              "parent_current_rss_bytes": null,
+              "parent_peak_rss_bytes": 0,
+              "parent_ru_maxrss_raw": 0,
+              "parent_usage_available": true,
+              "parent_peak_may_include_inherited_floor": true,
+              "startup_only_s": null,
+              "idle_wakeups": null,
+              "allocations": null
+            },
+            "summary": {
+              "type": "summary",
+              "cases": 18,
+              "edits": 8,
+              "x_errors": 0,
+              "ink_pixels": 26312,
+              "theme": "dark",
+              "size": 16,
+              "width": 240,
+              "font": "DejaVu Sans",
+              "foreground": "#e5edf0",
+              "background": "#202a31",
+              "palette_source": "Slate/Dune tokens; synthetic classic scene",
+              "pango_version": "1.57.1",
+              "font_map_type": "PangoXftFontMap",
+              "export_visual": "DefaultVisual TrueColor",
+              "export_depth": 24,
+              "export_masks": [
+                16711680,
+                65280,
+                255
+              ],
+              "row_height": 76,
+              "atlas_width": 1024,
+              "atlas_height": 2048,
+              "atlas_bytes": 6291473,
+              "clean_teardown": true,
+              "passed": true
+            },
+            "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+            "unknown_glyphs": {
+              "emoji-zwj": 2,
+              "emoji-family": 4,
+              "emoji-flag": 2,
+              "emoji-modifier": 2,
+              "indic-vowel": 2,
+              "hangul-jamo": 3,
+              "edit-insert": 2,
+              "fullwidth": 3
+            },
+            "operation_seconds": {
+              "prepare_seconds": 0.000549793,
+              "hit_seconds": 2.8374e-05,
+              "edit_seconds": 6.9166e-05,
+              "draw_sync_seconds": 0.001070794
+            }
+          }
+        ],
+        "observed_platform": "FreeBSD-15.1-RELEASE-p4-arm64-aarch64-64bit-ELF",
+        "execution_profile": "FreeBSD15.1 ARM64 HVF on macOS ARM64; controlled pinned font",
+        "source_sha256": {
+          "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+          "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+          "tests/text_eval/shaped_run_x.c": "b114607b65a3e771357331a40601c446b2542250bbeeec0a7874b83ca2bbd69c",
+          "tests/text_eval/measure.c": "d8d0ff555779fef8b22f358396475dad2ca595b0d0c2bc63466e5f531dac90e7",
+          "tests/text_eval/sample_shaped_run.py": "13bd5138df19c5b328225a5097e47c896d9d67b00d0d8ac911b3c211f3852361"
+        },
+        "probe_sha256": "7e456c6f14e0b3cad29ce03ebdd47163024d625d3f913a95b5a94f77bcb16915",
+        "launcher_sha256": "5bf2e26086261ac6e1cab748abcb9606800d8035755b98ce6f56dd69249c1116",
+        "workload_sha256": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e",
+        "true_control_command": [
+          "/usr/bin/true"
+        ],
+        "true_control_sha256": "f09d1214a8143d810155a51875e8f9a3794e63b4d8aca5e320c12b66cd634b14",
+        "limits": {
+          "rounds": 5,
+          "seconds_each": 35,
+          "log_bytes_each": 2097152,
+          "atlas_bytes_each": 8388608
+        },
+        "scope": "whole process including loader, fixed18 layouts/eight edits, Xft paint/sync/readback, PPM serialization/output and teardown; not startup-only, interactive latency, idle or allocation cost",
+        "fonts": {
+          "/tmp/fvwm-shaping-platform/fonts/DejaVuSans.ttf": {
+            "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+            "bytes": 759720
+          }
+        },
+        "true_control": {
+          "scope": "whole_child_process",
+          "measurement_complete": true,
+          "wall_s": 0.000581083,
+          "user_s": 0.0,
+          "system_s": 0.000496,
+          "peak_rss_bytes": 0,
+          "ru_maxrss_raw": 0,
+          "ru_maxrss_unit": "KiB",
+          "child_usage_available": true,
+          "exit_status": 0,
+          "signal": null,
+          "wait_status_raw": 0,
+          "parent_current_rss_bytes": null,
+          "parent_peak_rss_bytes": 0,
+          "parent_ru_maxrss_raw": 0,
+          "parent_usage_available": true,
+          "parent_peak_may_include_inherited_floor": true,
+          "startup_only_s": null,
+          "idle_wakeups": null,
+          "allocations": null
+        },
+        "distribution": {
+          "wall_s": {
+            "min": 0.071228708,
+            "median": 0.08030425,
+            "max": 0.100845167
+          },
+          "user_s": {
+            "min": 0.060955,
+            "median": 0.066121,
+            "max": 0.073422
+          },
+          "system_s": {
+            "min": 0.0,
+            "median": 0.008427,
+            "max": 0.013545
+          },
+          "peak_rss_bytes": {
+            "min": 30130176,
+            "median": 30134272,
+            "max": 30167040
+          }
+        },
+        "rss_observation": "OS ru_maxrss; zero does not establish zero resident memory"
+      },
+      "cost_collector": {
+        "status": "collected with explicit package/ELF cost limits",
+        "platform": {
+          "system": "FreeBSD",
+          "node": "freebsd",
+          "release": "15.1-RELEASE-p4",
+          "version": "FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC",
+          "machine": "arm64",
+          "processor": "aarch64"
+        },
+        "collector_sha256": "92184ab5e483f02c134903370a892a33fade5ae07f26e73420657a2e0a15fd73",
+        "shared_collector_sha256": "583447c7286fadb84553137aae968651babd6b07b252324769f0b1a4142efca9",
+        "limits": [
+          "specified package closures, not complete OS/install costs",
+          "base/private/unowned files retain actual ELF bytes separately",
+          "named build roots exclude unenumerated toolchain/SDK costs",
+          "package licenses are metadata/documents, not legal advice"
+        ],
+        "compiler": {
+          "path": "/usr/bin/cc",
+          "sha256": "7d38bd5103a4d2f9e71d240fe4b832cd93ea7c9b50a7148bca8948058ba5fb61",
+          "owner": {
+            "packages": [
+              "FreeBSD-clang"
+            ],
+            "queries": [
+              {
+                "argv": [
+                  "pkg",
+                  "which",
+                  "-q",
+                  "/usr/bin/cc"
+                ],
+                "returncode": 0,
+                "stdout": "FreeBSD-clang-15.1p2\n",
+                "stderr": ""
+              }
+            ],
+            "status": "owned"
+          },
+          "version": {
+            "argv": [
+              "/usr/bin/cc",
+              "--version"
+            ],
+            "returncode": 0,
+            "stdout": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)\nTarget: aarch64-unknown-freebsd15.1\nThread model: posix\nInstalledDir: /usr/bin\n",
+            "stderr": ""
+          },
+          "scope": "one selected cc executable; not complete toolchain"
+        },
+        "accepted_specified_closures": true,
+        "queried_output_bytes": 84334
+      },
+      "cost_comparison": {
+        "package_roots_basis": "actual ELF/executable package owners",
+        "baseline_binary": "/root/fvwm-module-waits-20261015/build-default/modules/FvwmForm/FvwmForm",
+        "candidate_binary": "/tmp/fvwm-shaping-platform/build-initialized/shaped-run-x",
+        "full_candidate_package_bytes": 430376713,
+        "full_baseline_package_bytes": 38691475,
+        "incremental_packages": [
+          "FreeBSD-runtime",
+          "cairo",
+          "glib",
+          "graphite2",
+          "harfbuzz",
+          "libdatrie",
+          "libffi",
+          "libthai",
+          "lzo2",
+          "mpdecimal",
+          "pango",
+          "pcre2",
+          "pixman",
+          "py312-packaging",
+          "python312",
+          "readline"
+        ],
+        "incremental_package_bytes": 394509193,
+        "incremental_runtime_files": [
+          "/lib/libc++.so.1",
+          "/lib/libcxxrt.so.1",
+          "/lib/libgcc_s.so.1",
+          "/lib/libutil.so.10",
+          "/usr/local/lib/libdatrie.so.1.4.1",
+          "/usr/local/lib/libffi.so.8.3.1",
+          "/usr/local/lib/libgio-2.0.so.0.8600.4",
+          "/usr/local/lib/libglib-2.0.so.0.8600.4",
+          "/usr/local/lib/libgmodule-2.0.so.0.8600.4",
+          "/usr/local/lib/libgobject-2.0.so.0.8600.4",
+          "/usr/local/lib/libgraphite2.so.3.3.1",
+          "/usr/local/lib/libharfbuzz.so.0.61421.0",
+          "/usr/local/lib/libpango-1.0.so.0.5701.0",
+          "/usr/local/lib/libpangoft2-1.0.so.0.5701.0",
+          "/usr/local/lib/libpangoxft-1.0.so.0.5701.0",
+          "/usr/local/lib/libpcre2-8.so.0.15.0",
+          "/usr/local/lib/libthai.so.0.3.2"
+        ],
+        "incremental_runtime_file_bytes": 8003064,
+        "binary_bytes_delta": -1717080,
+        "limits": "package and ELF byte costs are separate, not additive; unowned files and full OS/toolchain costs remain separate"
+      },
+      "build_roots": [
+        "pango",
+        "libXft",
+        "fontconfig",
+        "pkgconf",
+        "python312"
+      ],
+      "specified_build_package_bytes": 418427697,
+      "binary": {
+        "binary": "/tmp/fvwm-shaping-platform/build-initialized/shaped-run-x",
+        "binary_bytes": 114176,
+        "binary_sha256": "7e456c6f14e0b3cad29ce03ebdd47163024d625d3f913a95b5a94f77bcb16915",
+        "runtime_file_bytes": 15373240,
+        "unowned_files": [
+          {
+            "path": "/tmp/fvwm-shaping-platform/build-initialized/shaped-run-x",
+            "bytes": 114176,
+            "status": "unowned named executable"
+          }
+        ]
+      },
+      "baseline": {
+        "binary": "/root/fvwm-module-waits-20261015/build-default/modules/FvwmForm/FvwmForm",
+        "binary_bytes": 1831256,
+        "binary_sha256": "efc6e7adf79e9bcd3be1abcb2a8acdfe7dbfe4d1dbcae0dc03073e5a5d9f6193",
+        "runtime_file_bytes": 7890296,
+        "unowned_files": [
+          {
+            "path": "/root/fvwm-module-waits-20261015/build-default/modules/FvwmForm/FvwmForm",
+            "bytes": 1831256,
+            "status": "unowned named executable"
+          }
+        ]
+      },
+      "raw_inventory": [
+        {
+          "path": "binaries/measure",
+          "bytes": 12992,
+          "sha256": "5bf2e26086261ac6e1cab748abcb9606800d8035755b98ce6f56dd69249c1116"
+        },
+        {
+          "path": "binaries/shaped-run-x",
+          "bytes": 114176,
+          "sha256": "7e456c6f14e0b3cad29ce03ebdd47163024d625d3f913a95b5a94f77bcb16915"
+        },
+        {
+          "path": "build-initialized.out",
+          "bytes": 1123,
+          "sha256": "53ec65d0704f4aa691e67bcfcc6ce38eb5e6722d20adbf430d55bad89a5d7ca3"
+        },
+        {
+          "path": "build.out",
+          "bytes": 3564,
+          "sha256": "b46feb958e7f975d51a2b9ba22d4f103cbe4294b484476d57c70ffe18761afc4"
+        },
+        {
+          "path": "dependency-costs/baseline.json",
+          "bytes": 26775,
+          "sha256": "56d138b79b45a7154c3821c66032bc949cf1d6604f1ed560da1f1ee3bb5e1746"
+        },
+        {
+          "path": "dependency-costs/build.json",
+          "bytes": 5254,
+          "sha256": "3f0cbf2c9fdf627bcef0c7cd0bae7337291a300b0b1bd0f7636ee8329025fd30"
+        },
+        {
+          "path": "dependency-costs/candidate.json",
+          "bytes": 38597,
+          "sha256": "bf252aff30d14b00858b938a4f7477ff84cc310eadbff9a0e7594fa809e0e611"
+        },
+        {
+          "path": "dependency-costs/comparison.json",
+          "bytes": 1596,
+          "sha256": "1048c2900bb2f1b12bf5741d31598d4c0d1cab42ccd5361c4c452747f1d635d1"
+        },
+        {
+          "path": "dependency-costs/evidence.json",
+          "bytes": 1741,
+          "sha256": "5c8ae834f5c219c48cfb84889ede0f5be681038a6f6fb55b5c3770b16412070d"
+        },
+        {
+          "path": "dependency-costs/licenses.json",
+          "bytes": 4667,
+          "sha256": "7d3e0df90cf43e61e28cea9ec2fc1505dfb31a8b7186aeb46ff0b9399711e75d"
+        },
+        {
+          "path": "dependency-costs/packages.json",
+          "bytes": 8289,
+          "sha256": "5616f81b1203fe7c948af2a2ef76f8b0b7e8e0dc38334657c7c52f03d99298a8"
+        },
+        {
+          "path": "dependency-costs/pkg-dependencies.json",
+          "bytes": 42493,
+          "sha256": "3f61f862b86f6c28cfc1aaac41d9ce8f6b87418943364f449d847bb2e3037deb"
+        },
+        {
+          "path": "dependency-costs/pkg-licenses.json",
+          "bytes": 18322,
+          "sha256": "8873930d5735c9140da97ac82c05aeac5e6b414c3df110226af07047a12eb2df"
+        },
+        {
+          "path": "dependency-costs/pkg-packages.json",
+          "bytes": 20345,
+          "sha256": "7d5aac1e6ba29de99dd02eeb10dcdf908bc870f85b8220b3bd647605bb622ee5"
+        },
+        {
+          "path": "measure-build.out",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "native/classic-large.ppm",
+          "bytes": 6291473,
+          "sha256": "074ba84b1431d349a35a1e0c68a891231bf76fee7d4798892bdc24388d72ea17"
+        },
+        {
+          "path": "native/evidence.json",
+          "bytes": 67089,
+          "sha256": "19f5cd49ef9f61f746481572a34c17bd290a984d89cc30fc74f1b6678ad90ec3"
+        },
+        {
+          "path": "native/slate-dark.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "provenance.json",
+          "bytes": 2240,
+          "sha256": "1e39e7240187f573d057a474cf26fb9c78e7511c22f01ccd3e21d3ea51a33462"
+        },
+        {
+          "path": "samples/evidence.json",
+          "bytes": 1390,
+          "sha256": "03b9a84f5c7c37b74a7cb0ccacc9760e3738f5832d9a0ecc863765b631f616cc"
+        },
+        {
+          "path": "samples/true-control.jsonl",
+          "bytes": 48,
+          "sha256": "27a6d530a3d59a40ba3d635531237210ab4d556fba02a69df7cf6d549f87d22a"
+        },
+        {
+          "path": "samples/true-control.metrics.json",
+          "bytes": 491,
+          "sha256": "fc1be1a5009756e82ca0ccd7cfae674d999f5c50bab6d1d90e2921d7eccc65a5"
+        },
+        {
+          "path": "samples-control-corrected/evidence.json",
+          "bytes": 15354,
+          "sha256": "300ecd4f253b29a7d05984f8d63a41c1c4ea830a1348d1ac0a6d38868b8c46e0"
+        },
+        {
+          "path": "samples-control-corrected/sample-0.jsonl",
+          "bytes": 16427,
+          "sha256": "78b2d6b4b8a84dab897fdb36fc920ad5479a040bdbbfeb475ff6670e880cf572"
+        },
+        {
+          "path": "samples-control-corrected/sample-0.metrics.json",
+          "bytes": 496,
+          "sha256": "f1ba358d15b661f75a2a4452bf4e16fa6e6ca52cc5d166a960236c65553e6f6c"
+        },
+        {
+          "path": "samples-control-corrected/sample-0.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples-control-corrected/sample-1.jsonl",
+          "bytes": 16427,
+          "sha256": "d8e03ffe7b7262fb3a882e5dda4333c04810e7a8e6a947edda1419d8b883bb87"
+        },
+        {
+          "path": "samples-control-corrected/sample-1.metrics.json",
+          "bytes": 496,
+          "sha256": "9377cefa26e11ee055319132a25d974ac1ee4926ba2d8453f457dd915128918f"
+        },
+        {
+          "path": "samples-control-corrected/sample-1.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples-control-corrected/sample-2.jsonl",
+          "bytes": 16427,
+          "sha256": "4cae0c43b678c7ab25e21ea4233d66a3e125c7073e0eb86af56b45835240558e"
+        },
+        {
+          "path": "samples-control-corrected/sample-2.metrics.json",
+          "bytes": 496,
+          "sha256": "6d0d3b076cacd96cfc5d9b2bc6d9d1a1012f3ca171c052629b3597c1fcd1ced1"
+        },
+        {
+          "path": "samples-control-corrected/sample-2.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples-control-corrected/sample-3.jsonl",
+          "bytes": 16427,
+          "sha256": "9324d9fbcde9686f6b37c439952201a7900a7e3d3aec4cddb081869f1bc6bea5"
+        },
+        {
+          "path": "samples-control-corrected/sample-3.metrics.json",
+          "bytes": 496,
+          "sha256": "2c7192d12184254892987bee048eaa370294aed9660659c2449facfae7df2985"
+        },
+        {
+          "path": "samples-control-corrected/sample-3.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples-control-corrected/sample-4.jsonl",
+          "bytes": 16427,
+          "sha256": "79bd6d97c17e5c6d6ea929822780d3e9a0e4c9cbaca356632f5ba4b8d37030de"
+        },
+        {
+          "path": "samples-control-corrected/sample-4.metrics.json",
+          "bytes": 496,
+          "sha256": "13a947b7e709573b19eada3ca51269a4c1ba108d83455a28b6abafd122b8519f"
+        },
+        {
+          "path": "samples-control-corrected/sample-4.ppm",
+          "bytes": 6291473,
+          "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+        },
+        {
+          "path": "samples-control-corrected/true-control.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "samples-control-corrected/true-control.metrics.json",
+          "bytes": 485,
+          "sha256": "fe73078d515906a6178d24bfb7f6ae3aefc3598327c0b8992c8f713afde9048c"
+        }
+      ],
+      "raw_files": 40,
+      "raw_bytes": 44511957,
+      "raw_inventory_sha256": "cf9da7f1da339c77af2cd59e11b793bb50135d4d96918f6af07b0282e533325e",
+      "cpu_total_s": {
+        "min": 0.066121,
+        "median": 0.073422,
+        "max": 0.07584300000000001
+      }
+    }
+  },
+  "same_candidate_source_workload_font_verified": true,
+  "freebsd_compiler_inclusive_derived_build": {
+    "roots": [
+      "FreeBSD-clang",
+      "fontconfig",
+      "libXft",
+      "pango",
+      "pkgconf",
+      "python312"
+    ],
+    "packages": [
+      "FreeBSD-clang",
+      "FreeBSD-libcompiler_rt-dev",
+      "FreeBSD-lld",
+      "brotli",
+      "cairo",
+      "expat",
+      "fontconfig",
+      "freetype2",
+      "fribidi",
+      "gettext-runtime",
+      "glib",
+      "graphite2",
+      "harfbuzz",
+      "indexinfo",
+      "libX11",
+      "libXau",
+      "libXdmcp",
+      "libXext",
+      "libXft",
+      "libXrender",
+      "libdatrie",
+      "libffi",
+      "libiconv",
+      "libthai",
+      "libxcb",
+      "lzo2",
+      "mpdecimal",
+      "pango",
+      "pcre2",
+      "pixman",
+      "pkgconf",
+      "png",
+      "py312-packaging",
+      "python312",
+      "readline",
+      "xorgproto"
+    ],
+    "edges": [
+      {
+        "parent": "python312",
+        "dependency": "expat"
+      },
+      {
+        "parent": "python312",
+        "dependency": "gettext-runtime"
+      },
+      {
+        "parent": "python312",
+        "dependency": "libffi"
+      },
+      {
+        "parent": "python312",
+        "dependency": "mpdecimal"
+      },
+      {
+        "parent": "python312",
+        "dependency": "readline"
+      },
+      {
+        "parent": "readline",
+        "dependency": "indexinfo"
+      },
+      {
+        "parent": "libffi",
+        "dependency": "indexinfo"
+      },
+      {
+        "parent": "gettext-runtime",
+        "dependency": "indexinfo"
+      },
+      {
+        "parent": "pango",
+        "dependency": "cairo"
+      },
+      {
+        "parent": "pango",
+        "dependency": "fontconfig"
+      },
+      {
+        "parent": "pango",
+        "dependency": "freetype2"
+      },
+      {
+        "parent": "pango",
+        "dependency": "fribidi"
+      },
+      {
+        "parent": "pango",
+        "dependency": "gettext-runtime"
+      },
+      {
+        "parent": "pango",
+        "dependency": "glib"
+      },
+      {
+        "parent": "pango",
+        "dependency": "harfbuzz"
+      },
+      {
+        "parent": "pango",
+        "dependency": "libX11"
+      },
+      {
+        "parent": "pango",
+        "dependency": "libXft"
+      },
+      {
+        "parent": "pango",
+        "dependency": "libXrender"
+      },
+      {
+        "parent": "pango",
+        "dependency": "libthai"
+      },
+      {
+        "parent": "libthai",
+        "dependency": "libdatrie"
+      },
+      {
+        "parent": "libdatrie",
+        "dependency": "libiconv"
+      },
+      {
+        "parent": "libXrender",
+        "dependency": "libX11"
+      },
+      {
+        "parent": "libX11",
+        "dependency": "libxcb"
+      },
+      {
+        "parent": "libxcb",
+        "dependency": "libXau"
+      },
+      {
+        "parent": "libxcb",
+        "dependency": "libXdmcp"
+      },
+      {
+        "parent": "libXdmcp",
+        "dependency": "xorgproto"
+      },
+      {
+        "parent": "libXft",
+        "dependency": "fontconfig"
+      },
+      {
+        "parent": "libXft",
+        "dependency": "freetype2"
+      },
+      {
+        "parent": "libXft",
+        "dependency": "libX11"
+      },
+      {
+        "parent": "libXft",
+        "dependency": "libXrender"
+      },
+      {
+        "parent": "freetype2",
+        "dependency": "brotli"
+      },
+      {
+        "parent": "freetype2",
+        "dependency": "png"
+      },
+      {
+        "parent": "fontconfig",
+        "dependency": "expat"
+      },
+      {
+        "parent": "fontconfig",
+        "dependency": "freetype2"
+      },
+      {
+        "parent": "fontconfig",
+        "dependency": "gettext-runtime"
+      },
+      {
+        "parent": "harfbuzz",
+        "dependency": "freetype2"
+      },
+      {
+        "parent": "harfbuzz",
+        "dependency": "gettext-runtime"
+      },
+      {
+        "parent": "harfbuzz",
+        "dependency": "glib"
+      },
+      {
+        "parent": "harfbuzz",
+        "dependency": "graphite2"
+      },
+      {
+        "parent": "harfbuzz",
+        "dependency": "png"
+      },
+      {
+        "parent": "glib",
+        "dependency": "gettext-runtime"
+      },
+      {
+        "parent": "glib",
+        "dependency": "libffi"
+      },
+      {
+        "parent": "glib",
+        "dependency": "libiconv"
+      },
+      {
+        "parent": "glib",
+        "dependency": "pcre2"
+      },
+      {
+        "parent": "glib",
+        "dependency": "py312-packaging"
+      },
+      {
+        "parent": "glib",
+        "dependency": "python312"
+      },
+      {
+        "parent": "py312-packaging",
+        "dependency": "python312"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "fontconfig"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "freetype2"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "gettext-runtime"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "glib"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "libX11"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "libXext"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "libXrender"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "libxcb"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "lzo2"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "pixman"
+      },
+      {
+        "parent": "cairo",
+        "dependency": "png"
+      },
+      {
+        "parent": "libXext",
+        "dependency": "libX11"
+      },
+      {
+        "parent": "libXext",
+        "dependency": "libXau"
+      },
+      {
+        "parent": "FreeBSD-clang",
+        "dependency": "FreeBSD-libcompiler_rt-dev"
+      },
+      {
+        "parent": "FreeBSD-clang",
+        "dependency": "FreeBSD-lld"
+      }
+    ],
+    "unresolved": [],
+    "status": "complete for specified installed package roots",
+    "observed_package_bytes": 577076343,
+    "installed_size_bytes": 577076343,
+    "size_scope": "specified installed packages only; excludes unowned files",
+    "scope": "offline derivation from frozen installed metadata; specified build roots plus actual cc package owner, not complete toolchain/upstream-source build or installation delta",
+    "input_sha256": {
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost/freebsd-arm64/guest/results/dependency-costs/pkg-packages.json": "7d5aac1e6ba29de99dd02eeb10dcdf908bc870f85b8220b3bd647605bb622ee5",
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost/freebsd-arm64/guest/results/dependency-costs/pkg-dependencies.json": "3f61f862b86f6c28cfc1aaac41d9ce8f6b87418943364f449d847bb2e3037deb",
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost/freebsd-arm64/guest/results/dependency-costs/pkg-licenses.json": "8873930d5735c9140da97ac82c05aeac5e6b414c3df110226af07047a12eb2df",
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost/freebsd-arm64/guest/results/dependency-costs/build.json": "3f0cbf2c9fdf627bcef0c7cd0bae7337291a300b0b1bd0f7636ee8329025fd30",
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost/freebsd-arm64/guest/results/dependency-costs/evidence.json": "5c8ae834f5c219c48cfb84889ede0f5be681038a6f6fb55b5c3770b16412070d"
+    },
+    "derivation_sha256": "f28e5a7048318405cab2742edf20624e1618153259d4fbee70d416ada9db9e7e",
+    "shared_parser_sha256": "1f99068cabc0ce5db0bd5f03f56251e5d6d9000046acc694c3fb83655242629e",
+    "native_collector_sha256": "92184ab5e483f02c134903370a892a33fade5ae07f26e73420657a2e0a15fd73"
+  },
+  "linux_png_reconciliation": {
+    "scope": "offline reconciliation of retained Linux ELF inputs, not fresh eight-backend execution",
+    "old_receipt_sha256": "101149bcdd93e4147ae088b1eab9fd7b2b756e6bd90608db30758b72d730bf24",
+    "new_receipt_sha256": "33e683eb81b1c50e401b7eb59ea5410b733c965635813930b27dbd9b99b33fff",
+    "shared_paths": 35,
+    "unchanged_shared_hashes": 35,
+    "changed_shared_paths": [],
+    "old_only": [
+      {
+        "loader_path": "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16",
+        "path": "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+        "bytes": 951344,
+        "sha256": "d8357a9decaaf56dc4864c28594aada83467689a5ed685cc767bafe65308a89d",
+        "host_file_identity": [
+          66,
+          67319431
+        ],
+        "owner": {
+          "packages": [],
+          "queries": [
+            {
+              "argv": [
+                "dpkg-query",
+                "-S",
+                "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "dpkg-query: no path found matching pattern /tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16\n"
+            },
+            {
+              "argv": [
+                "dpkg-query",
+                "-S",
+                "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "dpkg-query: no path found matching pattern /tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0\n"
+            }
+          ],
+          "status": "package ownership unresolved"
+        }
+      }
+    ],
+    "new_only": [
+      {
+        "loader_path": "/lib/aarch64-linux-gnu/libpng16.so.16",
+        "path": "/usr/lib/aarch64-linux-gnu/libpng16.so.16.43.0",
+        "bytes": 264040,
+        "sha256": "cb6e50ae78b927c643263e7c0ae55f846d2a01986d870d2c27e7b999347058ed",
+        "host_file_identity": [
+          66,
+          67351698
+        ],
+        "owner": {
+          "packages": [
+            "libpng16-16t64:arm64"
+          ],
+          "queries": [
+            {
+              "argv": [
+                "dpkg-query",
+                "-S",
+                "/lib/aarch64-linux-gnu/libpng16.so.16"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "dpkg-query: no path found matching pattern /lib/aarch64-linux-gnu/libpng16.so.16\n"
+            },
+            {
+              "argv": [
+                "dpkg-query",
+                "-S",
+                "/lib/aarch64-linux-gnu/libpng16.so.16.43.0"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "dpkg-query: no path found matching pattern /lib/aarch64-linux-gnu/libpng16.so.16.43.0\n"
+            },
+            {
+              "argv": [
+                "dpkg-query",
+                "-S",
+                "/usr/lib/aarch64-linux-gnu/libpng16.so.16"
+              ],
+              "returncode": 0,
+              "stdout": "libpng16-16t64:arm64: /usr/lib/aarch64-linux-gnu/libpng16.so.16\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "dpkg-query",
+                "-S",
+                "/usr/lib/aarch64-linux-gnu/libpng16.so.16.43.0"
+              ],
+              "returncode": 0,
+              "stdout": "libpng16-16t64:arm64: /usr/lib/aarch64-linux-gnu/libpng16.so.16.43.0\n",
+              "stderr": ""
+            }
+          ],
+          "status": "owned"
+        }
+      }
+    ]
+  },
+  "freebsd_vm": {
+    "status": "stopped",
+    "base": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-06/r1-bsd-paired/warm/freebsd-arm64-run01/current.qcow2",
+    "base_identity": {
+      "size": 157286400,
+      "mtime_ns": 1794010463885685663,
+      "inode": 287054403
+    },
+    "parents": {
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-05/r1-drawing-layout-qualification/repair01/freebsd-arm64-run01/current.qcow2": {
+        "size": 188809216,
+        "mtime_ns": 1793908607916596358,
+        "inode": 286735778
+      },
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-04/r1-drawing-layout-decisions/freebsd-repair01/freebsd-arm64-run01/current.qcow2": {
+        "size": 219283456,
+        "mtime_ns": 1793852145596698074,
+        "inode": 286552517
+      },
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-10-13/ci-asset-preflight/freebsd-arm64-qualification.qcow2": {
+        "size": 10058727424,
+        "mtime_ns": 1793498527337920410,
+        "inode": 202952166
+      },
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-10-11/core-performance-qualification/freebsd-arm64-qualification.qcow2": {
+        "size": 5980684288,
+        "mtime_ns": 1792758713020248758,
+        "inode": 193287957
+      },
+      "/Users/cam/DEV/fvwm3/builddir/codex-2026-10-04/interaction/freebsd-arm64-default-overlay.qcow2": {
+        "size": 40894464,
+        "mtime_ns": 1791133055954926626,
+        "inode": 173891120
+      },
+      "/Users/cam/DEV/fvwm3/builddir/qemu-bsd/freebsd/FreeBSD-15.1.qcow2": {
+        "size": 6633422848,
+        "mtime_ns": 1791130385387456030,
+        "inode": 172854353
+      }
+    },
+    "actual_ram_MiB": 2048,
+    "actual_vcpus": 2,
+    "qemu_argv": [
+      "qemu-system-aarch64",
+      "-machine",
+      "virt",
+      "-accel",
+      "hvf",
+      "-cpu",
+      "host",
+      "-smp",
+      "2",
+      "-m",
+      "2048",
+      "-bios",
+      "/opt/homebrew/share/qemu/edk2-aarch64-code.fd",
+      "-device",
+      "ramfb",
+      "-device",
+      "qemu-xhci",
+      "-device",
+      "usb-kbd",
+      "-device",
+      "usb-tablet",
+      "-drive",
+      "if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost/freebsd-arm64/current.qcow2",
+      "-device",
+      "virtio-blk-pci,drive=root,bootindex=1",
+      "-netdev",
+      "user,id=net0,hostfwd=tcp:127.0.0.1:3594-:22",
+      "-device",
+      "virtio-net-pci,netdev=net0",
+      "-nographic",
+      "-monitor",
+      "none"
+    ],
+    "parents_unchanged": true,
+    "shutdown_status": 0,
+    "stopped": true,
+    "child_allocated_bytes": 58982400,
+    "free_host_bytes": 691122606080,
+    "plan_sha256": "19360a86d1a5b1e9ceb425f3aeb9945eb613b82c3b0609c6a37788a95b24ddf4",
+    "raw_receipt_sha256": "def7c4f8c8581996e36d56c41a6bcf6daa6fae70fa06ffc440e7a0f0dcff9bf8",
+    "unrelated_labs": "untouched; raw preflight retained locally"
+  },
+  "reuse": [
+    "PR424 Linux three-scene retained-layout geometry/edit/paint and scoped sanitizer; initialization-only probe delta",
+    "existing production Flocale, grapheme, IME and AT-SPI results; no affected production code",
+    "original FreeBSD collector92184ab retained; later Linux-only Provides subclass does not refresh BSD execution"
+  ],
+  "remaining": [
+    "Linux AMD64, FreeBSD AMD64, OpenBSD8.0 AMD64/ARM64 not run in this batch",
+    "production consumer, mixed text/icon/font-loss and complete shared run/input adoption remain open",
+    "full upstream-source/offline/install/upgrade/toolchain and incremental build costs not established",
+    "no cold-OS startup, interactive latency, idle/allocation or equivalent-backend ranking",
+    "physical79/222 flagged;43/80 parked",
+    "shared normalization/matching/default Unicode decisions remain under #54"
+  ],
+  "checks": {
+    "pure_tests": "9 passed",
+    "repository_check_lint": "passed",
+    "python_compile_help": "passed",
+    "separate_review": "required before merge"
+  },
+  "retention": {
+    "root": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-platform-cost",
+    "evidence_budget_MiB": 128,
+    "raw_files": 269,
+    "raw_bytes": 87889097,
+    "verified_all_raw_hashes": true,
+    "owned_linux_stopped": true,
+    "linux_writable_layer_bytes": 835018752,
+    "freebsd_child_allocated_bytes": 58982400,
+    "owned_environments_sequential": true,
+    "no_cleanup": true
+  },
+  "freebsd_qemu_exit_scope": "guest shutdown status0 and process disappearance; numeric detached QEMU exit status unavailable",
+  "diagnostics": [
+    {
+      "scope": "FreeBSD initial build",
+      "receipt": "freebsd-arm64/build.json; guest/results/build.out",
+      "status": "failed",
+      "cause": "Clang sometimes-uninitialized on guarded edit position",
+      "correction": "initialize only local position/next; Werror/assertions unchanged; affected build passed"
+    },
+    {
+      "scope": "FreeBSD first sample control",
+      "receipt": "freebsd-arm64/guest/results/samples",
+      "status": "failed before samples",
+      "cause": "/bin/true absent, exec ENOENT exit127",
+      "correction": "resolved/hashed existing external true; fresh five samples passed"
+    },
+    {
+      "scope": "Linux preparation",
+      "receipt": "linux-arm64/guest/preparation.jsonl",
+      "status": "refused before painting",
+      "cause": "no existing X display for bare probe",
+      "correction": "existing owned-Xvfb preparation driver passed"
+    },
+    {
+      "scope": "Linux first package collection",
+      "receipt": "linux-arm64/guest/dependency-costs",
+      "status": "partial build closure; runtime closures complete",
+      "cause": "inherited collector deliberately omitted virtual Provides resolution",
+      "correction": "conservative subclass plus9puretests; one affected Linux recollection passed; original/FreeBSD source hashes preserved"
+    }
+  ]
+}

@@ -178,3 +178,51 @@ requires no new package installation or network access from these tools.
 
 The [candidate boundary](../../dev-docs/decisions/SHAPED-RUN-CANDIDATE-2026-12-01.md)
 keeps production adoption and complete platform/cost qualification explicit.
+
+## Platform and cost checkpoint tools
+
+`sample_shaped_run.py` repeats this exact candidate workload in five separate
+processes. It reuses the small `measure.c` fork/exec launcher; build it against
+the candidate's generated standalone config.h:
+
+```sh
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE \
+    -I/tmp/shaped-run-build tests/text_eval/measure.c \
+    -o /tmp/shaped-run-build/measure
+PYTHONPATH=tests/live_x python3 tests/text_eval/sample_shaped_run.py \
+    --probe /tmp/shaped-run-build/shaped-run-x \
+    --launcher /tmp/shaped-run-build/measure \
+    --execution-profile 'actual OS/architecture and execution mode' \
+    --out /tmp/new-shaped-run-costs
+```
+
+The driver owns Xvfb and records the resolved external `true` control, exact
+source/workload/font identities, each child's metrics and min/median/max.
+The workload includes loader, layout/edit, Xft paint/sync/readback, PPM output
+and teardown. It is not a startup-only, idle, allocation or interactive-latency
+measurement. Do not compare it directly with the older aggregate backends.
+A zero OS ru_maxrss observation does not prove zero resident memory. Record
+cache preparation and host-load limits when comparing environments. Use a
+private `FONTCONFIG_FILE` and pinned font bytes for controlled-font comparisons;
+these tools do not alter system fonts or configuration.
+
+`platform_costs.py --candidate ELF --baseline NATIVE_ELF --out NEWDIR` collects
+Debian Linux or FreeBSD installed package/ELF costs without executing either
+named binary. Add repeated `--build-root PACKAGE` arguments for the actual
+selected development tools/packages. Output directories must not exist.
+Unresolved package/ELF observations return1 with partial receipts; tool failure
+also preserves its status. Runtime package sets and resolved-file bytes are
+separate quantities, not additive or equivalent to RSS/download/install delta.
+An unowned executable, private library or base-system file is not free.
+
+FreeBSD uses installed pkg names, dependency edges, byte sizes and license
+metadata. Debian reuses the existing collector and conservatively resolves
+unique installed virtual providers, using a declared provided version for a
+versioned request. Ambiguous, incompatible and unsupported architecture cases
+remain partial. Historical collector behavior/results remain unchanged.
+Run `python3 -B tests/text_eval/platform_costs_test.py` for the synthetic parser,
+closure and provider-policy cases; those tests do not establish native costs.
+
+Build-root closures do not enumerate the complete compiler/SDK/upstream-source
+build or establish an incremental build cost without a baseline build profile.
+Use the source-bound platform report for executed profiles and outstanding gates.

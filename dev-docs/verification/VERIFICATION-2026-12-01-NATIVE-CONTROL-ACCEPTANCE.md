@@ -123,3 +123,13 @@ container was stopped after verified export (writable layer724,312,064 bytes;
 host available706,016,052KiB). Separate source/evidence review,
 actual-author signed DCO and exact canonical head/tree verification gate merge.
 #57 is closure-ready only after those integration gates; #54 remains open.
+
+## Integrated disposition
+
+Separate reviewer passed head `3e734ce6f2a73657490b8a34e9acfa82c6e4a4e2`,
+tree `01e25c972dacf7677b3bc311ba95bbc0f3a62788`, after resolving the stale
+standards evidence link. [PR422](https://github.com/gonz0w/fvwm-x/pull/422)
+merged as `607c75620afdb8b840e3ccbf06067667256f81be` with the identical tree,
+valid canonical signature and Cam author/DCO. #57 is closed with all five frozen
+criteria linked and Project Done. #54 received the exact profile/remaining-scope
+update and remains open. This disposition changes no executed result.

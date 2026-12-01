@@ -1369,7 +1369,12 @@ Text qualification uses an [exact Flocale probe](../tests/text_eval/flocale_x.c)
 [grapheme adapter](../libs/text_grapheme.h) separates byte/scalar boundaries
 and uses a private library linked only by Form. Its [contract](decisions/FORM-GRAPHEME-EDITING-2026-11-29.md)
 keeps assistive code-point offsets and native cluster editing distinct. Shared
-shaping/default-path and full support acceptance remain under #54.
+shaping/default-path and full support acceptance remain under #54. The isolated
+[retained candidate](../tests/text_eval/shaped_run.h) owns one PangoLayout for
+same-object measurement/draw/hit/cursor and bounded literal edits. Its
+[real-X probe](../tests/text_eval/shaped_run_x.c) is noninstalled evaluation code;
+no production font/cache/lifetime ownership or dependency changes. See the
+[candidate boundary](decisions/SHAPED-RUN-CANDIDATE-2026-12-01.md).
 
 Form assistive [row/selection ownership](decisions/FORM-ASSISTIVE-SELECTION-2026-11-29.md)
 keeps native list mutation and watch notifications on the UI thread. Replaced

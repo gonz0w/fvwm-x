@@ -1,0 +1,656 @@
+{
+  "date": "2026-12-01",
+  "issue": 54,
+  "base": "927589ad2dcd3fe4f504b4a8769f761a34adf0bd",
+  "branch": "codex/r1-text-run-adoption",
+  "scope": "noninstalled retained PangoXft candidate; no production dependency/default/control change",
+  "source_sha256": {
+    "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+    "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+    "tests/text_eval/shaped_run_x.c": "fddd9f62356f75b83d65f3fbc4aa4fc1b489d9020216738299bcec996c56a38d",
+    "tests/text_eval/build_shaped_run.py": "dcbb1f2d750541c8921e55f193b9a44b68ba79962882d3c14bb29aa710b375ba",
+    "tests/live_x/shaped_run_live.py": "181e46eda060a44574af764e63bf1c83c7a370cc63c602c006cbb13822d6163c"
+  },
+  "frozen_inputs_sha256": {
+    "tests/text_eval/workload.tsv": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e",
+    "tests/live_x/live_x_harness.py": "5223b9b9c428cc1523bf8431c9e51f67e329b3f649200dca611cf00ec9fd7c2c",
+    "default-config/palettes.json": "aa6145894b04908768f6556b904e8d139de384d0935c15028d7853662a741d96"
+  },
+  "environment": {
+    "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.39",
+    "packages": {
+      "pangoxft": "1.52.1",
+      "pangoft2": "1.52.1",
+      "xft": "2.3.6",
+      "x11": "1.8.7",
+      "fontconfig": "2.15.0"
+    },
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "new_packages": false,
+    "downloads": false,
+    "owned_container": "fvwm-x-ime-isolation-20261129",
+    "source_base": "927589ad2dcd3fe4f504b4a8769f761a34adf0bd",
+    "cpu": 2,
+    "ram_bytes": 6442450944,
+    "pids": 512
+  },
+  "results": {
+    "initial_combined": {
+      "command_status": "passed",
+      "visual_export": "failed; all-black PPMs; retained",
+      "path": "combined/evidence.json"
+    },
+    "strengthened_geometry": {
+      "command_status": "passed",
+      "visual_export": "failed; all-black PPMs; retained",
+      "path": "geometry-confirmed/evidence.json"
+    },
+    "capture_corrected": {
+      "status": "passed",
+      "path": "capture-confirmed/evidence.json",
+      "binary_sha256": "dbe41ee137258ae2c0f372217486a780603418decd26d0c88acb527dbaa040f8",
+      "jobs": [
+        {
+          "profile": "slate-dark",
+          "summary": {
+            "type": "summary",
+            "cases": 18,
+            "edits": 8,
+            "x_errors": 0,
+            "ink_pixels": 34296,
+            "theme": "dark",
+            "size": 16,
+            "width": 240,
+            "font": "DejaVu Sans",
+            "foreground": "#e5edf0",
+            "background": "#202a31",
+            "palette_source": "Slate/Dune tokens; synthetic classic scene",
+            "pango_version": "1.52.1",
+            "font_map_type": "PangoXftFontMap",
+            "export_visual": "DefaultVisual TrueColor",
+            "export_depth": 24,
+            "export_masks": [
+              16711680,
+              65280,
+              255
+            ],
+            "row_height": 76,
+            "atlas_width": 1024,
+            "atlas_height": 2048,
+            "atlas_bytes": 6291473,
+            "clean_teardown": true,
+            "passed": true
+          },
+          "case_count": 18,
+          "edit_count": 8,
+          "protocol": {
+            "type": "protocol",
+            "malformed_nul_control_oversize": true,
+            "invalid_cursor": true,
+            "failed_edit_preserves_bytes": true,
+            "passed": true
+          },
+          "atlas": "slate-dark.ppm",
+          "atlas_sha256": "2ea4fc864d5517d60eaf105270270cb5b4ec8b8ef614e2cfcb223c74deece12f",
+          "missing_glyph_cases": {
+            "emoji-zwj": 2,
+            "emoji-family": 4,
+            "emoji-flag": 2,
+            "emoji-modifier": 2,
+            "indic-vowel": 2,
+            "hangul-jamo": 3,
+            "edit-insert": 2,
+            "fullwidth": 3
+          }
+        },
+        {
+          "profile": "dune-light",
+          "summary": {
+            "type": "summary",
+            "cases": 18,
+            "edits": 8,
+            "x_errors": 0,
+            "ink_pixels": 34296,
+            "theme": "light",
+            "size": 16,
+            "width": 240,
+            "font": "DejaVu Sans",
+            "foreground": "#38302b",
+            "background": "#faf6ee",
+            "palette_source": "Slate/Dune tokens; synthetic classic scene",
+            "pango_version": "1.52.1",
+            "font_map_type": "PangoXftFontMap",
+            "export_visual": "DefaultVisual TrueColor",
+            "export_depth": 24,
+            "export_masks": [
+              16711680,
+              65280,
+              255
+            ],
+            "row_height": 76,
+            "atlas_width": 1024,
+            "atlas_height": 2048,
+            "atlas_bytes": 6291473,
+            "clean_teardown": true,
+            "passed": true
+          },
+          "case_count": 18,
+          "edit_count": 8,
+          "protocol": {
+            "type": "protocol",
+            "malformed_nul_control_oversize": true,
+            "invalid_cursor": true,
+            "failed_edit_preserves_bytes": true,
+            "passed": true
+          },
+          "atlas": "dune-light.ppm",
+          "atlas_sha256": "1c085d3bc3bbf8269b9675832e77c0caf9bd53f330259552b29810da47aa8a3c",
+          "missing_glyph_cases": {
+            "emoji-zwj": 2,
+            "emoji-family": 4,
+            "emoji-flag": 2,
+            "emoji-modifier": 2,
+            "indic-vowel": 2,
+            "hangul-jamo": 3,
+            "edit-insert": 2,
+            "fullwidth": 3
+          }
+        },
+        {
+          "profile": "classic-large",
+          "summary": {
+            "type": "summary",
+            "cases": 18,
+            "edits": 8,
+            "x_errors": 0,
+            "ink_pixels": 76060,
+            "theme": "classic",
+            "size": 32,
+            "width": 240,
+            "font": "DejaVu Sans",
+            "foreground": "#202020",
+            "background": "#d9d9d9",
+            "palette_source": "Slate/Dune tokens; synthetic classic scene",
+            "pango_version": "1.52.1",
+            "font_map_type": "PangoXftFontMap",
+            "export_visual": "DefaultVisual TrueColor",
+            "export_depth": 24,
+            "export_masks": [
+              16711680,
+              65280,
+              255
+            ],
+            "row_height": 76,
+            "atlas_width": 1024,
+            "atlas_height": 2048,
+            "atlas_bytes": 6291473,
+            "clean_teardown": true,
+            "passed": true
+          },
+          "case_count": 18,
+          "edit_count": 8,
+          "protocol": {
+            "type": "protocol",
+            "malformed_nul_control_oversize": true,
+            "invalid_cursor": true,
+            "failed_edit_preserves_bytes": true,
+            "passed": true
+          },
+          "atlas": "classic-large.ppm",
+          "atlas_sha256": "89a52dce22bfad32df7bedcdc58a87e172781e7388e8a121c84592b00a6abe05",
+          "missing_glyph_cases": {
+            "emoji-zwj": 2,
+            "emoji-family": 4,
+            "emoji-flag": 2,
+            "emoji-modifier": 2,
+            "indic-vowel": 2,
+            "hangul-jamo": 3,
+            "edit-insert": 2,
+            "fullwidth": 3
+          }
+        }
+      ]
+    },
+    "asan_ubsan": {
+      "status": "passed",
+      "path": "sanitize/evidence.json",
+      "probe_sha256": "c070d16eb366eee4f4fb2437c3c9aeebfd5c53b30f861f305c7cc3857940a356",
+      "source_sha256": {
+        "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+        "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+        "tests/text_eval/shaped_run_x.c": "8c635cad0a1a94ee25d4866d27396dc5ad6eac7614ab873d48257cafe458c640",
+        "tests/text_eval/build_shaped_run.py": "dcbb1f2d750541c8921e55f193b9a44b68ba79962882d3c14bb29aa710b375ba",
+        "tests/live_x/shaped_run_live.py": "3777a7a354df26234f8cf1edb01c937d7b93a0844ad7fb45f8e822311c8d8083"
+      },
+      "options": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "scope": "pre-mask-correction source; unchanged retained-run ownership/index/edit paths; dependencies unsanitized; not native product release qualification"
+    },
+    "local_static": "make check/lint, Python compile/help and source review passed"
+  },
+  "dynamic_closure": {
+    "scope": "final candidate resolved dynamic files, not full package/build/install cost or RSS",
+    "binary_sha256": "dbe41ee137258ae2c0f372217486a780603418decd26d0c88acb527dbaa040f8",
+    "binary_bytes": 158328,
+    "readelf_dynamic": "\nDynamic section at offset 0xfa60 contains 36 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libpangoxft-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libXft.so.2]\n 0x0000000000000001 (NEEDED)             Shared library: [libpangoft2-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libpango-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libgobject-2.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libglib-2.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libX11.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libfontconfig.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]\n 0x000000000000000c (INIT)               0x1f90\n 0x000000000000000d (FINI)               0x599c\n 0x0000000000000019 (INIT_ARRAY)         0x1f990\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x1f998\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x298\n 0x0000000000000005 (STRTAB)             0xbb8\n 0x0000000000000006 (SYMTAB)             0x2b8\n 0x000000000000000a (STRSZ)              1801 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x1fce0\n 0x0000000000000002 (PLTRELSZ)           2088 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1768\n 0x0000000000000007 (RELA)               0x13d8\n 0x0000000000000008 (RELASZ)             912 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1388\n 0x000000006fffffff (VERNEEDNUM)         2\n 0x000000006ffffff0 (VERSYM)             0x12c2\n 0x000000006ffffff9 (RELACOUNT)          30\n 0x0000000000000000 (NULL)               0x0\n",
+    "ldd": "\tlinux-vdso.so.1 (0x0000ffffb15d4000)\n\tlibpangoxft-1.0.so.0 => /lib/aarch64-linux-gnu/libpangoxft-1.0.so.0 (0x0000ffffb1510000)\n\tlibXft.so.2 => /lib/aarch64-linux-gnu/libXft.so.2 (0x0000ffffb14d0000)\n\tlibpangoft2-1.0.so.0 => /lib/aarch64-linux-gnu/libpangoft2-1.0.so.0 (0x0000ffffb1490000)\n\tlibpango-1.0.so.0 => /lib/aarch64-linux-gnu/libpango-1.0.so.0 (0x0000ffffb1400000)\n\tlibgobject-2.0.so.0 => /lib/aarch64-linux-gnu/libgobject-2.0.so.0 (0x0000ffffb1370000)\n\tlibglib-2.0.so.0 => /lib/aarch64-linux-gnu/libglib-2.0.so.0 (0x0000ffffb11f0000)\n\tlibX11.so.6 => /lib/aarch64-linux-gnu/libX11.so.6 (0x0000ffffb1080000)\n\tlibfontconfig.so.1 => /lib/aarch64-linux-gnu/libfontconfig.so.1 (0x0000ffffb1010000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffffb0e50000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffffb1590000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffffb0da0000)\n\tlibXrender.so.1 => /lib/aarch64-linux-gnu/libXrender.so.1 (0x0000ffffb0d70000)\n\tlibfreetype.so.6 => /lib/aarch64-linux-gnu/libfreetype.so.6 (0x0000ffffb0c90000)\n\tlibgio-2.0.so.0 => /lib/aarch64-linux-gnu/libgio-2.0.so.0 (0x0000ffffb0a80000)\n\tlibharfbuzz.so.0 => /lib/aarch64-linux-gnu/libharfbuzz.so.0 (0x0000ffffb0950000)\n\tlibfribidi.so.0 => /lib/aarch64-linux-gnu/libfribidi.so.0 (0x0000ffffb0910000)\n\tlibthai.so.0 => /lib/aarch64-linux-gnu/libthai.so.0 (0x0000ffffb08e0000)\n\tlibffi.so.8 => /lib/aarch64-linux-gnu/libffi.so.8 (0x0000ffffb08b0000)\n\tlibpcre2-8.so.0 => /lib/aarch64-linux-gnu/libpcre2-8.so.0 (0x0000ffffb0800000)\n\tlibxcb.so.1 => /lib/aarch64-linux-gnu/libxcb.so.1 (0x0000ffffb07b0000)\n\tlibexpat.so.1 => /lib/aarch64-linux-gnu/libexpat.so.1 (0x0000ffffb0760000)\n\tlibz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ffffb0720000)\n\tlibbz2.so.1.0 => /lib/aarch64-linux-gnu/libbz2.so.1.0 (0x0000ffffb06f0000)\n\tlibpng16.so.16 => /lib/aarch64-linux-gnu/libpng16.so.16 (0x0000ffffb0690000)\n\tlibbrotlidec.so.1 => /lib/aarch64-linux-gnu/libbrotlidec.so.1 (0x0000ffffb0660000)\n\tlibgmodule-2.0.so.0 => /lib/aarch64-linux-gnu/libgmodule-2.0.so.0 (0x0000ffffb0630000)\n\tlibmount.so.1 => /lib/aarch64-linux-gnu/libmount.so.1 (0x0000ffffb05c0000)\n\tlibselinux.so.1 => /lib/aarch64-linux-gnu/libselinux.so.1 (0x0000ffffb0570000)\n\tlibgraphite2.so.3 => /lib/aarch64-linux-gnu/libgraphite2.so.3 (0x0000ffffb0530000)\n\tlibdatrie.so.1 => /lib/aarch64-linux-gnu/libdatrie.so.1 (0x0000ffffb0500000)\n\tlibXau.so.6 => /lib/aarch64-linux-gnu/libXau.so.6 (0x0000ffffb04d0000)\n\tlibXdmcp.so.6 => /lib/aarch64-linux-gnu/libXdmcp.so.6 (0x0000ffffb04a0000)\n\tlibbrotlicommon.so.1 => /lib/aarch64-linux-gnu/libbrotlicommon.so.1 (0x0000ffffb0460000)\n\tlibblkid.so.1 => /lib/aarch64-linux-gnu/libblkid.so.1 (0x0000ffffb0400000)\n\tlibbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000ffffb03c0000)\n\tlibmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000ffffb0390000)\n",
+    "resolved_files": [
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "bytes": 203968,
+        "sha256": "124e3f166bdc0be365eaa6dc59e415b876b0841a40463edd1b0e084b518bb7cd"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+        "bytes": 1390984,
+        "sha256": "f26491f53363c4597d4e3928d780d2f16fd174c60e9fccb24f51b6b2e72acbe5"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+        "bytes": 67640,
+        "sha256": "6fff1a9d4b5bc4d91df752b12600f8aedcd8ac33ea01a48295326675243d68c0"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+        "bytes": 67528,
+        "sha256": "84b6623297efd8eb43f98af678acbb68ca31de7617dab042a1dcc7c6feb8a2ea"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+        "bytes": 134344,
+        "sha256": "36e080baabeeaa6304d1ef303af522350b658506f0ad66143e07f9e122c9e27d"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+        "bytes": 67952,
+        "sha256": "ec225f2428e5759c5087c0b3fd7233256935da1c2a7dcc2a0e6c3f9b25a44979"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libblkid.so.1.1.0",
+        "bytes": 265064,
+        "sha256": "4b0c0835eecf17b9b900f02f7ed76352b7746de7c63ca3e027cbb9df44868dfb"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "bytes": 198784,
+        "sha256": "71fdb0eb9f2c43c777ed0e7ab30f0741f76861739798a618ab030c12c792919c"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+        "bytes": 67688,
+        "sha256": "18ab766ad16cd9806ff65a9397e6c09c6bea15d7e8ef1b7614bb4b6134a25e58"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+        "bytes": 133944,
+        "sha256": "6c5348ee0e1777f13e148b7492fa311b6f65adb0dc21a001a67ebc18948e6b3e"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+        "bytes": 70504,
+        "sha256": "ac19913f44443f68f2e3ca29d79caaa785cd257bb424b028234bb4a2e8745c07"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+        "bytes": 1722920,
+        "sha256": "2544e7902ec1bd3a68b526b6af427c34d2a98e56b9dbf8395b4b498dd2112cd6"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libdatrie.so.1.4.0",
+        "bytes": 67432,
+        "sha256": "50d72d9d48dc691fc4e1b0707991185304619a0c5f09801c0f2fcdf1abcb9aa8"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+        "bytes": 198712,
+        "sha256": "b4b445a092ad711e535cfa7241974f709b716194c58227abc75b05e3a3bec7f7"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libffi.so.8.1.4",
+        "bytes": 67944,
+        "sha256": "9dd873a938c4d7df76912d01f6a28aa4aa73d583bd20485a0dbfe5aa9673a191"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+        "bytes": 395120,
+        "sha256": "82c60a33531ebcbc55bb09f6ceab408347c22298f4564d9412cbe0f883254ce7"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+        "bytes": 854104,
+        "sha256": "99245e15654c582d5f421034652fd8c2970a23774bc06b84e335b755de45338f"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+        "bytes": 133200,
+        "sha256": "f25617883b0c10df0f143174c49454ca61c571a1051b5480070341223f95fbdb"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libgio-2.0.so.0.8000.0",
+        "bytes": 2100760,
+        "sha256": "b77574415a9d131e0727b1922207184634b709ed56a6bfccc1a561861a215ac3"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libglib-2.0.so.0.8000.0",
+        "bytes": 1445440,
+        "sha256": "1003d9edb8f9e860310b2c0ddaa1c29deb2fde3cf7268316fe655f4d44022187"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libgmodule-2.0.so.0.8000.0",
+        "bytes": 67584,
+        "sha256": "39c6275d3174b8b80ab5940babd9faa38e7429f01a34e06e0e773ab981f1dd17"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libgobject-2.0.so.0.8000.0",
+        "bytes": 462704,
+        "sha256": "f96292bbc0e05e2b7269350f987e88edc2be6f484d0a650e6aee985e0fbc70a8"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libgraphite2.so.3.2.1",
+        "bytes": 133200,
+        "sha256": "26d512d2a2ca2a524def93057c46e2aa759d5e31990142ea8485e0cf167e87d8"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libharfbuzz.so.0.60830.0",
+        "bytes": 1117936,
+        "sha256": "a59db36b314e8b9d03c59c587fe6651c8b46bd4736091f9d6784f5e0166a5907"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+        "bytes": 591800,
+        "sha256": "1bd8c762a2d70a2f6520469f5e014f3ac993bc0e924c7c6eb4cfdfd5e6acfc3b"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+        "bytes": 67584,
+        "sha256": "30d117046ce9405745e0d0d4722cff121f532913180bbb9425b38d076319ac08"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libmount.so.1.1.0",
+        "bytes": 330272,
+        "sha256": "cfa453687fb8eee3c6f8e06de6ab2c1f9dfc59b94d05477593fae99fe7fe1e6d"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libpango-1.0.so.0.5200.1",
+        "bytes": 462192,
+        "sha256": "0d415ac1755564b0d2faac683bc2d715b166aad96ed2b93d8dcdc42083545e0f"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libpangoft2-1.0.so.0.5200.1",
+        "bytes": 132888,
+        "sha256": "3718f1e9f4711d681f4c3b90eb3be1b3c0ab1bb48fb1f7b12c59c4b9c4209e4a"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libpangoxft-1.0.so.0.5200.1",
+        "bytes": 67352,
+        "sha256": "f277803bab634b461c1d42b122a2791d44eddc9b18d1e89fb114c1c7ff3ea565"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libpcre2-8.so.0.11.2",
+        "bytes": 592328,
+        "sha256": "127de4a771344c3fe17cfe896007d618e1fd904dd322a364698fea2d79d363a8"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libpng16.so.16.43.0",
+        "bytes": 264040,
+        "sha256": "cb6e50ae78b927c643263e7c0ae55f846d2a01986d870d2c27e7b999347058ed"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libselinux.so.1",
+        "bytes": 198800,
+        "sha256": "bc36fbbc9f066f882948ba3429f272cc75840a096e0a3e3461c3badaed18c5ba"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libthai.so.0.3.1",
+        "bytes": 69560,
+        "sha256": "9cf008340f19f4ac8007be768a0619d2c496ebee5afd8bbfd3eeabfe0821d41b"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+        "bytes": 199048,
+        "sha256": "cc570b1aff9e2ffe32c1add5aa23cb65b041a3615810566bb32efcc0c3f83f28"
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+        "bytes": 133272,
+        "sha256": "52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3"
+      }
+    ],
+    "resolved_file_bytes": 14544592
+  },
+  "raw": {
+    "root": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-run/guest",
+    "files": 37,
+    "bytes": 64217813,
+    "inventory_sha256": "07dd433979b345b9354b16716505f426e4bf7c9b1d5d2f0bc970098b82038dbf",
+    "inventory": [
+      {
+        "path": "binary-closure-capture.json",
+        "bytes": 11971,
+        "sha256": "0d63554fdbd50f2373a72840ada800c230d61f45ab75fe580aea0bd63077a233"
+      },
+      {
+        "path": "binary-closure-final.json",
+        "bytes": 11971,
+        "sha256": "756897455a2a3de649d52d16396d915db3b45fe3710509f36eecc47cbb1dc2c3"
+      },
+      {
+        "path": "binary-closure.json",
+        "bytes": 11979,
+        "sha256": "77cb2e97138bc1c6b87333f5e4d668e32260530103ad004034c7f6caec17623c"
+      },
+      {
+        "path": "build/config.h",
+        "bytes": 41,
+        "sha256": "11f84c3a8ece46126bdb516893be346f93158f450c2cf9f5f7c84dcc7e1e865f"
+      },
+      {
+        "path": "build/shaped-run-x",
+        "bytes": 154312,
+        "sha256": "de7410e5ad39eeb50c30fed4bdb87e758a4d6cc2b75372dfe8108b63061ca17f"
+      },
+      {
+        "path": "build-capture/config.h",
+        "bytes": 41,
+        "sha256": "11f84c3a8ece46126bdb516893be346f93158f450c2cf9f5f7c84dcc7e1e865f"
+      },
+      {
+        "path": "build-capture/shaped-run-x",
+        "bytes": 158328,
+        "sha256": "dbe41ee137258ae2c0f372217486a780603418decd26d0c88acb527dbaa040f8"
+      },
+      {
+        "path": "build-capture.out",
+        "bytes": 981,
+        "sha256": "9e61f968f057b21d344338ffc1818c323342bb21d8fd9915ecb6ce0bd0833e17"
+      },
+      {
+        "path": "build-oracles/config.h",
+        "bytes": 41,
+        "sha256": "11f84c3a8ece46126bdb516893be346f93158f450c2cf9f5f7c84dcc7e1e865f"
+      },
+      {
+        "path": "build-oracles/shaped-run-x",
+        "bytes": 157696,
+        "sha256": "08482e2697ecb2fc04578a2be61d1eec16f497dc56d3f9828c353e1100c305d1"
+      },
+      {
+        "path": "build-oracles.out",
+        "bytes": 981,
+        "sha256": "fd1c4ad111571c769ce21eae58e79c351ce929e6619ab0f319c249125ecd7330"
+      },
+      {
+        "path": "build-sanitize/config.h",
+        "bytes": 41,
+        "sha256": "11f84c3a8ece46126bdb516893be346f93158f450c2cf9f5f7c84dcc7e1e865f"
+      },
+      {
+        "path": "build-sanitize/shaped-run-x",
+        "bytes": 392768,
+        "sha256": "c070d16eb366eee4f4fb2437c3c9aeebfd5c53b30f861f305c7cc3857940a356"
+      },
+      {
+        "path": "build-sanitize.out",
+        "bytes": 1041,
+        "sha256": "b1ccb358c547fa635f1e7994730d4e181aaee91c172c70f04a198a2360bfe6a6"
+      },
+      {
+        "path": "build.out",
+        "bytes": 965,
+        "sha256": "ce5a8be3eb1863f136c80b314a482dfbaed1eea7e546f051b5bb85f51283492a"
+      },
+      {
+        "path": "capture-confirmed/classic-large.ppm",
+        "bytes": 6291473,
+        "sha256": "89a52dce22bfad32df7bedcdc58a87e172781e7388e8a121c84592b00a6abe05"
+      },
+      {
+        "path": "capture-confirmed/dune-light.ppm",
+        "bytes": 6291473,
+        "sha256": "1c085d3bc3bbf8269b9675832e77c0caf9bd53f330259552b29810da47aa8a3c"
+      },
+      {
+        "path": "capture-confirmed/evidence.json",
+        "bytes": 99901,
+        "sha256": "ff52d451d9da3d67da9227111c140da3eba739a03c6cd56c3ef439db2a436d29"
+      },
+      {
+        "path": "capture-confirmed/slate-dark.ppm",
+        "bytes": 6291473,
+        "sha256": "2ea4fc864d5517d60eaf105270270cb5b4ec8b8ef614e2cfcb223c74deece12f"
+      },
+      {
+        "path": "combined/classic-large.ppm",
+        "bytes": 6291473,
+        "sha256": "3f67b41b93f4f2ddc7206ba4d26bdddb1017f68dbd3c6c728cfcd9453325e2db"
+      },
+      {
+        "path": "combined/dune-light.ppm",
+        "bytes": 6291473,
+        "sha256": "3f67b41b93f4f2ddc7206ba4d26bdddb1017f68dbd3c6c728cfcd9453325e2db"
+      },
+      {
+        "path": "combined/evidence.json",
+        "bytes": 98198,
+        "sha256": "c1dfe840672d0f7a18e9f9fa844177d1a7cdcc517e518a85b2c3a1f52d58263d"
+      },
+      {
+        "path": "combined/slate-dark.ppm",
+        "bytes": 6291473,
+        "sha256": "3f67b41b93f4f2ddc7206ba4d26bdddb1017f68dbd3c6c728cfcd9453325e2db"
+      },
+      {
+        "path": "geometry-confirmed/classic-large.ppm",
+        "bytes": 6291473,
+        "sha256": "3f67b41b93f4f2ddc7206ba4d26bdddb1017f68dbd3c6c728cfcd9453325e2db"
+      },
+      {
+        "path": "geometry-confirmed/dune-light.ppm",
+        "bytes": 6291473,
+        "sha256": "3f67b41b93f4f2ddc7206ba4d26bdddb1017f68dbd3c6c728cfcd9453325e2db"
+      },
+      {
+        "path": "geometry-confirmed/evidence.json",
+        "bytes": 99414,
+        "sha256": "2987ef4410df70e1981ccbd83690e193daec1058a6d377e28d343e311a0b2c9d"
+      },
+      {
+        "path": "geometry-confirmed/slate-dark.ppm",
+        "bytes": 6291473,
+        "sha256": "3f67b41b93f4f2ddc7206ba4d26bdddb1017f68dbd3c6c728cfcd9453325e2db"
+      },
+      {
+        "path": "geometry-inputs/shaped_run_live.py",
+        "bytes": 8953,
+        "sha256": "3777a7a354df26234f8cf1edb01c937d7b93a0844ad7fb45f8e822311c8d8083"
+      },
+      {
+        "path": "geometry-inputs/shaped_run_x.c",
+        "bytes": 22306,
+        "sha256": "8c635cad0a1a94ee25d4866d27396dc5ad6eac7614ab873d48257cafe458c640"
+      },
+      {
+        "path": "initial-inputs/build_shaped_run.py",
+        "bytes": 1825,
+        "sha256": "dcbb1f2d750541c8921e55f193b9a44b68ba79962882d3c14bb29aa710b375ba"
+      },
+      {
+        "path": "initial-inputs/shaped_run.c",
+        "bytes": 8279,
+        "sha256": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18"
+      },
+      {
+        "path": "initial-inputs/shaped_run.h",
+        "bytes": 2281,
+        "sha256": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3"
+      },
+      {
+        "path": "initial-inputs/shaped_run_x.c",
+        "bytes": 20404,
+        "sha256": "a739a6a73c7e995b69f59dd0a5035a89eaffd18459c9777fa4c6bc0f65d0ce4b"
+      },
+      {
+        "path": "inventory.json",
+        "bytes": 3899,
+        "sha256": "0248b14b88a24b46b4745f241590cab970b1acf8f127481b21605a983831aa58"
+      },
+      {
+        "path": "preflight.json",
+        "bytes": 482,
+        "sha256": "8d574e5a71d975f09c340c156bd766346acba6cf2f64e718182f6736536c32dc"
+      },
+      {
+        "path": "sanitize/evidence.json",
+        "bytes": 33984,
+        "sha256": "b839f0b02b42daab8ef7945a875c822fe8824733af879c12a0550f973edd969f"
+      },
+      {
+        "path": "sanitize/slate-dark.ppm",
+        "bytes": 6291473,
+        "sha256": "3f67b41b93f4f2ddc7206ba4d26bdddb1017f68dbd3c6c728cfcd9453325e2db"
+      }
+    ]
+  },
+  "visual_review": {
+    "lead_inspected": [
+      "capture-confirmed/slate-dark.png",
+      "capture-confirmed/dune-light.png",
+      "capture-confirmed/classic-large.png"
+    ],
+    "conversion": "lossless P6 RGB to PNG using Python stdlib zlib; original PPM hashes retained",
+    "observed": "readable Latin combining/Arabic/Hebrew and actual wrap/ellipsis in dark/light/200% scene; missing-glyph boxes explicit; wrapped long text clipped by fixed atlas"
+  },
+  "reused": [
+    "Production Flocale18x2 from VERIFICATION-2026-11-29-TEXT-ASSISTIVE-QUALIFICATION",
+    "Optional Form grapheme editing and six-target dependency subset from VERIFICATION-2026-11-29-FORM-GRAPHEME",
+    "Current full10 and Choice external IME plus selected AT-SPI contract from VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE"
+  ],
+  "adoption": "production shaping deferred; candidate functionality ready for later scoped pilot decision; full54 open",
+  "limits": [
+    "five other profiles not run",
+    "full build/runtime/install/upgrade and repeated equivalent-workload costs pending",
+    "programmatic edits only; no Form/XIM/native user-input acceptance",
+    "Pango cursor oracle is finite, not Unicode17 conformance",
+    "physical79/222 flagged;43/80 parked"
+  ],
+  "retention": {
+    "budget_MiB": 80,
+    "lab_increment_GiB": 2,
+    "container_writable_bytes": 788619264,
+    "host_reserve_GiB": 200,
+    "export_verified": true,
+    "no_cleanup": true,
+    "owned_container_stopped": true
+  },
+  "fonts": [
+    {
+      "observed_path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "retained_path": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-run/DejaVuSans.ttf",
+      "bytes": 759720,
+      "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "capture": "copied read-only from owned stopped lab after execution; no intervening package/font changes"
+    }
+  ]
+}

@@ -779,3 +779,5 @@ diagnostic and execution gates remain separate.
 - [M2 configuration checker](VERIFICATION-2026-10-24-M2-CONFIGURATION-CHECKER.md): bounded read-only Go source walker, retained native report and focused Linux/theme/cross-build evidence.
 
 - [2026-12-01 native control acceptance completion](VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) — menu/preview repairs, consumer assistive qualification and #57 closure mapping.
+
+- [2026-12-01 retained shaping-run candidate](VERIFICATION-2026-12-01-SHAPED-RUN-CANDIDATE.md) — actual PangoXft drawing, positive cursor/hit/bidi and literal edits; production adoption remains deferred.

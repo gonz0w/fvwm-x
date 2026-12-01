@@ -142,3 +142,39 @@ idle, allocation or six-target adoption costs. Outputs must remain outside sourc
 
 See the [bounded qualification report](../../dev-docs/verification/VERIFICATION-2026-11-29-TEXT-ASSISTIVE-QUALIFICATION.md)
 for source identities, retained failures, reuse and outstanding owner contracts.
+
+## Retained shaping-run candidate
+
+`build_shaped_run.py` builds a separate, noninstalled PangoXft candidate using
+existing development packages. It does not modify Meson or production linkage:
+
+```sh
+python3 tests/text_eval/build_shaped_run.py --out /tmp/shaped-run-build
+PYTHONPATH=tests/live_x python3 tests/live_x/shaped_run_live.py \
+    --probe /tmp/shaped-run-build/shaped-run-x \
+    --execution-profile 'actual OS/architecture and execution mode' \
+    --artifacts-dir /tmp/new-shaped-run-evidence
+```
+
+The new output directory must be empty. The driver owns one nested Xvfb and
+three candidate atlas scenes (dark, light, enlarged classic), with finite
+per-probe deadlines. These are evaluation colors/fonts, not a fresh shipped
+Desktop theme acceptance run. `--profiles` selects a bounded subset when a
+specifically diagnosed correction invalidates only part of the checkpoint.
+
+One retained layout supplies natural measurement, word/character wrapping,
+end ellipsis, Xft drawing and cursor/hit geometry. Positions retain Pango's byte
+index, trailing-character count and visual affinity; translated literal byte
+positions are distinct from code-point/grapheme/glyph counts. Eight programmatic
+edits check exact literal bytes. They do not inject native user input or qualify
+Form, IME, clipboard or assistive behavior. Missing glyph/font results remain
+observations. The frozen corpus is finite cursor-boundary evidence, not a new
+Unicode conformance claim.
+
+`--sanitize` builds a separate ASan/UBSan executable in another owned directory.
+Run only the affected candidate profile and retain all diagnostics; this does
+not substitute for native Linux product sanitizer qualification. The candidate
+requires no new package installation or network access from these tools.
+
+The [candidate boundary](../../dev-docs/decisions/SHAPED-RUN-CANDIDATE-2026-12-01.md)
+keeps production adoption and complete platform/cost qualification explicit.

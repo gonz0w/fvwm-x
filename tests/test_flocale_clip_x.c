@@ -14,11 +14,27 @@
 #define CLIP_TEST_WIDTH 256
 #define CLIP_TEST_HEIGHT 128
 
-static Bool clip_test_fail_region;
+static Bool clip_test_fail_region, clip_test_force_core;
 static unsigned int clip_test_region_calls, clip_test_x_errors;
 
 Region __real_XCreateRegion(void);
 Region __wrap_XCreateRegion(void);
+
+XFontSet __real_XCreateFontSet(Display *, const char *, char ***, int *, char **);
+XFontSet __wrap_XCreateFontSet(Display *, const char *, char ***, int *, char **);
+
+XFontSet __wrap_XCreateFontSet(Display *display, const char *names,
+	char ***missing, int *count, char **fallback)
+{
+	if (clip_test_force_core)
+	{
+		*missing = NULL;
+		*count = 0;
+		*fallback = NULL;
+		return NULL;
+	}
+	return __real_XCreateFontSet(display, names, missing, count, fallback);
+}
 
 Region __wrap_XCreateRegion(void)
 {
@@ -157,7 +173,8 @@ int main(int argc, char **argv)
 	unsigned long ink = 0;
 	int screen;
 
-	if (argc != 1 && !xft)
+	clip_test_force_core = argc == 2 && !strcmp(argv[1], "--force-core");
+	if (argc != 1 && !xft && !clip_test_force_core)
 		return 2;
 #if !HAVE_BIDI || !defined(HAVE_XFT)
 	if (samples)
@@ -182,6 +199,8 @@ int main(int argc, char **argv)
 	{
 		assert(font->fftf.fftfont[0] == NULL);
 		assert((font->font != NULL) != (font->fontset != NULL));
+		if (clip_test_force_core)
+			assert(font->font && !font->fontset);
 		backend = font->fontset ? "fontset" : "core-font";
 	}
 	Window window = XCreateSimpleWindow(display, RootWindow(display, screen),

@@ -36,6 +36,33 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 native drawing core fallback — #210
+
+Owner Cam, lead current chat. Base merged PR428. Reuse PR352 for Xft,
+XFontSet and Render-disabled behavior, and PR276/PR367 for mixed-scale and
+Form paint boundaries. Add an explicit XFontStruct test mode to the existing
+real-X clip fixture by refusing XCreateFontSet in the probe only. Run the
+three clip cases in one Linux ARM64 profile, keeping the existing assertions
+for clipping, cleanup, allocation failure and no-op requests. Record source,
+runtime and fixture failures. Use one disposable retained-image container
+with two CPUs, 3 GiB, no packages and one diagnosed correction if needed.
+Integration requires repository checks, separate review and a signed tree.
+No runtime source change. Complete #210 only after its remaining support,
+request-cost and pending-resource criteria are covered.
+
+Setup checkpoint: the first configuration lacked Go on PATH. The corrected
+attempt found Go and then refused the system libpng 1.6.43. Neither attempt
+compiled or ran the probe. The same image contains the retained libpng 1.6.59
+build prefix. Select one fresh configuration with both explicit retained
+tool and library paths, the same offline container and a 180-second limit.
+Verify the selected version and retain both configuration failures. If the
+focused continuation fails, preserve and checkpoint.
+
+Result: the final configuration built the probe and all three Linux ARM64
+Xvfb cases passed. The new case confirms XFontStruct under Render-disabled
+Xvfb. The retained control cases confirm Xft and XFontSet. The owned lab
+was stopped after export. [Focused report](verification/VERIFICATION-2026-12-01-DRAWING-CORE-FALLBACK.md).
+
 ## Clipboard locker prerequisite experiment — #62/#225
 
 Owner Cam, lead current chat. Select Ubuntu 24.04 ARM64 XSecureLock 1.9.0

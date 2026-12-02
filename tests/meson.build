@@ -3628,17 +3628,21 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         include_directories: includedirs,
         dependencies: all_found_deps,
         link_with: libfvwm3,
-        link_args: ['-Wl,--wrap=XCreateRegion'],
+        link_args: ['-Wl,--wrap=XCreateRegion', '-Wl,--wrap=XCreateFontSet'],
         c_args: ['-UNDEBUG'],
     )
-    foreach core_only : [false, true]
+    foreach clip_case : [
+        ['flocale-clip-xvfb', []],
+        ['flocale-clip-fallback-xvfb', ['--core-only', '--no-render']],
+        ['flocale-clip-core-font-xvfb', ['--core-only', '--no-render', '--force-core']],
+    ]
         test(
-            core_only ? 'flocale-clip-fallback-xvfb' : 'flocale-clip-xvfb', py,
+            clip_case[0], py,
             args: [
                 files('live_x/flocale_clip_live.py'),
                 '--probe', flocale_clip_probe.full_path(),
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'flocale-clip',
-            ] + (core_only ? ['--core-only', '--no-render'] : []),
+            ] + clip_case[1],
             depends: flocale_clip_probe,
             suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
             timeout: 60, is_parallel: false,

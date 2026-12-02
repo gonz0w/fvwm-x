@@ -36,6 +36,29 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## Clipboard locker prerequisite experiment — #62/#225
+
+Owner Cam, lead current chat. Select Ubuntu 24.04 ARM64 XSecureLock 1.9.0
+as a candidate for a bounded provider-hook check. Observe callback and
+keyboard/pointer grab lifetimes on private Xvfb, including a competing
+grab and provider exit. Do not treat the hook, process exit or EOF as an
+unlock witness. No password, suspend, installation into the product, or
+capture default change. Reuse the prior C2 fixture evidence.
+
+Use one new disposable container from the retained lab image, 2 CPUs and
+2 GiB memory. Package simulation on the retained guest found two additions
+and no upgrades or removals. Recheck in the disposable guest before
+installing the two named packages. Cap downloaded packages at 10 MiB and
+retained logs at 10 MiB. Stop the owned guest after preserving results.
+One diagnosed fixture correction is allowed before re-evaluating scope.
+
+Result: XSecureLock fired the startup callback with both grabs held, rejected
+a competing-grab launch without firing it, and released both grabs on forced
+exit. Retain PR427 for the configured-session fixture; authenticated unlock,
+real-provider integration and suspend remain open under #225. Capture stays
+off. Accept this bounded evidence after documentation checks, separate review
+and signed tree verification. [Provider report](verification/VERIFICATION-2026-12-01-CLIPBOARD-LOCKER-HOOK.md).
+
 ## R1 clipboard metadata and session boundary — #62/#63/#71/#74
 
 Owner Cam, lead current chat. Base PR426. First clipboard batch: execute the

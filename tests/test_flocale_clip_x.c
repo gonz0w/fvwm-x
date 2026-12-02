@@ -103,6 +103,48 @@ static unsigned long clipped_draw(Display *display, FlocaleFont *font,
 	return count;
 }
 
+/* Keep all requests from lazy GC changes inside the measured interval.
+ * The real server synchronization happens before the interval. */
+static unsigned long finish_draw_count(Display *display, GC gc,
+	unsigned long before)
+{
+	XFlushGC(display, gc);
+	return NextRequest(display) - before;
+}
+
+static void measure_draw_requests(Display *display, FlocaleFont *font,
+	FlocaleWinString *string, XRectangle clip, unsigned long *plain,
+	unsigned long *form, unsigned long *shared)
+{
+	Region region = XCreateRegion();
+	assert(region);
+	XUnionRectWithRegion(&clip, region, region);
+
+	XSync(display, False);
+	unsigned long before = NextRequest(display);
+	FlocaleDrawString(display, font, string, FWS_HAVE_LENGTH);
+	*plain = finish_draw_count(display, string->gc, before);
+
+	/* Replay the pre-G1 Form draw, omitting the caller's common clear. */
+	XSync(display, False);
+	before = NextRequest(display);
+	XSetRegion(display, string->gc, region);
+	string->flags.has_clip_region = True;
+	string->clip_region = region;
+	FlocaleDrawString(display, font, string, FWS_HAVE_LENGTH);
+	XSetClipMask(display, string->gc, None);
+	string->flags.has_clip_region = False;
+	string->clip_region = NULL;
+	*form = finish_draw_count(display, string->gc, before);
+	XDestroyRegion(region);
+
+	XSync(display, False);
+	before = NextRequest(display);
+	assert(flocale_draw_string_clipped(display, font, string,
+	    FWS_HAVE_LENGTH, clip));
+	*shared = finish_draw_count(display, string->gc, before);
+}
+
 #if HAVE_BIDI && defined(HAVE_XFT)
 static unsigned long locale_ink(Display *display, FlocaleFont *font,
 	FlocaleWinString *string, char *text)
@@ -277,6 +319,20 @@ int main(int argc, char **argv)
 		puts("CJK fallback, Georgian glyphs and Arabic mixed-direction ink passed");
 	}
 #endif
+
+	/* Earlier draws warm both rendering paths. Reset the borrowed fields
+	 * and use the same input and clip for all three samples. */
+	string.str = text;
+	string.len = sizeof(text) - 1;
+	string.x = 8;
+	string.y = 8 + font->ascent;
+	string.flags.has_clip_region = False;
+	string.clip_region = NULL;
+	clip = (XRectangle){17, 8, 19, (unsigned short)(font->height / 2 + 1)};
+	unsigned long plain, form, shared;
+	measure_draw_requests(display, font, &string, clip, &plain, &form,
+	    &shared);
+	assert(plain > 0 && form > 0 && shared > 0);
 	XDestroyRegion(previous);
 	XFreeGC(display, gc);
 	XDestroyWindow(display, window);
@@ -288,7 +344,8 @@ int main(int argc, char **argv)
 	printf("{\"backend\":\"%s\",\"clipped_rectangles\":2,"
 	    "\"ink_pixels\":%lu,\"descriptor_restored\":true,"
 	    "\"unclipped_reuse\":true,\"empty_noop\":true,"
-	    "\"allocation_failure_unchanged\":true,\"x_errors\":0}\n",
-	    backend, ink);
+	    "\"allocation_failure_unchanged\":true,\"x_errors\":0,"
+	    "\"draw_requests\":{\"unclipped\":%lu,\"pre_g1_form\":%lu,"
+	    "\"shared_clip\":%lu}}\n", backend, ink, plain, form, shared);
 	return 0;
 }

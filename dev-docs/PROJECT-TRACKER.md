@@ -36,6 +36,52 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 consumer X protocol observations — #210
+
+Owner Cam, lead current chat. Base merged PR431. Reuse the passing pending
+Colorset workload, its Linux ARM64 build and the retained xtrace 1.4.0-1
+package. Measure requests and replies per real module connection, including
+startup and teardown, and identify each connection from its outgoing WM_NAME.
+Keep initial and reopened Buttons separate. Replay the exact pre-G1 Form
+and Buttons caller hunks on current source as the isolated control. Core,
+libraries, other module source, harness, X server and tracing tools stay
+shared. This covers one matched workload. Reply counts do not establish
+blocking waits or timing. Reuse previously observed request and latency
+evidence at its original scope.
+
+Use the offline owned container, two CPUs and 3 GiB, without a system
+package install. Extract the retained package in a private directory.
+Verify retained inputs, save candidate modules and build only the two
+baseline module targets, then restore their source. Cap build and ordered
+candidate/control/control/candidate workload at a combined 180 seconds
+and retained logs at 20 MiB under `drawing-wire-counts`. Stop the owned
+container after export. One diagnosed fixture correction, then checkpoint.
+Integration requires matching workload receipts, repository checks,
+independent review and signed tree verification. No production patch,
+release, physical or additional platform qualification.
+
+Setup correction: the offline guest does not ship git. Package extraction
+completed, but source and runtime remained untouched. Apply and verify the
+same reverse patch on the host copies and admit only those two files in the
+guest. Save and restore the original caller files, and retain the setup
+failure. Keep the experiment bounds and run order.
+
+Wire checkpoint: the first candidate workload completed under xtrace.
+The summary refused repeated reply sequences, which are valid for
+ListFontsWithInfo. The candidate/control binary hash check also exposed
+that Git skipped the nested host patch. Replan one continuation using
+strict patch application to the two named copies and require both binary
+hashes to differ. Count response-bearing requests separately from reply
+packets. Reuse the completed candidate trace and acquire only the three
+missing runs. Preserve both prior logs. Stop on further setup, workload
+or identity failure.
+
+Result: all four traced workloads passed. Whole-connection request,
+response-bearing sequence and reply-packet counts matched in all runs.
+One control had a different passing Buttons pixel sample after Expose.
+The build and source were restored and the lab stopped after export.
+[Wire count report](verification/VERIFICATION-2026-12-01-DRAWING-WIRE-COUNTS.md).
+
 ## R1 drawing with a pending Colorset — #210
 
 Owner Cam, lead current chat. Base merged PR430. Extend the existing held

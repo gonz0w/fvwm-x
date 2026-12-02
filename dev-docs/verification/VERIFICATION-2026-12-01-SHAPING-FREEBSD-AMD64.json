@@ -1,0 +1,825 @@
+{
+  "base": "9e90361da8b5041795d3f832951cf548b23cf4ff",
+  "platform": "FreeBSD freebsd 15.1-RELEASE-p4 FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC amd64\n15.1-RELEASE-p4\n15.1-RELEASE-p4\nFreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)\nTarget: x86_64-unknown-freebsd15.1\nThread model: posix\nInstalledDir: /usr/bin\n1.57.1\n1.57.1\n2.3.8\n1.8.13\n2.17.1\n/usr/local/bin/Xvfb\nFilesystem      1024-blocks     Used   Avail Capacity  Mounted on\n/dev/gpt/rootfs    31444812 19194764 9734464    66%    /\n",
+  "samples": {
+    "status": "passed observation",
+    "samples": [
+      {
+        "ordinal": 0,
+        "command": [
+          "/tmp/fvwm-shaping-amd64/build/shaped-run-x",
+          "--workload",
+          "/tmp/fvwm-shaping-amd64/source/tests/text_eval/workload.tsv",
+          "--out",
+          "/tmp/fvwm-shaping-amd64/results/samples/sample-0.ppm",
+          "--font",
+          "DejaVu Sans",
+          "--size",
+          "16",
+          "--width",
+          "240",
+          "--theme",
+          "dark"
+        ],
+        "metrics": {
+          "scope": "whole_child_process",
+          "measurement_complete": true,
+          "wall_s": 1.618516,
+          "user_s": 1.358191,
+          "system_s": 0.213204,
+          "peak_rss_bytes": 30646272,
+          "ru_maxrss_raw": 29928,
+          "ru_maxrss_unit": "KiB",
+          "child_usage_available": true,
+          "exit_status": 0,
+          "signal": null,
+          "wait_status_raw": 0,
+          "parent_current_rss_bytes": null,
+          "parent_peak_rss_bytes": 23171072,
+          "parent_ru_maxrss_raw": 22628,
+          "parent_usage_available": true,
+          "parent_peak_may_include_inherited_floor": true,
+          "startup_only_s": null,
+          "idle_wakeups": null,
+          "allocations": null
+        },
+        "summary": {
+          "type": "summary",
+          "cases": 18,
+          "edits": 8,
+          "x_errors": 0,
+          "ink_pixels": 26312,
+          "theme": "dark",
+          "size": 16,
+          "width": 240,
+          "font": "DejaVu Sans",
+          "foreground": "#e5edf0",
+          "background": "#202a31",
+          "palette_source": "Slate/Dune tokens; synthetic classic scene",
+          "pango_version": "1.57.1",
+          "font_map_type": "PangoXftFontMap",
+          "export_visual": "DefaultVisual TrueColor",
+          "export_depth": 24,
+          "export_masks": [
+            16711680,
+            65280,
+            255
+          ],
+          "row_height": 76,
+          "atlas_width": 1024,
+          "atlas_height": 2048,
+          "atlas_bytes": 6291473,
+          "clean_teardown": true,
+          "passed": true
+        },
+        "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+        "unknown_glyphs": {
+          "emoji-zwj": 2,
+          "emoji-family": 4,
+          "emoji-flag": 2,
+          "emoji-modifier": 2,
+          "indic-vowel": 2,
+          "hangul-jamo": 3,
+          "edit-insert": 2,
+          "fullwidth": 3
+        },
+        "operation_seconds": {
+          "prepare_seconds": 0.011996,
+          "hit_seconds": 0.000732,
+          "edit_seconds": 0.002427,
+          "draw_sync_seconds": 0.024818
+        }
+      },
+      {
+        "ordinal": 1,
+        "command": [
+          "/tmp/fvwm-shaping-amd64/build/shaped-run-x",
+          "--workload",
+          "/tmp/fvwm-shaping-amd64/source/tests/text_eval/workload.tsv",
+          "--out",
+          "/tmp/fvwm-shaping-amd64/results/samples/sample-1.ppm",
+          "--font",
+          "DejaVu Sans",
+          "--size",
+          "16",
+          "--width",
+          "240",
+          "--theme",
+          "dark"
+        ],
+        "metrics": {
+          "scope": "whole_child_process",
+          "measurement_complete": true,
+          "wall_s": 1.702855,
+          "user_s": 1.506725,
+          "system_s": 0.168304,
+          "peak_rss_bytes": 30625792,
+          "ru_maxrss_raw": 29908,
+          "ru_maxrss_unit": "KiB",
+          "child_usage_available": true,
+          "exit_status": 0,
+          "signal": null,
+          "wait_status_raw": 0,
+          "parent_current_rss_bytes": null,
+          "parent_peak_rss_bytes": 0,
+          "parent_ru_maxrss_raw": 0,
+          "parent_usage_available": true,
+          "parent_peak_may_include_inherited_floor": true,
+          "startup_only_s": null,
+          "idle_wakeups": null,
+          "allocations": null
+        },
+        "summary": {
+          "type": "summary",
+          "cases": 18,
+          "edits": 8,
+          "x_errors": 0,
+          "ink_pixels": 26312,
+          "theme": "dark",
+          "size": 16,
+          "width": 240,
+          "font": "DejaVu Sans",
+          "foreground": "#e5edf0",
+          "background": "#202a31",
+          "palette_source": "Slate/Dune tokens; synthetic classic scene",
+          "pango_version": "1.57.1",
+          "font_map_type": "PangoXftFontMap",
+          "export_visual": "DefaultVisual TrueColor",
+          "export_depth": 24,
+          "export_masks": [
+            16711680,
+            65280,
+            255
+          ],
+          "row_height": 76,
+          "atlas_width": 1024,
+          "atlas_height": 2048,
+          "atlas_bytes": 6291473,
+          "clean_teardown": true,
+          "passed": true
+        },
+        "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+        "unknown_glyphs": {
+          "emoji-zwj": 2,
+          "emoji-family": 4,
+          "emoji-flag": 2,
+          "emoji-modifier": 2,
+          "indic-vowel": 2,
+          "hangul-jamo": 3,
+          "edit-insert": 2,
+          "fullwidth": 3
+        },
+        "operation_seconds": {
+          "prepare_seconds": 0.012051000000000001,
+          "hit_seconds": 0.000725,
+          "edit_seconds": 0.002205,
+          "draw_sync_seconds": 0.022789
+        }
+      },
+      {
+        "ordinal": 2,
+        "command": [
+          "/tmp/fvwm-shaping-amd64/build/shaped-run-x",
+          "--workload",
+          "/tmp/fvwm-shaping-amd64/source/tests/text_eval/workload.tsv",
+          "--out",
+          "/tmp/fvwm-shaping-amd64/results/samples/sample-2.ppm",
+          "--font",
+          "DejaVu Sans",
+          "--size",
+          "16",
+          "--width",
+          "240",
+          "--theme",
+          "dark"
+        ],
+        "metrics": {
+          "scope": "whole_child_process",
+          "measurement_complete": true,
+          "wall_s": 1.665899,
+          "user_s": 1.527509,
+          "system_s": 0.119336,
+          "peak_rss_bytes": 30638080,
+          "ru_maxrss_raw": 29920,
+          "ru_maxrss_unit": "KiB",
+          "child_usage_available": true,
+          "exit_status": 0,
+          "signal": null,
+          "wait_status_raw": 0,
+          "parent_current_rss_bytes": null,
+          "parent_peak_rss_bytes": 2256896,
+          "parent_ru_maxrss_raw": 2204,
+          "parent_usage_available": true,
+          "parent_peak_may_include_inherited_floor": true,
+          "startup_only_s": null,
+          "idle_wakeups": null,
+          "allocations": null
+        },
+        "summary": {
+          "type": "summary",
+          "cases": 18,
+          "edits": 8,
+          "x_errors": 0,
+          "ink_pixels": 26312,
+          "theme": "dark",
+          "size": 16,
+          "width": 240,
+          "font": "DejaVu Sans",
+          "foreground": "#e5edf0",
+          "background": "#202a31",
+          "palette_source": "Slate/Dune tokens; synthetic classic scene",
+          "pango_version": "1.57.1",
+          "font_map_type": "PangoXftFontMap",
+          "export_visual": "DefaultVisual TrueColor",
+          "export_depth": 24,
+          "export_masks": [
+            16711680,
+            65280,
+            255
+          ],
+          "row_height": 76,
+          "atlas_width": 1024,
+          "atlas_height": 2048,
+          "atlas_bytes": 6291473,
+          "clean_teardown": true,
+          "passed": true
+        },
+        "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+        "unknown_glyphs": {
+          "emoji-zwj": 2,
+          "emoji-family": 4,
+          "emoji-flag": 2,
+          "emoji-modifier": 2,
+          "indic-vowel": 2,
+          "hangul-jamo": 3,
+          "edit-insert": 2,
+          "fullwidth": 3
+        },
+        "operation_seconds": {
+          "prepare_seconds": 0.011112,
+          "hit_seconds": 0.0007289999999999999,
+          "edit_seconds": 0.003164,
+          "draw_sync_seconds": 0.021906000000000002
+        }
+      },
+      {
+        "ordinal": 3,
+        "command": [
+          "/tmp/fvwm-shaping-amd64/build/shaped-run-x",
+          "--workload",
+          "/tmp/fvwm-shaping-amd64/source/tests/text_eval/workload.tsv",
+          "--out",
+          "/tmp/fvwm-shaping-amd64/results/samples/sample-3.ppm",
+          "--font",
+          "DejaVu Sans",
+          "--size",
+          "16",
+          "--width",
+          "240",
+          "--theme",
+          "dark"
+        ],
+        "metrics": {
+          "scope": "whole_child_process",
+          "measurement_complete": true,
+          "wall_s": 1.646325,
+          "user_s": 1.467225,
+          "system_s": 0.15948,
+          "peak_rss_bytes": 30629888,
+          "ru_maxrss_raw": 29912,
+          "ru_maxrss_unit": "KiB",
+          "child_usage_available": true,
+          "exit_status": 0,
+          "signal": null,
+          "wait_status_raw": 0,
+          "parent_current_rss_bytes": null,
+          "parent_peak_rss_bytes": 4096,
+          "parent_ru_maxrss_raw": 4,
+          "parent_usage_available": true,
+          "parent_peak_may_include_inherited_floor": true,
+          "startup_only_s": null,
+          "idle_wakeups": null,
+          "allocations": null
+        },
+        "summary": {
+          "type": "summary",
+          "cases": 18,
+          "edits": 8,
+          "x_errors": 0,
+          "ink_pixels": 26312,
+          "theme": "dark",
+          "size": 16,
+          "width": 240,
+          "font": "DejaVu Sans",
+          "foreground": "#e5edf0",
+          "background": "#202a31",
+          "palette_source": "Slate/Dune tokens; synthetic classic scene",
+          "pango_version": "1.57.1",
+          "font_map_type": "PangoXftFontMap",
+          "export_visual": "DefaultVisual TrueColor",
+          "export_depth": 24,
+          "export_masks": [
+            16711680,
+            65280,
+            255
+          ],
+          "row_height": 76,
+          "atlas_width": 1024,
+          "atlas_height": 2048,
+          "atlas_bytes": 6291473,
+          "clean_teardown": true,
+          "passed": true
+        },
+        "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+        "unknown_glyphs": {
+          "emoji-zwj": 2,
+          "emoji-family": 4,
+          "emoji-flag": 2,
+          "emoji-modifier": 2,
+          "indic-vowel": 2,
+          "hangul-jamo": 3,
+          "edit-insert": 2,
+          "fullwidth": 3
+        },
+        "operation_seconds": {
+          "prepare_seconds": 0.010823000000000001,
+          "hit_seconds": 0.000639,
+          "edit_seconds": 0.003134,
+          "draw_sync_seconds": 0.021491
+        }
+      },
+      {
+        "ordinal": 4,
+        "command": [
+          "/tmp/fvwm-shaping-amd64/build/shaped-run-x",
+          "--workload",
+          "/tmp/fvwm-shaping-amd64/source/tests/text_eval/workload.tsv",
+          "--out",
+          "/tmp/fvwm-shaping-amd64/results/samples/sample-4.ppm",
+          "--font",
+          "DejaVu Sans",
+          "--size",
+          "16",
+          "--width",
+          "240",
+          "--theme",
+          "dark"
+        ],
+        "metrics": {
+          "scope": "whole_child_process",
+          "measurement_complete": true,
+          "wall_s": 1.62103,
+          "user_s": 1.440533,
+          "system_s": 0.160059,
+          "peak_rss_bytes": 30642176,
+          "ru_maxrss_raw": 29924,
+          "ru_maxrss_unit": "KiB",
+          "child_usage_available": true,
+          "exit_status": 0,
+          "signal": null,
+          "wait_status_raw": 0,
+          "parent_current_rss_bytes": null,
+          "parent_peak_rss_bytes": 4096,
+          "parent_ru_maxrss_raw": 4,
+          "parent_usage_available": true,
+          "parent_peak_may_include_inherited_floor": true,
+          "startup_only_s": null,
+          "idle_wakeups": null,
+          "allocations": null
+        },
+        "summary": {
+          "type": "summary",
+          "cases": 18,
+          "edits": 8,
+          "x_errors": 0,
+          "ink_pixels": 26312,
+          "theme": "dark",
+          "size": 16,
+          "width": 240,
+          "font": "DejaVu Sans",
+          "foreground": "#e5edf0",
+          "background": "#202a31",
+          "palette_source": "Slate/Dune tokens; synthetic classic scene",
+          "pango_version": "1.57.1",
+          "font_map_type": "PangoXftFontMap",
+          "export_visual": "DefaultVisual TrueColor",
+          "export_depth": 24,
+          "export_masks": [
+            16711680,
+            65280,
+            255
+          ],
+          "row_height": 76,
+          "atlas_width": 1024,
+          "atlas_height": 2048,
+          "atlas_bytes": 6291473,
+          "clean_teardown": true,
+          "passed": true
+        },
+        "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+        "unknown_glyphs": {
+          "emoji-zwj": 2,
+          "emoji-family": 4,
+          "emoji-flag": 2,
+          "emoji-modifier": 2,
+          "indic-vowel": 2,
+          "hangul-jamo": 3,
+          "edit-insert": 2,
+          "fullwidth": 3
+        },
+        "operation_seconds": {
+          "prepare_seconds": 0.011314,
+          "hit_seconds": 0.000673,
+          "edit_seconds": 0.002863,
+          "draw_sync_seconds": 0.02173
+        }
+      }
+    ],
+    "observed_platform": "FreeBSD-15.1-RELEASE-p4-amd64-64bit-ELF",
+    "execution_profile": "FreeBSD 15.1 AMD64 QEMU TCG on macOS ARM64, Xvfb, pinned font",
+    "source_sha256": {
+      "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+      "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+      "tests/text_eval/shaped_run_x.c": "b114607b65a3e771357331a40601c446b2542250bbeeec0a7874b83ca2bbd69c",
+      "tests/text_eval/measure.c": "d8d0ff555779fef8b22f358396475dad2ca595b0d0c2bc63466e5f531dac90e7",
+      "tests/text_eval/sample_shaped_run.py": "13bd5138df19c5b328225a5097e47c896d9d67b00d0d8ac911b3c211f3852361"
+    },
+    "probe_sha256": "9c42ad323f62d3475c844316809b1c97fefb24ad141cedff5cbc162b76890531",
+    "launcher_sha256": "4456e31b4b43154cbe2f92d63b398322268ace9f0edf47c2634530bd7a6d3630",
+    "workload_sha256": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e",
+    "true_control_command": [
+      "/usr/bin/true"
+    ],
+    "true_control_sha256": "52ffe8a5fca645f31bddd0d2a1a930a160c1d986a7258e7bf9e1366260893fe2",
+    "limits": {
+      "rounds": 5,
+      "seconds_each": 35,
+      "log_bytes_each": 2097152,
+      "atlas_bytes_each": 8388608
+    },
+    "scope": "whole process including loader, fixed18 layouts/eight edits, Xft paint/sync/readback, PPM serialization/output and teardown; not startup-only, interactive latency, idle or allocation cost",
+    "fonts": {
+      "/tmp/fvwm-shaping-amd64/fonts/DejaVuSans.ttf": {
+        "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+        "bytes": 759720
+      }
+    },
+    "true_control": {
+      "scope": "whole_child_process",
+      "measurement_complete": true,
+      "wall_s": 0.005127,
+      "user_s": 0.0,
+      "system_s": 0.00441,
+      "peak_rss_bytes": 0,
+      "ru_maxrss_raw": 0,
+      "ru_maxrss_unit": "KiB",
+      "child_usage_available": true,
+      "exit_status": 0,
+      "signal": null,
+      "wait_status_raw": 0,
+      "parent_current_rss_bytes": null,
+      "parent_peak_rss_bytes": 7606272,
+      "parent_ru_maxrss_raw": 7428,
+      "parent_usage_available": true,
+      "parent_peak_may_include_inherited_floor": true,
+      "startup_only_s": null,
+      "idle_wakeups": null,
+      "allocations": null
+    },
+    "distribution": {
+      "wall_s": {
+        "min": 1.618516,
+        "median": 1.646325,
+        "max": 1.702855
+      },
+      "user_s": {
+        "min": 1.358191,
+        "median": 1.467225,
+        "max": 1.527509
+      },
+      "system_s": {
+        "min": 0.119336,
+        "median": 0.160059,
+        "max": 0.213204
+      },
+      "peak_rss_bytes": {
+        "min": 30625792,
+        "median": 30638080,
+        "max": 30646272
+      }
+    },
+    "rss_observation": "OS ru_maxrss; zero does not establish zero resident memory"
+  },
+  "native": {
+    "status": "passed",
+    "source_sha256": {
+      "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+      "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+      "tests/text_eval/shaped_run_x.c": "b114607b65a3e771357331a40601c446b2542250bbeeec0a7874b83ca2bbd69c",
+      "tests/text_eval/build_shaped_run.py": "dcbb1f2d750541c8921e55f193b9a44b68ba79962882d3c14bb29aa710b375ba",
+      "tests/live_x/shaped_run_live.py": "181e46eda060a44574af764e63bf1c83c7a370cc63c602c006cbb13822d6163c"
+    },
+    "workload_sha256": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e",
+    "probe_sha256": "9c42ad323f62d3475c844316809b1c97fefb24ad141cedff5cbc162b76890531"
+  },
+  "scenes": [
+    {
+      "profile": "slate-dark",
+      "summary": {
+        "type": "summary",
+        "cases": 18,
+        "edits": 8,
+        "x_errors": 0,
+        "ink_pixels": 26312,
+        "theme": "dark",
+        "size": 16,
+        "width": 240,
+        "font": "DejaVu Sans",
+        "foreground": "#e5edf0",
+        "background": "#202a31",
+        "palette_source": "Slate/Dune tokens; synthetic classic scene",
+        "pango_version": "1.57.1",
+        "font_map_type": "PangoXftFontMap",
+        "export_visual": "DefaultVisual TrueColor",
+        "export_depth": 24,
+        "export_masks": [
+          16711680,
+          65280,
+          255
+        ],
+        "row_height": 76,
+        "atlas_width": 1024,
+        "atlas_height": 2048,
+        "atlas_bytes": 6291473,
+        "clean_teardown": true,
+        "passed": true
+      },
+      "atlas_sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+    },
+    {
+      "profile": "classic-large",
+      "summary": {
+        "type": "summary",
+        "cases": 18,
+        "edits": 8,
+        "x_errors": 0,
+        "ink_pixels": 63016,
+        "theme": "classic",
+        "size": 32,
+        "width": 240,
+        "font": "DejaVu Sans",
+        "foreground": "#202020",
+        "background": "#d9d9d9",
+        "palette_source": "Slate/Dune tokens; synthetic classic scene",
+        "pango_version": "1.57.1",
+        "font_map_type": "PangoXftFontMap",
+        "export_visual": "DefaultVisual TrueColor",
+        "export_depth": 24,
+        "export_masks": [
+          16711680,
+          65280,
+          255
+        ],
+        "row_height": 76,
+        "atlas_width": 1024,
+        "atlas_height": 2048,
+        "atlas_bytes": 6291473,
+        "clean_teardown": true,
+        "passed": true
+      },
+      "atlas_sha256": "074ba84b1431d349a35a1e0c68a891231bf76fee7d4798892bdc24388d72ea17"
+    }
+  ],
+  "comparison": {
+    "package_roots_basis": "actual ELF/executable package owners",
+    "baseline_binary": "/root/fvwm-style-simplification-recovery-20261016/build-default/modules/FvwmForm/FvwmForm",
+    "candidate_binary": "/tmp/fvwm-shaping-amd64/build/shaped-run-x",
+    "full_candidate_package_bytes": 431525868,
+    "full_baseline_package_bytes": 39029039,
+    "incremental_packages": [
+      "FreeBSD-runtime",
+      "cairo",
+      "glib",
+      "graphite2",
+      "harfbuzz",
+      "libdatrie",
+      "libffi",
+      "libthai",
+      "lzo2",
+      "mpdecimal",
+      "pango",
+      "pcre2",
+      "pixman",
+      "py312-packaging",
+      "python312",
+      "readline"
+    ],
+    "incremental_package_bytes": 395151496,
+    "incremental_runtime_files": [
+      "/lib/libc++.so.1",
+      "/lib/libcxxrt.so.1",
+      "/lib/libgcc_s.so.1",
+      "/lib/libutil.so.10",
+      "/usr/local/lib/libdatrie.so.1.4.1",
+      "/usr/local/lib/libffi.so.8.3.1",
+      "/usr/local/lib/libgio-2.0.so.0.8600.4",
+      "/usr/local/lib/libglib-2.0.so.0.8600.4",
+      "/usr/local/lib/libgmodule-2.0.so.0.8600.4",
+      "/usr/local/lib/libgobject-2.0.so.0.8600.4",
+      "/usr/local/lib/libgraphite2.so.3.3.1",
+      "/usr/local/lib/libharfbuzz.so.0.61421.0",
+      "/usr/local/lib/libpango-1.0.so.0.5701.0",
+      "/usr/local/lib/libpangoft2-1.0.so.0.5701.0",
+      "/usr/local/lib/libpangoxft-1.0.so.0.5701.0",
+      "/usr/local/lib/libpcre2-8.so.0.15.0",
+      "/usr/local/lib/libthai.so.0.3.2"
+    ],
+    "incremental_runtime_file_bytes": 8027760,
+    "binary_bytes_delta": -1717592,
+    "limits": "package and ELF byte costs are separate, not additive; unowned files and full OS/toolchain costs remain separate"
+  },
+  "build": 587043220,
+  "collector": "1f99068cabc0ce5db0bd5f03f56251e5d6d9000046acc694c3fb83655242629e",
+  "binaries": {
+    "baseline": {
+      "binary": "/root/fvwm-style-simplification-recovery-20261016/build-default/modules/FvwmForm/FvwmForm",
+      "binary_sha256": "2e9d210abd28f5abdee17a623954291b2100fbb9e9cae3f07b7429f3ecd9991a",
+      "runtime_file_bytes": 8175528
+    },
+    "candidate": {
+      "binary": "/tmp/fvwm-shaping-amd64/build/shaped-run-x",
+      "binary_sha256": "9c42ad323f62d3475c844316809b1c97fefb24ad141cedff5cbc162b76890531",
+      "runtime_file_bytes": 15683224
+    }
+  },
+  "vm": {
+    "efi_input": {
+      "observed": "6eb18bc150b3fbecdbc92e0ba7fe7799014c61511d65c10f685a63cb228de7a4",
+      "historical": "e0053718c560892a1d5c92d334fbed11c6e07205c94e802b3c99e31b2f88d721"
+    },
+    "parents_unchanged": true,
+    "stopped": true,
+    "shutdown_status": 0,
+    "child_allocated_bytes": 57868288,
+    "plan_sha256": "93a3697a063430b1629f3109ce1c174cf44b9a598c3456f3035dd1dd71a87afe"
+  },
+  "inventory": [
+    {
+      "path": "costs/baseline.json",
+      "size": 26783,
+      "sha256": "bd457b0d03c0ea04f5f51a9060599740053f6f9b0d1f4ccd8eadbe9ea50d4e65"
+    },
+    {
+      "path": "costs/build.json",
+      "size": 5524,
+      "sha256": "48067f6e6051e90dcefa0dbb175a24785fa274532633038857d8508fc41f43ac"
+    },
+    {
+      "path": "costs/candidate.json",
+      "size": 38561,
+      "sha256": "0a48c2889009350540619289f30e74632f47295d3d1dfe229b3ef56429943912"
+    },
+    {
+      "path": "costs/comparison.json",
+      "size": 1598,
+      "sha256": "c4fcda459b1f30e486746cc689137166f3bf6489ce05de6f296d49cfae007d9a"
+    },
+    {
+      "path": "costs/evidence.json",
+      "size": 1738,
+      "sha256": "d261e15b0db92e3e920b898036538801bec1dff448f8dc8a45897d9ca072e550"
+    },
+    {
+      "path": "costs/licenses.json",
+      "size": 5058,
+      "sha256": "7ec7f588d98a68a1da7a7c43fb97eac6d467ca1b68dbf6d9d71744290071b48b"
+    },
+    {
+      "path": "costs/packages.json",
+      "size": 8936,
+      "sha256": "7c25e807a3549f59e034a1de2aaa11909a85f1fd0ffdd9ccf111e473c38f109e"
+    },
+    {
+      "path": "costs/pkg-dependencies.json",
+      "size": 43072,
+      "sha256": "77f802caea816724678d8176d5472f8dc5258157964750685450fc43eb91136a"
+    },
+    {
+      "path": "costs/pkg-licenses.json",
+      "size": 18537,
+      "sha256": "f226cf22265ac0702dcbebe215a6a08ddd1d7bfecde34d8000a8bf247449ee5a"
+    },
+    {
+      "path": "costs/pkg-packages.json",
+      "size": 20578,
+      "sha256": "4897851203d595c01c7d588244519126f5126f03a35190d4685bea2c18f48651"
+    },
+    {
+      "path": "native/classic-large.ppm",
+      "size": 6291473,
+      "sha256": "074ba84b1431d349a35a1e0c68a891231bf76fee7d4798892bdc24388d72ea17"
+    },
+    {
+      "path": "native/evidence.json",
+      "size": 66716,
+      "sha256": "3412d6e49e2c7d2a1faba65d942f5f40176fd7d92d4d1c4f5751e727ece9ed22"
+    },
+    {
+      "path": "native/slate-dark.ppm",
+      "size": 6291473,
+      "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+    },
+    {
+      "path": "samples/evidence.json",
+      "size": 15142,
+      "sha256": "4637aa354695f6e120bc3e0e0f6ce5cdcb8d774eac9254d1a83311315bb04fbf"
+    },
+    {
+      "path": "samples/sample-0.jsonl",
+      "size": 16379,
+      "sha256": "584450d79a70f1080c15c2d3c9d051c223a0c5a60aced949700c1b3f1170b9ab"
+    },
+    {
+      "path": "samples/sample-0.metrics.json",
+      "size": 507,
+      "sha256": "f05d4fb996f0f52f672d934fd49fa1c0e642aee5bc7c75b1ff6bf7a75f75369a"
+    },
+    {
+      "path": "samples/sample-0.ppm",
+      "size": 6291473,
+      "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+    },
+    {
+      "path": "samples/sample-1.jsonl",
+      "size": 16379,
+      "sha256": "ddd9277bc6d93143b0487c31a3669d0897d1c23655bd6b747c6290f59289291b"
+    },
+    {
+      "path": "samples/sample-1.metrics.json",
+      "size": 496,
+      "sha256": "2089924c3f2ad4e36b8514fb8e5997c2dd3179d3c992b7b5215d2961ff9043df"
+    },
+    {
+      "path": "samples/sample-1.ppm",
+      "size": 6291473,
+      "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+    },
+    {
+      "path": "samples/sample-2.jsonl",
+      "size": 16379,
+      "sha256": "9bd8c2eabe557c5fa9e9e761de53a180328824f240ecf61d61600b443d7b2178"
+    },
+    {
+      "path": "samples/sample-2.metrics.json",
+      "size": 505,
+      "sha256": "ca43b578d5e6a38df5572f3e5bafcb8f753de06bdde2b16a2689797379da53f2"
+    },
+    {
+      "path": "samples/sample-2.ppm",
+      "size": 6291473,
+      "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+    },
+    {
+      "path": "samples/sample-3.jsonl",
+      "size": 16379,
+      "sha256": "44c14729c110fbf3a93c5dea9326452928ce9b4022a65f8c524f2ac0c6a12bbc"
+    },
+    {
+      "path": "samples/sample-3.metrics.json",
+      "size": 499,
+      "sha256": "716aa3e73ee6f1ccc567a6c7cde88d903163bfb77aebe1783174c5391083bad5"
+    },
+    {
+      "path": "samples/sample-3.ppm",
+      "size": 6291473,
+      "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+    },
+    {
+      "path": "samples/sample-4.jsonl",
+      "size": 16379,
+      "sha256": "c5341fc714f03d66b5209ba27f42aa2f68c025035e02841b4718de8ba03ac512"
+    },
+    {
+      "path": "samples/sample-4.metrics.json",
+      "size": 499,
+      "sha256": "a29f73ee751af226e5fc06f9c98915c965cc95c7306b11d723df441f4db7273e"
+    },
+    {
+      "path": "samples/sample-4.ppm",
+      "size": 6291473,
+      "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5"
+    },
+    {
+      "path": "samples/true-control.jsonl",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "samples/true-control.metrics.json",
+      "size": 494,
+      "sha256": "2689abf08eceeba1eb254ca2073cfaa2764d631f12137c93cc8f397927491698"
+    }
+  ],
+  "raw_root": "/Users/cam/DEV/fvwm3/builddir/codex-2026-11-29/r1-ime-isolation/shaping-freebsd-amd64/corrected/results",
+  "cpu_median_s": 1.626705
+}

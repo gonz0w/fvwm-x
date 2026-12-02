@@ -30,6 +30,37 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 shaping FreeBSD AMD64 checkpoint — #54
+
+Owner Cam; lead current chat. Base merged PR425 `9e90361da`. Select the
+matching FreeBSD architecture to reuse the existing pkg collector and warm lab.
+Qualify the unchanged candidate in Xvfb at 16 and 32 pixels, take five ordinary
+samples with the pinned ARM64 font and workload, and collect installed package
+and ELF costs against the retained native Form binary. Report TCG emulation
+explicitly and reuse both ARM64 passes. Preserve diagnostic results and allow
+one diagnosed correction per affected check. Separate review and signed DCO
+and canonical tree verification gate integration.
+
+Use a new owned child and private EFI variable copy after verifying retained
+backing-chain and firmware identities and checking for active use. One TCG VM,
+2 CPUs and 4 GiB RAM. Evidence cap 96 MiB, child growth cap 2 GiB, host reserve
+200 GiB. No package install, downloads or cleanup. Export and verify receipts
+before stopping the child. No production adoption or broader matrix selected.
+Hardware #79/#222 stay flagged and #43/#80 stay parked.
+
+Preflight stopped before boot on stale writable EFI metadata. The later
+successful AMD64 grapheme run used that variables file writable. Retain
+both digests and use a verified private copy of the current inactive variables
+file for one boot attempt. The code firmware, disk chain and strict pinned
+SSH host identity still require exact matches.
+
+Disposition: FreeBSD AMD64 passed the ordinary/enlarged Xvfb checks, five
+TCG workload samples and specified installed package and ELF costs against
+native Form. Both ARM64 passes are reused. All 31 artifacts were verified and
+the private child stopped with backing inputs unchanged. The remaining
+platforms are Linux AMD64 and both OpenBSD architectures. Production adoption
+stays deferred. [Report](verification/VERIFICATION-2026-12-01-SHAPING-FREEBSD-AMD64.md).
+
 ## R1 shaping platform and cost checkpoint — #54
 
 Owner Cam; lead current text/input chat. User continuation on 2026-12-01 selects

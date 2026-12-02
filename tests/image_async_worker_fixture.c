@@ -7,10 +7,28 @@
 #include "libs/image_svg_protocol.h"
 
 #include <assert.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+
+static void hold_colorset(const char *source)
+{
+	char marker[4096];
+	int length = snprintf(marker, sizeof(marker), "%s.ready", source);
+	assert(length > 0 && (size_t)length < sizeof(marker));
+	FILE *ready = fopen(marker, "w");
+	assert(ready && fclose(ready) == 0);
+	length = snprintf(marker, sizeof(marker), "%s.release", source);
+	assert(length > 0 && (size_t)length < sizeof(marker));
+
+	struct timespec delay = {0, 10000000};
+
+	/* The core owns the worker deadline and cancellation. */
+	while (access(marker, F_OK) != 0)
+		nanosleep(&delay, NULL);
+}
 
 int main(int argc, char **argv)
 {
@@ -27,6 +45,8 @@ int main(int argc, char **argv)
 		}
 	}
 	assert(length == 0);
+	if (strstr(argv[2], "held-colorset.svg") != NULL)
+		hold_colorset(argv[2]);
 	if (strstr(argv[2], "stall.svg") != NULL)
 	{
 		for (;;)

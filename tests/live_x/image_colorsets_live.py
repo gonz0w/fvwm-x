@@ -15,6 +15,8 @@ from live_x_harness import HarnessRuntime, start_display_server, wait_for_predic
 from mfl_stream_live import Connection
 from geometry_transition_live import Client
 from image_owners_live import png
+from inspector_live import NativeView
+from session_x_errors import SessionXErrors
 
 
 
@@ -32,11 +34,76 @@ def records(path):
         if line.endswith('\n') and line.startswith('Colorset ')]
 
 
+def consumer_colorset(runtime, view, command, snapshot, published_image,
+        await_change, core, image):
+    x, display = view.x, view.d
+    x.XClearArea.argtypes = [
+        C.c_void_p, C.c_ulong, C.c_int, C.c_int, C.c_uint, C.c_uint, C.c_int]
+    x.XClearArea.restype = C.c_int
+    aliases = ('HeldColorForm', 'HeldColorButtons')
+    form, buttons = aliases
+    settings = {
+        form: [f'Title "{form}"', 'Position 40 60', 'Colorset 20',
+            'Font "fixed"', 'Line left', 'Text "Held Colorset form text"'],
+        buttons: ['Geometry 220x44+360+60', 'Rows 1', 'Frame 0', 'Colorset 20',
+            'Font "fixed"', '(Title "Held Colorset button text", Action Nop)'],
+    }
+
+    def paint(window, background):
+        def visible():
+            pixels = view.pixels(window)['colors']
+            counts = dict(background=pixels.get(str(background), 0),
+                text=pixels.get(str(0xffffff), 0))
+            return counts if counts['background'] >= 10 and counts['text'] >= 3 else None
+
+        return wait_for_predicate('colorset background and text', visible,
+            time.monotonic() + 2, process=core)
+
+    command(f'Colorset 20 fg white, bg black, TiledPixmap {image}')
+    red = published_image(20)
+    windows = {}
+    observed = {}
+    for alias, module in zip(aliases, ('FvwmForm', 'FvwmButtons')):
+        for line in settings[alias]:
+            command(f'*{alias}: {line}')
+        command(f'Module {module} {alias}')
+        windows[alias] = view.wait(alias)
+        observed[alias] = {'red': paint(windows[alias], 0xff0000)}
+
+    held = runtime.root / 'held-colorset.svg'
+    held.write_text('blue')
+    command(f'Colorset 20 TiledPixmap {held}')
+    wait_for_predicate('worker awaiting release',
+        held.with_suffix('.svg.ready').exists, time.monotonic() + 2, process=core)
+    assert snapshot(20)[8:17] == red[8:17]
+    for alias, window in windows.items():
+        x.XClearArea(display, window, 0, 0, 0, 0, 1)
+        x.XSync(display, 0)
+        observed[alias]['held_red_after_expose'] = paint(window, 0xff0000)
+
+    command(f'KillModule FvwmButtons {buttons}')
+    wait_for_predicate('Buttons window destroyed',
+        lambda: view.attributes(windows[buttons]) is None,
+        time.monotonic() + 2, process=core)
+    assert snapshot(20)[8:17] == red[8:17]
+    held.with_suffix('.svg.release').touch()
+    await_change(20, red[8])
+    assert view.named(form) == windows[form]
+    observed[form]['blue_on_same_window'] = paint(windows[form], 0x0000ff)
+    command(f'Module FvwmButtons {buttons}')
+    replacement = view.wait(buttons)
+    # A new X client can reuse the destroyed client's numeric window ID.
+    observed[buttons]['old_window_destroyed'] = True
+    observed[buttons]['window_id_reused'] = replacement == windows[buttons]
+    observed[buttons]['blue_on_reopened_window'] = paint(replacement, 0x0000ff)
+    return observed
+
+
 def run(args):
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     evidence = {}
     with HarnessRuntime(prefix='fvwm-image-colorsets-') as runtime:
-        connection = client = core = None
+        connection = client = core = observer = None
         try:
             display = args.display
             if display is None:
@@ -56,7 +123,11 @@ def run(args):
                 sources[name] = runtime.root / (name + '.svg')
                 sources[name].write_text(content)
             config = runtime.root / 'config'
-            config.write_text(f'ModulePath {args.mfl.parent}:{args.probe.parent}\n'
+            modules = [args.mfl.parent, args.probe.parent]
+            if args.form:
+                modules.extend((args.form.parent, args.buttons.parent))
+            module_path = ':'.join(str(part) for part in dict.fromkeys(modules))
+            config.write_text(f'ModulePath {module_path}\n'
                 'Style * TileCascadePlacement\nColorset 0 bg black\n'
                 'AddToFunc StartFunction I Module FvwmMFL\n')
             core = runtime.start('core', [str(args.fvwm), '-d', display,
@@ -72,17 +143,8 @@ def run(args):
             connection.send(b'set echo\n')
             connection.echo('colorset-ready')
             client = Client(display)
-            errors = []
-            callback_type = C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_void_p)
-
-            @callback_type
-            def x_error(_display, _event):
-                errors.append('X request failed')
-                return 0
-
-            client.x.XSetErrorHandler.argtypes = [callback_type]
-            client.x.XSetErrorHandler.restype = C.c_void_p
-            client.x.XSetErrorHandler(x_error)
+            observer = SessionXErrors(client, evidence).install()
+            errors = observer.unexpected
             client.x.XDefaultColormap.argtypes = [C.c_void_p, C.c_int]
             client.x.XDefaultColormap.restype = C.c_ulong
             client.x.XQueryColor.argtypes = [C.c_void_p, C.c_ulong,
@@ -158,6 +220,15 @@ def run(args):
             def published_image(identifier):
                 row = snapshot(identifier)
                 return row if row[8] != 0 else await_change(identifier, 0)
+
+            if args.form:
+                view = NativeView(client, observer, core)
+                evidence['consumers'] = consumer_colorset(runtime, view, command,
+                    snapshot, published_image, await_change, core, image)
+                assert not errors, errors
+                assert 'X error' not in (runtime.root / 'debug.log').read_text()
+                assert core.poll() is None
+                return
 
             command(f'Colorset 1 bg black, Pixmap {sources["stall"]}')
             assert snapshot(1)[8] == 0
@@ -337,7 +408,9 @@ def run(args):
             evidence['wm_exit_status'] = core.poll() if core else None
             raise
         finally:
-            if client:
+            if observer:
+                observer.close_display()
+            elif client:
                 client.close()
             if connection:
                 connection.close()
@@ -353,9 +426,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(allow_abbrev=False)
     for name in ('fvwm', 'mfl', 'probe', 'worker', 'artifacts-dir'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--form', type=Path)
+    parser.add_argument('--buttons', type=Path)
     parser.add_argument('--display')
     parser.add_argument('--depth', type=int, choices=(8, 24), default=24)
     options = parser.parse_args()
+    if bool(options.form) != bool(options.buttons):
+        parser.error('--form and --buttons must be supplied together')
+    if options.form and options.depth != 24:
+        parser.error('native consumer pixel checks require a 24-bit display')
     for key, value in vars(options).items():
         if isinstance(value, Path):
             setattr(options, key, value.resolve())

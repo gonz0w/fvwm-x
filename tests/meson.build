@@ -3858,6 +3858,21 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
             is_parallel: false, timeout: 90,
         )
+        test(
+            'drawing-pending-colorset-xvfb', py,
+            args: [files('live_x/image_colorsets_live.py'),
+                '--fvwm', image_colorset_fixture.full_path(),
+                '--mfl', fvwm_mfl.full_path(),
+                '--probe', image_owner_probe.full_path(),
+                '--worker', image_async_worker_fixture.full_path(),
+                '--form', fvwm_form.full_path(), '--buttons', fvwm_buttons.full_path(),
+                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' /
+                    'drawing-pending-colorset'],
+            depends: [image_colorset_fixture, fvwm_mfl, image_owner_probe,
+                image_async_worker_fixture, fvwm_form, fvwm_buttons],
+            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            is_parallel: false, timeout: 45,
+        )
         foreach depth : [24, 8]
             test(
                 'image-startup-' + depth.to_string() + '-xvfb', py,

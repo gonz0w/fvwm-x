@@ -36,6 +36,43 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 X reply waits and timing — #210
+
+Owner Cam, lead current chat. Base merged PR432. Reuse its exact candidate
+and historical-caller control binaries, verified traces and passing Colorset
+workload. For direct runs, measure elapsed time in the interposable Xlib
+reply API and count nested readable-poll calls for that display socket.
+For separate proxy runs, timestamp each request and its first and final
+reply with the retained xtrace. Reconcile response-bearing sequences
+against PR432 and distinguish multi-packet replies. Neither measurement
+isolates raw uninstrumented X server time or proves kernel descheduling.
+
+Run candidate/control/control/candidate in each mode under private Xvfb
+with the same retained offline Linux ARM64 container, two CPUs and 3 GiB.
+Set a 120-second campaign limit and retain no more than 24 MiB in
+`drawing-wait-timing` beside the isolated checkout. Compile only the
+private preload observer, without system packages or production changes.
+Retain failed evidence and stop the container after export. One diagnosed
+fixture correction, then checkpoint. Integration requires source-bound
+workload and timing receipts, repository checks, independent review and a
+signed tree. Preserve the hardware flag, AMD64 deferral and #43/#80 parking.
+
+Timing checkpoint: all eight initial workloads passed and the direct poll
+observations are retained. Stock xtrace prints monotonic output in steps of one
+millisecond, coarser than this workload. One diagnosed correction wraps
+only the proxy timestamp formatter for higher-resolution monotonic
+output. Repeat the four proxy runs only, under a 60-second limit and the
+same total retained-output bound. Keep the original proxy evidence as
+the resolution control and keep the workload free of the proxy preload.
+
+Result: the four direct, four stock proxy and four higher-resolution proxy
+workloads passed with matching paint and lifecycle receipts. The direct
+probe observed the same reply-call count for each module in candidate and
+control, with readable X-socket polls in all measured calls. The finer proxy
+observations matched the prior wire counts and establish scoped latency
+samples, with no systematic change established. Lab shutdown and export
+completed. [Wait and timing report](verification/VERIFICATION-2026-12-01-DRAWING-WAIT-TIMING.md).
+
 ## R1 consumer X protocol observations — #210
 
 Owner Cam, lead current chat. Base merged PR431. Reuse the passing pending

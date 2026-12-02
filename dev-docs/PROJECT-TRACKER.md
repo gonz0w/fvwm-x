@@ -18,9 +18,15 @@ evidence is linked. Carry the physical docking row under #222. Keep parked
 Daybreak work under its existing owners.
 
 PR405–407 cover the browser and close #69. PR408 closes #51 with the
-six-profile module checkpoint. The current shared work is #54 text/input
-and #57 accessibility, now closed by merged PR422. Continue #54 from its
-remaining shaping/adoption contract; reuse the native control checkpoint below. Keep #43 and #80 parked.
+six-profile module checkpoint. #57 accessibility closed in PR422. Owner
+direction after PR426: defer the remaining #54 AMD64 checks to finishing
+qualification and move to other R1 work. Keep #54 open and reuse its Linux
+ARM64 and FreeBSD ARM64/AMD64 evidence at the recorded scope.
+
+Owner direction: work on clipboard first, then resume the R1 queue.
+Qualify the pending C2 configured-session and metadata paths from PR345.
+Track secure locker readiness as a separate prerequisite for installed
+capture. Hardware #79/#222 and late #43/#80 retain their existing scope.
 
 Fix measured release-blocking speed, memory and reliability regressions as
 they arise. Run the #29 performance budgets and profile costs at the combined
@@ -29,6 +35,24 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+
+## R1 clipboard metadata and session boundary — #62/#63/#71/#74
+
+Owner Cam, lead current chat. Base PR426. First clipboard batch: execute the
+authored configured-session pause acknowledgment and refusal fixture, clipboard
+transport, session service and CLI tests. Reuse C1 native owner and PR421 real-X
+metadata view evidence. Diagnose failures before one focused correction. Preserve
+initial blocking, exact-reference operations and terminal cleanup. Record each
+result with the actual toolchain and distinguish fixture locker behavior from
+#225 secure readiness. No payload transport, capture default, physical hardware
+or release matrix change is selected. One reused Linux ARM64 lab, 6 GiB RAM,
+20 MiB retained evidence under the batch root, no new packages or cleanup.
+Repository checks, separate review, signature and exact tree gate integration.
+
+Result: all selected clipboard, session-service, CLI and configured-session
+checks pass on Linux ARM64 in ordinary and race runs. The fixture confirms
+pause acknowledgment and refusal and terminal cleanup. Capture remains off
+pending actual locker readiness. [Runtime report](verification/VERIFICATION-2026-12-01-CLIPBOARD-C2-RUNTIME.md).
 
 ## R1 shaping FreeBSD AMD64 checkpoint — #54
 

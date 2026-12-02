@@ -36,6 +36,36 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 drawing with a pending Colorset — #210
+
+Owner Cam, lead current chat. Base merged PR430. Extend the existing held
+image-worker and Colorset fixtures with one real Xvfb case for Form and
+Buttons. Verify old background and text pixels before and after Expose
+while a replacement is held. Retire one module while the replacement is
+pending. Release the worker, observe the new pixels on the surviving Form,
+then reopen Buttons on the current resource. Keep the existing core
+Colorset gate independent. Reuse prior clipping, scale and request evidence.
+
+Use the same owned offline Linux ARM64 container and incremental build,
+two CPUs and 3 GiB, with a 180-second compile/test bound and 4 MiB for logs
+under `drawing-pending-colorset`. Preserve fixture failures and stop the
+container after export. One diagnosed fixture correction, then checkpoint.
+Integration requires focused runtime, repository checks, independent review
+and signed tree verification. No runtime implementation, native platform
+claim beyond this profile, wire timing, release or physical-hardware work.
+
+First run: the independent Colorset test passed. The new case reached old
+Buttons window destruction, worker release and blue Form paint, then
+failed because the new Buttons client reused the numeric XID. The
+proved absence of the original window is the lifecycle boundary. Remove
+only the incorrect XID inequality, record reuse, and retain the blue
+paint requirement on the reopened client. Retry only the new case.
+
+Result: the focused retry passed. Form and Buttons repaint the old
+Colorset while held, the old Buttons window is destroyed before release,
+and Form plus reopened Buttons show the new Colorset afterward. Export
+and lab shutdown completed. [Pending Colorset report](verification/VERIFICATION-2026-12-01-DRAWING-PENDING-COLORSET.md).
+
 ## R1 drawing clip request counts — #210
 
 Owner Cam, lead current chat. Base merged PR429. Measure requests submitted

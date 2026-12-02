@@ -36,6 +36,29 @@ decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
 
+## R1 drawing clip request counts — #210
+
+Owner Cam, lead current chat. Base merged PR429. Measure requests submitted
+for unclipped text, the pre-G1 Form clip sequence and the current helper with
+identical warmed paint inputs on Xft, XFontSet and XFontStruct. Keep the
+existing pixel, cleanup and no-op assertions. Compare against the pre-G1
+source and reuse the prior matching application workloads. This scope covers
+requests around the draw operation. Wire round trips, full consumer counts,
+pending-resource behavior and remaining support profiles stay open.
+
+Reuse the stopped offline Linux ARM64 PR429 container and incremental
+profile, two CPUs and 3 GiB, no package changes. Admit only the fixture C
+overlay after checking the retained input. Bound the build and three cases
+to 90 seconds and the retained receipts to 2 MiB under
+`drawing-request-counts` beside the isolated checkout. Retain the stopped
+lab and evidence. One diagnosed fixture correction, then checkpoint.
+Integration requires passed focused checks, repository checks, independent
+review and signed tree verification. No production code change.
+
+Result: all three Linux ARM64 Xvfb tests passed. The helper matches the
+pre-G1 Form sequence in each of the four backend and Render observations.
+The lab was stopped after export. [Request count report](verification/VERIFICATION-2026-12-01-DRAWING-REQUEST-COUNTS.md).
+
 ## R1 native drawing core fallback — #210
 
 Owner Cam, lead current chat. Base merged PR428. Reuse PR352 for Xft,
